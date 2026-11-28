@@ -370,3 +370,42 @@ select.fi{cursor:pointer;}
   .portal-mob-tog{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:6px;border:1px solid var(--border);background:var(--glass2);cursor:pointer;font-size:1rem;}
 }
 @media(min-width:769px){.portal-mob-tog{display:none;}}
+
+/* ── Lesson enhancements (Nov 2026): figures, common mistakes, Go deeper, Colab, quiz explanations ── */
+.tl-colab{margin-left:auto;font-family:var(--fb);font-size:.74rem;font-weight:600;color:#fff;background:var(--champ3);border-radius:100px;padding:.35rem .9rem;text-decoration:none;white-space:nowrap}
+.tl-colab:hover{background:var(--teal)}
+.tl-fig{margin:1.75rem 0;text-align:center}
+.tl-fig img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+.tl-fig figcaption{font-size:.8rem;color:var(--fog2);margin-top:.6rem;line-height:1.5}
+.tl-mistakes{border:1px solid rgba(179,38,30,.18);background:rgba(179,38,30,.03);border-radius:10px;padding:1rem 1.1rem;margin:1.75rem 0}
+.tl-mistakes-label,.tl-resources-label{font-family:var(--fb);font-size:.66rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:.75rem}
+.tl-mistake+.tl-mistake{border-top:1px dashed var(--border);padding-top:.9rem;margin-top:.9rem}
+.tl-mistake-title{font-weight:600;color:var(--cream);margin-bottom:.5rem;font-size:.9rem}
+.tl-mistake-pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.5rem}
+.tl-mistake-pair>div{position:relative;border-radius:8px;padding:.55rem .75rem .55rem 2rem;font-family:var(--fm);font-size:.78rem;overflow-x:auto}
+.tl-mistake-pair pre{margin:0;white-space:pre}
+.tl-mistake-pair .tl-mk-sign{position:absolute;left:.7rem;top:.5rem;font-weight:700}
+.tl-mk-bad{background:rgba(179,38,30,.06);border:1px solid rgba(179,38,30,.2)}.tl-mk-bad .tl-mk-sign{color:var(--red)}
+.tl-mk-good{background:rgba(41,113,106,.06);border:1px solid rgba(41,113,106,.22)}.tl-mk-good .tl-mk-sign{color:var(--teal)}
+.tl-mistake p{font-size:.85rem;margin:0}
+@media (max-width:700px){.tl-mistake-pair{grid-template-columns:1fr}}
+.tl-resources{border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:2.25rem 0 .5rem;background:rgba(41,113,106,.04)}
+.tl-resources-label{color:var(--teal)}
+.tl-resources ul{list-style:none;padding:0;margin:0}
+.tl-resources li{margin:0 0 .6rem}
+.tl-resources a{color:var(--cream);font-weight:600;text-decoration:underline;text-decoration-color:rgba(41,113,106,.45);text-underline-offset:3px}
+.tl-res-kind{font-family:var(--fm);font-size:.66rem;color:var(--fog2);border:1px solid var(--border);border-radius:100px;padding:.05rem .5rem;margin-left:.5rem}
+.tl-res-note{font-size:.8rem;color:var(--fog2);margin-top:.15rem}
+.tl-quiz-code{background:#0B1B2C;color:#E9E5DC;border-radius:8px;padding:.75rem 1rem;font-family:var(--fm);font-size:.8rem;margin:0 0 1rem;overflow-x:auto}
+.tl-quiz-why{margin-top:.6rem;padding:.65rem .85rem;border-radius:8px;font-size:.84rem;line-height:1.55;color:var(--fog)}
+.tl-quiz-why.ok{background:rgba(41,113,106,.07);border-left:3px solid var(--teal)}
+.tl-quiz-why.no{background:rgba(179,38,30,.05);border-left:3px solid var(--red)}
+.tl-mistake-pair code{background:none;border:0;padding:0;color:var(--text);font-size:inherit}
+.tl-mistake-pair .kw{color:#1F6B63;font-weight:600}.tl-mistake-pair .st{color:#7A5C24}.tl-mistake-pair .cm{color:#6B7176;font-style:italic}
+.tl-mistake-pair .nm{color:#2F5596}.tl-mistake-pair .bi{color:#256A63}
+/* code inside code blocks must not pick up the inline-code pill style (it boxed every line) */
+.tl-code pre code,.tl-solution-body pre code{background:none!important;border:0!important;padding:0!important;border-radius:0!important;color:inherit!important;font-size:inherit!important}
+/* show >= == != exactly as typed — Fira Code ligatures (≥, ═) confuse beginners copying by eye */
+.tl-code pre,.tl-mistake-pair,.tl-wrap code,.tl-quiz-code,.tl-output{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.tl-cmd{background:#0B1B2C;color:#E9E5DC;font-family:var(--fm);font-size:.82rem;padding:.6rem 1rem;border-radius:8px;margin:1rem 0 1.4rem;overflow-x:auto}
+.tl-cmd::before{content:"$ ";color:#6FC2B8}

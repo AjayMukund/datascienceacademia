@@ -2867,7 +2867,7 @@ L['sql-w5-l4'] = {
     { type:'text', body:`
 <h2>SQL from Python — psycopg2 &amp; Pandas</h2>
 <p>Knowing SQL in a database IDE is one skill. Connecting Python to a database and using SQL programmatically is another — and it's the one you'll use in real data pipelines. This lesson covers two approaches: <code>psycopg2</code> for fine-grained control and <code>pandas</code> for data analysis workflows.</p>
-<pre style="background:var(--fog2);padding:.5rem 1rem;border-radius:.4rem;font-family:monospace">pip install psycopg2-binary pandas sqlalchemy</pre>
+<pre class="tl-cmd">pip install psycopg2-binary pandas sqlalchemy</pre>
 <h3>Connecting with psycopg2</h3>
 `},
     { type:'code', lang:'python', src:`import psycopg2

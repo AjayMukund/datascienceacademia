@@ -342,13 +342,24 @@ function buildTextLesson(key, lesson){
   const content = window.DSA_LESSON_CONTENT && window.DSA_LESSON_CONTENT[key];
   if(!content) return `<div class="tl-wrap"><p style="color:var(--fog2);">Content not found for key: <code>${key}</code></p></div>`;
   const weekLabel = lesson._module ? `<span class="tl-meta-week">${lesson._module}</span>` : '';
+  // practice notebook: content.colab = repo path of the .ipynb (opens in Google Colab straight from GitHub)
+  const colab = content.colab ? `<a class="tl-colab" href="https://colab.research.google.com/github/AjayMukund/datascienceacademia/blob/main/${content.colab}" target="_blank" rel="noopener">▶ Practise in Google Colab</a>` : '';
   return `<div class="tl-wrap">
-    <div class="tl-meta">${weekLabel}<span class="tl-meta-dur">⏱ ${content.duration_mins} min</span></div>
+    <div class="tl-meta">${weekLabel}<span class="tl-meta-dur">⏱ ${content.duration_mins} min</span>${colab}</div>
     ${(content.sections||[]).map(renderTLSection).join('')}
   </div>`;
 }
 function renderTLSection(s){
   if(s.type==='text') return s.body;
+  if(s.type==='figure'){   // diagram or chart: src is relative to the site root
+    return `<figure class="tl-fig${s.wide?' tl-fig-wide':''}"><img src="../${s.src}" alt="${escHtml(s.alt||'')}" loading="lazy" decoding="async">${s.caption?`<figcaption>${s.caption}</figcaption>`:''}</figure>`;
+  }
+  if(s.type==='mistakes'){ // common beginner mistakes: items = [{wrong, right, why}]
+    return `<div class="tl-mistakes"><div class="tl-mistakes-label">Common mistakes</div>${(s.items||[]).map(m=>`<div class="tl-mistake">${m.title?`<div class="tl-mistake-title">${m.title}</div>`:''}<div class="tl-mistake-pair"><div class="tl-mk-bad"><span class="tl-mk-sign">✗</span><pre><code>${highlight(escHtml(m.wrong),s.lang||'python')}</code></pre></div><div class="tl-mk-good"><span class="tl-mk-sign">✓</span><pre><code>${highlight(escHtml(m.right),s.lang||'python')}</code></pre></div></div><p>${m.why}</p></div>`).join('')}</div>`;
+  }
+  if(s.type==='resources'){ // "Go deeper": items = [{title, url, kind}]
+    return `<div class="tl-resources"><div class="tl-resources-label">Go deeper</div><ul>${(s.items||[]).map(r=>`<li><a href="${r.url}" target="_blank" rel="noopener">${r.title}</a>${r.kind?`<span class="tl-res-kind">${r.kind}</span>`:''}${r.note?`<div class="tl-res-note">${r.note}</div>`:''}</li>`).join('')}</ul></div>`;
+  }
   if(s.type==='tip')  return `<div class="tl-tip"><strong>💡 Tip &nbsp;</strong>${s.body}</div>`;
   if(s.type==='warn') return `<div class="tl-warn"><strong>⚠ Watch out &nbsp;</strong>${s.body}</div>`;
   if(s.type==='code'){
@@ -367,21 +378,30 @@ function renderTLSection(s){
   return '';
 }
 function escHtml(t){return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* Single-pass syntax colouring (Nov 2026). The old chained .replace() version re-matched words such as "class"
+   inside the <span class="…"> tags it had just inserted, which printed `class="cm">` into every commented line. */
+const HL={
+  py:{kw:new Set('def class return import from as if elif else for while in not and or is None True False try except finally raise with pass break continue lambda yield global nonlocal del assert async await match case'.split(' ')),
+      bi:new Set('print len range type int float str bool list dict set tuple input open enumerate zip map filter sorted reversed sum min max abs round isinstance hasattr getattr setattr super any all iter next format repr object property staticmethod classmethod'.split(' ')),
+      re:/(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|[rbfuRBFU]{0,2}"(?:\\.|[^"\\\n])*"|[rbfuRBFU]{0,2}'(?:\\.|[^'\\\n])*')|(\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g},
+  sql:{kw:new Set('select from where group by order having limit offset insert into values update set delete create alter drop table index view constraint add column primary key foreign references default unique not null check serial inner left right full outer cross join on using as with recursive case when then else end and or in exists between like is distinct asc desc over partition rows range unbounded preceding following current row nulls explain analyze refresh materialized concurrently union all except intersect returning if replace temp temporary begin commit rollback grant'.split(' ')),
+      bi:new Set('count sum avg min max coalesce nullif cast round trunc abs now date_trunc extract row_number rank dense_rank ntile lag lead first_value last_value nth_value generate_series string_agg array_agg upper lower length substring concat date strftime julianday ifnull iif'.split(' ')),
+      re:/(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:''|[^'])*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g, ci:true}
+};
 function highlight(c, lang){
-  if(lang==='sql'){
-    return c
-      .replace(/(--[^\n]*)/g,'<span class="cm">$1</span>')
-      .replace(/\b(SELECT|FROM|WHERE|GROUP\s+BY|ORDER\s+BY|HAVING|LIMIT|OFFSET|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|INDEX|VIEW|CONSTRAINT|ADD|COLUMN|PRIMARY\s+KEY|FOREIGN\s+KEY|REFERENCES|DEFAULT|UNIQUE|NOT\s+NULL|CHECK|SERIAL|INNER\s+JOIN|LEFT\s+JOIN|RIGHT\s+JOIN|FULL\s+OUTER\s+JOIN|CROSS\s+JOIN|JOIN|ON|USING|AS|WITH|RECURSIVE|CASE|WHEN|THEN|ELSE|END|AND|OR|NOT|IN|EXISTS|BETWEEN|LIKE|IS\s+NULL|IS\s+NOT\s+NULL|DISTINCT|ASC|DESC|OVER|PARTITION\s+BY|ROWS|RANGE|UNBOUNDED|PRECEDING|FOLLOWING|CURRENT\s+ROW|NULLS|EXPLAIN|ANALYZE|REFRESH|MATERIALIZED|CONCURRENTLY)\b/gi,'<span class="kw">$1</span>')
-      .replace(/\b(COUNT|SUM|AVG|MIN|MAX|COALESCE|NULLIF|CAST|ROUND|TRUNC|ABS|NOW|DATE_TRUNC|EXTRACT|ROW_NUMBER|RANK|DENSE_RANK|NTILE|LAG|LEAD|FIRST_VALUE|LAST_VALUE|NTH_VALUE|GENERATE_SERIES|STRING_AGG|ARRAY_AGG)\b/gi,'<span class="bi">$1</span>')
-      .replace(/(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;)/g,'<span class="st">$1</span>')
-      .replace(/\b(\d+\.?\d*)\b/g,'<span class="nm">$1</span>');
+  const raw=c.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');   // callers pass escaped text
+  const g=HL[lang==='sql'?'sql':'py'];
+  let out='',last=0,m;g.re.lastIndex=0;
+  while((m=g.re.exec(raw))){
+    out+=escHtml(raw.slice(last,m.index));
+    const tok=escHtml(m[0]);
+    if(m[1])out+=`<span class="cm">${tok}</span>`;
+    else if(m[2])out+=`<span class="st">${tok}</span>`;
+    else if(m[3])out+=`<span class="nm">${tok}</span>`;
+    else{const w=g.ci?m[4].toLowerCase():m[4];out+=g.kw.has(w)?`<span class="kw">${tok}</span>`:g.bi.has(w)?`<span class="bi">${tok}</span>`:tok;}
+    last=g.re.lastIndex;
   }
-  return c
-    .replace(/(#[^\n]*)/g,'<span class="cm">$1</span>')
-    .replace(/\b(def|class|return|import|from|as|if|elif|else|for|while|in|not|and|or|is|None|True|False|try|except|finally|raise|with|pass|break|continue|lambda|yield|global|nonlocal|del|assert)\b/g,'<span class="kw">$1</span>')
-    .replace(/(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;)/g,'<span class="st">$1</span>')
-    .replace(/\b(\d+\.?\d*)\b/g,'<span class="nm">$1</span>')
-    .replace(/\b(print|len|range|type|int|float|str|bool|list|dict|set|tuple|input|open|enumerate|zip|map|filter|sorted|reversed|sum|min|max|abs|round|isinstance|hasattr|getattr|setattr)\b/g,'<span class="bi">$1</span>');
+  return out+escHtml(raw.slice(last));
 }
 function copyCode(id){
   const el=document.getElementById(id);if(!el)return;
@@ -484,10 +504,11 @@ async function loadQuiz(lesson){
       ${questions.map((q,qi)=>`
         <div style="background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1rem;" id="q-block-${qi}">
           <div style="font-size:.9rem;color:var(--cream);margin-bottom:1rem;line-height:1.6;">${qi+1}. ${q.question}</div>
+          ${q.code?`<pre class="tl-quiz-code"><code>${escHtml(q.code)}</code></pre>`:''}
           ${(q.options||[]).map((opt,oi)=>`
             <label style="display:flex;align-items:center;gap:.75rem;padding:.65rem .85rem;border-radius:7px;border:1px solid var(--border);margin-bottom:.5rem;cursor:pointer;transition:border-color .2s;" id="opt-${qi}-${oi}">
               <input type="radio" name="q${qi}" value="${oi}" onchange="checkAns(${qi},${oi},${q.correct_index},${JSON.stringify(q.options).replace(/"/g,'&quot;')})">
-              <span style="font-size:.85rem;color:var(--fog);">${opt}</span>
+              <span style="font-size:.85rem;color:var(--fog);">${escHtml(opt)}</span>
             </label>`).join('')}
         </div>`).join('')}
       <div id="quiz-result" style="display:none;background:rgba(73,154,145,.08);border:1px solid rgba(73,154,145,.25);border-radius:10px;padding:1.25rem;text-align:center;margin-top:1rem;">
@@ -495,7 +516,7 @@ async function loadQuiz(lesson){
         <div id="quiz-score" style="font-family:var(--fd);font-size:1.4rem;color:var(--teal);"></div>
       </div>
     </div>`;
-  window._quizTotal=questions.length;window._quizScore=0;window._quizAnswered=new Set();
+  window._quizQs=questions;window._quizTotal=questions.length;window._quizScore=0;window._quizAnswered=new Set();
 }
 
 function checkAns(qi,selected,correct,opts){
@@ -505,6 +526,10 @@ function checkAns(qi,selected,correct,opts){
     lbl.style.background=oi===correct?'rgba(73,154,145,.07)':oi===selected&&selected!==correct?'rgba(255,80,80,.06)':'';
     lbl.querySelector('input').disabled=true;
   });
+  const ex=window._quizQs&&window._quizQs[qi]&&window._quizQs[qi].explanation;
+  if(ex&&!block.querySelector('.tl-quiz-why')){
+    block.insertAdjacentHTML('beforeend',`<div class="tl-quiz-why ${selected===correct?'ok':'no'}"><strong>${selected===correct?'Correct.':'Not quite.'}</strong> ${ex}</div>`);
+  }
   if(!window._quizAnswered.has(qi)){
     window._quizAnswered.add(qi);
     if(selected===correct)window._quizScore++;
