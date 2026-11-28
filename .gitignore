@@ -15,3 +15,6 @@ exports/
 docs/private/
 marketing/brochures/*/brochure.html
 source-images/_originals/
+
+# designer source files (huge PNGs) — generated web assets live in assets/brand
+/Logo Design/
