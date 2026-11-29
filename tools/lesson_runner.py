@@ -21,6 +21,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import types
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,6 +32,7 @@ TL = lambda name: re.compile(name + r":\s*`((?:[^`\\]|\\.)*)`", re.S)
 SRC, OUT = TL("src"), TL("out")
 LANG = re.compile(r"lang:\s*'([^']+)'")
 KEY = re.compile(r"\nL\['([^']+)'\]\s*=\s*\{")
+FILE_BLOCK = re.compile(r"#\s*([\w-]+\.py)\b")   # first line names a file, e.g. "# serve.py — run with uvicorn"
 
 
 def unjs(t: str) -> str:
@@ -72,14 +74,18 @@ def run_file(name: str, charts: Path | None, skip: set[str]) -> dict:
     plt.show = lambda *a, **k: None
     res, ns, cur = {}, {}, None
     for key, n, src, _, _, _ in blocks(text):
-        if key != cur:
-            ns, cur = {"__name__": "__main__"}, key
+        if key != cur:   # a fresh __main__ per lesson, so classes defined in a lesson can be pickled
+            mod = types.ModuleType("__main__")
+            sys.modules["__main__"] = mod
+            ns, cur = mod.__dict__, key
             plt.close("all")
         buf, err, figs = io.StringIO(), None, []
         if key not in skip:
             try:
-                with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
-                    exec(compile(src, f"{key}#{n}", "exec"), ns)
+                code = compile(src, f"{key}#{n}", "exec")
+                if not FILE_BLOCK.match(src):   # '# serve.py …' blocks are files to save, not cells to run
+                    with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+                        exec(code, ns)
             except SystemExit:
                 pass
             except Exception as e:  # noqa: BLE001

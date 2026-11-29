@@ -8,6 +8,7 @@ const L = window.DSA_LESSON_CONTENT;
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['ml-w1-l1'] = {
+  colab: 'assets/notebooks/ml/week-1.ipynb',
   duration_mins: 15,
   sections: [
     { type: 'text', body: `
@@ -37,6 +38,7 @@ L['ml-w1-l1'] = {
 </ul>
 <p>Don't use ML when a simple rule or lookup table works fine, when you have very little data, or when interpretability is legally required and you can't explain the model's decisions.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/paradigms.svg`, alt:`Supervised learning uses examples with answers, unsupervised finds structure without answers, reinforcement learns from rewards`, caption:`What you give the algorithm — answers, no answers, or rewards — decides the kind of learning.` },
     { type: 'tip', body: `Before reaching for a neural network, always ask: "Would a 10-line if-statement solve this?" Many business problems that get framed as ML tasks are perfectly solvable with a simple threshold rule. Start simple; add complexity only when simpler approaches fail.` },
     { type: 'exercise', title: 'Classify the Problem Type', body: `<p>For each scenario, identify: (a) supervised or unsupervised? (b) if supervised — regression or classification?</p>
 <ol>
@@ -47,11 +49,17 @@ L['ml-w1-l1'] = {
   <li>Detect unusual patterns in server logs without labelled anomalies.</li>
 </ol>`,
     hint: `Do you have labels (correct answers) in your training data? If yes → supervised. Is the output a number or a category?`,
-    solution: `1. Supervised — Binary classification (fraud / not fraud)\\n2. Supervised — Regression (continuous price)\\n3. Unsupervised — Clustering\\n4. Supervised — Multiclass classification (50 classes)\\n5. Unsupervised — Anomaly detection` }
+    solution: `1. Supervised — Binary classification (fraud / not fraud)
+2. Supervised — Regression (continuous price)
+3. Unsupervised — Clustering
+4. Supervised — Multiclass classification (50 classes)
+5. Unsupervised — Anomaly detection` },
+    { type:'resources', items:[{ title:`Choosing the right estimator (flowchart)`, url:`https://scikit-learn.org/stable/machine_learning_map.html`, kind:`Docs`, note:`which algorithm for which problem` }, { title:`Google Machine Learning Crash Course`, url:`https://developers.google.com/machine-learning/crash-course`, kind:`Course`, note:`free, with interactive exercises` }] }
   ]
 };
 
 L['ml-w1-l2'] = {
+  colab: 'assets/notebooks/ml/week-1.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -70,6 +78,7 @@ L['ml-w1-l2'] = {
 <p>When data is limited, a single train/val split wastes data and produces high-variance estimates. <strong>K-fold cross-validation</strong> solves this by rotating which fold is used for validation: you train K times on K-1 folds and validate on the held-out fold, then average the K scores. 5-fold and 10-fold are standard choices.</p>
 <p><strong>Stratified K-fold</strong> ensures each fold has the same class proportions as the full dataset — essential for imbalanced classification problems.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/data-splits.svg`, alt:`A 70/15/15 train, validation and test split, and five-fold cross-validation where each fold takes a turn as validation`, caption:`The test set is opened once. Cross-validation gives a steadier estimate than a single split.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd
 from sklearn.model_selection import (train_test_split, KFold,
@@ -107,7 +116,14 @@ cv_scores = cross_val_score(model, X_train, y_train,
                              scoring='accuracy')
 print(f"\\n5-Fold CV Accuracy: {cv_scores}")
 print(f"Mean: {cv_scores.mean():.4f}  Std: {cv_scores.std():.4f}")
-# Low std = stable model; high std = model sensitive to which data it sees` },
+# Low std = stable model; high std = model sensitive to which data it sees`, out: `Dataset: 569 samples, 30 features
+Class balance: [212 357]
+
+Train: 455 | Test: 114
+Train/Val/Test: 341/114/114
+
+5-Fold CV Accuracy: [0.96703297 0.92307692 0.94505495 0.95604396 0.93406593]
+Mean: 0.9451  Std: 0.0155` },
     { type: 'warn', body: `<strong>Data leakage</strong> is the silent killer of ML projects. It occurs when information from the test set influences training — through preprocessing fitted on all data, through target encoding without cross-validation, or through lookahead in time-series problems. Always fit your preprocessing (scalers, imputers, encoders) only on the training set.` },
     { type: 'exercise', title: 'Detect & Fix Data Leakage', body: `<p>The code below contains a data leakage bug — the scaler is fitted on the full dataset before splitting. Fix it, then compare the (inflated) leaked accuracy vs the correct accuracy. Finally, demonstrate that <code>cross_val_score</code> with a <code>Pipeline</code> is immune to this class of bug.</p>
 <pre style="background:rgba(255,255,255,.05);padding:.75rem;border-radius:6px;font-size:.82rem;font-family:monospace">from sklearn.datasets import load_breast_cancer
@@ -147,11 +163,17 @@ print(f"Correct accuracy: {model.score(X_test_s, y_test):.4f}")
 # ✓ Pipeline: leakage-immune by construction
 pipe = Pipeline([('scaler', StandardScaler()), ('model', LogisticRegression(max_iter=1000))])
 cv_scores = cross_val_score(pipe, X, y, cv=5, scoring='accuracy')
-print(f"Pipeline 5-fold CV: {cv_scores.mean():.4f} ± {cv_scores.std():.4f}")` }
+print(f"Pipeline 5-fold CV: {cv_scores.mean():.4f} ± {cv_scores.std():.4f}")` },
+    { type:'mistakes', items:[{ title:`Scoring the model on the data it learned from`, wrong:`model.fit(X, y)
+print(model.score(X, y))   # 1.00!`, right:`X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+model.fit(X_tr, y_tr)
+print(model.score(X_te, y_te))`, why:`A model can memorise its training rows. Only rows it has never seen tell you how it will do on new data.` }] },
+    { type:'resources', items:[{ title:`Cross-validation: evaluating estimator performance`, url:`https://scikit-learn.org/stable/modules/cross_validation.html`, kind:`Docs` }, { title:`Common pitfalls — data leakage`, url:`https://scikit-learn.org/stable/common_pitfalls.html#data-leakage`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w1-l3'] = {
+  colab: 'assets/notebooks/ml/week-1.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -159,8 +181,8 @@ L['ml-w1-l3'] = {
 <p>Most ML algorithms are sensitive to the scale, encoding, and completeness of their input features. Raw data almost never goes straight into a model. This lesson covers the three essential preprocessing steps: <strong>scaling</strong>, <strong>encoding</strong>, and building a <strong>sklearn Pipeline</strong> to apply them correctly.</p>
 
 <h3>Feature scaling</h3>
-<p><strong>StandardScaler</strong> (z-score normalisation) — Subtracts the mean and divides by the standard deviation. Each feature has mean 0 and std 1 after scaling. Best default choice for algorithms that assume Gaussian inputs (logistic regression, SVM, PCA).</p>
-<p><strong>MinMaxScaler</strong> — Scales each feature to [0, 1]. Preserves zero values. Good for neural networks and when you need bounded outputs.</p>
+<p><strong>StandardScaler</strong> (z-score normalisation) — Subtracts the mean and divides by the standard deviation. Each feature has mean 0 and std 1 after scaling. The usual default for scale-sensitive algorithms such as logistic regression, SVM, KNN and PCA.</p>
+<p><strong>MinMaxScaler</strong> — Scales each feature to [0, 1]. It shifts by the minimum, so zeros do not stay zero (use MaxAbsScaler for sparse data). Good for neural networks and when you need bounded outputs.</p>
 <p><strong>RobustScaler</strong> — Uses median and IQR instead of mean and std. Resistant to outliers. Use when your data has many extreme values.</p>
 <p>Tree-based models (decision trees, random forests, gradient boosting) are invariant to monotonic scaling — you don't need to scale for them.</p>
 
@@ -237,7 +259,8 @@ print(f"Test accuracy: {pipeline.score(X_test, y_test):.4f}")
 
 cv = cross_val_score(pipeline, X, y, cv=5, scoring='roc_auc')
 print(f"5-Fold ROC-AUC: {cv.mean():.4f} ± {cv.std():.4f}")
-# Everything inside the pipeline — preprocessing is refitted each fold` },
+# Everything inside the pipeline — preprocessing is refitted each fold`, out: `Test accuracy: 0.7500
+5-Fold ROC-AUC: 0.4490 ± 0.0470` },
     { type: 'tip', body: `Always use <code>sklearn.pipeline.Pipeline</code> in production code. It eliminates an entire category of bugs (preprocessing fitted on test data), makes cross-validation correct by default, and lets you save the entire preprocessing + model chain as a single serialised object.` },
     { type: 'exercise', title: 'Build a Mixed-Type Preprocessing Pipeline', body: `<p>Using the Titanic dataset (<code>sns.load_dataset('titanic')</code>), build a complete preprocessing + classification pipeline:</p>
 <ol>
@@ -279,11 +302,15 @@ cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 acc = cross_val_score(pipe, X, y, cv=cv, scoring='accuracy')
 auc = cross_val_score(pipe, X, y, cv=cv, scoring='roc_auc')
 print(f"Accuracy: {acc.mean():.4f} ± {acc.std():.4f}")
-print(f"ROC-AUC:  {auc.mean():.4f} ± {auc.std():.4f}")` }
+print(f"ROC-AUC:  {auc.mean():.4f} ± {auc.std():.4f}")` },
+    { type:'mistakes', items:[{ title:`Fitting a scaler on the test set`, wrong:`X_te_s = StandardScaler().fit_transform(X_te)`, right:`sc = StandardScaler().fit(X_tr)
+X_tr_s, X_te_s = sc.transform(X_tr), sc.transform(X_te)`, why:`The test rows would be scaled with their own mean and spread — different units from the ones the model learned. Fit on train, transform both (a Pipeline does this for you).` }] },
+    { type:'resources', items:[{ title:`Standardisation and scaling`, url:`https://scikit-learn.org/stable/modules/preprocessing.html#standardization-or-mean-removal-and-variance-scaling`, kind:`Docs` }, { title:`ColumnTransformer for mixed data`, url:`https://scikit-learn.org/stable/modules/compose.html#columntransformer-for-heterogeneous-data`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w1-l4'] = {
+  colab: 'assets/notebooks/ml/week-1.ipynb',
   duration_mins: 17,
   sections: [
     { type: 'text', body: `
@@ -303,7 +330,9 @@ L['ml-w1-l4'] = {
 <p><strong>F1 Score</strong> = 2 × (Precision × Recall) / (Precision + Recall). Harmonic mean of precision and recall. Good single number when both matter.</p>
 <p><strong>ROC-AUC</strong> — Area under the Receiver Operating Characteristic curve. Measures rank-ordering ability across all possible thresholds. 0.5 = random; 1.0 = perfect. Threshold-independent and robust to class imbalance.</p>
 ` },
-    { type: 'code', lang: 'python', src: `import numpy as np
+    { type:'figure', src:`assets/lessons/ml/diagrams/confusion-matrix.svg`, alt:`Confusion matrix of 100 patients: 85 true negatives, 5 false positives, 2 false negatives, 8 true positives, with accuracy, precision, recall and F1 worked out`, caption:`Every classification metric is built from these four cells.` },
+    { type: 'code', lang: 'python', src: `from sklearn.metrics import root_mean_squared_error
+import numpy as np
 from sklearn.datasets import load_breast_cancer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
@@ -323,7 +352,7 @@ y_pred_reg  = np.array([2.5, 0.0,  2.1, 7.8, 3.9])
 
 print("=== REGRESSION METRICS ===")
 print(f"MAE  : {mean_absolute_error(y_true_reg, y_pred_reg):.4f}")
-print(f"RMSE : {mean_squared_error(y_true_reg, y_pred_reg, squared=False):.4f}")
+print(f"RMSE : {root_mean_squared_error(y_true_reg, y_pred_reg):.4f}")
 print(f"R²   : {r2_score(y_true_reg, y_pred_reg):.4f}")
 
 # ── Classification metrics demo ────────────────────────────────────────
@@ -360,7 +389,28 @@ ConfusionMatrixDisplay.from_predictions(
     display_labels=data.target_names,
     cmap='Blues', ax=ax)
 ax.set_title('Confusion Matrix')
-plt.tight_layout(); plt.show()` },
+plt.tight_layout(); plt.show()`, out: `=== REGRESSION METRICS ===
+MAE  : 0.5000
+RMSE : 0.5495
+R²   : 0.9518
+
+=== CLASSIFICATION METRICS ===
+Accuracy  : 0.9825
+Precision : 0.9861
+Recall    : 0.9861
+F1 Score  : 0.9861
+ROC-AUC   : 0.9954
+
+Full report:
+              precision    recall  f1-score   support
+
+   malignant       0.98      0.98      0.98        42
+      benign       0.99      0.99      0.99        72
+
+    accuracy                           0.98       114
+   macro avg       0.98      0.98      0.98       114
+weighted avg       0.98      0.98      0.98       114` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w1-l4-0.webp', alt:'Chart: Confusion Matrix', caption:'What you should see when you run the code above.' },
     { type: 'warn', body: `Never pick your final evaluation metric after seeing the results. Decide on it during problem framing, before you train a single model. Changing the metric post-hoc to make results look better is p-hacking and leads to models that don't perform in production.` },
     { type: 'exercise', title: 'Metric Sensitivity Analysis', body: `<p>The metric you choose changes which model you select. Use the breast cancer dataset to demonstrate this:</p>
 <ol>
@@ -405,11 +455,14 @@ best_t, best_f1 = 0.5, 0.0
 for t in np.arange(0.1, 0.95, 0.05):
     f1 = f1_score(y_test, (probs >= t).astype(int))
     if f1 > best_f1: best_t, best_f1 = t, f1
-print(f"Best threshold: {best_t:.2f}  F1: {best_f1:.4f}")` }
+print(f"Best threshold: {best_t:.2f}  F1: {best_f1:.4f}")` },
+    { type:'mistakes', items:[{ title:`Accuracy on imbalanced data`, wrong:`print(accuracy_score(y_te, model.predict(X_te)))   # 0.99 on fraud data`, right:`print(classification_report(y_te, model.predict(X_te)))   # check recall for class 1`, why:`If 1% of transactions are fraud, predicting 'not fraud' every time scores 99%. Look at precision and recall for the rare class.` }, { title:`ROC-AUC from hard labels`, wrong:`roc_auc_score(y_te, model.predict(X_te))`, right:`roc_auc_score(y_te, model.predict_proba(X_te)[:, 1])`, why:`AUC measures how well the model <em>ranks</em> cases, so it needs scores or probabilities, not 0/1 labels.` }] },
+    { type:'resources', items:[{ title:`Metrics and scoring`, url:`https://scikit-learn.org/stable/modules/model_evaluation.html`, kind:`Docs`, note:`every metric in scikit-learn` }, { title:`Accuracy, precision and recall (Google)`, url:`https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall`, kind:`Tutorial` }] }
   ]
 };
 
 L['ml-w1-l5'] = {
+  colab: 'assets/notebooks/ml/week-1.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -423,14 +476,14 @@ from sklearn.datasets import fetch_california_housing
 from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LinearRegression, Ridge
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.metrics import mean_absolute_error, root_mean_squared_error, r2_score
 import joblib
 
 # ── Step 1: Load data ──────────────────────────────────────────────────
 housing = fetch_california_housing(as_frame=True)
 df = housing.frame
 print(f"Shape: {df.shape}")
-print(df.describe().round(2))
+print(df.describe().round(2).to_string())
 
 # ── Step 2: EDA — quick look ───────────────────────────────────────────
 print("\\nCorrelation with target (MedHouseVal):")
@@ -469,11 +522,11 @@ for name, model in models.items():
     model.fit(X_train_s, y_train)
     y_pred = model.predict(X_test_s)
     results[name] = {
-        'CV R² (mean)': cv_r2.mean().round(4),
-        'CV R² (std)':  cv_r2.std().round(4),
-        'Test MAE':     mean_absolute_error(y_test, y_pred).round(4),
-        'Test RMSE':    mean_squared_error(y_test, y_pred, squared=False).round(4),
-        'Test R²':      r2_score(y_test, y_pred).round(4),
+        'CV R² (mean)': round(cv_r2.mean(), 4),
+        'CV R² (std)':  round(cv_r2.std(), 4),
+        'Test MAE':     round(mean_absolute_error(y_test, y_pred), 4),
+        'Test RMSE':    round(root_mean_squared_error(y_test, y_pred), 4),
+        'Test R²':      round(r2_score(y_test, y_pred), 4),
     }
 
 print(pd.DataFrame(results).T.to_string())
@@ -507,10 +560,49 @@ artefact = joblib.load('housing_model.pkl')
 sample = X_test.iloc[:3]
 sample_scaled = artefact['scaler'].transform(sample)
 print("Predictions on 3 samples:", artefact['model'].predict(sample_scaled).round(2))
-print("Actual values:           ", y_test.iloc[:3].values.round(2))` },
+print("Actual values:           ", y_test.iloc[:3].values.round(2))`, out: `Shape: (20640, 9)
+         MedInc  HouseAge  AveRooms  AveBedrms  Population  AveOccup  Latitude  Longitude  MedHouseVal
+count  20640.00  20640.00  20640.00   20640.00    20640.00  20640.00  20640.00   20640.00     20640.00
+mean       3.87     28.64      5.43       1.10     1425.48      3.07     35.63    -119.57         2.07
+std        1.90     12.59      2.47       0.47     1132.46     10.39      2.14       2.00         1.15
+min        0.50      1.00      0.85       0.33        3.00      0.69     32.54    -124.35         0.15
+25%        2.56     18.00      4.44       1.01      787.00      2.43     33.93    -121.80         1.20
+50%        3.53     29.00      5.23       1.05     1166.00      2.82     34.26    -118.49         1.80
+75%        4.74     37.00      6.05       1.10     1725.00      3.28     37.71    -118.01         2.65
+max       15.00     52.00    141.91      34.07    35682.00   1243.33     41.95    -114.31         5.00
+
+Correlation with target (MedHouseVal):
+MedHouseVal    1.000
+MedInc         0.688
+AveRooms       0.152
+HouseAge       0.106
+AveOccup      -0.024
+Population    -0.025
+Longitude     -0.046
+AveBedrms     -0.047
+Latitude      -0.144
+Name: MedHouseVal, dtype: float64
+                   CV R² (mean)  CV R² (std)  Test MAE  Test RMSE  Test R²
+Linear Regression        0.6657       0.0099    0.4852     0.6705   0.6569
+Ridge (α=1)              0.6657       0.0099    0.4852     0.6705   0.6569
+Ridge (α=10)             0.6657       0.0099    0.4851     0.6706   0.6568
+Model saved to housing_model.pkl
+Predictions on 3 samples: [0.48 1.74 3.49]
+Actual values:            [0.48 0.46 5.  ]` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w1-l5-0.webp', alt:'Chart: Residuals vs Predicted — should be random around 0 / Residual Distribution — should be roughly normal', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Improve the Pipeline', body: `<p>The model above uses Ridge regression. Try replacing it with <code>sklearn.ensemble.RandomForestRegressor(n_estimators=100, random_state=42)</code>. Note: Random Forests don't require scaling. Does it improve RMSE and R²? What are the top 5 most important features?</p>`,
     hint: `<p>Use <code>model.feature_importances_</code> and pair with <code>feature_cols</code> to make a bar chart. Skip the StandardScaler step — pass raw <code>X_train</code> directly.</p>`,
-    solution: `from sklearn.ensemble import RandomForestRegressor\\nrf = RandomForestRegressor(n_estimators=100, random_state=42)\\nrf.fit(X_train, y_train)\\ny_pred_rf = rf.predict(X_test)\\nprint(f"RF RMSE: {mean_squared_error(y_test,y_pred_rf,squared=False):.4f}")\\nprint(f"RF R²  : {r2_score(y_test,y_pred_rf):.4f}")\\nimportances = pd.Series(rf.feature_importances_, index=feature_cols).nlargest(5)\\nprint(importances)` }
+    solution: `from sklearn.metrics import root_mean_squared_error
+from sklearn.ensemble import RandomForestRegressor
+rf = RandomForestRegressor(n_estimators=100, random_state=42)
+rf.fit(X_train, y_train)
+y_pred_rf = rf.predict(X_test)
+print(f"RF RMSE: {root_mean_squared_error(y_test,y_pred_rf):.4f}")
+print(f"RF R²  : {r2_score(y_test,y_pred_rf):.4f}")
+importances = pd.Series(rf.feature_importances_, index=feature_cols).nlargest(5)
+print(importances)` },
+    { type:'mistakes', items:[{ title:`Predicting on raw inputs after training on scaled ones`, wrong:`model.predict(new_house)   # unscaled values`, right:`model.predict(scaler.transform(new_house))   # better: save a Pipeline`, why:`The model learned on scaled numbers. Raw numbers at prediction time give silently wrong answers — bundling scaler and model in one Pipeline prevents this.` }] },
+    { type:'resources', items:[{ title:`Getting started with scikit-learn`, url:`https://scikit-learn.org/stable/getting_started.html`, kind:`Docs` }, { title:`The California housing dataset`, url:`https://scikit-learn.org/stable/datasets/real_world.html#california-housing-dataset`, kind:`Docs` }] }
   ]
 };
 
@@ -519,6 +611,7 @@ print("Actual values:           ", y_test.iloc[:3].values.round(2))` },
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['ml-w2-l1'] = {
+  colab: 'assets/notebooks/ml/week-2.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -539,6 +632,7 @@ L['ml-w2-l1'] = {
 </ol>
 <p>Moderate violations are acceptable in practice. Plot your residuals — they reveal most problems immediately.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/ols.svg`, alt:`Data points around a fitted line, with dashed vertical residuals between each point and the line`, caption:`Ordinary least squares chooses the line that makes the sum of squared residuals as small as possible.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
@@ -565,7 +659,10 @@ axes[1].scatter(model.predict(X), residuals, alpha=0.6, s=25)
 axes[1].axhline(0, color='red', ls='--')
 axes[1].set_xlabel('Fitted values'); axes[1].set_ylabel('Residuals')
 axes[1].set_title('Residual Plot (should look random)')
-plt.tight_layout(); plt.show()` },
+plt.tight_layout(); plt.show()`, out: `Intercept  (β₀): 2.562  true: 3.0
+Coefficient(β₁): 2.590  true: 2.5
+R²             : 0.9451` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w2-l1-0.webp', alt:'Chart: Linear Regression Fit / Residual Plot (should look random)', caption:'What you should see when you run the code above.' },
     { type: 'tip', body: `A funnel-shaped residual plot (scatter increases with fitted values) signals heteroscedasticity. The fix is usually a log transform on the target: <code>y_log = np.log1p(y)</code>. Train on log-transformed target, then exponentiate predictions back: <code>np.expm1(model.predict(X))</code>.` },
     { type: 'exercise', title: 'Gradient Descent from Scratch', body: `<p>Implement mini-batch gradient descent for linear regression without using sklearn's LinearRegression. Compare your result to sklearn's OLS on the California Housing dataset.</p>
 <ol>
@@ -580,7 +677,7 @@ from sklearn.datasets import fetch_california_housing
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_squared_error
+from sklearn.metrics import mean_squared_error, root_mean_squared_error
 
 housing = fetch_california_housing(); X, y = housing.data, housing.target
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -600,14 +697,17 @@ for epoch in range(200):
         mse = mean_squared_error(y_tr, X_b @ W)
         print(f"Epoch {epoch+1:3d}: Train MSE = {mse:.4f}")
 
-rmse_gd = mean_squared_error(y_te, X_te_b @ W, squared=False)
+rmse_gd = root_mean_squared_error(y_te, X_te_b @ W)
 sk = LinearRegression().fit(Xs_tr, y_tr)
-rmse_sk = mean_squared_error(y_te, sk.predict(Xs_te), squared=False)
-print(f"GD RMSE: {rmse_gd:.4f}  sklearn RMSE: {rmse_sk:.4f}")` }
+rmse_sk = root_mean_squared_error(y_te, sk.predict(Xs_te))
+print(f"GD RMSE: {rmse_gd:.4f}  sklearn RMSE: {rmse_sk:.4f}")` },
+    { type:'mistakes', items:[{ title:`Quoting R² measured on training data`, wrong:`LinearRegression().fit(X, y).score(X, y)`, right:`cross_val_score(LinearRegression(), X, y, cv=5, scoring='r2').mean()`, why:`Training R² only goes up as you add features — even useless ones. Cross-validated R² tells you how well it generalises.` }] },
+    { type:'resources', items:[{ title:`Ordinary least squares`, url:`https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares`, kind:`Docs` }, { title:`An Introduction to Statistical Learning (free book)`, url:`https://www.statlearning.com/`, kind:`Book`, note:`chapter 3: linear regression` }] }
   ]
 };
 
 L['ml-w2-l2'] = {
+  colab: 'assets/notebooks/ml/week-2.ipynb',
   duration_mins: 15,
   sections: [
     { type: 'text', body: `
@@ -655,7 +755,36 @@ vif_df = pd.DataFrame({
             for i in range(X.shape[1])]
 })
 print("\\nVIF (>10 = multicollinearity concern):")
-print(vif_df.sort_values('VIF', ascending=False))` },
+print(vif_df.sort_values('VIF', ascending=False))`, out: `Coefficients:
+  MedInc         : +0.7084
+  HouseAge       : +0.1245
+  AveRooms       : +0.0459
+  AveOccup       : -0.0377
+  Latitude       : -0.9774
+  Longitude      : -0.9311
+R² (test): 0.5823
+
+Coefficients with p-values:
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          2.0719      0.006    363.801      0.000       2.061       2.083
+x1             0.7084      0.007    108.564      0.000       0.696       0.721
+x2             0.1245      0.006     20.721      0.000       0.113       0.136
+x3             0.0459      0.006      7.163      0.000       0.033       0.059
+x4            -0.0377      0.006     -6.621      0.000      -0.049      -0.027
+x5            -0.9774      0.017    -58.056      0.000      -1.010      -0.944
+x6            -0.9311      0.017    -55.714      0.000      -0.964      -0.898
+==============================================================================
+
+VIF (>10 = multicollinearity concern):
+     feature       VIF
+4   Latitude  8.732386
+5  Longitude  8.622012
+0     MedInc  1.302337
+2   AveRooms  1.250547
+1   HouseAge  1.113454
+3   AveOccup  1.001426` },
     { type: 'exercise', title: 'Diagnose & Fix Multicollinearity', body: `<p>Create a dataset with deliberate multicollinearity, diagnose it, and compare OLS vs Ridge:</p>
 <ol>
 <li>Generate 500 samples: <code>x1 = randn(500)</code>, <code>x2 = x1 + 0.05*randn(500)</code> (nearly identical), <code>x3 = randn(500)</code>, and <code>y = 2*x1 + 3*x3 + noise</code></li>
@@ -688,11 +817,16 @@ plt.figure(figsize=(9,4))
 for i, name in enumerate(['x1','x2','x3']):
     plt.semilogx(alphas, coef_paths[:,i], label=name)
 plt.xlabel('alpha'); plt.ylabel('Coefficient'); plt.legend(); plt.title('Ridge Coefficient Paths')
-plt.axhline(0, color='k', lw=0.5); plt.tight_layout(); plt.show()` }
+plt.axhline(0, color='k', lw=0.5); plt.tight_layout(); plt.show()` },
+    { type:'mistakes', items:[{ title:`Reading coefficients of near-duplicate features`, wrong:`LinearRegression().fit(df[['x1', 'x2', 'x3']], y).coef_
+# x1 = 41.2, x2 = -39.1 (x2 is almost a copy of x1)`, right:`Ridge(alpha=1.0).fit(df[['x1', 'x2', 'x3']], y).coef_
+# or drop x2 after checking the VIF`, why:`With multicollinearity OLS can split one effect into two huge, opposite coefficients. Predictions may be fine, but the coefficients mean nothing.` }] },
+    { type:'resources', items:[{ title:`statsmodels — linear regression`, url:`https://www.statsmodels.org/stable/regression.html`, kind:`Docs`, note:`p-values and confidence intervals` }, { title:`variance_inflation_factor`, url:`https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.variance_inflation_factor.html`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w2-l3'] = {
+  colab: 'assets/notebooks/ml/week-2.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -705,6 +839,7 @@ L['ml-w2-l3'] = {
 <h3>ElasticNet</h3>
 <p>Combines both: <strong>Loss = RSS + α(ρ·Σ|βᵢ| + (1−ρ)/2·Σβᵢ²)</strong>. The mixing ratio ρ balances sparsity (L1) and stability with correlated features (L2). A safe default when in doubt.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/regularisation.svg`, alt:`Loss contours around the OLS fit touching a circular ridge region on its edge and a diamond lasso region on its corner, where one coefficient is zero`, caption:`The diamond's corners sit on the axes — that is why Lasso produces exact zeros and Ridge does not.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -747,7 +882,10 @@ print(f"Ridge best α={ridge_cv.alpha_:.4f}  Test R²={ridge_cv.score(Xs_te, y_t
 
 lasso_cv = LassoCV(cv=5, max_iter=5000, random_state=42).fit(Xs_tr, y_train)
 print(f"Lasso best α={lasso_cv.alpha_:.4f}  Test R²={lasso_cv.score(Xs_te, y_test):.4f}")
-print(f"Features kept: {np.sum(lasso_cv.coef_!=0)} / {X_noisy.shape[1]}")` },
+print(f"Features kept: {np.sum(lasso_cv.coef_!=0)} / {X_noisy.shape[1]}")`, out: `Ridge best α=0.4037  Test R²=0.5755
+Lasso best α=0.0017  Test R²=0.5774
+Features kept: 22 / 28` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w2-l3-0.webp', alt:'Chart: R² vs Regularisation Strength / Lasso Sparsity (28 total features)', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Regularisation Comparison on Real Data', body: `<p>Use the diabetes dataset (<code>from sklearn.datasets import load_diabetes</code>) to compare regularisation strategies:</p>
 <ol>
 <li>Train OLS, Ridge (best α via RidgeCV), Lasso (best α via LassoCV), and ElasticNet (l1_ratio=0.5) on 80% of the data</li>
@@ -760,7 +898,7 @@ print(f"Features kept: {np.sum(lasso_cv.coef_!=0)} / {X_noisy.shape[1]}")` },
 from sklearn.datasets import load_diabetes
 from sklearn.linear_model import LinearRegression, RidgeCV, LassoCV, ElasticNet
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.metrics import root_mean_squared_error, r2_score
 
 data = load_diabetes(); X, y = data.data, data.target
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -774,7 +912,7 @@ models = {
 }
 for name, m in models.items():
     yp = m.predict(X_te)
-    print(f"{name:<12} RMSE={mean_squared_error(y_te,yp,squared=False):.2f}  R²={r2_score(y_te,yp):.4f}")
+    print(f"{name:<12} RMSE={root_mean_squared_error(y_te,yp):.2f}  R²={r2_score(y_te,yp):.4f}")
 
 lasso = models['Lasso']
 kept = [n for n, c in zip(data.feature_names, lasso.coef_) if c != 0]
@@ -782,11 +920,14 @@ print(f"Lasso kept {len(kept)}/{len(data.feature_names)} features:", kept)
 
 coef_df = pd.DataFrame({n: m.coef_ for n, m in models.items()}, index=data.feature_names)
 coef_df.plot.bar(figsize=(12,5)); plt.title('Coefficient Comparison')
-plt.axhline(0, color='k', lw=0.5); plt.tight_layout(); plt.show()` }
+plt.axhline(0, color='k', lw=0.5); plt.tight_layout(); plt.show()` },
+    { type:'mistakes', items:[{ title:`Regularising features on different scales`, wrong:`Lasso(alpha=0.1).fit(X, y)`, right:`make_pipeline(StandardScaler(), Lasso(alpha=0.1)).fit(X, y)`, why:`The penalty treats every coefficient alike, but a coefficient's size depends on its feature's units. Scale first so the penalty is fair.` }] },
+    { type:'resources', items:[{ title:`Ridge regression`, url:`https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification`, kind:`Docs` }, { title:`Lasso`, url:`https://scikit-learn.org/stable/modules/linear_model.html#lasso`, kind:`Docs` }, { title:`Elastic-Net`, url:`https://scikit-learn.org/stable/modules/linear_model.html#elastic-net`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w2-l4'] = {
+  colab: 'assets/notebooks/ml/week-2.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -797,8 +938,9 @@ L['ml-w2-l4'] = {
 <h3>Training: Binary Cross-Entropy</h3>
 <p>Logistic regression minimises log loss: <strong>L = −[y·log(p) + (1−y)·log(1−p)]</strong>. No closed-form solution — solved iteratively. sklearn uses L2 regularisation by default (parameter C — higher = less regularisation, the inverse of α in Ridge).</p>
 <h3>When to use logistic regression</h3>
-<p>Use it as your first baseline for any binary classification problem. It trains in seconds, is highly interpretable (coefficients are log-odds), produces calibrated probabilities, and is competitive with complex models when features are well-engineered. If logistic regression fails badly, you know the relationship is genuinely non-linear.</p>
+<p>Use it as your first baseline for any binary classification problem. It trains in seconds, is highly interpretable (coefficients are log-odds), usually produces well-calibrated probabilities, and is competitive with complex models when features are well-engineered. If logistic regression does badly while a tree model does well, the relationship is probably non-linear.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/sigmoid.svg`, alt:`S-shaped sigmoid curve from 0 to 1 crossing 0.5 at a score of zero`, caption:`The sigmoid turns any score into a probability; the threshold (0.5 by default) turns it into a class.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.datasets import load_breast_cancer
@@ -839,7 +981,24 @@ print("\\nThreshold sensitivity:")
 for t in [0.3, 0.4, 0.5, 0.6, 0.7]:
     from sklearn.metrics import precision_score, recall_score
     p = (y_prob >= t).astype(int)
-    print(f"  t={t:.1f}  precision={precision_score(y_te,p):.3f}  recall={recall_score(y_te,p):.3f}")` },
+    print(f"  t={t:.1f}  precision={precision_score(y_te,p):.3f}  recall={recall_score(y_te,p):.3f}")`, out: `              precision    recall  f1-score   support
+
+   malignant       0.98      0.98      0.98        42
+      benign       0.99      0.99      0.99        72
+
+    accuracy                           0.98       114
+   macro avg       0.98      0.98      0.98       114
+weighted avg       0.98      0.98      0.98       114
+
+ROC-AUC: 0.9954
+
+Threshold sensitivity:
+  t=0.3  precision=0.973  recall=1.000
+  t=0.4  precision=0.986  recall=0.986
+  t=0.5  precision=0.986  recall=0.986
+  t=0.6  precision=0.986  recall=0.944
+  t=0.7  precision=0.985  recall=0.931` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w2-l4-0.webp', alt:'Chart: ROC Curve / Confusion Matrix', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Threshold Tuning for Business Objectives', body: `<p>A credit risk model should catch at least 90% of defaulters (recall ≥ 0.90) while maintaining the highest possible precision. Using the breast cancer dataset as a proxy:</p>
 <ol>
 <li>Train a Logistic Regression and vary the decision threshold from 0.05 to 0.95 (step 0.05)</li>
@@ -877,18 +1036,22 @@ prec, rec, thr = precision_recall_curve(y_te, y_prob)
 plt.figure(figsize=(8,5))
 plt.plot(rec, prec, lw=2); plt.axvline(at_90['rec'], color='red', ls='--', label=f'recall=0.90 @ t={at_90["t"]}')
 plt.xlabel('Recall'); plt.ylabel('Precision'); plt.title('Precision-Recall Curve')
-plt.legend(); plt.grid(alpha=.3); plt.tight_layout(); plt.show()` }
+plt.legend(); plt.grid(alpha=.3); plt.tight_layout(); plt.show()` },
+    { type:'mistakes', items:[{ title:`Accepting the default 0.5 threshold`, wrong:`y_pred = model.predict(X_te)   # threshold fixed at 0.5`, right:`p = model.predict_proba(X_te)[:, 1]
+y_pred = (p >= 0.3).astype(int)   # chosen for the business goal`, why:`0.5 is only a default. If missing a positive is costly, lower the threshold — choose it on validation data, not the test set.` }] },
+    { type:'resources', items:[{ title:`Logistic regression`, url:`https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression`, kind:`Docs` }, { title:`Probability calibration`, url:`https://scikit-learn.org/stable/modules/calibration.html`, kind:`Docs`, note:`when predicted probabilities can be trusted` }] }
   ]
 };
 
 L['ml-w2-l5'] = {
+  colab: 'assets/notebooks/ml/week-2.ipynb',
   duration_mins: 14,
   sections: [
     { type: 'text', body: `
 <h2>Logistic Regression — Multiclass & Practical Tips</h2>
 <p>Logistic regression extends to more than two classes through two strategies:</p>
 <p><strong>One-vs-Rest (OvR)</strong> — One binary classifier per class; the class with the highest probability wins. Fast, parallelisable, works well in practice.</p>
-<p><strong>Multinomial (softmax)</strong> — Directly models all class probabilities simultaneously using the softmax function, which ensures they sum to 1. More theoretically principled; better calibrated probabilities. Use <code>multi_class='multinomial'</code> with solver <code>'lbfgs'</code> or <code>'saga'</code>.</p>
+<p><strong>Multinomial (softmax)</strong> — Directly models all class probabilities simultaneously using the softmax function, which ensures they sum to 1. More theoretically principled; better calibrated probabilities. In current scikit-learn this is what you get by default with the <code>'lbfgs'</code> solver — the old <code>multi_class</code> parameter is deprecated. For one-vs-rest, wrap the model in <code>OneVsRestClassifier</code>.</p>
 <h3>Practical tips</h3>
 <ul>
   <li>Always scale features before logistic regression — the solver converges much faster.</li>
@@ -932,10 +1095,41 @@ for cls in range(3):
     ax.scatter(Xs_te[m,0], Xs_te[m,1], c=colors[cls], s=40,
                edgecolors='k', lw=0.5, label=data.target_names[cls])
 ax.set_title('Logistic Regression — 2D Decision Boundaries')
-ax.legend(); plt.tight_layout(); plt.show()` },
+ax.legend(); plt.tight_layout(); plt.show()`, out: `
+--- OVR ---
+              precision    recall  f1-score   support
+
+      setosa       1.00      0.92      0.96        12
+  versicolor       0.75      0.69      0.72        13
+   virginica       0.73      0.85      0.79        13
+
+    accuracy                           0.82        38
+   macro avg       0.83      0.82      0.82        38
+weighted avg       0.82      0.82      0.82        38
+
+
+--- MULTINOMIAL ---
+              precision    recall  f1-score   support
+
+      setosa       1.00      1.00      1.00        12
+  versicolor       0.86      0.92      0.89        13
+   virginica       0.92      0.85      0.88        13
+
+    accuracy                           0.92        38
+   macro avg       0.92      0.92      0.92        38
+weighted avg       0.92      0.92      0.92        38` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w2-l5-0.webp', alt:'Chart: Logistic Regression — 2D Decision Boundaries', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Logistic Regression on Imbalanced Data', body: `<p>Create an imbalanced dataset: 950 samples of class 0 and 50 of class 1 using <code>make_classification(n_samples=1000, weights=[0.95,0.05])</code>. Train two Logistic Regression models — one without <code>class_weight</code> and one with <code>class_weight='balanced'</code>. Compare their precision, recall, and F1 on class 1. Which model catches more of the rare class?</p>`,
     hint: `Use <code>from sklearn.datasets import make_classification</code>. Evaluate with <code>classification_report(y_te, y_pred)</code> and look at the row for class 1.`,
-    solution: `from sklearn.datasets import make_classification\\nX, y = make_classification(n_samples=1000, weights=[0.95,0.05], random_state=42)\\nX_tr,X_te,y_tr,y_te = train_test_split(X,y,test_size=0.2,stratify=y,random_state=42)\\nfor cw in [None,'balanced']:\\n    m = LogisticRegression(class_weight=cw,max_iter=1000).fit(X_tr,y_tr)\\n    print(f"class_weight={cw}")\\n    print(classification_report(y_te,m.predict(X_te)))` }
+    solution: `from sklearn.datasets import make_classification
+X, y = make_classification(n_samples=1000, weights=[0.95,0.05], random_state=42)
+X_tr,X_te,y_tr,y_te = train_test_split(X,y,test_size=0.2,stratify=y,random_state=42)
+for cw in [None,'balanced']:
+    m = LogisticRegression(class_weight=cw,max_iter=1000).fit(X_tr,y_tr)
+    print(f"class_weight={cw}")
+    print(classification_report(y_te,m.predict(X_te)))` },
+    { type:'mistakes', items:[{ title:`Ignoring a ConvergenceWarning`, wrong:`LogisticRegression().fit(X, y)   # ConvergenceWarning`, right:`make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(X, y)`, why:`The solver stopped before finding the best coefficients. Scaling the features usually fixes it; raising <code>max_iter</code> gives it more steps.` }] },
+    { type:'resources', items:[{ title:`Multiclass and multioutput algorithms`, url:`https://scikit-learn.org/stable/modules/multiclass.html`, kind:`Docs` }, { title:`Tuning the decision threshold`, url:`https://scikit-learn.org/stable/modules/classification_threshold.html`, kind:`Docs` }] }
   ]
 };
 
@@ -944,11 +1138,12 @@ ax.legend(); plt.tight_layout(); plt.show()` },
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['ml-w3-l1'] = {
+  colab: 'assets/notebooks/ml/week-3.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
 <h2>Decision Trees — How They Work</h2>
-<p>A decision tree partitions the feature space by asking a sequence of binary questions: "Is income > ₹50,000? Is age < 35?" Each internal node is a split on one feature at one threshold; each leaf is a prediction. The result is a flowchart that a human can read and verify — which makes trees uniquely valuable in regulated industries.</p>
+<p>A decision tree partitions the feature space by asking a sequence of binary questions: "Is income > ₹50,000? Is age &lt; 35?" Each internal node is a split on one feature at one threshold; each leaf is a prediction. The result is a flowchart that a human can read and verify — which makes trees uniquely valuable in regulated industries.</p>
 <h3>How splits are chosen</h3>
 <p>At each node the algorithm searches all features and all possible split thresholds, picks the one that best separates the target. The measure of "best" depends on the task:</p>
 <ul>
@@ -957,9 +1152,10 @@ L['ml-w3-l1'] = {
   <li><strong>Variance reduction</strong> (regression) — Choose the split that most reduces the variance of y in the resulting child nodes.</li>
 </ul>
 <h3>Strengths and weaknesses</h3>
-<p><strong>Strengths</strong>: Handles both numerical and categorical features natively; requires zero preprocessing; captures non-linear relationships and feature interactions; highly interpretable.</p>
+<p><strong>Strengths</strong>: No scaling needed, and the algorithm can split on categories directly (scikit-learn's implementation still needs them encoded as numbers); captures non-linear relationships and feature interactions; highly interpretable.</p>
 <p><strong>Weaknesses</strong>: Extremely prone to overfitting — a fully grown tree will memorise training data. High variance: small changes in data produce very different trees. Both weaknesses are addressed by ensemble methods (Random Forests, Gradient Boosting) built on top of trees.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/decision-tree.svg`, alt:`A loan decision tree: income over 50,000 at the root, then age under 35 or existing loan, ending in reject, review or approve leaves with their Gini impurity`, caption:`Each split is chosen to make the groups below it as pure as possible.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.datasets import load_iris
@@ -995,7 +1191,30 @@ print(export_text(tree_pruned, feature_names=list(data.feature_names)))
 # Feature importances
 importances = tree_pruned.feature_importances_
 for name, imp in sorted(zip(data.feature_names, importances), key=lambda x: -x[1]):
-    print(f"  {name:25s}: {imp:.4f}")` },
+    print(f"  {name:25s}: {imp:.4f}")`, out: `Full tree  — train acc: 1.0000  test acc: 0.8947
+Tree depth: 6 | Leaves: 9
+Pruned tree — train acc: 0.9643  test acc: 0.8947
+
+Text rules:
+|--- petal length (cm) <= 2.45
+|   |--- class: 0
+|--- petal length (cm) >  2.45
+|   |--- petal length (cm) <= 4.85
+|   |   |--- petal width (cm) <= 1.65
+|   |   |   |--- class: 1
+|   |   |--- petal width (cm) >  1.65
+|   |   |   |--- class: 1
+|   |--- petal length (cm) >  4.85
+|   |   |--- petal width (cm) <= 1.70
+|   |   |   |--- class: 1
+|   |   |--- petal width (cm) >  1.70
+|   |   |   |--- class: 2
+
+  petal length (cm)        : 0.9507
+  petal width (cm)         : 0.0493
+  sepal length (cm)        : 0.0000
+  sepal width (cm)         : 0.0000` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w3-l1-0.webp', alt:'Chart: Pruned Decision Tree (max_depth=3)', caption:'What you should see when you run the code above.' },
     { type: 'tip', body: `The decision tree is the building block of the two most powerful tabular ML algorithms — Random Forest and Gradient Boosting. Master the tree first, then the ensembles will make intuitive sense.` },
     { type: 'exercise', title: 'Decision Tree Depth vs Accuracy', body: `<p>Using the wine dataset (<code>from sklearn.datasets import load_wine</code>), explore how tree depth affects performance:</p>
 <ol>
@@ -1028,11 +1247,14 @@ plt.title('Decision Tree: Depth vs Accuracy'); plt.ylabel('Accuracy'); plt.tight
 best_d = df.loc[df['cv'].idxmax(), 'depth']
 print(f"Best CV depth: {best_d}")
 best_tree = DecisionTreeClassifier(max_depth=int(best_d) if best_d != 'None' else None, random_state=42).fit(X_tr, y_tr)
-print(export_text(best_tree, feature_names=list(data.feature_names)))` }
+print(export_text(best_tree, feature_names=list(data.feature_names)))` },
+    { type:'mistakes', items:[{ title:`Judging a tree by its training accuracy`, wrong:`DecisionTreeClassifier().fit(X_tr, y_tr).score(X_tr, y_tr)   # 1.0`, right:`DecisionTreeClassifier(max_depth=4).fit(X_tr, y_tr).score(X_te, y_te)`, why:`An unlimited tree keeps splitting until every leaf is pure — perfect on training data, much worse on new data.` }] },
+    { type:'resources', items:[{ title:`Decision trees`, url:`https://scikit-learn.org/stable/modules/tree.html`, kind:`Docs` }, { title:`Understanding the decision tree structure`, url:`https://scikit-learn.org/stable/auto_examples/tree/plot_unveil_tree_structure.html`, kind:`Example` }] }
   ]
 };
 
 L['ml-w3-l2'] = {
+  colab: 'assets/notebooks/ml/week-3.ipynb',
   duration_mins: 15,
   sections: [
     { type: 'text', body: `
@@ -1098,7 +1320,12 @@ ccp_alphas = path.ccp_alphas
 cv_scores  = [cross_val_score(DecisionTreeClassifier(ccp_alpha=a, random_state=42),
                X_tr, y_tr, cv=5).mean() for a in ccp_alphas[::5]]
 best_alpha = ccp_alphas[::5][np.argmax(cv_scores)]
-print(f"\\nBest ccp_alpha (pruning): {best_alpha:.6f}")` },
+print(f"\\nBest ccp_alpha (pruning): {best_alpha:.6f}")`, out: `Best params : {'max_depth': 10, 'max_features': None, 'min_samples_leaf': 5}
+CV accuracy : 0.8225
+Test accuracy: 0.8650
+
+Best ccp_alpha (pruning): 0.003781` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w3-l2-0.webp', alt:'Chart: Bias-Variance Tradeoff in Decision Trees', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Learning Curves for Bias-Variance Diagnosis', body: `<p>Plot learning curves for a Decision Tree (max_depth=1 and max_depth=10) on the breast cancer dataset to visually diagnose underfitting vs overfitting:</p>
 <ol>
 <li>Use <code>sklearn.model_selection.learning_curve</code> with train sizes from 10% to 100% (20 points)</li>
@@ -1127,11 +1354,16 @@ for ax, depth, title in zip(axes, [1,10], ['depth=1 (Underfitting)','depth=10 (O
     ax.fill_between(train_sizes, cv_mean-cv_std, cv_mean+cv_std, alpha=.15, color='red')
     ax.set_title(title); ax.set_xlabel('Training examples'); ax.set_ylabel('Accuracy')
     ax.legend(); ax.set_ylim(0.7, 1.02)
-plt.tight_layout(); plt.show()` }
+plt.tight_layout(); plt.show()` },
+    { type:'mistakes', items:[{ title:`Choosing max_depth with the test set`, wrong:`for d in range(1, 15):
+    print(d, DecisionTreeClassifier(max_depth=d).fit(X_tr, y_tr).score(X_te, y_te))`, right:`search = GridSearchCV(DecisionTreeClassifier(), {'max_depth': range(1, 15)}, cv=5)
+search.fit(X_tr, y_tr)`, why:`Picking the depth that scores best on the test set turns it into a validation set — the reported score is optimistic. Tune with cross-validation on training data.` }] },
+    { type:'resources', items:[{ title:`Decision trees — tips on practical use`, url:`https://scikit-learn.org/stable/modules/tree.html#tips-on-practical-use`, kind:`Docs` }, { title:`Post-pruning with cost-complexity pruning`, url:`https://scikit-learn.org/stable/auto_examples/tree/plot_cost_complexity_pruning.html`, kind:`Example` }] }
   ]
 };
 
 L['ml-w3-l3'] = {
+  colab: 'assets/notebooks/ml/week-3.ipynb',
   duration_mins: 17,
   sections: [
     { type: 'text', body: `
@@ -1140,7 +1372,7 @@ L['ml-w3-l3'] = {
 <h3>Why it works: Bagging</h3>
 <p><strong>Bootstrap Aggregating (Bagging)</strong> reduces variance without increasing bias. Each tree sees a different ~63% of the training data (drawn with replacement), so it learns slightly different patterns. When you average many high-variance, low-bias estimators, the variances cancel out while the signal compounds. The mathematics: if each tree has variance σ², and trees are independent, the average of N trees has variance σ²/N.</p>
 <h3>The random feature trick</h3>
-<p>At each split, the tree considers only a random subset of features (typically √p for classification, p/3 for regression, where p is the total number of features). This decorrelates the trees — without it, all trees would be dominated by the same strong features, and averaging them would give limited variance reduction.</p>
+<p>At each split, the tree considers only a random subset of features (classically √p for classification and p/3 for regression, where p is the number of features; scikit-learn's defaults are √p for classifiers and all features for regressors). This decorrelates the trees — without it, all trees would be dominated by the same strong features, and averaging them would give limited variance reduction.</p>
 <h3>Feature importance</h3>
 <p>Random Forest naturally produces feature importances: for each feature, average the reduction in impurity it causes across all splits in all trees. These are biased toward high-cardinality features but provide a fast, useful signal for feature selection.</p>
 ` },
@@ -1193,7 +1425,18 @@ for n in n_trees:
 axes[1].semilogx(n_trees, oob_scores, marker='o')
 axes[1].set_xlabel('n_estimators (log scale)'); axes[1].set_ylabel('OOB Accuracy')
 axes[1].set_title('OOB Accuracy vs Number of Trees')
-plt.tight_layout(); plt.show()` },
+plt.tight_layout(); plt.show()`, out: `OOB accuracy  : 0.9604
+Test accuracy : 0.9561
+Test ROC-AUC  : 0.9940
+              precision    recall  f1-score   support
+
+   malignant       0.95      0.93      0.94        42
+      benign       0.96      0.97      0.97        72
+
+    accuracy                           0.96       114
+   macro avg       0.96      0.95      0.95       114
+weighted avg       0.96      0.96      0.96       114` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w3-l3-0.webp', alt:'Chart: Top 10 Feature Importances (mean impurity decrease) / OOB Accuracy vs Number of Trees', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Permutation Importance vs Impurity Importance', body: `<p>Impurity-based importance (Random Forest default) is biased toward high-cardinality features. Permutation importance is model-agnostic and more reliable. Compare both on a dataset with a high-cardinality feature:</p>
 <ol>
 <li>Create a dataset: 500 samples, features = [<code>age</code> (int 18–60), <code>income</code> (random), <code>random_id</code> (unique integer 0–500, a nuisance feature), <code>is_customer</code> (bool)], target = 1 if income > 60000 else 0</li>
@@ -1222,11 +1465,15 @@ fig, (ax1, ax2) = plt.subplots(1,2,figsize=(12,4))
 imp_imp.plot.barh(ax=ax1, title='Impurity Importance (biased!)')
 perm_imp.plot.barh(ax=ax2, title='Permutation Importance (reliable)')
 plt.tight_layout(); plt.show()
-print("Note: impurity importance inflates 'random_id' — permutation importance correctly shows it near 0")` }
+print("Note: impurity importance inflates 'random_id' — permutation importance correctly shows it near 0")` },
+    { type:'mistakes', items:[{ title:`Trusting impurity importance`, wrong:`pd.Series(rf.feature_importances_, index=cols).nlargest(5)`, right:`r = permutation_importance(rf, X_te, y_te, n_repeats=10, random_state=42)
+pd.Series(r.importances_mean, index=cols).nlargest(5)`, why:`Impurity importance is computed on training data and favours columns with many unique values — even a random ID. Permutation importance on held-out data is more honest.` }] },
+    { type:'resources', items:[{ title:`Random forests and other randomised trees`, url:`https://scikit-learn.org/stable/modules/ensemble.html#random-forests-and-other-randomized-tree-ensembles`, kind:`Docs` }, { title:`Permutation feature importance`, url:`https://scikit-learn.org/stable/modules/permutation_importance.html`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w3-l4'] = {
+  colab: 'assets/notebooks/ml/week-3.ipynb',
   duration_mins: 18,
   sections: [
     { type: 'text', body: `
@@ -1236,11 +1483,12 @@ L['ml-w3-l4'] = {
 <p>At step m, we have a current ensemble F(x). We compute the residuals rᵢ = yᵢ − F(xᵢ). We fit a new tree hₘ(x) to predict these residuals. We update: Fₘ(x) = Fₘ₋₁(x) + η·hₘ(x), where η is the learning rate. Repeat. The learning rate controls the contribution of each tree — smaller η means we need more trees but usually generalise better.</p>
 <h3>XGBoost vs LightGBM vs sklearn GradientBoosting</h3>
 <ul>
-  <li><strong>sklearn GradientBoostingClassifier</strong> — The classic, pure Python implementation. Correct but slow for large datasets.</li>
+  <li><strong>sklearn GradientBoostingClassifier</strong> — The classic implementation — correct but slow on large datasets. scikit-learn's <code>HistGradientBoostingClassifier</code> uses the same histogram trick as LightGBM and is far faster.</li>
   <li><strong>XGBoost</strong> — Highly optimised C++ implementation with regularisation terms (L1 and L2 on leaf weights). The algorithm that dominated Kaggle competitions 2014–2018. Excellent default choice.</li>
   <li><strong>LightGBM</strong> — Microsoft's implementation. Uses leaf-wise growth instead of level-wise, and histogram-based splits. Dramatically faster than XGBoost on large datasets with many features. Often better on high-cardinality categorical features.</li>
 </ul>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/bagging-boosting.svg`, alt:`Bagging trains four trees in parallel on bootstrap samples and averages them; boosting trains four trees one after another, each fitting the remaining errors`, caption:`Random Forest averages independent trees; boosting builds each tree to fix the last one's mistakes.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -1297,7 +1545,9 @@ for lr, color in [(0.3,'red'),(0.1,'blue'),(0.01,'green')]:
 ax.set_xlabel('n_estimators'); ax.set_ylabel('CV ROC-AUC')
 ax.set_title('Learning Rate vs n_estimators Tradeoff')
 ax.legend(); plt.tight_layout(); plt.show()
-# Small learning rate needs more trees but often finds a better optimum` },
+# Small learning rate needs more trees but often finds a better optimum`, out: `GradientBoosting AUC: 0.9897
+XGBoost AUC         : 0.9947` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w3-l4-0.webp', alt:'Chart: Learning Rate vs n_estimators Tradeoff', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'XGBoost Early Stopping & Feature Importance', body: `<p>Train XGBoost on the breast cancer dataset with early stopping, then analyse feature importance three ways:</p>
 <ol>
 <li>Train XGBoost with <code>n_estimators=500</code> and <code>early_stopping_rounds=20</code> using the test set as eval_set. How many trees were actually used?</li>
@@ -1331,11 +1581,17 @@ ax.legend(); plt.tight_layout(); plt.show()
         plot_importance(model, importance_type=itype, max_num_features=10, ax=ax, title=itype)
     plt.tight_layout(); plt.show()
 except ImportError:
-    print("Install xgboost: pip install xgboost")` }
+    print("Install xgboost: pip install xgboost")` },
+    { type:'mistakes', items:[{ title:`Early stopping on the test set`, wrong:`model.fit(X_tr, y_tr, eval_set=[(X_te, y_te)])
+print(model.score(X_te, y_te))`, right:`X_fit, X_val, y_fit, y_val = train_test_split(X_tr, y_tr, test_size=0.2, random_state=42)
+model.fit(X_fit, y_fit, eval_set=[(X_val, y_val)])
+print(model.score(X_te, y_te))`, why:`Early stopping uses the eval set to choose the number of trees. If that is the test set, the test score is no longer independent.` }] },
+    { type:'resources', items:[{ title:`XGBoost documentation`, url:`https://xgboost.readthedocs.io/en/stable/`, kind:`Docs` }, { title:`LightGBM documentation`, url:`https://lightgbm.readthedocs.io/en/stable/`, kind:`Docs` }, { title:`Histogram-based gradient boosting in scikit-learn`, url:`https://scikit-learn.org/stable/modules/ensemble.html#histogram-based-gradient-boosting`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w3-l5'] = {
+  colab: 'assets/notebooks/ml/week-3.ipynb',
   duration_mins: 15,
   sections: [
     { type: 'text', body: `
@@ -1343,7 +1599,7 @@ L['ml-w3-l5'] = {
 <p>Having three powerful tree-based options (Decision Tree, Random Forest, Gradient Boosting) raises the question of when to use each. The answer depends on dataset size, speed requirements, interpretability needs, and how much tuning effort you can invest.</p>
 <h3>Decision Tree — use when:</h3>
 <ul>
-  <li>You need a model you can explain to a non-technical stakeholder verbally ("If income > ₹50K and age < 35, then..."). Credit scoring, medical diagnosis, compliance contexts.</li>
+  <li>You need a model you can explain to a non-technical stakeholder verbally ("If income &gt; ₹50K and age &lt; 35, then..."). Credit scoring, medical diagnosis, compliance contexts.</li>
   <li>You're building a quick prototype to understand the data before applying more complex models.</li>
   <li>Dataset is tiny (&lt;500 samples) and an ensemble would overfit.</li>
 </ul>
@@ -1397,7 +1653,21 @@ for name, model in models.items():
 print("\\nKey takeaway: Gradient Boosting wins on accuracy; Random Forest is close with much less tuning.")` },
     { type: 'exercise', title: 'Tune a Random Forest End-to-End', body: `<p>Using the California Housing dataset (<code>fetch_california_housing</code>), tune a Random Forest regressor with <code>RandomizedSearchCV</code> over: <code>n_estimators=[100,200,500]</code>, <code>max_depth=[None,5,10,20]</code>, <code>min_samples_leaf=[1,3,5]</code>, <code>max_features=[0.3,0.5,'sqrt']</code>. Use 5-fold CV and RMSE as the metric. Report the best parameters and compare RMSE to a default RandomForest baseline.</p>`,
     hint: `Use <code>scoring='neg_root_mean_squared_error'</code> in RandomizedSearchCV. The score is negated — multiply by -1 to get positive RMSE.`,
-    solution: `from sklearn.model_selection import RandomizedSearchCV\\nfrom sklearn.datasets import fetch_california_housing\\nhousing = fetch_california_housing()\\nX, y = housing.data, housing.target\\nX_tr,X_te,y_tr,y_te = train_test_split(X,y,test_size=0.2,random_state=42)\\nparam_dist = {'n_estimators':[100,200,500],'max_depth':[None,5,10,20],\\n              'min_samples_leaf':[1,3,5],'max_features':[0.3,0.5,'sqrt']}\\nrs = RandomizedSearchCV(RandomForestRegressor(random_state=42),param_dist,\\n                        n_iter=20,cv=5,scoring='neg_root_mean_squared_error',\\n                        random_state=42,n_jobs=-1)\\nrs.fit(X_tr,y_tr)\\nprint(rs.best_params_)\\nprint('Best CV RMSE:',-rs.best_score_)` }
+    solution: `from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import RandomizedSearchCV
+from sklearn.datasets import fetch_california_housing
+housing = fetch_california_housing()
+X, y = housing.data, housing.target
+X_tr,X_te,y_tr,y_te = train_test_split(X,y,test_size=0.2,random_state=42)
+param_dist = {'n_estimators':[100,200,500],'max_depth':[None,5,10,20],
+              'min_samples_leaf':[1,3,5],'max_features':[0.3,0.5,'sqrt']}
+rs = RandomizedSearchCV(RandomForestRegressor(random_state=42),param_dist,
+                        n_iter=20,cv=5,scoring='neg_root_mean_squared_error',
+                        random_state=42,n_jobs=-1)
+rs.fit(X_tr,y_tr)
+print(rs.best_params_)
+print('Best CV RMSE:',-rs.best_score_)` },
+    { type:'resources', items:[{ title:`Why do tree-based models still outperform deep learning on tabular data?`, url:`https://arxiv.org/abs/2207.08815`, kind:`Paper` }, { title:`Ensembles: gradient boosting, random forests, bagging, voting, stacking`, url:`https://scikit-learn.org/stable/modules/ensemble.html`, kind:`Docs` }] }
   ]
 };
 
@@ -1406,18 +1676,20 @@ print("\\nKey takeaway: Gradient Boosting wins on accuracy; Random Forest is clo
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['ml-w4-l1'] = {
+  colab: 'assets/notebooks/ml/week-4.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
 <h2>Support Vector Machines — The Maximal Margin Classifier</h2>
 <p>A Support Vector Machine (SVM) finds the hyperplane that separates two classes with the <strong>maximum margin</strong> — the widest possible buffer zone between the boundary and the nearest points from each class. Those nearest points are the <em>support vectors</em>, and they are the only training samples that determine the boundary. All other samples could be removed without changing the model.</p>
 <h3>Why maximum margin?</h3>
-<p>Intuitively, a boundary that sits far from both classes is more confident — small perturbations in the data won't cross the boundary and flip a prediction. The maximum-margin solution provably gives the best worst-case generalisation guarantee among all linear classifiers.</p>
+<p>Intuitively, a boundary that sits far from both classes is more confident — small perturbations in the data won't cross the boundary and flip a prediction. Statistical learning theory backs this up: a wider margin gives a tighter bound on the generalisation error.</p>
 <h3>Soft-margin SVM</h3>
 <p>Real data is rarely linearly separable. The soft-margin SVM introduces <strong>slack variables</strong> that allow some points to violate the margin (or even be on the wrong side). The hyperparameter C controls the trade-off: small C tolerates more violations for a wider margin (higher bias, lower variance); large C insists on fewer violations and a tighter margin (lower bias, higher variance).</p>
 <h3>When to use SVM</h3>
 <p>SVMs work well in high-dimensional spaces (text classification, genomics), work on small to medium datasets, and can be memory-efficient (only support vectors matter). They scale poorly to large datasets (O(n²) to O(n³) training time) and don't naturally produce calibrated probabilities.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/svm-margin.svg`, alt:`Two classes separated by a line with dashed margin lines on either side; four circled points touch the margins`, caption:`Only the support vectors — the circled points on the margin — decide where the boundary goes.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.svm import SVC
@@ -1461,7 +1733,17 @@ fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 for ax, C, title in zip(axes, [0.1, 10.0], ['SVM C=0.1 (wide margin)', 'SVM C=10 (narrow margin)']):
     m = SVC(kernel='linear', C=C).fit(Xs_tr, y_tr)
     plot_svm_boundary(m, Xs_tr, y_tr, ax, title)
-plt.tight_layout(); plt.show()` },
+plt.tight_layout(); plt.show()`, out: `Support vectors per class: [25 26]
+Test accuracy: 0.9733
+              precision    recall  f1-score   support
+
+           0       0.97      0.97      0.97        36
+           1       0.97      0.97      0.97        39
+
+    accuracy                           0.97        75
+   macro avg       0.97      0.97      0.97        75
+weighted avg       0.97      0.97      0.97        75` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w4-l1-0.webp', alt:'Chart: SVM C=0.1 (wide margin) / SVM C=10 (narrow margin)', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'SVM C Parameter & Support Vector Count', body: `<p>Explore how the regularisation parameter C affects SVM behaviour on the breast cancer dataset:</p>
 <ol>
 <li>Train linear SVM for C = [0.001, 0.01, 0.1, 1, 10, 100, 1000]</li>
@@ -1493,11 +1775,14 @@ fig, (ax1,ax2) = plt.subplots(1,2,figsize=(12,4))
 ax1.semilogx(df['C'], df['n_sv'], 'o-'); ax1.set_xlabel('C'); ax1.set_ylabel('Support Vectors'); ax1.set_title('SVs vs C')
 ax2.semilogx(df['C'], df['cv'], 'o-', label='CV'); ax2.semilogx(df['C'], df['test'], 's--', label='Test')
 ax2.set_xlabel('C'); ax2.set_ylabel('Accuracy'); ax2.set_title('Accuracy vs C'); ax2.legend()
-plt.tight_layout(); plt.show()` }
+plt.tight_layout(); plt.show()` },
+    { type:'mistakes', items:[{ title:`SVM without scaling`, wrong:`SVC(kernel='linear').fit(X, y)`, right:`make_pipeline(StandardScaler(), SVC(kernel='linear')).fit(X, y)`, why:`The margin is measured in feature units, so a large-unit feature dominates it. Scaling also makes training much faster.` }] },
+    { type:'resources', items:[{ title:`Support vector machines`, url:`https://scikit-learn.org/stable/modules/svm.html`, kind:`Docs` }, { title:`SVM — tips on practical use`, url:`https://scikit-learn.org/stable/modules/svm.html#tips-on-practical-use`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w4-l2'] = {
+  colab: 'assets/notebooks/ml/week-4.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -1554,7 +1839,9 @@ param_grid = {'svm__C': [0.1, 1, 10, 100], 'svm__gamma': [0.001, 0.01, 0.1, 1]}
 gs = GridSearchCV(pipeline, param_grid, cv=5, scoring='accuracy', n_jobs=-1)
 gs.fit(X_tr, y_tr)
 print(f"Best C={gs.best_params_['svm__C']}, gamma={gs.best_params_['svm__gamma']}")
-print(f"Best CV accuracy: {gs.best_score_:.4f}")` },
+print(f"Best CV accuracy: {gs.best_score_:.4f}")`, out: `Best C=1, gamma=0.1
+Best CV accuracy: 1.0000` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w4-l2-0.webp', alt:'Chart: Moons: LINEAR kernel (acc=0.90) / Moons: RBF kernel (acc=1.00) / Moons: POLY kernel (acc=0.92) / Circles: LINEAR kernel (acc=0.43) / Circles: RBF kernel (acc=1.00) / Circles: POLY kernel (acc=0.43)', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Kernel Comparison on Real Data', body: `<p>Compare three SVM kernels on the wine dataset. For each kernel, use a Pipeline with StandardScaler and tune the key hyperparameters with 5-fold CV:</p>
 <ol>
 <li><strong>Linear SVM</strong>: tune C ∈ [0.01, 0.1, 1, 10, 100]</li>
@@ -1583,11 +1870,14 @@ for name, grid, extra in configs:
     if name == 'Poly': pipe.set_params(**{'svm__kernel': 'poly'})
     gs = GridSearchCV(pipe, grid, cv=5, n_jobs=-1)
     gs.fit(X_tr, y_tr)
-    print(f"{name:<8} best_params={gs.best_params_}  CV={gs.best_score_:.4f}  Test={gs.score(X_te,y_te):.4f}")` }
+    print(f"{name:<8} best_params={gs.best_params_}  CV={gs.best_score_:.4f}  Test={gs.score(X_te,y_te):.4f}")` },
+    { type:'mistakes', items:[{ title:`Tuning C and gamma one at a time`, wrong:`GridSearchCV(pipe, {'svc__C': [0.1, 1, 10]})   # gamma left at default`, right:`GridSearchCV(pipe, {'svc__C': [0.1, 1, 10, 100], 'svc__gamma': [0.001, 0.01, 0.1, 1]})`, why:`C and gamma interact — the best C depends on gamma. Search them together on a log-spaced grid.` }, { title:`Asking SVC for probabilities`, wrong:`SVC().fit(X, y).predict_proba(X_te)   # AttributeError`, right:`SVC(probability=True).fit(X, y).predict_proba(X_te)`, why:`SVC gives probabilities only with <code>probability=True</code>, which runs extra internal cross-validation — slower, and needed for soft voting.` }] },
+    { type:'resources', items:[{ title:`RBF SVM parameters (C and gamma)`, url:`https://scikit-learn.org/stable/auto_examples/svm/plot_rbf_parameters.html`, kind:`Example`, note:`see the boundaries change` }, { title:`Kernel functions`, url:`https://scikit-learn.org/stable/modules/svm.html#kernel-functions`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w4-l3'] = {
+  colab: 'assets/notebooks/ml/week-4.ipynb',
   duration_mins: 14,
   sections: [
     { type: 'text', body: `
@@ -1604,6 +1894,7 @@ L['ml-w4-l3'] = {
 <h3>The curse of dimensionality</h3>
 <p>KNN degrades severely in high dimensions. As dimensionality increases, all points become approximately equidistant from each other — the concept of "nearest neighbour" loses meaning. Beyond ~20 relevant features, KNN rarely outperforms tree-based models.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/knn.svg`, alt:`A new point with two dashed circles: its 3 nearest neighbours are mostly gold, its 7 nearest mostly teal`, caption:`The same point gets a different answer for K = 3 and K = 7 — choose K with cross-validation.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.neighbors import KNeighborsClassifier
@@ -1647,7 +1938,12 @@ print(f"Test accuracy: {best_knn.score(Xs_te, y_te):.4f}")
 for metric in ['euclidean', 'manhattan', 'chebyshev']:
     knn = KNeighborsClassifier(n_neighbors=best_k, metric=metric)
     cv = cross_val_score(knn, Xs_tr, y_tr, cv=5).mean()
-    print(f"  metric={metric:12s}  CV acc={cv:.4f}")` },
+    print(f"  metric={metric:12s}  CV acc={cv:.4f}")`, out: `Best k = 16
+Test accuracy: 0.9737
+  metric=euclidean     CV acc=0.9557
+  metric=manhattan     CV acc=0.9644
+  metric=chebyshev     CV acc=0.9202` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w4-l3-0.webp', alt:'Chart: KNN: k=1 overfits; large k underfits', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'KNN Sensitivity Analysis', body: `<p>Use the digits dataset (<code>from sklearn.datasets import load_digits</code>) to do a thorough KNN analysis:</p>
 <ol>
 <li>Plot train vs CV accuracy for k = 1 to 30. Mark the optimal k.</li>
@@ -1688,11 +1984,14 @@ for w in ['uniform','distance']:
 pca_pipe = Pipeline([('pca', PCA(n_components=20)), ('sc', StandardScaler()),
                      ('knn', KNeighborsClassifier(n_neighbors=best_k))])
 cv_pca = cross_val_score(pca_pipe, X_tr, y_tr, cv=5).mean()
-print(f"With PCA(20): CV={cv_pca:.4f}  vs without: {max(cv_acc):.4f}")` }
+print(f"With PCA(20): CV={cv_pca:.4f}  vs without: {max(cv_acc):.4f}")` },
+    { type:'mistakes', items:[{ title:`An even K for two classes`, wrong:`KNeighborsClassifier(n_neighbors=4)`, right:`KNeighborsClassifier(n_neighbors=5)`, why:`With an even K the vote can tie 2–2. An odd K avoids ties in binary problems (or use <code>weights='distance'</code>).` }] },
+    { type:'resources', items:[{ title:`Nearest neighbours`, url:`https://scikit-learn.org/stable/modules/neighbors.html`, kind:`Docs` }, { title:`Nearest neighbours classification`, url:`https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w4-l4'] = {
+  colab: 'assets/notebooks/ml/week-4.ipynb',
   duration_mins: 13,
   sections: [
     { type: 'text', body: `
@@ -1711,7 +2010,7 @@ from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
 from sklearn.datasets import load_breast_cancer, fetch_california_housing
 from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import roc_auc_score, mean_squared_error
+from sklearn.metrics import roc_auc_score, root_mean_squared_error
 
 # ── KNN Classification with distance weighting ─────────────────────────
 data = load_breast_cancer()
@@ -1737,7 +2036,7 @@ results = {}
 for k in [3, 5, 10, 20]:
     knn_r = KNeighborsRegressor(n_neighbors=k, weights='distance')
     knn_r.fit(Xhs_tr, y_htr)
-    rmse = mean_squared_error(y_hte, knn_r.predict(Xhs_te), squared=False)
+    rmse = root_mean_squared_error(y_hte, knn_r.predict(Xhs_te))
     results[k] = rmse
     print(f"  k={k:2d}  RMSE={rmse:.4f}")
 
@@ -1751,7 +2050,17 @@ print("KNN with scaling:")
 from sklearn.pipeline import Pipeline
 pipeline = Pipeline([('scale', StandardScaler()), ('knn', KNeighborsClassifier(n_neighbors=7))])
 cv_scaled = cross_val_score(pipeline, X, y, cv=5).mean()
-print(f"  CV accuracy (scaled)  : {cv_scaled:.4f}")` },
+print(f"  CV accuracy (scaled)  : {cv_scaled:.4f}")`, out: `  weights=uniform     AUC=0.9884
+  weights=distance    AUC=0.9884
+  k= 3  RMSE=0.6827
+  k= 5  RMSE=0.6557
+  k=10  RMSE=0.6452
+  k=20  RMSE=0.6455
+
+KNN without scaling:
+  CV accuracy (unscaled): 0.9262
+KNN with scaling:
+  CV accuracy (scaled)  : 0.9701` },
     { type: 'warn', body: `Scaling is <strong>mandatory</strong> for KNN. A salary feature ranging 0–200,000 will completely dominate a age feature ranging 18–70 in Euclidean distance calculations, making age effectively invisible. Always use a StandardScaler or MinMaxScaler inside a Pipeline.` },
     { type: 'exercise', title: 'KNN Regression for House Price Imputation', body: `<p>Use KNN regression as a feature imputation strategy — a common real-world use case:</p>
 <ol>
@@ -1785,11 +2094,14 @@ for k in [3, 5, 10, 20]:
     y_imputed = knn.predict(Xs[pred_mask])
     mae = mean_absolute_error(y[pred_mask], y_imputed)
     corr, _ = scipy.stats.pearsonr(y[pred_mask], y_imputed)
-    print(f"k={k:2d}  MAE={mae:.4f}  r={corr:.4f}")` }
+    print(f"k={k:2d}  MAE={mae:.4f}  r={corr:.4f}")` },
+    { type:'mistakes', items:[{ title:`KNN on hundreds of raw features`, wrong:`KNeighborsClassifier().fit(X_200_columns, y)`, right:`make_pipeline(StandardScaler(), PCA(n_components=20), KNeighborsClassifier()).fit(X_200_columns, y)`, why:`In high dimensions every point is roughly equally far from every other, so 'nearest' stops meaning much. Reduce dimensions first.` }] },
+    { type:'resources', items:[{ title:`Nearest neighbours regression`, url:`https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-regression`, kind:`Docs` }, { title:`Importance of feature scaling`, url:`https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html`, kind:`Example`, note:`KNN with and without scaling` }] }
   ]
 };
 
 L['ml-w4-l5'] = {
+  colab: 'assets/notebooks/ml/week-4.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -1849,10 +2161,56 @@ for name, pipeline in models.items():
     print(classification_report(y_te, pipeline.predict(X_te), target_names=data.target_names))
 
 print("\\nSummary:")
-print(pd.DataFrame(results).to_string(index=False))` },
+print(pd.DataFrame(results).to_string(index=False))`, out: `
+=== Logistic Regression ===
+              precision    recall  f1-score   support
+
+   malignant       0.98      0.98      0.98        42
+      benign       0.99      0.99      0.99        72
+
+    accuracy                           0.98       114
+   macro avg       0.98      0.98      0.98       114
+weighted avg       0.98      0.98      0.98       114
+
+
+=== SVM (RBF) ===
+              precision    recall  f1-score   support
+
+   malignant       0.98      0.98      0.98        42
+      benign       0.99      0.99      0.99        72
+
+    accuracy                           0.98       114
+   macro avg       0.98      0.98      0.98       114
+weighted avg       0.98      0.98      0.98       114
+
+
+=== KNN (k=7) ===
+              precision    recall  f1-score   support
+
+   malignant       1.00      0.93      0.96        42
+      benign       0.96      1.00      0.98        72
+
+    accuracy                           0.97       114
+   macro avg       0.98      0.96      0.97       114
+weighted avg       0.97      0.97      0.97       114
+
+
+Summary:
+              Model     CV Accuracy      CV ROC-AUC           CV F1 Test ROC-AUC
+Logistic Regression 0.9780 ± 0.0098 0.9959 ± 0.0050 0.9825 ± 0.0078       0.9954
+          SVM (RBF) 0.9758 ± 0.0162 0.9964 ± 0.0049 0.9810 ± 0.0125       0.9977
+          KNN (k=7) 0.9626 ± 0.0204 0.9894 ± 0.0081 0.9707 ± 0.0159       0.9884` },
     { type: 'exercise', title: 'Add Gradient Boosting to the Comparison', body: `<p>Extend the comparison above by adding <code>GradientBoostingClassifier(n_estimators=200, learning_rate=0.05, max_depth=3)</code> to the models dict. Note: Gradient Boosting doesn't require scaling. Compare its ROC-AUC and F1 against the three linear/instance-based models. Which algorithm performs best on this dataset?</p>`,
     hint: `Gradient Boosting is not affected by feature scale, so you can pass raw X_tr directly or wrap it in a Pipeline with a pass-through transformer.`,
-    solution: `from sklearn.ensemble import GradientBoostingClassifier\\nmodels['Gradient Boosting'] = GradientBoostingClassifier(\\n    n_estimators=200, learning_rate=0.05, max_depth=3, random_state=42)\\n# Add to the cross_validate loop above — no scaler needed for GBM` }
+    solution: `from sklearn.ensemble import GradientBoostingClassifier
+models['Gradient Boosting'] = GradientBoostingClassifier(
+    n_estimators=200, learning_rate=0.05, max_depth=3, random_state=42)
+# Add to the cross_validate loop above — no scaler needed for GBM` },
+    { type:'mistakes', items:[{ title:`Comparing models on different splits`, wrong:`for m in models:
+    X_tr, X_te, y_tr, y_te = train_test_split(X, y)   # new split each time`, right:`cv = StratifiedKFold(5, shuffle=True, random_state=42)
+for m in models:
+    cross_val_score(m, X, y, cv=cv)`, why:`Different random splits add noise that can be bigger than the real difference between models. Give every model the same folds.` }] },
+    { type:'resources', items:[{ title:`Classifier comparison`, url:`https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html`, kind:`Example`, note:`decision boundaries side by side` }, { title:`Statistical comparison of models using grid search`, url:`https://scikit-learn.org/stable/auto_examples/model_selection/plot_grid_search_stats.html`, kind:`Example` }] }
   ]
 };
 
@@ -1861,6 +2219,7 @@ print(pd.DataFrame(results).to_string(index=False))` },
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['ml-w5-l1'] = {
+  colab: 'assets/notebooks/ml/week-5.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -1878,6 +2237,7 @@ L['ml-w5-l1'] = {
 <p><strong>Elbow method</strong>: Plot the within-cluster sum of squares (WCSS) against K. WCSS decreases as K increases (adding more clusters always reduces it). The "elbow" — where the rate of decrease slows sharply — suggests the natural K.</p>
 <p><strong>Silhouette score</strong>: Measures how similar each point is to its own cluster versus the next-nearest cluster. Ranges from -1 (badly misassigned) to +1 (well-separated). Averaged across all points; higher is better.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/kmeans.svg`, alt:`Three panels: random starting centres, points coloured by nearest centre, centres moved to the middle of their points`, caption:`Assign, update, repeat — K-means stops when the centres no longer move.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -1922,7 +2282,10 @@ plt.tight_layout(); plt.show()
 # (In real projects, cluster on RFM features, then profile each cluster)
 print(f"Best K = {best_k}")
 print(f"Cluster sizes: {np.bincount(labels)}")
-print(f"Silhouette score: {silhouette_score(Xs, labels):.4f}")` },
+print(f"Silhouette score: {silhouette_score(Xs, labels):.4f}")`, out: `Best K = 4
+Cluster sizes: [100 100 100 100]
+Silhouette score: 0.7588` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w5-l1-0.webp', alt:'Chart: Elbow Method — look for the kink / Silhouette Score — higher is better / K-Means Clusters (K=4)', caption:'What you should see when you run the code above.' },
     { type: 'warn', body: `K-Means assumes clusters are spherical and roughly equal in size. It will partition the data into K groups no matter what — even if the true structure is non-spherical, nested, or has no clusters at all. Always visualise your clusters and ask whether the groupings make domain sense.` },
     { type: 'exercise', title: 'K-Means on Real Customer Data', body: `<p>Apply K-Means to the wine dataset (treat it as unlabelled clustering, ignore the true labels for training):</p>
 <ol>
@@ -1966,11 +2329,15 @@ markers = ['o','s','^']
 for cls in range(3):
     m = y==cls
     plt.scatter(Xp[m,0], Xp[m,1], c=labels[m], marker=markers[cls], s=40, alpha=0.7, cmap='Set1', label=f'True class {cls}')
-plt.colorbar(label='Cluster'); plt.legend(); plt.title('K-Means clusters (colour) vs true class (shape)'); plt.show()` }
+plt.colorbar(label='Cluster'); plt.legend(); plt.title('K-Means clusters (colour) vs true class (shape)'); plt.show()` },
+    { type:'mistakes', items:[{ title:`K-means on unscaled features`, wrong:`KMeans(n_clusters=3).fit(df[['income', 'age']])`, right:`Xs = StandardScaler().fit_transform(df[['income', 'age']])
+KMeans(n_clusters=3, n_init=10, random_state=42).fit(Xs)`, why:`Income in rupees dwarfs age in years, so the clusters would be income bands only. Scale first, and fix <code>random_state</code> for repeatable results.` }] },
+    { type:'resources', items:[{ title:`K-means`, url:`https://scikit-learn.org/stable/modules/clustering.html#k-means`, kind:`Docs` }, { title:`Selecting K with silhouette analysis`, url:`https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_silhouette_analysis.html`, kind:`Example` }] }
   ]
 };
 
 L['ml-w5-l2'] = {
+  colab: 'assets/notebooks/ml/week-5.ipynb',
   duration_mins: 15,
   sections: [
     { type: 'text', body: `
@@ -2024,7 +2391,12 @@ for linkage_method in ['ward', 'complete', 'average', 'single']:
     model = AgglomerativeClustering(n_clusters=4, linkage=linkage_method)
     labels = model.fit_predict(Xs)
     sil = silhouette_score(Xs, labels)
-    print(f"  {linkage_method:10s}: {sil:.4f}")` },
+    print(f"  {linkage_method:10s}: {sil:.4f}")`, out: `Silhouette scores by linkage method:
+  ward      : 0.7898
+  complete  : 0.7898
+  average   : 0.7898
+  single    : 0.7898` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w5-l2-0.webp', alt:'Chart: Dendrogram (Ward linkage) — cut the horizontal line to choose K / Agglomerative Clusters (K=4, Ward)', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Hierarchical vs K-Means Comparison', body: `<p>Compare K-Means and Hierarchical Clustering on two synthetic datasets: one with circular clusters and one with elongated clusters:</p>
 <ol>
 <li>Generate: (a) 3 isotropic blobs with <code>make_blobs</code> (standard), (b) 3 elongated clusters using <code>make_blobs</code> with <code>cluster_std=[0.5,2,0.5]</code> and rotate one cluster</li>
@@ -2058,11 +2430,14 @@ for row,(dname,X,y_true) in enumerate(datasets):
         ari=adjusted_rand_score(y_true,labels)
         axes[row,col].scatter(X[:,0],X[:,1],c=labels,cmap='Set1',s=15,alpha=0.7)
         axes[row,col].set_title(f'{dname} — {aname}\\nARI={ari:.3f}')
-plt.tight_layout(); plt.show()` }
+plt.tight_layout(); plt.show()` },
+    { type:'mistakes', items:[{ title:`Ward linkage with another distance`, wrong:`AgglomerativeClustering(n_clusters=3, linkage='ward', metric='cosine')   # ValueError`, right:`AgglomerativeClustering(n_clusters=3, linkage='average', metric='cosine')`, why:`Ward minimises variance, which only makes sense with Euclidean distance. For other metrics use average or complete linkage.` }] },
+    { type:'resources', items:[{ title:`Hierarchical clustering`, url:`https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering`, kind:`Docs` }, { title:`scipy dendrogram`, url:`https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.dendrogram.html`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w5-l3'] = {
+  colab: 'assets/notebooks/ml/week-5.ipynb',
   duration_mins: 15,
   sections: [
     { type: 'text', body: `
@@ -2080,6 +2455,7 @@ L['ml-w5-l3'] = {
 </ul>
 <p>DBSCAN struggles when clusters have very different densities, and ε needs careful tuning (usually via a k-distance plot).</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/dbscan.svg`, alt:`Core points with at least four neighbours inside the eps circle, a border point next to a core point, and an isolated noise point`, caption:`Clusters grow outward from core points; isolated points are labelled noise (−1).` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import DBSCAN, KMeans
@@ -2131,6 +2507,8 @@ ax.set_xlabel('Points sorted by 5th-nearest-neighbour distance')
 ax.set_ylabel('Distance')
 ax.set_title('k-Distance Plot — the "knee" suggests a good eps value')
 plt.tight_layout(); plt.show()` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w5-l3-0.webp', alt:'Chart: Moons: K-Means (K=2) / Circles: K-Means (K=2) / Blobs: K-Means (K=2) / Moons: DBSCAN (2 clusters, 2 noise pts) / Circles: DBSCAN (3 clusters, 0 noise pts) / Blobs: DBSCAN (3 clusters, 1 noise pts)', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w5-l3-0-2.webp', alt:'Chart: k-Distance Plot — the "knee" suggests a good eps value', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'DBSCAN for Anomaly Detection', body: `<p>DBSCAN labels low-density points as noise (label = -1), making it a natural anomaly detector:</p>
 <ol>
 <li>Generate 1000 normal transactions: amount ~ Normal(500, 100), duration ~ Normal(30, 5). Add 20 anomalous transactions: amount ~ Normal(5000, 500), duration ~ Normal(2, 0.5)</li>
@@ -2159,11 +2537,15 @@ for eps in np.arange(0.1, 1.1, 0.1):
     fn = ((flagged==0) & (y_true==1)).sum()
     prec = tp/(tp+fp) if (tp+fp)>0 else 0; rec = tp/(tp+fn) if (tp+fn)>0 else 0
     n_cl = len(set(db.labels_)) - (1 if -1 in db.labels_ else 0)
-    print(f"{eps:5.1f} {n_cl:>9} {flagged.sum():>7} {prec:>10.3f} {rec:>8.3f}")` }
+    print(f"{eps:5.1f} {n_cl:>9} {flagged.sum():>7} {prec:>10.3f} {rec:>8.3f}")` },
+    { type:'mistakes', items:[{ title:`Guessing eps`, wrong:`DBSCAN(eps=0.5).fit(X)   # one giant cluster, or all noise`, right:`d, _ = NearestNeighbors(n_neighbors=5).fit(X).kneighbors(X)
+plt.plot(np.sort(d[:, -1]))   # pick eps at the elbow`, why:`eps depends completely on the scale of your data. A sorted k-distance plot shows a natural cut-off — the elbow.` }] },
+    { type:'resources', items:[{ title:`DBSCAN`, url:`https://scikit-learn.org/stable/modules/clustering.html#dbscan`, kind:`Docs` }, { title:`Comparing clustering algorithms on toy datasets`, url:`https://scikit-learn.org/stable/auto_examples/cluster/plot_cluster_comparison.html`, kind:`Example` }] }
   ]
 };
 
 L['ml-w5-l4'] = {
+  colab: 'assets/notebooks/ml/week-5.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -2230,7 +2612,14 @@ for n_comp in [10, 20, 30, 40, 64]:
     ])
     cv = cross_val_score(pipe, X_d, y_d, cv=5).mean()
     print(f"n_components={n_comp:3d}  CV accuracy={cv:.4f}")
-print("\\n64 components = original (no PCA) — compare accuracy loss")` },
+print("\\n64 components = original (no PCA) — compare accuracy loss")`, out: `n_components= 10  CV accuracy=0.8403
+n_components= 20  CV accuracy=0.8993
+n_components= 30  CV accuracy=0.9065
+n_components= 40  CV accuracy=0.9138
+n_components= 64  CV accuracy=0.9199
+
+64 components = original (no PCA) — compare accuracy loss` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w5-l4-0.webp', alt:'Chart: Breast Cancer: First Two Principal Components / Scree Plot', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'PCA for Noise Reduction & Feature Engineering', body: `<p>Apply PCA in two practical ways:</p>
 <ol>
 <li><strong>Explained variance selection:</strong> On the breast cancer dataset, find the minimum number of PCA components that capture 95% of total variance. Plot the cumulative explained variance curve.</li>
@@ -2272,11 +2661,14 @@ X_noisy = X + np.random.normal(0, 2.0, X.shape)
 print("\\nWith noise:")
 for name, pipe in [('Raw noisy', Pipeline([('sc', StandardScaler()), ('lr', LogisticRegression(max_iter=2000))])),
                     (f'PCA-{k95} noisy', Pipeline([('sc', StandardScaler()), ('pca', PCA(n_components=k95)), ('lr', LogisticRegression(max_iter=2000))]))]:
-    print(f"{name}: {cross_val_score(pipe, X_noisy, y, cv=5).mean():.4f}")` }
+    print(f"{name}: {cross_val_score(pipe, X_noisy, y, cv=5).mean():.4f}")` },
+    { type:'mistakes', items:[{ title:`PCA without scaling`, wrong:`PCA(n_components=2).fit_transform(X)`, right:`make_pipeline(StandardScaler(), PCA(n_components=2)).fit_transform(X)`, why:`PCA chases variance, so the column with the biggest numbers dominates the first component regardless of how informative it is.` }] },
+    { type:'resources', items:[{ title:`Principal component analysis (PCA)`, url:`https://scikit-learn.org/stable/modules/decomposition.html#principal-component-analysis-pca`, kind:`Docs` }, { title:`An Introduction to Statistical Learning (free book)`, url:`https://www.statlearning.com/`, kind:`Book`, note:`chapter 12: unsupervised learning` }] }
   ]
 };
 
 L['ml-w5-l5'] = {
+  colab: 'assets/notebooks/ml/week-5.ipynb',
   duration_mins: 14,
   sections: [
     { type: 'text', body: `
@@ -2330,10 +2722,21 @@ plt.tight_layout(); plt.show()
 
 print("\\nNote: For UMAP, install with 'pip install umap-learn'")
 print("Usage: import umap; reducer = umap.UMAP(n_neighbors=15, min_dist=0.1)")
-print("       X_umap = reducer.fit_transform(Xs)")` },
+print("       X_umap = reducer.fit_transform(Xs)")`, out: `
+Note: For UMAP, install with 'pip install umap-learn'
+Usage: import umap; reducer = umap.UMAP(n_neighbors=15, min_dist=0.1)
+       X_umap = reducer.fit_transform(Xs)` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w5-l5-0.webp', alt:'Chart: t-SNE: Digits Dataset (10 classes) / t-SNE on Iris (perplexity=30)', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Cluster and Visualise Customer Segments', body: `<p>Generate a customer dataset with 5 features: <code>recency</code>, <code>frequency</code>, <code>monetary</code>, <code>age</code>, <code>tenure_months</code>. Apply K-Means (find the best K with the elbow method), then visualise the resulting clusters with t-SNE. Label each cluster with its mean RFM values to give it a business name (e.g., "Champions", "At Risk").</p>`,
     hint: `Scale before both K-Means and t-SNE. For t-SNE, pass <code>n_components=2</code>. Use the cluster labels as colours in the scatter plot.`,
-    solution: `# Generate, scale, find K with WCSS, fit KMeans(n_clusters=best_k)\\n# labels = km.fit_predict(Xs)\\n# X_tsne = TSNE(n_components=2, random_state=42).fit_transform(Xs)\\n# plt.scatter(X_tsne[:,0], X_tsne[:,1], c=labels, cmap='tab10')\\n# Profile: df.groupby('cluster')[rfm_cols].mean()` }
+    solution: `# Generate, scale, find K with WCSS, fit KMeans(n_clusters=best_k)
+# labels = km.fit_predict(Xs)
+# X_tsne = TSNE(n_components=2, random_state=42).fit_transform(Xs)
+# plt.scatter(X_tsne[:,0], X_tsne[:,1], c=labels, cmap='tab10')
+# Profile: df.groupby('cluster')[rfm_cols].mean()` },
+    { type:'mistakes', items:[{ title:`Projecting new rows with t-SNE`, wrong:`TSNE(n_components=2).fit(X_tr).transform(X_te)   # AttributeError`, right:`pca = PCA(n_components=2).fit(X_tr)
+X_te_2d = pca.transform(X_te)   # or UMAP, which has transform()`, why:`t-SNE only embeds the rows it was fitted on. Use it to look at data, not as a step in a model pipeline.` }] },
+    { type:'resources', items:[{ title:`How to use t-SNE effectively`, url:`https://distill.pub/2016/misread-tsne/`, kind:`Article`, note:`interactive — see perplexity change the picture` }, { title:`UMAP documentation`, url:`https://umap-learn.readthedocs.io/en/latest/`, kind:`Docs` }, { title:`t-SNE in scikit-learn`, url:`https://scikit-learn.org/stable/modules/manifold.html#t-distributed-stochastic-neighbor-embedding-t-sne`, kind:`Docs` }] }
   ]
 };
 
@@ -2342,6 +2745,7 @@ print("       X_umap = reducer.fit_transform(Xs)")` },
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['ml-w6-l1'] = {
+  colab: 'assets/notebooks/ml/week-6.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -2354,6 +2758,7 @@ L['ml-w6-l1'] = {
 <h3>Grouped CV — when samples aren't independent</h3>
 <p>If multiple samples come from the same patient, user, or session, standard CV will leak information across the train/test boundary (two samples from the same patient will end up in different folds, but they share structure). <code>GroupKFold</code> ensures all samples from one group stay together in one fold.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/cv-schemes.svg`, alt:`Fold layouts for KFold, StratifiedKFold, TimeSeriesSplit and GroupKFold`, caption:`Choose the splitter that matches how the data was collected.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -2391,11 +2796,47 @@ for i, (tr_idx, te_idx) in enumerate(tscv.split(X)):
     ax.scatter(te_idx, [i]*len(te_idx), c='coral',     marker='|', s=5)
 ax.set_xlabel('Sample index'); ax.set_ylabel('Fold')
 ax.set_title('TimeSeriesSplit: training (blue) grows; test (red) moves forward')
-plt.tight_layout(); plt.show()` }
+plt.tight_layout(); plt.show()`, out: `Class balance: [847 153]
+
+Strategy                   Mean ROC-AUC     Std       Min       Max     
+KFold (5)                  0.9549         0.0103    0.9385    0.9670
+StratifiedKFold (5)        0.9524         0.0213    0.9299    0.9832
+KFold (10)                 0.9667         0.0253    0.9253    0.9980
+StratifiedKFold (10)       0.9543         0.0314    0.8992    0.9961` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w6-l1-0.webp', alt:'Chart: TimeSeriesSplit: training (blue) grows; test (red) moves forward', caption:'What you should see when you run the code above.' },
+    { type: 'exercise', title: 'TimeSeriesSplit vs Standard CV', body: `<p>Demonstrate that standard K-Fold is invalid for time series — it leaks future data into training:</p>
+<ol>
+<li>Generate a time-ordered synthetic series: <code>y = sin(t/10) + 0.1*t + noise</code> for t=0..999. Features: lags [y_{t-1}, y_{t-2}, y_{t-3}]. Target: y_t.</li>
+<li>Train a Ridge regression model and evaluate with: (a) 5-fold KFold (shuffled), (b) TimeSeriesSplit(n_splits=5). Report mean RMSE for each.</li>
+<li>Why should KFold give an overly optimistic (low) RMSE for time series? Explain in a comment.</li>
+<li>Bonus: plot the TimeSeriesSplit fold boundaries on the time axis to visualise why ordering matters.</li>
+</ol>`,
+    hint: `Create lag features with <code>np.column_stack([y[i:n+i] for i in range(3, 0, -1)])</code>. Don't shuffle TimeSeriesSplit. The KFold RMSE is optimistic because it trains on future data to predict past values.`,
+    solution: `import numpy as np, matplotlib.pyplot as plt
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import KFold, TimeSeriesSplit, cross_val_score
+from sklearn.metrics import mean_squared_error
+
+np.random.seed(42); n=1000; t=np.arange(n)
+y = np.sin(t/10) + 0.01*t + np.random.normal(0,0.5,n)
+X = np.column_stack([y[2:n-1], y[1:n-2], y[0:n-3]]); y_target = y[3:]   # lags 1, 2, 3 for every target
+
+kf   = KFold(n_splits=5, shuffle=True, random_state=42)
+tscv = TimeSeriesSplit(n_splits=5)
+
+for name, cv in [('KFold (shuffled)', kf), ('TimeSeriesSplit', tscv)]:
+    rmse = np.sqrt(-cross_val_score(Ridge(), X, y_target, cv=cv, scoring='neg_mean_squared_error').mean())
+    print(f"{name:25s} RMSE={rmse:.4f}")
+# KFold gives optimistic RMSE because it trains on future data to predict past values.
+# A model trained on data from t=500-900 to predict t=100 appears accurate
+# but this would never happen in production.` },
+    { type:'mistakes', items:[{ title:`Shuffled K-fold on time-ordered data`, wrong:`cross_val_score(model, X, y, cv=KFold(5, shuffle=True))`, right:`cross_val_score(model, X, y, cv=TimeSeriesSplit(n_splits=5))`, why:`Shuffling lets the model train on next month to predict last month — impossible in real life, so the score is too good.` }, { title:`The same patient in train and test`, wrong:`cross_val_score(model, X, y, cv=5)   # several rows per patient`, right:`cross_val_score(model, X, y, cv=GroupKFold(n_splits=5), groups=patient_id)`, why:`Rows from one patient are similar, so the model recognises the patient rather than learning the disease. Keep each group in one fold.` }] },
+    { type:'resources', items:[{ title:`Cross-validation iterators`, url:`https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators`, kind:`Docs` }, { title:`Visualising cross-validation behaviour`, url:`https://scikit-learn.org/stable/auto_examples/model_selection/plot_cv_indices.html`, kind:`Example`, note:`every splitter drawn as folds` }] }
   ]
 };
 
 L['ml-w6-l2'] = {
+  colab: 'assets/notebooks/ml/week-6.ipynb',
   duration_mins: 17,
   sections: [
     { type: 'text', body: `
@@ -2406,7 +2847,7 @@ L['ml-w6-l2'] = {
 <h3>Randomised Search</h3>
 <p>Samples combinations randomly from continuous or discrete distributions. Counterintuitively, random search finds good hyperparameters faster than grid search in high-dimensional spaces — because not all hyperparameters matter equally, and random search is more likely to explore diverse values of the important ones.</p>
 <h3>Bayesian Optimisation</h3>
-<p>Builds a probabilistic model of how hyperparameter values relate to validation performance, then uses it to choose the next trial intelligently — focusing on promising regions. Libraries: <code>optuna</code> (recommended), <code>scikit-optimize</code>, <code>hyperopt</code>. Often finds better solutions in 50 trials than grid search in 500.</p>
+<p>Builds a probabilistic model of how hyperparameter values relate to validation performance, then uses it to choose the next trial intelligently — focusing on promising regions. Libraries: <code>optuna</code> (recommended), <code>scikit-optimize</code>, <code>hyperopt</code>. It usually reaches a good configuration in far fewer trials than grid search.</p>
 ` },
     { type: 'code', lang: 'python', src: `import numpy as np
 from scipy.stats import randint, uniform
@@ -2454,11 +2895,55 @@ print(f"  Best params: {rs.best_params_}")
 from sklearn.metrics import roc_auc_score
 for name, model in [('GridSearch', gs.best_estimator_), ('RandomSearch', rs.best_estimator_)]:
     prob = model.predict_proba(X_te)[:, 1]
-    print(f"{name:15s} test AUC: {roc_auc_score(y_te, prob):.4f}")` }
+    print(f"{name:15s} test AUC: {roc_auc_score(y_te, prob):.4f}")` },
+    { type: 'exercise', title: 'Full Tuning Pipeline', body: `<p>Using the Titanic dataset (available via seaborn: <code>sns.load_dataset('titanic')</code>), build a complete tuning pipeline: (1) preprocess (impute, encode), (2) select top 10 features with mutual information, (3) tune a Random Forest with RandomizedSearchCV (20 iterations, 5-fold stratified CV, ROC-AUC), (4) report final test performance with a full classification report.</p>`,
+    hint: `Use <code>Pipeline([('prep', ColumnTransformer(...)), ('select', SelectKBest(mutual_info_classif, k=10)), ('model', RandomForestClassifier())])</code>. Wrap the whole pipeline in RandomizedSearchCV.`,
+    solution: `import seaborn as sns
+from scipy.stats import randint
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.feature_selection import SelectKBest, mutual_info_classif
+from sklearn.impute import SimpleImputer
+from sklearn.metrics import classification_report
+from sklearn.model_selection import RandomizedSearchCV, StratifiedKFold, train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+df = sns.load_dataset('titanic').dropna(subset=['survived'])
+num = ['age', 'fare', 'sibsp', 'parch', 'pclass']
+cat = ['sex', 'embarked', 'who', 'alone']
+X, y = df[num + cat], df['survived']
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+
+prep = ColumnTransformer([
+    ('num', Pipeline([('imp', SimpleImputer(strategy='median')), ('sc', StandardScaler())]), num),
+    ('cat', Pipeline([('imp', SimpleImputer(strategy='most_frequent')),
+                      ('ohe', OneHotEncoder(handle_unknown='ignore', sparse_output=False))]), cat),
+])
+pipe = Pipeline([
+    ('prep', prep),
+    ('select', SelectKBest(lambda X, y: mutual_info_classif(X, y, random_state=0), k=10)),
+    ('model', RandomForestClassifier(random_state=42)),
+])
+search = RandomizedSearchCV(
+    pipe,
+    {'model__n_estimators': randint(100, 500), 'model__max_depth': [None, 4, 6, 8, 12],
+     'model__min_samples_leaf': randint(1, 10), 'model__max_features': ['sqrt', 0.5, 0.8]},
+    n_iter=20, cv=StratifiedKFold(5, shuffle=True, random_state=42), scoring='roc_auc',
+    random_state=42, n_jobs=-1)
+search.fit(X_tr, y_tr)
+print(f"Best CV ROC-AUC: {search.best_score_:.3f}")
+print("Best params:", search.best_params_)
+print(classification_report(y_te, search.predict(X_te)))` },
+    { type:'mistakes', items:[{ title:`Reporting best_score_ as final performance`, wrong:`search.fit(X, y)
+print(search.best_score_)`, right:`search.fit(X_tr, y_tr)
+print(search.score(X_te, y_te))   # data the search never saw`, why:`<code>best_score_</code> is the best of many tries on the same folds, so it is optimistically biased.` }] },
+    { type:'resources', items:[{ title:`Tuning hyperparameters`, url:`https://scikit-learn.org/stable/modules/grid_search.html`, kind:`Docs` }, { title:`Optuna tutorial`, url:`https://optuna.readthedocs.io/en/stable/tutorial/index.html`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w6-l3'] = {
+  colab: 'assets/notebooks/ml/week-6.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -2472,6 +2957,7 @@ L['ml-w6-l3'] = {
 <h3>Diagnosing with learning curves</h3>
 <p>A <em>learning curve</em> plots training and validation error as a function of training set size. The shape tells you everything: high bias shows both errors high and converging; high variance shows a large gap between train and val errors.</p>
 ` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/bias-variance.svg`, alt:`Train error falls steadily with model complexity while validation error falls then rises; the sweet spot is at its minimum`, caption:`Both errors high: underfitting. A big gap between them: overfitting.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.pipeline import Pipeline
@@ -2523,36 +3009,47 @@ for ax, model, label in zip(axes,
     ax.set_title(label); ax.set_xlabel('Training set size')
     ax.set_ylabel('Accuracy'); ax.legend()
 plt.tight_layout(); plt.show()` },
-    { type: 'exercise', title: 'TimeSeriesSplit vs Standard CV', body: `<p>Demonstrate that standard K-Fold is invalid for time series — it leaks future data into training:</p>
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w6-l3-0.webp', alt:'Chart: Degree 1 (Underfitting) / Degree 3 (Good fit) / Degree 15 (Overfitting)', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w6-l3-0-2.webp', alt:'Chart: Shallow Tree (max_depth=1) — High Bias / Full Tree (max_depth=None) — High Variance', caption:'What you should see when you run the code above.' },
+    { type: 'exercise', title: 'Validation Curve & Hyperparameter Sensitivity', body: `<p>Use validation curves to understand how two key hyperparameters affect a model:</p>
 <ol>
-<li>Generate a time-ordered synthetic series: <code>y = sin(t/10) + 0.1*t + noise</code> for t=0..999. Features: lags [y_{t-1}, y_{t-2}, y_{t-3}]. Target: y_t.</li>
-<li>Train a Ridge regression model and evaluate with: (a) 5-fold KFold (shuffled), (b) TimeSeriesSplit(n_splits=5). Report mean RMSE for each.</li>
-<li>Why should KFold give an overly optimistic (low) RMSE for time series? Explain in a comment.</li>
-<li>Bonus: plot the TimeSeriesSplit fold boundaries on the time axis to visualise why ordering matters.</li>
+<li>For a Random Forest on the wine dataset, plot two validation curves: one varying <code>n_estimators</code> (10 to 300) and one varying <code>max_features</code> (0.1 to 1.0). Scoring: accuracy.</li>
+<li>For each, identify: (a) the value where CV accuracy plateaus, (b) whether increasing the parameter causes overfitting</li>
+<li>Run a quick <code>RandomizedSearchCV</code> (20 iterations) over both parameters simultaneously. Does the best combo match your curves?</li>
 </ol>`,
-    hint: `Create lag features with <code>np.column_stack([y[i:n+i] for i in range(3, 0, -1)])</code>. Don't shuffle TimeSeriesSplit. The KFold RMSE is optimistic because it trains on future data to predict past values.`,
+    hint: `<code>validation_curve(estimator, X, y, param_name='max_features', param_range=np.linspace(0.1,1,10), cv=5)</code>. For the combined search: <code>{'n_estimators': randint(10,300), 'max_features': uniform(0.1,0.9)}</code>.`,
     solution: `import numpy as np, matplotlib.pyplot as plt
-from sklearn.linear_model import Ridge
-from sklearn.model_selection import KFold, TimeSeriesSplit, cross_val_score
-from sklearn.metrics import mean_squared_error
+from sklearn.datasets import load_wine
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import validation_curve, RandomizedSearchCV
+from scipy.stats import randint, uniform
 
-np.random.seed(42); n=1000; t=np.arange(n)
-y = np.sin(t/10) + 0.01*t + np.random.normal(0,0.5,n)
-X = np.column_stack([y[2:n], y[1:n-1], y[0:n-2]]); y_target = y[3:]
+data = load_wine(); X, y = data.data, data.target
+fig, axes = plt.subplots(1,2,figsize=(13,5))
 
-kf   = KFold(n_splits=5, shuffle=True, random_state=42)
-tscv = TimeSeriesSplit(n_splits=5)
+for ax, param, rng, label in [
+    (axes[0], 'n_estimators', range(10,305,20), 'n_estimators'),
+    (axes[1], 'max_features', np.linspace(0.1,1,10), 'max_features'),
+]:
+    tr, va = validation_curve(RandomForestClassifier(random_state=42, n_jobs=-1),
+                               X, y, param_name=param, param_range=list(rng), cv=5, n_jobs=-1)
+    ax.plot(list(rng), tr.mean(1), 'o-', label='Train')
+    ax.fill_between(list(rng), tr.mean(1)-tr.std(1), tr.mean(1)+tr.std(1), alpha=.1)
+    ax.plot(list(rng), va.mean(1), 's-', label='CV', color='coral')
+    ax.fill_between(list(rng), va.mean(1)-va.std(1), va.mean(1)+va.std(1), alpha=.1, color='coral')
+    ax.set_xlabel(label); ax.set_ylabel('Accuracy'); ax.legend(); ax.set_title(f'{label} Validation Curve')
+plt.tight_layout(); plt.show()
 
-for name, cv in [('KFold (shuffled)', kf), ('TimeSeriesSplit', tscv)]:
-    rmse = np.sqrt(-cross_val_score(Ridge(), X, y_target, cv=cv, scoring='neg_mean_squared_error').mean())
-    print(f"{name:25s} RMSE={rmse:.4f}")
-# KFold gives optimistic RMSE because it trains on future data to predict past values.
-# A model trained on data from t=500-900 to predict t=100 appears accurate
-# but this would never happen in production.` }
+rs = RandomizedSearchCV(RandomForestClassifier(random_state=42, n_jobs=-1),
+                         {'n_estimators': randint(10,300), 'max_features': uniform(0.1,0.9)},
+                         n_iter=20, cv=5, n_jobs=-1, random_state=42)
+rs.fit(X, y); print(f"Best CV accuracy: {rs.best_score_:.4f}  params: {rs.best_params_}")` },
+    { type:'resources', items:[{ title:`Validation and learning curves`, url:`https://scikit-learn.org/stable/modules/learning_curve.html`, kind:`Docs` }, { title:`Underfitting vs overfitting`, url:`https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html`, kind:`Example` }] }
   ]
 };
 
 L['ml-w6-l4'] = {
+  colab: 'assets/notebooks/ml/week-6.ipynb',
   duration_mins: 15,
   sections: [
     { type: 'text', body: `
@@ -2615,44 +3112,53 @@ axes[1].bar(['No weight\\n(accuracy)','Balanced\\n(accuracy)','No weight\\n(F1)'
             [0.953, 0.891, 0.10, 0.55], color=['steelblue','steelblue','coral','coral'])
 axes[1].set_title('Class Imbalance: Accuracy hides the problem; F1 reveals it')
 axes[1].set_ylabel('Score')
-plt.tight_layout(); plt.show()` },
-    { type: 'exercise', title: 'Validation Curve & Hyperparameter Sensitivity', body: `<p>Use validation curves to understand how two key hyperparameters affect a model:</p>
+plt.tight_layout(); plt.show()`, out: `No class_weight                      accuracy=0.9540  F1=0.3940
+class_weight=balanced                accuracy=0.8400  F1=0.3253` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w6-l4-0.webp', alt:'Chart: Validation Curve: max_depth vs AUC / Class Imbalance: Accuracy hides the problem; F1 reveals it', caption:'What you should see when you run the code above.' },
+    { type: 'exercise', title: 'Diagnose Three Broken Models', body: `
+<p>Each set-up below has one problem — underfitting, overfitting or class imbalance. For each: compute the train score and the 5-fold CV score (plus recall on the rare class for C), name the problem, apply the matching fix, and show the numbers improve.</p>
 <ol>
-<li>For a Random Forest on the wine dataset, plot two validation curves: one varying <code>n_estimators</code> (10 to 300) and one varying <code>max_features</code> (0.1 to 1.0). Scoring: accuracy.</li>
-<li>For each, identify: (a) the value where CV accuracy plateaus, (b) whether increasing the parameter causes overfitting</li>
-<li>Run a quick <code>RandomizedSearchCV</code> (20 iterations) over both parameters simultaneously. Does the best combo match your curves?</li>
-</ol>`,
-    hint: `<code>validation_curve(estimator, X, y, param_name='max_features', param_range=np.linspace(0.1,1,10), cv=5)</code>. For the combined search: <code>{'n_estimators': randint(10,300), 'max_features': uniform(0.1,0.9)}</code>.`,
-    solution: `import numpy as np, matplotlib.pyplot as plt
-from sklearn.datasets import load_wine
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.model_selection import validation_curve, RandomizedSearchCV
-from scipy.stats import randint, uniform
+  <li><strong>A:</strong> <code>LogisticRegression(C=0.0001)</code> on the scaled breast cancer data.</li>
+  <li><strong>B:</strong> an unlimited <code>DecisionTreeClassifier()</code> on <code>make_classification(n_samples=600, flip_y=0.2, random_state=0)</code>.</li>
+  <li><strong>C:</strong> <code>LogisticRegression()</code> on <code>make_classification(n_samples=2000, weights=[0.97, 0.03], random_state=1)</code>.</li>
+</ol>`, hint: `A: train and CV both low → too much regularisation (raise C). B: train 1.00 but CV far lower → limit max_depth / min_samples_leaf. C: accuracy looks great but recall on class 1 is poor → class_weight='balanced' and judge with recall or F1, not accuracy.`, solution: `import numpy as np
+from sklearn.datasets import load_breast_cancer, make_classification
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_validate, StratifiedKFold
 
-data = load_wine(); X, y = data.data, data.target
-fig, axes = plt.subplots(1,2,figsize=(13,5))
+cv = StratifiedKFold(5, shuffle=True, random_state=42)
 
-for ax, param, rng, label in [
-    (axes[0], 'n_estimators', range(10,305,20), 'n_estimators'),
-    (axes[1], 'max_features', np.linspace(0.1,1,10), 'max_features'),
-]:
-    tr, va = validation_curve(RandomForestClassifier(random_state=42, n_jobs=-1),
-                               X, y, param_name=param, param_range=list(rng), cv=5, n_jobs=-1)
-    ax.plot(list(rng), tr.mean(1), 'o-', label='Train')
-    ax.fill_between(list(rng), tr.mean(1)-tr.std(1), tr.mean(1)+tr.std(1), alpha=.1)
-    ax.plot(list(rng), va.mean(1), 's-', label='CV', color='coral')
-    ax.fill_between(list(rng), va.mean(1)-va.std(1), va.mean(1)+va.std(1), alpha=.1, color='coral')
-    ax.set_xlabel(label); ax.set_ylabel('Accuracy'); ax.legend(); ax.set_title(f'{label} Validation Curve')
-plt.tight_layout(); plt.show()
+def report(name, model, X, y, scoring='accuracy'):
+    r = cross_validate(model, X, y, cv=cv, scoring=scoring, return_train_score=True)
+    print(f"{name:32s} train={r['train_score'].mean():.3f}  CV={r['test_score'].mean():.3f}")
 
-rs = RandomizedSearchCV(RandomForestClassifier(random_state=42, n_jobs=-1),
-                         {'n_estimators': randint(10,300), 'max_features': uniform(0.1,0.9)},
-                         n_iter=20, cv=5, n_jobs=-1, random_state=42)
-rs.fit(X, y); print(f"Best CV accuracy: {rs.best_score_:.4f}  params: {rs.best_params_}")` }
+# A — underfitting: train and CV are both low
+X, y = load_breast_cancer(return_X_y=True)
+report("A  C=0.0001 (too regularised)", make_pipeline(StandardScaler(), LogisticRegression(C=0.0001)), X, y)
+report("A  C=1      (fixed)", make_pipeline(StandardScaler(), LogisticRegression(C=1)), X, y)
+
+# B — overfitting: perfect on train, much worse on CV
+X, y = make_classification(n_samples=600, flip_y=0.2, random_state=0)
+report("B  unlimited tree", DecisionTreeClassifier(random_state=0), X, y)
+report("B  depth 4, leaf >= 20 (fixed)", DecisionTreeClassifier(max_depth=4, min_samples_leaf=20, random_state=0), X, y)
+
+# C — imbalance: judge by recall on the rare class, not accuracy
+X, y = make_classification(n_samples=2000, weights=[0.97, 0.03], random_state=1)
+report("C  accuracy (looks fine)", LogisticRegression(max_iter=1000), X, y)
+report("C  recall, no weights", LogisticRegression(max_iter=1000), X, y, scoring='recall')
+report("C  recall, balanced (fixed)", LogisticRegression(max_iter=1000, class_weight='balanced'), X, y, scoring='recall')` },
+    { type:'mistakes', items:[{ title:`Oversampling before cross-validation`, wrong:`X_res, y_res = SMOTE().fit_resample(X, y)
+cross_val_score(model, X_res, y_res, cv=5)`, right:`from imblearn.pipeline import make_pipeline
+cross_val_score(make_pipeline(SMOTE(), model), X, y, cv=5)`, why:`Synthetic rows made from a test-fold row end up in training, so the model is tested on near-copies of what it trained on. Oversample inside each training fold only.` }] },
+    { type:'resources', items:[{ title:`imbalanced-learn documentation`, url:`https://imbalanced-learn.org/stable/`, kind:`Docs`, note:`SMOTE and samplers that work inside pipelines` }, { title:`Plotting learning curves`, url:`https://scikit-learn.org/stable/auto_examples/model_selection/plot_learning_curve.html`, kind:`Example` }] }
   ]
 };
 
 L['ml-w6-l5'] = {
+  colab: 'assets/notebooks/ml/week-6.ipynb',
   duration_mins: 15,
   sections: [
     { type: 'text', body: `
@@ -2661,7 +3167,7 @@ L['ml-w6-l5'] = {
 <h3>Filter methods — fast, model-agnostic</h3>
 <p>Score each feature independently of the model. Use as a quick pre-filter when you have thousands of features. <code>SelectKBest</code> with <code>f_classif</code> (F-test) or <code>mutual_info_classif</code> (mutual information) are common choices.</p>
 <h3>Wrapper methods — search over feature subsets</h3>
-<p><code>RFE (Recursive Feature Elimination)</code> — Repeatedly fits the model, removes the lowest-importance feature, repeats. Finds the best subset but is expensive (O(p²) model fits). Use with cross-validation (<code>RFECV</code>) for proper evaluation.</p>
+<p><code>RFE (Recursive Feature Elimination)</code> — Repeatedly fits the model, removes the lowest-importance feature, repeats. Thorough but expensive: one model fit per eliminated feature (p fits with <code>step=1</code>), multiplied by the number of folds for RFECV. Use with cross-validation (<code>RFECV</code>) for proper evaluation.</p>
 <h3>Embedded methods — built into the model</h3>
 <p>Random Forest and Gradient Boosting naturally rank features by importance. Lasso drives irrelevant coefficients to zero. These are the most practical methods for most workflows — you get feature selection as a byproduct of model training.</p>
 ` },
@@ -2719,10 +3225,47 @@ axes[1].set_xlabel('Number of features')
 axes[1].set_ylabel('CV ROC-AUC')
 axes[1].set_title('RFECV: Finding the Optimal Feature Count')
 axes[1].legend()
-plt.tight_layout(); plt.show()` },
-    { type: 'exercise', title: 'Full Tuning Pipeline', body: `<p>Using the Titanic dataset (available via seaborn: <code>sns.load_dataset('titanic')</code>), build a complete tuning pipeline: (1) preprocess (impute, encode), (2) select top 10 features with mutual information, (3) tune a Random Forest with RandomizedSearchCV (20 iterations, 5-fold stratified CV, ROC-AUC), (4) report final test performance with a full classification report.</p>`,
-    hint: `Use <code>Pipeline([('prep', ColumnTransformer(...)), ('select', SelectKBest(mutual_info_classif, k=10)), ('model', RandomForestClassifier())])</code>. Wrap the whole pipeline in RandomizedSearchCV.`,
-    solution: `# Full solution requires ~50 lines — key steps:\\n# 1. Drop rows with missing 'survived'; fill 'age' with median\\n# 2. Select numeric + a few categorical features\\n# 3. Build ColumnTransformer + Pipeline\\n# 4. RandomizedSearchCV over RF hyperparameters\\n# 5. pipeline.fit(X_tr, y_tr); print(classification_report(y_te, pipeline.predict(X_te)))` }
+plt.tight_layout(); plt.show()`, out: `Top 10 by F-test:
+[np.str_('mean radius'), np.str_('mean perimeter'), np.str_('mean area'), np.str_('mean concavity'), np.str_('mean concave points'), np.str_('worst radius'), np.str_('worst perimeter'), np.str_('worst area'), np.str_('worst concavity'), np.str_('worst concave points')]
+
+Top 10 by Mutual Information:
+[np.str_('mean radius'), np.str_('mean perimeter'), np.str_('mean area'), np.str_('mean concavity'), np.str_('mean concave points'), np.str_('area error'), np.str_('worst radius'), np.str_('worst perimeter'), np.str_('worst area'), np.str_('worst concave points')]
+
+RFECV optimal number of features: 12
+Selected features: [np.str_('mean area'), np.str_('mean concave points'), np.str_('radius error'), np.str_('area error'), np.str_('compactness error'), np.str_('worst radius'), np.str_('worst texture'), np.str_('worst perimeter'), np.str_('worst area'), np.str_('worst smoothness'), np.str_('worst concavity'), np.str_('worst concave points')]` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w6-l5-0.webp', alt:'Chart: Random Forest Feature Importances (top 10) / RFECV: Finding the Optimal Feature Count', caption:'What you should see when you run the code above.' },
+    { type: 'exercise', title: 'Three Ways to Select Features', body: `
+<p>Add 20 columns of pure noise to the breast cancer data (30 real features → 50). Then compare three selectors, each inside a pipeline with scaling and logistic regression:</p>
+<ol>
+  <li><strong>Filter:</strong> <code>SelectKBest(mutual_info_classif, k=15)</code></li>
+  <li><strong>Wrapper:</strong> <code>RFECV(LogisticRegression(max_iter=1000), cv=5)</code></li>
+  <li><strong>Embedded:</strong> <code>SelectFromModel(LogisticRegression(penalty='l1', solver='liblinear', C=0.1))</code></li>
+</ol>
+<p>For each, report the 5-fold CV accuracy and how many of the 20 noise columns it kept (fit it once on all rows just to count).</p>`, hint: `np.random.default_rng(0).normal(size=(len(X), 20)) makes the noise; np.hstack joins it. The noise columns are indexes 30–49, so count sel.get_support()[30:].sum() after fitting the pipeline's selection step.`, solution: `import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.feature_selection import SelectKBest, mutual_info_classif, RFECV, SelectFromModel
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_val_score, StratifiedKFold
+
+X, y = load_breast_cancer(return_X_y=True)
+X = np.hstack([X, np.random.default_rng(0).normal(size=(len(X), 20))])   # columns 30-49 are noise
+cv = StratifiedKFold(5, shuffle=True, random_state=42)
+
+selectors = {
+    'Filter (mutual info, k=15)': SelectKBest(lambda X, y: mutual_info_classif(X, y, random_state=0), k=15),
+    'Wrapper (RFECV)':            RFECV(LogisticRegression(max_iter=1000), cv=5),
+    'Embedded (L1 logistic)':     SelectFromModel(LogisticRegression(penalty='l1', solver='liblinear', C=0.1)),
+}
+for name, sel in selectors.items():
+    pipe = Pipeline([('sc', StandardScaler()), ('sel', sel), ('m', LogisticRegression(max_iter=1000))])
+    acc = cross_val_score(pipe, X, y, cv=cv).mean()
+    kept = pipe.fit(X, y).named_steps['sel'].get_support()
+    print(f"{name:28s} CV acc={acc:.3f}  kept {kept.sum():2d} features, {kept[30:].sum()} of them noise")` },
+    { type:'mistakes', items:[{ title:`Selecting features on all rows, then cross-validating`, wrong:`X_sel = SelectKBest(f_classif, k=10).fit_transform(X, y)
+cross_val_score(model, X_sel, y, cv=5)`, right:`cross_val_score(make_pipeline(SelectKBest(f_classif, k=10), model), X, y, cv=5)`, why:`The selector looked at every fold's labels, so the score is optimistic — badly so with many candidate features.` }] },
+    { type:'resources', items:[{ title:`Feature selection`, url:`https://scikit-learn.org/stable/modules/feature_selection.html`, kind:`Docs` }, { title:`Recursive feature elimination with cross-validation`, url:`https://scikit-learn.org/stable/auto_examples/feature_selection/plot_rfe_with_cross_validation.html`, kind:`Example` }] }
   ]
 };
 
@@ -2731,6 +3274,7 @@ plt.tight_layout(); plt.show()` },
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['ml-w7-l1'] = {
+  colab: 'assets/notebooks/ml/week-7.ipynb',
   duration_mins: 15,
   sections: [
     { type: 'text', body: `
@@ -2739,7 +3283,7 @@ L['ml-w7-l1'] = {
 <h3>Bootstrap sampling</h3>
 <p>Each tree is trained on a bootstrap sample — n observations drawn with replacement from the n training points. On average, each bootstrap sample contains about 63.2% of the unique training points (the rest appear multiple times or not at all). The ~36.8% of points not in a bootstrap sample form the <strong>out-of-bag (OOB)</strong> set for that tree — a free validation estimate.</p>
 <h3>The random subspace trick</h3>
-<p>At each split, only a random subset of √p features (classification) or p/3 features (regression) are considered. This is what decorrelates the trees. Without it, all trees would focus on the same dominant features, and averaging them would reduce variance only modestly.</p>
+<p>At each split, only a random subset of features is considered — classically √p for classification and p/3 for regression (scikit-learn's regressor default uses all features, so set <code>max_features</code> yourself). This is what decorrelates the trees. Without it, all trees would focus on the same dominant features, and averaging them would reduce variance only modestly.</p>
 <h3>Extra-Trees (Extremely Randomised Trees)</h3>
 <p>Extra-Trees push randomisation further: instead of finding the optimal split threshold for each feature, they pick a random threshold. This makes individual trees much weaker but dramatically faster to train, and the ensemble is often just as accurate as Random Forest.</p>
 ` },
@@ -2837,11 +3381,14 @@ plt.hist(aucs_full, bins=20, alpha=0.5, label='Full dataset trees')
 plt.hist(aucs_boot, bins=20, alpha=0.5, label='Bootstrap trees')
 plt.axvline(rf_auc, color='red', ls='--', lw=2, label=f'Random Forest={rf_auc:.4f}')
 plt.xlabel('Test AUC'); plt.ylabel('Count'); plt.legend(); plt.title('Individual Trees vs Random Forest')
-plt.show()` }
+plt.show()` },
+    { type:'mistakes', items:[{ title:`Too few trees`, wrong:`RandomForestClassifier(n_estimators=10)`, right:`RandomForestClassifier(n_estimators=300, oob_score=True, n_jobs=-1, random_state=42)`, why:`More trees never make a forest overfit — they only cost time. With 10 trees the predictions are noisy; <code>oob_score=True</code> gives a free validation estimate.` }] },
+    { type:'resources', items:[{ title:`Bagging meta-estimator`, url:`https://scikit-learn.org/stable/modules/ensemble.html#bagging-meta-estimator`, kind:`Docs` }, { title:`Out-of-bag errors for random forests`, url:`https://scikit-learn.org/stable/auto_examples/ensemble/plot_ensemble_oob.html`, kind:`Example` }] }
   ]
 };
 
 L['ml-w7-l2'] = {
+  colab: 'assets/notebooks/ml/week-7.ipynb',
   duration_mins: 16,
   sections: [
     { type: 'text', body: `
@@ -2901,7 +3448,9 @@ ax.axvline(best_n-1, ls='--', color='red', label=f'Best n_estimators={best_n}')
 ax.set_xlabel('n_estimators'); ax.set_ylabel('ROC-AUC')
 ax.set_title('Gradient Boosting: Staged AUC (train vs val)')
 ax.legend(); plt.tight_layout(); plt.show()
-print(f"Best n_estimators: {best_n}  Val AUC: {val_auc[best_n-1]:.4f}")` },
+print(f"Best n_estimators: {best_n}  Val AUC: {val_auc[best_n-1]:.4f}")`, out: `AdaBoost AUC: 0.9367
+Best n_estimators: 161  Val AUC: 0.9821` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w7-l2-0.webp', alt:'Chart: Gradient Boosting: Staged AUC (train vs val)', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'AdaBoost Weight Dynamics', body: `<p>Visualise how AdaBoost reweights training examples through its iterations:</p>
 <ol>
 <li>Generate a binary classification dataset with 200 samples and 2 features (for 2D plotting)</li>
@@ -2932,16 +3481,20 @@ plt.tight_layout(); plt.show()
 # Sample weights after fitting — AdaBoost computes them internally via SAMME
 # Approximate: re-fit and track errors
 print(f"Estimator weights (alpha): {ada.estimator_weights_[:5].round(3)} ...")
-print(f"Final test AUC: {staged_aucs[-1]:.4f}")` }
+print(f"Final test AUC: {staged_aucs[-1]:.4f}")` },
+    { type:'mistakes', items:[{ title:`A high learning rate with few trees`, wrong:`GradientBoostingClassifier(learning_rate=1.0, n_estimators=50)`, right:`GradientBoostingClassifier(learning_rate=0.05, n_estimators=500,
+                           n_iter_no_change=20, validation_fraction=0.1)`, why:`Big steps overshoot and overfit. Small steps with many trees, plus early stopping, usually generalise better.` }] },
+    { type:'resources', items:[{ title:`AdaBoost`, url:`https://scikit-learn.org/stable/modules/ensemble.html#adaboost`, kind:`Docs` }, { title:`Gradient-boosted trees`, url:`https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosted-trees`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w7-l3'] = {
+  colab: 'assets/notebooks/ml/week-7.ipynb',
   duration_mins: 18,
   sections: [
     { type: 'text', body: `
 <h2>XGBoost & LightGBM — Production-Grade Boosting</h2>
-<p>XGBoost and LightGBM are the practical go-to algorithms for tabular machine learning in 2024. They implement gradient boosting with engineering optimisations that make them 10–100× faster than sklearn's GradientBoosting, while adding regularisation that improves generalisation.</p>
+<p>XGBoost and LightGBM are the practical go-to algorithms for tabular machine learning today. They implement gradient boosting with engineering optimisations that make them 10–100× faster than sklearn's GradientBoosting, while adding regularisation that improves generalisation.</p>
 <h3>XGBoost innovations</h3>
 <ul>
   <li><strong>Regularised objective</strong> — Adds L1 (reg_alpha) and L2 (reg_lambda) penalties on leaf weights directly into the tree-building objective. Prevents individual leaves from overspecialising.</li>
@@ -2961,7 +3514,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.datasets import fetch_california_housing
 from sklearn.model_selection import train_test_split, cross_val_score
-from sklearn.metrics import mean_squared_error
+from sklearn.metrics import root_mean_squared_error
 import time
 
 # Install: pip install xgboost lightgbm
@@ -2993,13 +3546,15 @@ if LIBS_AVAILABLE:
 
     for name, model in models.items():
         t0 = time.time()
-        model.fit(X_tr, y_tr,
-                  eval_set=[(X_te, y_te)],
-                  callbacks=[xgb.callback.EarlyStopping(50)] if 'XGB' in name else
-                             [lgb.early_stopping(50, verbose=False)])
+        if 'XGB' in name:   # XGBoost 2+: early stopping is set on the model, not passed to fit()
+            model.set_params(early_stopping_rounds=50)
+            model.fit(X_tr, y_tr, eval_set=[(X_te, y_te)], verbose=False)
+        else:
+            model.fit(X_tr, y_tr, eval_set=[(X_te, y_te)],
+                      callbacks=[lgb.early_stopping(50, verbose=False)])
         elapsed = time.time() - t0
-        rmse = mean_squared_error(y_te, model.predict(X_te), squared=False)
-        print(f"{name:12s}  RMSE={rmse:.4f}  Time={elapsed:.1f}s  Best n_est={model.best_iteration_}")
+        rmse = root_mean_squared_error(y_te, model.predict(X_te))
+        print(f"{name:12s}  RMSE={rmse:.4f}  Time={elapsed:.1f}s  Best n_est={model.best_iteration if 'XGB' in name else model.best_iteration_}")
 
     # ── Key hyperparameter guide ──────────────────────────────────────
     print("\\nKey hyperparameters for XGBoost/LightGBM:")
@@ -3028,16 +3583,18 @@ if LIBS_AVAILABLE:
 from sklearn.datasets import make_classification
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score
-from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier
 
 np.random.seed(42)
 X, y = make_classification(50000, n_features=50, n_informative=25, random_state=42)
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
 
-models = {'sklearn GB': GradientBoostingClassifier(n_estimators=300, learning_rate=0.05, max_depth=6, random_state=42)}
+# scikit-learn's histogram booster is the fair comparison — the classic GradientBoostingClassifier
+# would take several minutes on 40,000 rows
+models = {'sklearn HistGB': HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_depth=6, random_state=42)}
 try:
     import xgboost as xgb
-    models['XGBoost'] = xgb.XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=6, n_jobs=-1, random_state=42, use_label_encoder=False, eval_metric='logloss')
+    models['XGBoost'] = xgb.XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=6, n_jobs=-1, random_state=42, eval_metric='logloss')
 except ImportError: pass
 try:
     import lightgbm as lgb
@@ -3047,11 +3604,16 @@ except ImportError: pass
 for name, m in models.items():
     t0 = time.time(); m.fit(X_tr, y_tr); elapsed = time.time()-t0
     auc = roc_auc_score(y_te, m.predict_proba(X_te)[:,1])
-    print(f"{name:<15} AUC={auc:.4f}  Time={elapsed:.1f}s")` }
+    print(f"{name:<15} AUC={auc:.4f}  Time={elapsed:.1f}s")` },
+    { type:'mistakes', items:[{ title:`Old XGBoost early-stopping code`, wrong:`model.fit(X_tr, y_tr, eval_set=[(X_val, y_val)], early_stopping_rounds=50)
+# TypeError in XGBoost 2+`, right:`model = XGBClassifier(n_estimators=2000, early_stopping_rounds=50)
+model.fit(X_tr, y_tr, eval_set=[(X_val, y_val)], verbose=False)`, why:`Since XGBoost 2.0, early stopping (and callbacks) are set on the model, not passed to <code>fit()</code>. Many online examples still use the old form.` }] },
+    { type:'resources', items:[{ title:`XGBoost parameters`, url:`https://xgboost.readthedocs.io/en/stable/parameter.html`, kind:`Docs` }, { title:`LightGBM parameter tuning`, url:`https://lightgbm.readthedocs.io/en/stable/Parameters-Tuning.html`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w7-l4'] = {
+  colab: 'assets/notebooks/ml/week-7.ipynb',
   duration_mins: 15,
   sections: [
     { type: 'text', body: `
@@ -3120,7 +3682,18 @@ print(f"Stacking:     {cv_stack:.4f}")
 soft_voter.fit(Xs_tr, y_tr)
 stacker.fit(Xs_tr, y_tr)
 print(f"\\nSoft Voting test AUC : {roc_auc_score(y_te, soft_voter.predict_proba(Xs_te)[:,1]):.4f}")
-print(f"Stacking test AUC    : {roc_auc_score(y_te, stacker.predict_proba(Xs_te)[:,1]):.4f}")` },
+print(f"Stacking test AUC    : {roc_auc_score(y_te, stacker.predict_proba(Xs_te)[:,1]):.4f}")`, out: `Individual model AUCs:
+  lr   : 0.9936
+  rf   : 0.9875
+  gb   : 0.9875
+  svm  : 0.9954
+  knn  : 0.9896
+
+Soft Voting:  0.9956
+Stacking:     0.9954
+
+Soft Voting test AUC : 0.9950
+Stacking test AUC    : 0.9974` },
     { type: 'exercise', title: 'Hard vs Soft Voting Comparison', body: `<p>Compare hard voting (majority vote) vs soft voting (average probabilities) on the wine dataset:</p>
 <ol>
 <li>Build 5 diverse base classifiers: Logistic Regression, SVM (RBF), Random Forest, KNN, Gradient Boosting</li>
@@ -3149,7 +3722,7 @@ estimators = [
     ('svc', SVC(probability=True, kernel='rbf', C=10)),
     ('rf',  RandomForestClassifier(200, random_state=42)),
     ('knn', KNeighborsClassifier(n_neighbors=7)),
-    ('gb',  GradientBoostingClassifier(100, random_state=42)),
+    ('gb',  GradientBoostingClassifier(n_estimators=100, random_state=42)),
 ]
 
 for name, est in estimators:
@@ -3161,11 +3734,16 @@ for voting in ['hard','soft']:
     vc = VotingClassifier(estimators=estimators, voting=voting)
     vc.fit(Xs_tr, y_tr); acc=vc.score(Xs_te,y_te)
     auc = roc_auc_score(y_te, vc.predict_proba(Xs_te), multi_class='ovr') if voting=='soft' else None
-    print(f"Voting({voting}):  acc={acc:.4f}{'  AUC='+f'{auc:.4f}' if auc else ''}")` }
+    print(f"Voting({voting}):  acc={acc:.4f}{'  AUC='+f'{auc:.4f}' if auc else ''}")` },
+    { type:'mistakes', items:[{ title:`Training the meta-model on in-sample predictions`, wrong:`for m in base_models: m.fit(X_tr, y_tr)
+Z = np.column_stack([m.predict_proba(X_tr)[:, 1] for m in base_models])
+meta.fit(Z, y_tr)`, right:`StackingClassifier(estimators=base, final_estimator=LogisticRegression(), cv=5).fit(X_tr, y_tr)`, why:`Base models are over-confident on rows they trained on, so the meta-model learns to trust the most overfit one. StackingClassifier uses out-of-fold predictions.` }, { title:`Soft voting with a plain SVC`, wrong:`VotingClassifier([('lr', lr), ('svm', SVC())], voting='soft')`, right:`VotingClassifier([('lr', lr), ('svm', SVC(probability=True))], voting='soft')`, why:`Soft voting averages probabilities, so every model must provide them.` }] },
+    { type:'resources', items:[{ title:`Voting classifier`, url:`https://scikit-learn.org/stable/modules/ensemble.html#voting-classifier`, kind:`Docs` }, { title:`Stacked generalisation`, url:`https://scikit-learn.org/stable/modules/ensemble.html#stacked-generalization`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w7-l5'] = {
+  colab: 'assets/notebooks/ml/week-7.ipynb',
   duration_mins: 14,
   sections: [
     { type: 'text', body: `
@@ -3230,43 +3808,201 @@ for bar, t in zip(bars, df_res['Time (s)']):
     ax.text(bar.get_width() + 0.001, bar.get_y() + bar.get_height()/2,
             f"{bar.get_width():.4f} ({t}s)", va='center', fontsize=9)
 plt.tight_layout(); plt.show()` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w7-l5-0.webp', alt:'Chart: Ensemble Strategy Comparison', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Build a Blending Ensemble', body: `<p>Train 3 diverse base models on 70% of the training data. Use the remaining 30% (the "hold-out") to generate predictions from each base model. Stack these predictions as features and train a Logistic Regression meta-learner on the hold-out set. Compare the blend's test AUC against each individual model. This is "blending" — a simpler version of stacking used in many Kaggle competitions.</p>`,
     hint: `Split X_train into X_blend_train (70%) and X_blend_val (30%). Fit base models on X_blend_train. Predict probabilities on X_blend_val → that becomes X_meta_train. Fit meta-learner on X_meta_train with y_blend_val as target.`,
-    solution: `X_bt, X_bv, y_bt, y_bv = train_test_split(X_tr, y_tr, test_size=0.3, random_state=42)\\nbase = [RandomForestClassifier(n_estimators=100,random_state=42),\\n        GradientBoostingClassifier(n_estimators=100,random_state=42),\\n        KNeighborsClassifier(n_neighbors=7)]\\nfor m in base: m.fit(Xs_bt, y_bt)\\nmeta_tr = np.column_stack([m.predict_proba(Xs_bv)[:,1] for m in base])\\nmeta_te = np.column_stack([m.predict_proba(Xs_te)[:,1] for m in base])\\nmeta = LogisticRegression().fit(meta_tr, y_bv)\\nprint('Blend AUC:', roc_auc_score(y_te, meta.predict_proba(meta_te)[:,1]))` }
+    solution: `from sklearn.neighbors import KNeighborsClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import roc_auc_score
+from sklearn.linear_model import LogisticRegression
+X_bt, X_bv, y_bt, y_bv = train_test_split(X_tr, y_tr, test_size=0.3, random_state=42)
+# scale on the base-training part only (KNN needs it; the trees don't mind)
+sc = StandardScaler().fit(X_bt)
+Xs_bt, Xs_bv, Xs_te = sc.transform(X_bt), sc.transform(X_bv), sc.transform(X_te)
+base = [RandomForestClassifier(n_estimators=100,random_state=42),
+        GradientBoostingClassifier(n_estimators=100,random_state=42),
+        KNeighborsClassifier(n_neighbors=7)]
+for m in base: m.fit(Xs_bt, y_bt)
+meta_tr = np.column_stack([m.predict_proba(Xs_bv)[:,1] for m in base])
+meta_te = np.column_stack([m.predict_proba(Xs_te)[:,1] for m in base])
+meta = LogisticRegression().fit(meta_tr, y_bv)
+print('Blend AUC:', roc_auc_score(y_te, meta.predict_proba(meta_te)[:,1]))` },
+    { type:'resources', items:[{ title:`Ensembles in scikit-learn`, url:`https://scikit-learn.org/stable/modules/ensemble.html`, kind:`Docs` }, { title:`Why do tree-based models still outperform deep learning on tabular data?`, url:`https://arxiv.org/abs/2207.08815`, kind:`Paper` }] }
   ]
 };
 
 // --- WEEK 8: END-TO-END ML PROJECT (CAPSTONE) -------------------------------
 
 L['ml-w8-l1'] = {
+  colab: 'assets/notebooks/ml/week-8.ipynb',
   duration_mins: 55,
   sections: [
-    { type: 'text', body: '<h2>Problem Framing & Data Collection Strategy</h2><p>The most expensive ML mistake is building the wrong model for the wrong problem. Week 8 begins with the upstream decisions that determine whether a project succeeds before a single line of code is written.</p>' },
-    { type: 'text', body: '<h3>The Problem Framing Checklist</h3><p>Before touching data, answer these six questions:</p><ol><li><strong>What decision will the model inform?</strong> (operational action, not "insight")</li><li><strong>Who acts on the output?</strong> (human analyst, automated pipeline, downstream API)</li><li><strong>What is the cost of a false positive vs. false negative?</strong> (drives metric choice)</li><li><strong>What is the baseline?</strong> (current rule, random, majority class — your model must beat this)</li><li><strong>What is good enough?</strong> (acceptable precision/recall/latency for deployment)</li><li><strong>What data is available at inference time?</strong> (avoids target leakage)</li></ol>' },
-    { type: 'text', body: '<h3>Translating Business Goals to ML Tasks</h3><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th style="border:1px solid #444;padding:6px;text-align:left">Business Goal</th><th style="border:1px solid #444;padding:6px;text-align:left">ML Task</th><th style="border:1px solid #444;padding:6px;text-align:left">Primary Metric</th></tr></thead><tbody><tr><td style="border:1px solid #444;padding:6px">Predict next month revenue</td><td style="border:1px solid #444;padding:6px">Regression</td><td style="border:1px solid #444;padding:6px">RMSE, MAPE</td></tr><tr><td style="border:1px solid #444;padding:6px">Flag fraudulent transactions</td><td style="border:1px solid #444;padding:6px">Binary classification</td><td style="border:1px solid #444;padding:6px">Precision-Recall AUC</td></tr><tr><td style="border:1px solid #444;padding:6px">Group customers for targeting</td><td style="border:1px solid #444;padding:6px">Clustering</td><td style="border:1px solid #444;padding:6px">Silhouette + business KPI</td></tr><tr><td style="border:1px solid #444;padding:6px">Rank products for recommendation</td><td style="border:1px solid #444;padding:6px">Learning-to-rank</td><td style="border:1px solid #444;padding:6px">NDCG@K</td></tr><tr><td style="border:1px solid #444;padding:6px">Detect anomalous server behaviour</td><td style="border:1px solid #444;padding:6px">Anomaly detection</td><td style="border:1px solid #444;padding:6px">Recall at fixed FPR</td></tr></tbody></table>' },
-    { type: 'text', body: '<h3>Data Collection Strategy</h3><p>Once the task is clear, plan data collection:</p><ul><li><strong>Label acquisition cost</strong>: supervised learning requires labels — estimate hours-per-label x volume. If labels are expensive, consider semi-supervised or active learning.</li><li><strong>Historical window</strong>: how far back to look? Too short = small sample; too long = distribution shift from stale data.</li><li><strong>Representativeness</strong>: does training data cover the deployment distribution? Survivorship bias, demographic gaps, and seasonal effects all cause distribution mismatch.</li><li><strong>Feature availability at inference</strong>: a feature computed from tomorrow data cannot be used — audit every column timestamp carefully.</li></ul>' },
-    { type: 'code', lang: 'python', src: '# Leakage audit helper\nimport pandas as pd\n\ndef check_leakage(df, target_col, event_date_col, feature_date_cols):\n    leaky = []\n    for col in feature_date_cols:\n        if pd.api.types.is_datetime64_any_dtype(df[col]):\n            if (df[col] > df[event_date_col]).any():\n                pct = (df[col] > df[event_date_col]).mean() * 100\n                leaky.append((col, f"{pct:.1f}% rows after event date"))\n    return leaky' },
-    { type: 'text', body: '<h3>Defining Train / Validation / Test Splits for Business Data</h3><p>For time-series or event-based data, never shuffle randomly:</p><ul><li><strong>Temporal split</strong>: train on oldest 70%, validate on next 15%, test on most recent 15%.</li><li><strong>Walk-forward validation</strong>: expand training window, predict one period ahead, repeat — gives realistic performance estimate for production.</li><li><strong>Customer-level split</strong>: if multiple rows per customer, split on customer_id (not row) to prevent data leakage across folds.</li></ul>' },
-    { type: 'code', lang: 'python', src: '# Walk-forward validation\nfrom sklearn.model_selection import TimeSeriesSplit\nimport numpy as np\n\ndef walk_forward_cv(model, X, y, n_splits=5):\n    tscv = TimeSeriesSplit(n_splits=n_splits)\n    scores = []\n    for fold, (train_idx, val_idx) in enumerate(tscv.split(X)):\n        X_tr, X_va = X.iloc[train_idx], X.iloc[val_idx]\n        y_tr, y_va = y.iloc[train_idx], y.iloc[val_idx]\n        model.fit(X_tr, y_tr)\n        score = model.score(X_va, y_va)\n        scores.append(score)\n        print(f"Fold {fold+1}: train={len(train_idx)}, val={len(val_idx)}, score={score:.4f}")\n    print(f"Mean CV: {np.mean(scores):.4f} +/- {np.std(scores):.4f}")\n    return scores' },
-    { type: 'text', body: '<h3>The ML Project Charter</h3><p>Document before building: (1) business objective and success metric, (2) ML task type and evaluation metric, (3) baseline performance and minimum bar, (4) data sources, volumes, and refresh frequency, (5) known constraints (latency SLA, interpretability requirements, fairness constraints), (6) deployment target (batch job, REST API, edge device). A charter forces early agreement between data scientists, engineers, and stakeholders — preventing the most common project failure: building something nobody needs or can deploy.</p>' },
-    { type: 'tip', title: 'Start with the baseline', body: 'Always implement the simplest possible baseline first (majority class classifier, mean predictor, or existing business rules). This tells you what "good enough" means in practice. A 70% accurate model is only useful if the baseline is 60% — not if it is 69%.' },
-    { type: 'exercise', title: 'Frame a Churn Problem', hint: 'Think about what churn means operationally — when is it defined, what action follows, what is the cost asymmetry?', solution: '# Problem framing\nframing = {\n    "business_goal": "Reduce involuntary churn by proactively offering retention deals",\n    "ml_task": "Binary classification: will customer churn in next 30 days?",\n    "evaluation_metric": "Recall@Precision=0.6",\n    "baseline": "Rule-based: flag customers inactive > 14 days (recall=0.42, precision=0.51)",\n    "good_enough": "Recall >= 0.70 at Precision >= 0.60",\n    "excluded_features": ["cancellation_reason"],  # only known AFTER churn\n    "deployment": "Nightly batch job, scores loaded into CRM by 8am"\n}' }
+    { type: 'text', body: `<h2>Problem Framing & Data Collection Strategy</h2><p>The most expensive ML mistake is building the wrong model for the wrong problem. Week 8 begins with the upstream decisions that determine whether a project succeeds before a single line of code is written.</p>` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/lifecycle.svg`, alt:`Six steps from framing the problem to monitoring, with a loop from monitoring back to data collection`, caption:`Deployment is the middle of the story, not the end.` },
+    { type: 'text', body: `<h3>The Problem Framing Checklist</h3><p>Before touching data, answer these six questions:</p><ol><li><strong>What decision will the model inform?</strong> (operational action, not "insight")</li><li><strong>Who acts on the output?</strong> (human analyst, automated pipeline, downstream API)</li><li><strong>What is the cost of a false positive vs. false negative?</strong> (drives metric choice)</li><li><strong>What is the baseline?</strong> (current rule, random, majority class — your model must beat this)</li><li><strong>What is good enough?</strong> (acceptable precision/recall/latency for deployment)</li><li><strong>What data is available at inference time?</strong> (avoids target leakage)</li></ol>` },
+    { type: 'text', body: `<h3>Translating Business Goals to ML Tasks</h3><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th style="border:1px solid #444;padding:6px;text-align:left">Business Goal</th><th style="border:1px solid #444;padding:6px;text-align:left">ML Task</th><th style="border:1px solid #444;padding:6px;text-align:left">Primary Metric</th></tr></thead><tbody><tr><td style="border:1px solid #444;padding:6px">Predict next month revenue</td><td style="border:1px solid #444;padding:6px">Regression</td><td style="border:1px solid #444;padding:6px">RMSE, MAPE</td></tr><tr><td style="border:1px solid #444;padding:6px">Flag fraudulent transactions</td><td style="border:1px solid #444;padding:6px">Binary classification</td><td style="border:1px solid #444;padding:6px">Precision-Recall AUC</td></tr><tr><td style="border:1px solid #444;padding:6px">Group customers for targeting</td><td style="border:1px solid #444;padding:6px">Clustering</td><td style="border:1px solid #444;padding:6px">Silhouette + business KPI</td></tr><tr><td style="border:1px solid #444;padding:6px">Rank products for recommendation</td><td style="border:1px solid #444;padding:6px">Learning-to-rank</td><td style="border:1px solid #444;padding:6px">NDCG@K</td></tr><tr><td style="border:1px solid #444;padding:6px">Detect anomalous server behaviour</td><td style="border:1px solid #444;padding:6px">Anomaly detection</td><td style="border:1px solid #444;padding:6px">Recall at fixed FPR</td></tr></tbody></table>` },
+    { type: 'text', body: `<h3>Data Collection Strategy</h3><p>Once the task is clear, plan data collection:</p><ul><li><strong>Label acquisition cost</strong>: supervised learning requires labels — estimate hours-per-label x volume. If labels are expensive, consider semi-supervised or active learning.</li><li><strong>Historical window</strong>: how far back to look? Too short = small sample; too long = distribution shift from stale data.</li><li><strong>Representativeness</strong>: does training data cover the deployment distribution? Survivorship bias, demographic gaps, and seasonal effects all cause distribution mismatch.</li><li><strong>Feature availability at inference</strong>: a feature computed from tomorrow data cannot be used — audit every column timestamp carefully.</li></ul>` },
+    { type: 'code', lang: 'python', src: `# Leakage audit helper
+import pandas as pd
+
+def check_leakage(df, target_col, event_date_col, feature_date_cols):
+    leaky = []
+    for col in feature_date_cols:
+        if pd.api.types.is_datetime64_any_dtype(df[col]):
+            if (df[col] > df[event_date_col]).any():
+                pct = (df[col] > df[event_date_col]).mean() * 100
+                leaky.append((col, f"{pct:.1f}% rows after event date"))
+    return leaky` },
+    { type: 'text', body: `<h3>Defining Train / Validation / Test Splits for Business Data</h3><p>For time-series or event-based data, never shuffle randomly:</p><ul><li><strong>Temporal split</strong>: train on oldest 70%, validate on next 15%, test on most recent 15%.</li><li><strong>Walk-forward validation</strong>: expand training window, predict one period ahead, repeat — gives realistic performance estimate for production.</li><li><strong>Customer-level split</strong>: if multiple rows per customer, split on customer_id (not row) to prevent data leakage across folds.</li></ul>` },
+    { type: 'code', lang: 'python', src: `# Walk-forward validation
+from sklearn.model_selection import TimeSeriesSplit
+import numpy as np
+
+def walk_forward_cv(model, X, y, n_splits=5):
+    tscv = TimeSeriesSplit(n_splits=n_splits)
+    scores = []
+    for fold, (train_idx, val_idx) in enumerate(tscv.split(X)):
+        X_tr, X_va = X.iloc[train_idx], X.iloc[val_idx]
+        y_tr, y_va = y.iloc[train_idx], y.iloc[val_idx]
+        model.fit(X_tr, y_tr)
+        score = model.score(X_va, y_va)
+        scores.append(score)
+        print(f"Fold {fold+1}: train={len(train_idx)}, val={len(val_idx)}, score={score:.4f}")
+    print(f"Mean CV: {np.mean(scores):.4f} +/- {np.std(scores):.4f}")
+    return scores` },
+    { type: 'text', body: `<h3>The ML Project Charter</h3><p>Document before building: (1) business objective and success metric, (2) ML task type and evaluation metric, (3) baseline performance and minimum bar, (4) data sources, volumes, and refresh frequency, (5) known constraints (latency SLA, interpretability requirements, fairness constraints), (6) deployment target (batch job, REST API, edge device). A charter forces early agreement between data scientists, engineers, and stakeholders — preventing the most common project failure: building something nobody needs or can deploy.</p>` },
+    { type: 'tip', title: 'Start with the baseline', body: `Always implement the simplest possible baseline first (majority class classifier, mean predictor, or existing business rules). This tells you what "good enough" means in practice. A 70% accurate model is only useful if the baseline is 60% — not if it is 69%.` },
+    { type: 'exercise', title: 'Frame a Churn Problem', hint: `Think about what churn means operationally — when is it defined, what action follows, what is the cost asymmetry?`, solution: `# Problem framing
+framing = {
+    "business_goal": "Reduce involuntary churn by proactively offering retention deals",
+    "ml_task": "Binary classification: will customer churn in next 30 days?",
+    "evaluation_metric": "Recall@Precision=0.6",
+    "baseline": "Rule-based: flag customers inactive > 14 days (recall=0.42, precision=0.51)",
+    "good_enough": "Recall >= 0.70 at Precision >= 0.60",
+    "excluded_features": ["cancellation_reason"],  # only known AFTER churn
+    "deployment": "Nightly batch job, scores loaded into CRM by 8am"
+}` },
+    { type:'mistakes', items:[{ title:`A feature that only exists after the outcome`, wrong:`features = ['tenure', 'monthly_charges', 'cancellation_reason']`, right:`features = ['tenure', 'monthly_charges', 'support_tickets_last_30d']`, why:`<code>cancellation_reason</code> is recorded when a customer leaves — at prediction time it does not exist yet. It makes the model look perfect in testing and useless in production.` }] },
+    { type:'resources', items:[{ title:`Rules of Machine Learning (Google)`, url:`https://developers.google.com/machine-learning/guides/rules-of-ml`, kind:`Guide`, note:`43 hard-won lessons from production ML` }, { title:`Common pitfalls and recommended practices`, url:`https://scikit-learn.org/stable/common_pitfalls.html`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w8-l2'] = {
+  colab: 'assets/notebooks/ml/week-8.ipynb',
   duration_mins: 60,
   sections: [
-    { type: 'text', body: '<h2>Building a Production-Ready sklearn Pipeline</h2><p>A production ML pipeline is not a Jupyter notebook — it is a software artefact that must run reliably on new data, be tested, versioned, and maintained. This lesson covers building pipelines that survive contact with production.</p>' },
-    { type: 'text', body: '<h3>Why Pipelines?</h3><p>The #1 cause of production ML failures is <strong>training-serving skew</strong>: preprocessing applied manually in a notebook but not replicated at inference time. <code>sklearn.pipeline.Pipeline</code> solves this by bundling every transformation with the model into a single <code>.fit()</code> / <code>.predict()</code> object. Benefits: preprocessing steps are fitted on training data only (no leakage), the entire pipeline is one serialisable object, cross-validation works on the whole pipeline, and new data goes through identical preprocessing automatically.</p>' },
-    { type: 'code', lang: 'python', src: 'import pandas as pd\nimport numpy as np\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import RobustScaler, OneHotEncoder\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.ensemble import GradientBoostingClassifier\n\nnumeric_features = ["tenure_months","avg_monthly_spend_90d","days_since_last_login",\n                    "support_tickets_30d"]\ncategorical_features = ["plan_type","payment_method","region"]\n\nnumeric_transformer = Pipeline([\n    ("imputer", SimpleImputer(strategy="median")),\n    ("scaler",  RobustScaler())\n])\n\ncategorical_transformer = Pipeline([\n    ("imputer", SimpleImputer(strategy="most_frequent")),\n    ("encoder", OneHotEncoder(drop="first", handle_unknown="ignore", sparse_output=False))\n])\n\npreprocessor = ColumnTransformer([\n    ("num", numeric_transformer, numeric_features),\n    ("cat", categorical_transformer, categorical_features)\n], remainder="drop")\n\npipeline = Pipeline([\n    ("preprocessor", preprocessor),\n    ("classifier", GradientBoostingClassifier(\n        n_estimators=300, learning_rate=0.05,\n        max_depth=4, subsample=0.8, random_state=42\n    ))\n])\n\nprint("Pipeline steps:")\nfor name, step in pipeline.steps:\n    print(f"  {name}: {type(step).__name__}")' },
-    { type: 'text', body: '<h3>Custom Transformers for Feature Engineering</h3><p>Custom transformers let you include domain-specific feature engineering without breaking the pipeline boundary:</p>' },
-    { type: 'code', lang: 'python', src: 'from sklearn.base import BaseEstimator, TransformerMixin\n\nclass ChurnFeatureEngineer(BaseEstimator, TransformerMixin):\n    def fit(self, X, y=None):\n        return self  # stateless\n\n    def transform(self, X):\n        X = X.copy()\n        X["tickets_per_month"] = X["support_tickets_30d"] / X["tenure_months"].clip(1)\n        X["recency_score"] = 1 - (X["days_since_last_login"].clip(0, 90) / 90)\n        return X\n\npipeline_v2 = Pipeline([\n    ("feature_eng",  ChurnFeatureEngineer()),\n    ("preprocessor", preprocessor),\n    ("classifier",   GradientBoostingClassifier(n_estimators=300, learning_rate=0.05,\n                                                max_depth=4, subsample=0.8, random_state=42))\n])' },
-    { type: 'text', body: '<h3>Hyperparameter Search on the Full Pipeline</h3><p>Use double-underscore notation to address parameters inside nested steps:</p>' },
-    { type: 'code', lang: 'python', src: 'from sklearn.model_selection import RandomizedSearchCV\nfrom scipy.stats import randint, uniform\n\nparam_dist = {\n    "classifier__n_estimators":  randint(100, 500),\n    "classifier__learning_rate": uniform(0.01, 0.2),\n    "classifier__max_depth":     randint(3, 8),\n    "classifier__subsample":     uniform(0.6, 0.4),\n    "preprocessor__num__imputer__strategy": ["median", "mean"]\n}\n\nsearch = RandomizedSearchCV(\n    pipeline, param_distributions=param_dist,\n    n_iter=50, cv=5, scoring="roc_auc",\n    n_jobs=-1, random_state=42, verbose=1\n)\n# search.fit(X_train, y_train)\n# best_pipeline = search.best_estimator_' },
-    { type: 'text', body: '<h3>Testing Your Pipeline</h3><p>Production pipelines need automated tests:</p>' },
-    { type: 'code', lang: 'python', src: 'import numpy as np\nimport pandas as pd\n\ndef make_sample_data(n=100):\n    np.random.seed(0)\n    return pd.DataFrame({\n        "tenure_months":         np.random.randint(1, 60, n),\n        "avg_monthly_spend_90d": np.random.uniform(20, 200, n),\n        "days_since_last_login": np.random.randint(0, 90, n),\n        "support_tickets_30d":   np.random.randint(0, 10, n),\n        "plan_type":    np.random.choice(["basic","premium","enterprise"], n),\n        "payment_method": np.random.choice(["card","bank","paypal"], n),\n        "region":       np.random.choice(["north","south","east","west"], n),\n    })\n\ndef test_pipeline_output_shape():\n    X = make_sample_data(200)\n    y = np.random.randint(0, 2, 200)\n    pipeline.fit(X, y)\n    preds = pipeline.predict(X)\n    assert preds.shape == (200,)\n\ndef test_pipeline_handles_unseen_categories():\n    X_train = make_sample_data(200)\n    y_train = np.random.randint(0, 2, 200)\n    pipeline.fit(X_train, y_train)\n    X_new = make_sample_data(10)\n    X_new["plan_type"] = "unknown_plan"\n    proba = pipeline.predict_proba(X_new)  # should not raise\n    assert proba.shape == (10, 2)' },
-    { type: 'tip', title: 'Use set_output(transform="pandas")', body: 'sklearn >= 1.2 supports pipeline.set_output(transform="pandas") which makes all transformers return DataFrames with column names instead of numpy arrays. Invaluable for debugging intermediate steps.' },
+    { type: 'text', body: `<h2>Building a Production-Ready sklearn Pipeline</h2><p>A production ML pipeline is not a Jupyter notebook — it is a software artefact that must run reliably on new data, be tested, versioned, and maintained. This lesson covers building pipelines that survive contact with production.</p>` },
+    { type: 'text', body: `<h3>Why Pipelines?</h3><p>The #1 cause of production ML failures is <strong>training-serving skew</strong>: preprocessing applied manually in a notebook but not replicated at inference time. <code>sklearn.pipeline.Pipeline</code> solves this by bundling every transformation with the model into a single <code>.fit()</code> / <code>.predict()</code> object. Benefits: preprocessing steps are fitted on training data only (no leakage), the entire pipeline is one serialisable object, cross-validation works on the whole pipeline, and new data goes through identical preprocessing automatically.</p>` },
+    { type: 'code', lang: 'python', src: `import pandas as pd
+import numpy as np
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import RobustScaler, OneHotEncoder
+from sklearn.impute import SimpleImputer
+from sklearn.ensemble import GradientBoostingClassifier
+
+numeric_features = ["tenure_months","avg_monthly_spend_90d","days_since_last_login",
+                    "support_tickets_30d"]
+categorical_features = ["plan_type","payment_method","region"]
+
+numeric_transformer = Pipeline([
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler",  RobustScaler())
+])
+
+categorical_transformer = Pipeline([
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("encoder", OneHotEncoder(drop="first", handle_unknown="ignore", sparse_output=False))
+])
+
+preprocessor = ColumnTransformer([
+    ("num", numeric_transformer, numeric_features),
+    ("cat", categorical_transformer, categorical_features)
+], remainder="drop")
+
+pipeline = Pipeline([
+    ("preprocessor", preprocessor),
+    ("classifier", GradientBoostingClassifier(
+        n_estimators=300, learning_rate=0.05,
+        max_depth=4, subsample=0.8, random_state=42
+    ))
+])
+
+print("Pipeline steps:")
+for name, step in pipeline.steps:
+    print(f"  {name}: {type(step).__name__}")`, out: `Pipeline steps:
+  preprocessor: ColumnTransformer
+  classifier: GradientBoostingClassifier` },
+    { type: 'text', body: `<h3>Custom Transformers for Feature Engineering</h3><p>Custom transformers let you include domain-specific feature engineering without breaking the pipeline boundary:</p>` },
+    { type: 'code', lang: 'python', src: `from sklearn.base import BaseEstimator, TransformerMixin
+
+class ChurnFeatureEngineer(BaseEstimator, TransformerMixin):
+    def fit(self, X, y=None):
+        return self  # stateless
+
+    def transform(self, X):
+        X = X.copy()
+        X["tickets_per_month"] = X["support_tickets_30d"] / X["tenure_months"].clip(1)
+        X["recency_score"] = 1 - (X["days_since_last_login"].clip(0, 90) / 90)
+        return X
+
+pipeline_v2 = Pipeline([
+    ("feature_eng",  ChurnFeatureEngineer()),
+    ("preprocessor", preprocessor),
+    ("classifier",   GradientBoostingClassifier(n_estimators=300, learning_rate=0.05,
+                                                max_depth=4, subsample=0.8, random_state=42))
+])` },
+    { type: 'text', body: `<h3>Hyperparameter Search on the Full Pipeline</h3><p>Use double-underscore notation to address parameters inside nested steps:</p>` },
+    { type: 'code', lang: 'python', src: `from sklearn.model_selection import RandomizedSearchCV
+from scipy.stats import randint, uniform
+
+param_dist = {
+    "classifier__n_estimators":  randint(100, 500),
+    "classifier__learning_rate": uniform(0.01, 0.2),
+    "classifier__max_depth":     randint(3, 8),
+    "classifier__subsample":     uniform(0.6, 0.4),
+    "preprocessor__num__imputer__strategy": ["median", "mean"]
+}
+
+search = RandomizedSearchCV(
+    pipeline, param_distributions=param_dist,
+    n_iter=50, cv=5, scoring="roc_auc",
+    n_jobs=-1, random_state=42, verbose=1
+)
+# search.fit(X_train, y_train)
+# best_pipeline = search.best_estimator_` },
+    { type: 'text', body: `<h3>Testing Your Pipeline</h3><p>Production pipelines need automated tests:</p>` },
+    { type: 'code', lang: 'python', src: `import numpy as np
+import pandas as pd
+
+def make_sample_data(n=100):
+    np.random.seed(0)
+    return pd.DataFrame({
+        "tenure_months":         np.random.randint(1, 60, n),
+        "avg_monthly_spend_90d": np.random.uniform(20, 200, n),
+        "days_since_last_login": np.random.randint(0, 90, n),
+        "support_tickets_30d":   np.random.randint(0, 10, n),
+        "plan_type":    np.random.choice(["basic","premium","enterprise"], n),
+        "payment_method": np.random.choice(["card","bank","paypal"], n),
+        "region":       np.random.choice(["north","south","east","west"], n),
+    })
+
+def test_pipeline_output_shape():
+    X = make_sample_data(200)
+    y = np.random.randint(0, 2, 200)
+    pipeline.fit(X, y)
+    preds = pipeline.predict(X)
+    assert preds.shape == (200,)
+
+def test_pipeline_handles_unseen_categories():
+    X_train = make_sample_data(200)
+    y_train = np.random.randint(0, 2, 200)
+    pipeline.fit(X_train, y_train)
+    X_new = make_sample_data(10)
+    X_new["plan_type"] = "unknown_plan"
+    proba = pipeline.predict_proba(X_new)  # should not raise
+    assert proba.shape == (10, 2)` },
+    { type: 'tip', title: 'Use set_output(transform="pandas")', body: `sklearn >= 1.2 supports pipeline.set_output(transform="pandas") which makes all transformers return DataFrames with column names instead of numpy arrays. Invaluable for debugging intermediate steps.` },
     { type: 'exercise', title: 'Build & Test a Production Pipeline', body: `<p>Build a complete, tested sklearn Pipeline for the wine quality dataset:</p>
 <ol>
 <li>Load the white wine dataset: <code>pd.read_csv('https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-white.csv', sep=';')</code>. Target: <code>quality >= 7</code> (binary).</li>
@@ -3312,23 +4048,123 @@ print(f"Best AUC: {rs.best_score_:.4f}  Test AUC: {rs.score(X_te, y_te):.4f}")
 assert rs.best_estimator_.predict(X_te).shape == (len(X_te),), "Shape mismatch"
 X_te_nan = X_te.copy(); X_te_nan.iloc[np.random.choice(len(X_te),5), 0] = np.nan
 try: rs.best_estimator_.predict_proba(X_te_nan); print("NaN test: PASS (imputer handles NaN)")
-except: print("NaN test: FAIL — add SimpleImputer to pipeline")` }
+except: print("NaN test: FAIL — add SimpleImputer to pipeline")` },
+    { type:'mistakes', items:[{ title:`A custom transformer that learns inside transform()`, wrong:`def transform(self, X):
+    return (X - X.mean()) / X.std()   # uses each batch's own stats`, right:`def fit(self, X, y=None):
+    self.mean_, self.std_ = X.mean(), X.std()
+    return self
+
+def transform(self, X):
+    return (X - self.mean_) / self.std_`, why:`Learn everything in <code>fit()</code> and only apply it in <code>transform()</code> — otherwise a single row at prediction time is scaled with its own (meaningless) statistics.` }] },
+    { type:'resources', items:[{ title:`Pipelines and composite estimators`, url:`https://scikit-learn.org/stable/modules/compose.html#pipeline`, kind:`Docs` }, { title:`Developing scikit-learn estimators`, url:`https://scikit-learn.org/stable/developers/develop.html`, kind:`Docs`, note:`rules for custom transformers` }] }
   ]
 };
 
 L['ml-w8-l3'] = {
+  colab: 'assets/notebooks/ml/week-8.ipynb',
   duration_mins: 50,
   sections: [
-    { type: 'text', body: '<h2>Model Serialisation & Serving</h2><p>A trained model is worthless if it cannot be deployed. This lesson covers how to save, load, version, and serve sklearn pipelines in production environments.</p>' },
-    { type: 'text', body: '<h3>joblib: The Standard Choice</h3><p><code>joblib</code> is included with scikit-learn and handles numpy arrays efficiently using memory-mapped files. It is the recommended serialisation method for sklearn objects.</p>' },
-    { type: 'code', lang: 'python', src: 'import joblib\nimport json\nfrom pathlib import Path\nfrom datetime import datetime\n\ndef save_model(pipeline, model_dir, model_name, metadata=None):\n    Path(model_dir).mkdir(parents=True, exist_ok=True)\n    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")\n    model_path = Path(model_dir) / f"{model_name}_{timestamp}.joblib"\n    meta_path  = Path(model_dir) / f"{model_name}_{timestamp}_meta.json"\n\n    joblib.dump(pipeline, model_path, compress=3)\n\n    meta = {\n        "model_name":     model_name,\n        "trained_at":    timestamp,\n        "sklearn_version": __import__("sklearn").__version__,\n        **(metadata or {})\n    }\n    meta_path.write_text(json.dumps(meta, indent=2))\n    print(f"Saved: {model_path}  ({model_path.stat().st_size / 1024:.1f} KB)")\n    return str(model_path)\n\ndef load_model(model_path):\n    pipeline = joblib.load(model_path)\n    print(f"Loaded: {type(pipeline).__name__}")\n    return pipeline' },
-    { type: 'text', body: '<h3>Serving via REST API (FastAPI)</h3><p>The simplest production serving pattern: wrap your pipeline in a FastAPI endpoint that accepts JSON and returns predictions.</p>' },
-    { type: 'code', lang: 'python', src: '# serve.py — run with: uvicorn serve:app --host 0.0.0.0 --port 8000\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\nimport joblib\nimport pandas as pd\nfrom typing import Optional\n\napp = FastAPI(title="Churn Prediction API", version="1.0")\npipeline = joblib.load("models/churn_v1_latest.joblib")\nTHRESHOLD = 0.42\n\nclass CustomerFeatures(BaseModel):\n    tenure_months:         float\n    avg_monthly_spend_90d: float\n    days_since_last_login: float\n    support_tickets_30d:   float\n    plan_type:             str\n    payment_method:        str\n    region:                str\n    customer_id:           Optional[str] = None\n\nclass PredictionResponse(BaseModel):\n    customer_id:  Optional[str]\n    churn_prob:   float\n    churn_flag:   bool\n    risk_segment: str\n\n@app.post("/predict", response_model=PredictionResponse)\ndef predict(customer: CustomerFeatures):\n    try:\n        df = pd.DataFrame([customer.dict(exclude={"customer_id"})])\n        prob = float(pipeline.predict_proba(df)[0, 1])\n        flag = prob >= THRESHOLD\n        segment = "high" if prob > 0.7 else ("medium" if prob > 0.4 else "low")\n        return PredictionResponse(\n            customer_id=customer.customer_id,\n            churn_prob=round(prob, 4),\n            churn_flag=flag,\n            risk_segment=segment\n        )\n    except Exception as e:\n        raise HTTPException(status_code=422, detail=str(e))\n\n@app.get("/health")\ndef health():\n    return {"status": "ok"}' },
-    { type: 'text', body: '<h3>Batch Scoring</h3><p>Many production use cases do not need real-time APIs — a nightly batch job that writes scores to a database is simpler and more robust:</p>' },
-    { type: 'code', lang: 'python', src: '# batch_score.py\nimport joblib\nimport pandas as pd\nfrom datetime import date\n\ndef run_batch_scoring(db_conn, model_path, threshold=0.42):\n    pipeline = joblib.load(model_path)\n    customers = pd.read_sql(\n        "SELECT * FROM customer_features_daily WHERE snapshot_date = CURRENT_DATE", db_conn\n    )\n    print(f"Scoring {len(customers):,} customers...")\n\n    probs = pipeline.predict_proba(customers.drop(columns=["customer_id","snapshot_date"]))\n    customers["churn_prob"]    = probs[:, 1]\n    customers["churn_flag"]    = customers["churn_prob"] >= threshold\n    customers["scored_date"]   = date.today()\n    customers["model_version"] = model_path.split("/")[-1]\n\n    scores = customers[["customer_id","churn_prob","churn_flag","scored_date","model_version"]]\n    scores.to_sql("churn_scores", db_conn, if_exists="append", index=False)\n    print(f"Flagged {customers[\'churn_flag\'].sum():,} high-risk customers.")' },
-    { type: 'text', body: '<h3>Versioning Strategy</h3><p><strong>Champion/Challenger</strong>: production always runs one champion model. New challenger models score on shadow copy and are promoted only when they beat the champion on held-out data. <strong>Semantic versioning</strong>: v{major}.{minor} — major for architecture changes, minor for retraining on new data. <strong>Never overwrite models</strong>: always append timestamp to filename — rollback requires preserved old models.</p>' },
-    { type: 'warn', title: 'pickle security risk', body: 'Both pickle and joblib are unsafe to load from untrusted sources — a malicious .pkl file can execute arbitrary code on load. Only load model files from sources you control. Never expose a model-loading endpoint to public input.' },
-    { type: 'tip', title: 'Model cards', body: 'For any model that informs decisions affecting people, write a model card: intended use, evaluation data, performance across demographic slices, known limitations. This is now required practice at major tech companies and increasingly expected by regulators.' },
+    { type: 'text', body: `<h2>Model Serialisation & Serving</h2><p>A trained model is worthless if it cannot be deployed. This lesson covers how to save, load, version, and serve sklearn pipelines in production environments.</p>` },
+    { type: 'text', body: `<h3>joblib: The Standard Choice</h3><p><code>joblib</code> is included with scikit-learn and handles numpy arrays efficiently using memory-mapped files. It is the recommended serialisation method for sklearn objects.</p>` },
+    { type: 'code', lang: 'python', src: `import joblib
+import json
+from pathlib import Path
+from datetime import datetime
+
+def save_model(pipeline, model_dir, model_name, metadata=None):
+    Path(model_dir).mkdir(parents=True, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    model_path = Path(model_dir) / f"{model_name}_{timestamp}.joblib"
+    meta_path  = Path(model_dir) / f"{model_name}_{timestamp}_meta.json"
+
+    joblib.dump(pipeline, model_path, compress=3)
+
+    meta = {
+        "model_name":     model_name,
+        "trained_at":    timestamp,
+        "sklearn_version": __import__("sklearn").__version__,
+        **(metadata or {})
+    }
+    meta_path.write_text(json.dumps(meta, indent=2))
+    print(f"Saved: {model_path}  ({model_path.stat().st_size / 1024:.1f} KB)")
+    return str(model_path)
+
+def load_model(model_path):
+    pipeline = joblib.load(model_path)
+    print(f"Loaded: {type(pipeline).__name__}")
+    return pipeline` },
+    { type: 'text', body: `<h3>Serving via REST API (FastAPI)</h3><p>The simplest production serving pattern: wrap your pipeline in a FastAPI endpoint that accepts JSON and returns predictions.</p>` },
+    { type: 'code', lang: 'python', src: `# serve.py — run with: uvicorn serve:app --host 0.0.0.0 --port 8000
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+import joblib
+import pandas as pd
+from typing import Optional
+
+app = FastAPI(title="Churn Prediction API", version="1.0")
+pipeline = joblib.load("models/churn_v1_latest.joblib")
+THRESHOLD = 0.42
+
+class CustomerFeatures(BaseModel):
+    tenure_months:         float
+    avg_monthly_spend_90d: float
+    days_since_last_login: float
+    support_tickets_30d:   float
+    plan_type:             str
+    payment_method:        str
+    region:                str
+    customer_id:           Optional[str] = None
+
+class PredictionResponse(BaseModel):
+    customer_id:  Optional[str]
+    churn_prob:   float
+    churn_flag:   bool
+    risk_segment: str
+
+@app.post("/predict", response_model=PredictionResponse)
+def predict(customer: CustomerFeatures):
+    try:
+        df = pd.DataFrame([customer.model_dump(exclude={"customer_id"})])
+        prob = float(pipeline.predict_proba(df)[0, 1])
+        flag = prob >= THRESHOLD
+        segment = "high" if prob > 0.7 else ("medium" if prob > 0.4 else "low")
+        return PredictionResponse(
+            customer_id=customer.customer_id,
+            churn_prob=round(prob, 4),
+            churn_flag=flag,
+            risk_segment=segment
+        )
+    except Exception as e:
+        raise HTTPException(status_code=422, detail=str(e))
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}` },
+    { type: 'text', body: `<h3>Batch Scoring</h3><p>Many production use cases do not need real-time APIs — a nightly batch job that writes scores to a database is simpler and more robust:</p>` },
+    { type: 'code', lang: 'python', src: `# batch_score.py
+import joblib
+import pandas as pd
+from datetime import date
+
+def run_batch_scoring(db_conn, model_path, threshold=0.42):
+    pipeline = joblib.load(model_path)
+    customers = pd.read_sql(
+        "SELECT * FROM customer_features_daily WHERE snapshot_date = CURRENT_DATE", db_conn
+    )
+    print(f"Scoring {len(customers):,} customers...")
+
+    probs = pipeline.predict_proba(customers.drop(columns=["customer_id","snapshot_date"]))
+    customers["churn_prob"]    = probs[:, 1]
+    customers["churn_flag"]    = customers["churn_prob"] >= threshold
+    customers["scored_date"]   = date.today()
+    customers["model_version"] = model_path.split("/")[-1]
+
+    scores = customers[["customer_id","churn_prob","churn_flag","scored_date","model_version"]]
+    scores.to_sql("churn_scores", db_conn, if_exists="append", index=False)
+    print(f"Flagged {customers['churn_flag'].sum():,} high-risk customers.")` },
+    { type: 'text', body: `<h3>Versioning Strategy</h3><p><strong>Champion/Challenger</strong>: production always runs one champion model. New challenger models score on shadow copy and are promoted only when they beat the champion on held-out data. <strong>Semantic versioning</strong>: v{major}.{minor} — major for architecture changes, minor for retraining on new data. <strong>Never overwrite models</strong>: always append timestamp to filename — rollback requires preserved old models.</p>` },
+    { type: 'warn', title: 'pickle security risk', body: `Both pickle and joblib are unsafe to load from untrusted sources — a malicious .pkl file can execute arbitrary code on load. Only load model files from sources you control. Never expose a model-loading endpoint to public input.` },
+    { type: 'tip', title: 'Model cards', body: `For any model that informs decisions affecting people, write a model card: intended use, evaluation data, performance across demographic slices, known limitations. This is now required practice at major tech companies and increasingly expected by regulators.` },
     { type: 'exercise', title: 'Save, Load & Version a Pipeline', body: `<p>Build a complete model versioning workflow:</p>
 <ol>
 <li>Train a RandomForest + StandardScaler Pipeline on the breast cancer dataset</li>
@@ -3351,10 +4187,10 @@ import sklearn
 data = load_breast_cancer(); X, y = data.data, data.target
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
 
-pipe = Pipeline([('sc', StandardScaler()), ('rf', RandomForestClassifier(200, random_state=42))])
+pipe = Pipeline([('sc', StandardScaler()), ('rf', RandomForestClassifier(n_estimators=200, random_state=42))])
 pipe.fit(X_tr, y_tr)
 auc = roc_auc_score(y_te, pipe.predict_proba(X_te)[:,1])
-orig_preds = pipe.predict_proba(X_te[:,1])
+orig_preds = pipe.predict_proba(X_te)[:, 1]
 
 Path("models").mkdir(exist_ok=True)
 ts = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -3368,7 +4204,7 @@ print(f"Saved {model_path} ({Path(model_path).stat().st_size/1024:.0f} KB)")
 
 loaded = joblib.load(model_path)
 loaded_preds = loaded.predict_proba(X_te)[:,1]
-print(f"Round-trip OK: {np.allclose(pipe.predict_proba(X_te)[:,1], loaded_preds)}")
+print(f"Round-trip OK: {np.allclose(orig_preds, loaded_preds)}")
 assert Path(model_path).stat().st_size < 2*1024*1024
 
 def load_latest_model(model_dir, model_name):
@@ -3377,19 +4213,77 @@ def load_latest_model(model_dir, model_name):
     latest = max(files, key=lambda p: p.stat().st_ctime)
     print(f"Loading: {latest.name}"); return joblib.load(latest)
 
-m = load_latest_model("models", "breast_cancer_v1"); print(type(m))` }
+m = load_latest_model("models", "breast_cancer_v1"); print(type(m))` },
+    { type:'mistakes', items:[{ title:`Saving the model but not the preprocessing`, wrong:`joblib.dump(model, 'churn_model.joblib')   # scaler and encoder left behind`, right:`joblib.dump(pipeline, 'churn_model.joblib')   # every step, in one file`, why:`The serving code would have to rebuild the preprocessing by hand, and any small difference is training-serving skew. Save the whole Pipeline.` }] },
+    { type:'resources', items:[{ title:`Model persistence`, url:`https://scikit-learn.org/stable/model_persistence.html`, kind:`Docs`, note:`joblib, pickle and their security caveats` }, { title:`FastAPI documentation`, url:`https://fastapi.tiangolo.com/`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w8-l4'] = {
+  colab: 'assets/notebooks/ml/week-8.ipynb',
   duration_mins: 50,
   sections: [
-    { type: 'text', body: '<h2>Model Monitoring & Data Drift</h2><p>A model deployed to production begins degrading the moment training ends. The world changes — customer behaviour shifts, new products launch, economic conditions change — and your model silently becomes less accurate. Monitoring is how you find out before it causes damage.</p>' },
-    { type: 'text', body: '<h3>Types of Drift</h3><ul><li><strong>Data drift (covariate shift)</strong>: the distribution of input features X changes. Example: a new marketing campaign attracts younger customers — age distribution shifts.</li><li><strong>Concept drift</strong>: the relationship between X and y changes. Example: customers who used to churn after 3 support tickets now churn after 1 — same features, different outcome pattern.</li><li><strong>Label drift</strong>: the distribution of y changes. Example: seasonally higher churn in summer means the model trained on winter data is systematically wrong.</li><li><strong>Infrastructure drift</strong>: the data pipeline changes — a column is renamed, a feature starts arriving with delay, NULL values appear where they did not before.</li></ul>' },
-    { type: 'code', lang: 'python', src: 'import numpy as np\nimport pandas as pd\nfrom scipy import stats\n\nclass DriftMonitor:\n    def fit(self, X_reference):\n        self.reference = X_reference.copy()\n        self.numeric_cols =     X_reference.select_dtypes(include="number").columns.tolist()\n        self.categorical_cols = X_reference.select_dtypes(include="object").columns.tolist()\n        return self\n\n    def detect(self, X_current, p_threshold=0.05):\n        results = []\n        for col in self.numeric_cols:\n            stat, p = stats.ks_2samp(\n                self.reference[col].dropna(), X_current[col].dropna()\n            )\n            results.append({\n                "feature": col, "test": "KS",\n                "statistic": round(stat, 4), "p_value": round(p, 4),\n                "drifted": p < p_threshold\n            })\n        for col in self.categorical_cols:\n            ref = self.reference[col].value_counts(normalize=True)\n            cur = X_current[col].value_counts(normalize=True)\n            all_cats = ref.index.union(cur.index)\n            ref_f = ref.reindex(all_cats, fill_value=1e-10).values\n            cur_f = cur.reindex(all_cats, fill_value=1e-10).values\n            stat, p = stats.chisquare(cur_f / cur_f.sum(), f_exp=ref_f / ref_f.sum())\n            results.append({\n                "feature": col, "test": "chi2",\n                "statistic": round(stat, 4), "p_value": round(p, 4),\n                "drifted": p < p_threshold\n            })\n        report = pd.DataFrame(results)\n        print(f"Drift in {report[\'drifted\'].sum()}/{len(report)} features")\n        return report' },
-    { type: 'code', lang: 'python', src: '# Performance monitoring with delayed labels\nimport pandas as pd\nfrom sklearn.metrics import roc_auc_score, precision_score, recall_score\n\ndef monitor_performance(predictions_db, label_db):\n    merged = predictions_db.merge(label_db, on="customer_id")\n    merged["week"] = pd.to_datetime(merged["score_date"]).dt.to_period("W")\n    weekly = []\n    for week, grp in merged.groupby("week"):\n        if len(grp) < 30:\n            continue\n        weekly.append({\n            "week":       str(week),\n            "n":          len(grp),\n            "auc":        roc_auc_score(grp["churned"], grp["churn_prob"]),\n            "precision":  precision_score(grp["churned"], grp["churn_flag"]),\n            "recall":     recall_score(grp["churned"], grp["churn_flag"]),\n            "churn_rate": grp["churned"].mean()\n        })\n    return pd.DataFrame(weekly)' },
-    { type: 'text', body: '<h3>Alerting & Retraining Triggers</h3><ul><li><strong>Hard alert</strong>: if AUC drops below minimum bar (e.g., 0.70), page oncall immediately.</li><li><strong>Soft alert</strong>: if AUC drops 5% from baseline over 2 weeks, schedule retraining within 48 hours.</li><li><strong>Drift alert</strong>: if >30% of features show drift, trigger data investigation before retraining.</li><li><strong>Scheduled retraining</strong>: regardless of drift, retrain monthly on rolling 12-month window to stay current.</li></ul>' },
-    { type: 'text', body: '<h3>Tools Overview</h3><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th style="border:1px solid #444;padding:6px">Tool</th><th style="border:1px solid #444;padding:6px">Use case</th></tr></thead><tbody><tr><td style="border:1px solid #444;padding:6px">Evidently AI</td><td style="border:1px solid #444;padding:6px">Open-source drift reports, HTML dashboards, Grafana integration</td></tr><tr><td style="border:1px solid #444;padding:6px">WhyLogs / WhyLabs</td><td style="border:1px solid #444;padding:6px">Statistical profiles, lightweight logging, cloud monitoring</td></tr><tr><td style="border:1px solid #444;padding:6px">MLflow</td><td style="border:1px solid #444;padding:6px">Experiment tracking, model registry, champion/challenger tagging</td></tr><tr><td style="border:1px solid #444;padding:6px">Prometheus + Grafana</td><td style="border:1px solid #444;padding:6px">Infrastructure metrics + custom ML metrics via /metrics endpoint</td></tr></tbody></table>' },
+    { type: 'text', body: `<h2>Model Monitoring & Data Drift</h2><p>A model deployed to production begins degrading the moment training ends. The world changes — customer behaviour shifts, new products launch, economic conditions change — and your model silently becomes less accurate. Monitoring is how you find out before it causes damage.</p>` },
+    { type: 'text', body: `<h3>Types of Drift</h3><ul><li><strong>Data drift (covariate shift)</strong>: the distribution of input features X changes. Example: a new marketing campaign attracts younger customers — age distribution shifts.</li><li><strong>Concept drift</strong>: the relationship between X and y changes. Example: customers who used to churn after 3 support tickets now churn after 1 — same features, different outcome pattern.</li><li><strong>Label drift</strong>: the distribution of y changes. Example: seasonally higher churn in summer means the model trained on winter data is systematically wrong.</li><li><strong>Infrastructure drift</strong>: the data pipeline changes — a column is renamed, a feature starts arriving with delay, NULL values appear where they did not before.</li></ul>` },
+    { type: 'code', lang: 'python', src: `import numpy as np
+import pandas as pd
+from scipy import stats
+
+class DriftMonitor:
+    def fit(self, X_reference):
+        self.reference = X_reference.copy()
+        self.numeric_cols =     X_reference.select_dtypes(include="number").columns.tolist()
+        self.categorical_cols = X_reference.select_dtypes(include="object").columns.tolist()
+        return self
+
+    def detect(self, X_current, p_threshold=0.05):
+        results = []
+        for col in self.numeric_cols:
+            stat, p = stats.ks_2samp(
+                self.reference[col].dropna(), X_current[col].dropna()
+            )
+            results.append({
+                "feature": col, "test": "KS",
+                "statistic": round(stat, 4), "p_value": round(p, 4),
+                "drifted": p < p_threshold
+            })
+        for col in self.categorical_cols:
+            ref = self.reference[col].value_counts(normalize=True)
+            cur = X_current[col].value_counts(normalize=True)
+            all_cats = ref.index.union(cur.index)
+            ref_f = ref.reindex(all_cats, fill_value=1e-10).values
+            cur_f = cur.reindex(all_cats, fill_value=1e-10).values
+            stat, p = stats.chisquare(cur_f / cur_f.sum(), f_exp=ref_f / ref_f.sum())
+            results.append({
+                "feature": col, "test": "chi2",
+                "statistic": round(stat, 4), "p_value": round(p, 4),
+                "drifted": p < p_threshold
+            })
+        report = pd.DataFrame(results)
+        print(f"Drift in {report['drifted'].sum()}/{len(report)} features")
+        return report` },
+    { type: 'code', lang: 'python', src: `# Performance monitoring with delayed labels
+import pandas as pd
+from sklearn.metrics import roc_auc_score, precision_score, recall_score
+
+def monitor_performance(predictions_db, label_db):
+    merged = predictions_db.merge(label_db, on="customer_id")
+    merged["week"] = pd.to_datetime(merged["score_date"]).dt.to_period("W")
+    weekly = []
+    for week, grp in merged.groupby("week"):
+        if len(grp) < 30:
+            continue
+        weekly.append({
+            "week":       str(week),
+            "n":          len(grp),
+            "auc":        roc_auc_score(grp["churned"], grp["churn_prob"]),
+            "precision":  precision_score(grp["churned"], grp["churn_flag"]),
+            "recall":     recall_score(grp["churned"], grp["churn_flag"]),
+            "churn_rate": grp["churned"].mean()
+        })
+    return pd.DataFrame(weekly)` },
+    { type: 'text', body: `<h3>Alerting & Retraining Triggers</h3><ul><li><strong>Hard alert</strong>: if AUC drops below minimum bar (e.g., 0.70), page oncall immediately.</li><li><strong>Soft alert</strong>: if AUC drops 5% from baseline over 2 weeks, schedule retraining within 48 hours.</li><li><strong>Drift alert</strong>: if >30% of features show drift, trigger data investigation before retraining.</li><li><strong>Scheduled retraining</strong>: regardless of drift, retrain monthly on rolling 12-month window to stay current.</li></ul>` },
+    { type: 'text', body: `<h3>Tools Overview</h3><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th style="border:1px solid #444;padding:6px">Tool</th><th style="border:1px solid #444;padding:6px">Use case</th></tr></thead><tbody><tr><td style="border:1px solid #444;padding:6px">Evidently AI</td><td style="border:1px solid #444;padding:6px">Open-source drift reports, HTML dashboards, Grafana integration</td></tr><tr><td style="border:1px solid #444;padding:6px">WhyLogs / WhyLabs</td><td style="border:1px solid #444;padding:6px">Statistical profiles, lightweight logging, cloud monitoring</td></tr><tr><td style="border:1px solid #444;padding:6px">MLflow</td><td style="border:1px solid #444;padding:6px">Experiment tracking, model registry, champion/challenger tagging</td></tr><tr><td style="border:1px solid #444;padding:6px">Prometheus + Grafana</td><td style="border:1px solid #444;padding:6px">Infrastructure metrics + custom ML metrics via /metrics endpoint</td></tr></tbody></table>` },
     { type: 'exercise', title: 'Simulate & Detect Data Drift', body: `<p>Build a drift simulation and detector:</p>
 <ol>
 <li>Train a logistic regression on the breast cancer dataset (80/20 split). Record baseline AUC and mean prediction probability.</li>
@@ -3426,23 +4320,246 @@ for i, name in enumerate(data.feature_names):
 plt.figure(figsize=(9,4))
 plt.hist(probs_orig, bins=30, alpha=0.5, label='Original'); plt.hist(probs_drift, bins=30, alpha=0.5, label='Drifted', color='red')
 plt.xlabel('Predicted Probability'); plt.title('Score Distribution Drift'); plt.legend(); plt.tight_layout(); plt.show()` },
-    { type: 'tip', title: 'Monitor prediction distributions first', body: 'Performance metrics require ground-truth labels which arrive with delay. Monitor prediction score distributions (mean probability, % flagged) daily — sudden shifts are an early warning of drift even before labels arrive.' }
+    { type: 'tip', title: 'Monitor prediction distributions first', body: `Performance metrics require ground-truth labels which arrive with delay. Monitor prediction score distributions (mean probability, % flagged) daily — sudden shifts are an early warning of drift even before labels arrive.` },
+    { type:'mistakes', items:[{ title:`Alerting only on accuracy`, wrong:`if accuracy_this_week < 0.80:   # labels arrive 30 days late
+    alert()`, right:`if ks_2samp(train_scores, live_scores).pvalue < 0.01:   # needs no labels
+    alert()`, why:`Ground truth often arrives weeks later. Watching the distribution of inputs and predictions catches drift early.` }] },
+    { type:'resources', items:[{ title:`Evidently documentation`, url:`https://docs.evidentlyai.com/`, kind:`Docs`, note:`open-source drift reports` }, { title:`scipy.stats.ks_2samp`, url:`https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html`, kind:`Docs` }] }
   ]
 };
 
 L['ml-w8-l5'] = {
+  colab: 'assets/notebooks/ml/week-8.ipynb',
   duration_mins: 120,
   sections: [
-    { type: 'text', body: '<h2>Capstone: Customer Churn Prediction — End-to-End</h2><p>This capstone integrates everything from the course into a single, production-grade project: framing, preprocessing, modelling, evaluation, pipeline construction, serialisation, and monitoring design. Work through every section — this is the project you will show in your portfolio.</p>' },
-    { type: 'text', body: '<h3>Project Brief</h3><p>A telecom company loses approximately 15% of its customers each quarter to churn. The retention team can proactively offer discounts to at-risk customers, but each outreach costs Rs 450 and the discount costs Rs 1,200 — a total of Rs 1,650 per intervention. A churning customer generates Rs 18,000 per year on average.</p><p><strong>Success criterion</strong>: At the operating threshold, Precision >= 0.60 and Recall >= 0.70. Business value = (TP x Rs 18,000) - (TP + FP) x Rs 1,650.</p>' },
-    { type: 'code', lang: 'python', src: '# PART 1: DATA GENERATION\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split, StratifiedKFold, cross_validate\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import RobustScaler, OneHotEncoder\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\nfrom sklearn.metrics import (roc_auc_score, classification_report,\n                             PrecisionRecallDisplay, RocCurveDisplay,\n                             precision_recall_curve)\nimport matplotlib.pyplot as plt\nimport warnings\nwarnings.filterwarnings("ignore")\nnp.random.seed(42)\n\ndef generate_churn_data(n=5000):\n    tenure  = np.random.exponential(24, n).clip(1, 72).astype(int)\n    plan    = np.random.choice(["basic","standard","premium"], n, p=[.4,.4,.2])\n    monthly = np.where(plan=="basic",    np.random.normal(45, 10, n),\n              np.where(plan=="standard", np.random.normal(75, 15, n),\n                                         np.random.normal(120, 20, n))).clip(20, 200)\n    tickets    = np.random.poisson(1.5, n)\n    last_login = np.random.exponential(10, n).clip(0, 90).astype(int)\n    payment    = np.random.choice(["card","bank","paypal"], n, p=[.5,.3,.2])\n    region     = np.random.choice(["north","south","east","west"], n)\n    logit = (-2.5 + 0.04*(30-tenure).clip(0)\n              + 0.35*tickets + 0.02*last_login - 0.008*monthly\n              + np.where(plan=="basic", 0.4, 0))\n    prob    = 1 / (1 + np.exp(-logit))\n    churned = (np.random.uniform(size=n) < prob).astype(int)\n    # 5% missingness\n    monthly[np.random.choice([True,False], n, p=[.05,.95])] = np.nan\n    tickets = tickets.astype(float)\n    tickets[np.random.choice([True,False], n, p=[.05,.95])] = np.nan\n    return pd.DataFrame({\n        "tenure_months":         tenure,\n        "avg_monthly_spend_90d": monthly,\n        "support_tickets_30d":   tickets,\n        "days_since_last_login": last_login,\n        "plan_type": plan, "payment_method": payment,\n        "region": region, "churned": churned\n    })\n\ndf = generate_churn_data(5000)\nprint(df.shape, f"  Churn rate: {df.churned.mean():.1%}")\ndf.describe().T[["mean","std","min","max"]]' },
-    { type: 'code', lang: 'python', src: '# PART 2: EDA\nimport seaborn as sns\n\nfig, axes = plt.subplots(2, 3, figsize=(14, 8))\nnumcols = ["tenure_months","avg_monthly_spend_90d","support_tickets_30d"]\nfor i, col in enumerate(numcols):\n    ax = axes[0, i]\n    df[df.churned==0][col].dropna().hist(ax=ax, bins=30, alpha=.6,\n                                          label="Retained", color="steelblue")\n    df[df.churned==1][col].dropna().hist(ax=ax, bins=30, alpha=.6,\n                                          label="Churned",  color="tomato")\n    ax.set_title(col.replace("_"," ").title()); ax.legend(fontsize=8)\n\nplan_churn = df.groupby("plan_type")["churned"].mean().sort_values(ascending=False)\naxes[1,0].bar(plan_churn.index, plan_churn.values,\n              color=["#e74c3c","#f39c12","#27ae60"])\naxes[1,0].set_title("Churn Rate by Plan")\n\ntix_churn = df.groupby("support_tickets_30d")["churned"].mean()\naxes[1,1].plot(tix_churn.index, tix_churn.values, "o-", color="purple")\naxes[1,1].set_title("Churn Rate by Support Tickets")\n\nall_num = ["tenure_months","avg_monthly_spend_90d","support_tickets_30d",\n           "days_since_last_login","churned"]\nsns.heatmap(df[all_num].corr(), annot=True, fmt=".2f",\n            ax=axes[1,2], cmap="RdBu_r", center=0)\naxes[1,2].set_title("Correlation Matrix")\nplt.tight_layout(); plt.savefig("churn_eda.png", dpi=150, bbox_inches="tight"); plt.show()' },
-    { type: 'code', lang: 'python', src: '# PART 3: PIPELINE & MODEL COMPARISON\nfrom sklearn.base import BaseEstimator, TransformerMixin\n\nclass ChurnFeatureEngineer(BaseEstimator, TransformerMixin):\n    def fit(self, X, y=None): return self\n    def transform(self, X):\n        X = pd.DataFrame(X).copy()\n        X["tickets_per_month"] = (X["support_tickets_30d"].fillna(0)\n                                   / X["tenure_months"].fillna(1).clip(1))\n        X["recency_score"] = 1 - X["days_since_last_login"].fillna(45) / 90\n        return X\n\nX = df.drop(columns=["churned"]); y = df["churned"]\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=.2, stratify=y, random_state=42)\n\nnumeric_features =     ["tenure_months","avg_monthly_spend_90d","support_tickets_30d",\n                         "days_since_last_login","tickets_per_month","recency_score"]\ncategorical_features = ["plan_type","payment_method","region"]\n\ndef make_pipeline(model):\n    pre = ColumnTransformer([\n        ("num", Pipeline([(("imp"), SimpleImputer(strategy="median")),\n                          (("sc"),  RobustScaler())]), numeric_features),\n        ("cat", Pipeline([(("imp"), SimpleImputer(strategy="most_frequent")),\n                          (("enc"), OneHotEncoder(drop="first",\n                                                  handle_unknown="ignore",\n                                                  sparse_output=False))]),\n         categorical_features)\n    ], remainder="drop")\n    return Pipeline([("eng", ChurnFeatureEngineer()), ("pre", pre), ("clf", model)])\n\nmodels = {\n    "LogReg":      LogisticRegression(C=0.1, max_iter=500, class_weight="balanced"),\n    "RandomForest":RandomForestClassifier(n_estimators=200, max_depth=8,\n                                          class_weight="balanced", random_state=42),\n    "GradBoost":   GradientBoostingClassifier(n_estimators=300, learning_rate=0.05,\n                                              max_depth=4, subsample=0.8, random_state=42)\n}\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nresults = {}\nfor name, model in models.items():\n    pipe = make_pipeline(model)\n    cv_res = cross_validate(pipe, X_train, y_train, cv=cv,\n                            scoring=["roc_auc","f1","precision","recall"])\n    results[name] = {m: cv_res[f"test_{m}"].mean()\n                     for m in ["roc_auc","f1","precision","recall"]}\n    print(f"{name:15s} | AUC={results[name][\'roc_auc\']:.4f} "\n          f"F1={results[name][\'f1\']:.4f} P={results[name][\'precision\']:.4f} "\n          f"R={results[name][\'recall\']:.4f}")\nbest_name = max(results, key=lambda k: results[k]["roc_auc"])\nprint(f"Best model: {best_name}")' },
-    { type: 'code', lang: 'python', src: '# PART 4: THRESHOLD TUNING FOR BUSINESS VALUE\nbest_pipe = make_pipeline(models[best_name])\nbest_pipe.fit(X_train, y_train)\ny_prob = best_pipe.predict_proba(X_test)[:, 1]\nprecs, recs, thresholds = precision_recall_curve(y_test, y_prob)\n\nINTERVENTION_COST = 1650\nCHURN_VALUE       = 18000\nbest_value, best_thresh, best_idx = -np.inf, 0.5, 0\nfor i, t in enumerate(thresholds):\n    y_pred = (y_prob >= t).astype(int)\n    tp = ((y_pred==1) & (y_test==1)).sum()\n    fp = ((y_pred==1) & (y_test==0)).sum()\n    value = tp * CHURN_VALUE - (tp + fp) * INTERVENTION_COST\n    if value > best_value:\n        best_value, best_thresh, best_idx = value, t, i\n\nprint(f"Optimal threshold: {best_thresh:.3f}")\ny_pred_final = (y_prob >= best_thresh).astype(int)\nprint(classification_report(y_test, y_pred_final, target_names=["Retained","Churned"]))\nprint(f"Estimated business value: Rs {best_value:,.0f}")\n\nfig, axes = plt.subplots(1, 2, figsize=(12, 5))\nPrecisionRecallDisplay.from_predictions(y_test, y_prob, ax=axes[0], name=best_name)\naxes[0].scatter(recs[best_idx], precs[best_idx], s=120, zorder=5,\n                color="red", label=f"Optimum (t={best_thresh:.2f})")\naxes[0].legend(); axes[0].set_title("Precision-Recall Curve")\nRocCurveDisplay.from_predictions(y_test, y_prob, ax=axes[1], name=best_name)\naxes[1].set_title("ROC Curve")\nplt.tight_layout(); plt.savefig("churn_curves.png", dpi=150, bbox_inches="tight"); plt.show()' },
-    { type: 'code', lang: 'python', src: '# PART 5: FEATURE IMPORTANCE\nclfstep = best_pipe.named_steps["clf"]\nif hasattr(clfstep, "feature_importances_"):\n    importances = clfstep.feature_importances_\nelse:\n    importances = np.abs(clfstep.coef_[0])\ncat_names = (best_pipe.named_steps["pre"]\n               .named_transformers_["cat"]\n               .named_steps["enc"]\n               .get_feature_names_out(categorical_features).tolist())\nall_names = numeric_features + cat_names\ntry:\n    fi = pd.Series(importances[:len(all_names)], index=all_names).sort_values(ascending=False)\nexcept Exception:\n    fi = pd.Series(importances).sort_values(ascending=False)\nfig, ax = plt.subplots(figsize=(8, 5))\nfi.head(10).sort_values().plot.barh(ax=ax, color="steelblue")\nax.set_title("Top 10 Feature Importances"); ax.set_xlabel("Importance")\nplt.tight_layout(); plt.savefig("churn_importances.png", dpi=150, bbox_inches="tight"); plt.show()\nprint("Top features:", fi.head(5).index.tolist())' },
-    { type: 'code', lang: 'python', src: '# PART 6: SAVE & VERIFY\nimport joblib, json\nfrom pathlib import Path\nfrom datetime import datetime\n\nPath("models").mkdir(exist_ok=True)\nts = datetime.now().strftime("%Y%m%d_%H%M%S")\nmodel_path = f"models/churn_{ts}.joblib"\njoblib.dump(best_pipe, model_path, compress=3)\nmeta = {\n    "model_name": "churn_predictor", "version": "1.0",\n    "trained_at": ts, "train_samples": len(X_train),\n    "test_auc": round(roc_auc_score(y_test, y_prob), 4),\n    "threshold": round(best_thresh, 4),\n    "features": list(X.columns),\n    "business_value_test": int(best_value)\n}\nwith open(model_path.replace(".joblib","_meta.json"), "w") as f:\n    json.dump(meta, f, indent=2)\nprint(f"Saved: {model_path}")\nprint(json.dumps(meta, indent=2))\n\n# Round-trip verification\nloaded = joblib.load(model_path)\ntest_preds = loaded.predict_proba(X_test[:5])[:, 1]\nprint("Round-trip verification (5 probabilities):", test_preds.round(4))' },
-    { type: 'text', body: '<h3>Portfolio Presentation Checklist</h3><p>Your capstone is ready to show when you have:</p><ol><li><strong>Problem statement</strong>: clear business context, cost asymmetry, success metric</li><li><strong>EDA notebook</strong>: exploratory analysis with charts, key insights documented</li><li><strong>Pipeline code</strong>: reproducible, no bare preprocessing outside the pipeline</li><li><strong>Model comparison</strong>: at least 3 models, CV scores, not just test scores</li><li><strong>Threshold tuning</strong>: business-metric optimisation, not just accuracy</li><li><strong>Feature importance</strong>: interpretability section with visualisation</li><li><strong>Artefacts</strong>: saved joblib model + metadata JSON</li><li><strong>README</strong>: how to reproduce from scratch (data to pipeline to prediction)</li></ol>' },
-    { type: 'tip', title: 'You have completed the Machine Learning course', body: 'You now have a full ML engineering toolkit: supervised and unsupervised models, rigorous evaluation, production pipelines, serialisation, and monitoring. The capstone project, polished into a GitHub repo with a clear README and visualisations, is a competitive portfolio piece that demonstrates real ML engineering — not just notebook experimentation.' }
+    { type: 'text', body: `<h2>Capstone: Customer Churn Prediction — End-to-End</h2><p>This capstone integrates everything from the course into a single, production-grade project: framing, preprocessing, modelling, evaluation, pipeline construction, serialisation, and monitoring design. Work through every section — this is the project you will show in your portfolio.</p>` },
+    { type: 'text', body: `<h3>Project Brief</h3><p>A telecom company loses approximately 15% of its customers each quarter to churn. The retention team can proactively offer discounts to at-risk customers, but each outreach costs Rs 450 and the discount costs Rs 1,200 — a total of Rs 1,650 per intervention. A churning customer generates Rs 18,000 per year on average.</p><p><strong>Success criterion</strong>: At the operating threshold, Precision >= 0.60 and Recall >= 0.70. Business value = (TP x Rs 18,000) - (TP + FP) x Rs 1,650.</p>` },
+    { type: 'code', lang: 'python', src: `# PART 1: DATA GENERATION
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split, StratifiedKFold, cross_validate
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import RobustScaler, OneHotEncoder
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.metrics import (roc_auc_score, classification_report,
+                             PrecisionRecallDisplay, RocCurveDisplay,
+                             precision_recall_curve)
+import matplotlib.pyplot as plt
+import warnings
+warnings.filterwarnings("ignore")
+np.random.seed(42)
+
+def generate_churn_data(n=5000):
+    tenure  = np.random.exponential(24, n).clip(1, 72).astype(int)
+    plan    = np.random.choice(["basic","standard","premium"], n, p=[.4,.4,.2])
+    monthly = np.where(plan=="basic",    np.random.normal(45, 10, n),
+              np.where(plan=="standard", np.random.normal(75, 15, n),
+                                         np.random.normal(120, 20, n))).clip(20, 200)
+    tickets    = np.random.poisson(1.5, n)
+    last_login = np.random.exponential(10, n).clip(0, 90).astype(int)
+    payment    = np.random.choice(["card","bank","paypal"], n, p=[.5,.3,.2])
+    region     = np.random.choice(["north","south","east","west"], n)
+    logit = (-2.5 + 0.04*(30-tenure).clip(0)
+              + 0.35*tickets + 0.02*last_login - 0.008*monthly
+              + np.where(plan=="basic", 0.4, 0))
+    prob    = 1 / (1 + np.exp(-logit))
+    churned = (np.random.uniform(size=n) < prob).astype(int)
+    # 5% missingness
+    monthly[np.random.choice([True,False], n, p=[.05,.95])] = np.nan
+    tickets = tickets.astype(float)
+    tickets[np.random.choice([True,False], n, p=[.05,.95])] = np.nan
+    return pd.DataFrame({
+        "tenure_months":         tenure,
+        "avg_monthly_spend_90d": monthly,
+        "support_tickets_30d":   tickets,
+        "days_since_last_login": last_login,
+        "plan_type": plan, "payment_method": payment,
+        "region": region, "churned": churned
+    })
+
+df = generate_churn_data(5000)
+print(df.shape, f"  Churn rate: {df.churned.mean():.1%}")
+df.describe().T[["mean","std","min","max"]]`, out: `(5000, 8)   Churn rate: 17.5%` },
+    { type: 'code', lang: 'python', src: `# PART 2: EDA
+import seaborn as sns
+
+fig, axes = plt.subplots(2, 3, figsize=(14, 8))
+numcols = ["tenure_months","avg_monthly_spend_90d","support_tickets_30d"]
+for i, col in enumerate(numcols):
+    ax = axes[0, i]
+    df[df.churned==0][col].dropna().hist(ax=ax, bins=30, alpha=.6,
+                                          label="Retained", color="steelblue")
+    df[df.churned==1][col].dropna().hist(ax=ax, bins=30, alpha=.6,
+                                          label="Churned",  color="tomato")
+    ax.set_title(col.replace("_"," ").title()); ax.legend(fontsize=8)
+
+plan_churn = df.groupby("plan_type")["churned"].mean().sort_values(ascending=False)
+axes[1,0].bar(plan_churn.index, plan_churn.values,
+              color=["#e74c3c","#f39c12","#27ae60"])
+axes[1,0].set_title("Churn Rate by Plan")
+
+tix_churn = df.groupby("support_tickets_30d")["churned"].mean()
+axes[1,1].plot(tix_churn.index, tix_churn.values, "o-", color="purple")
+axes[1,1].set_title("Churn Rate by Support Tickets")
+
+all_num = ["tenure_months","avg_monthly_spend_90d","support_tickets_30d",
+           "days_since_last_login","churned"]
+sns.heatmap(df[all_num].corr(), annot=True, fmt=".2f",
+            ax=axes[1,2], cmap="RdBu_r", center=0)
+axes[1,2].set_title("Correlation Matrix")
+plt.tight_layout(); plt.savefig("churn_eda.png", dpi=150, bbox_inches="tight"); plt.show()` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w8-l5-1.webp', alt:'Chart: Tenure Months / Avg Monthly Spend 90D / Support Tickets 30D / Churn Rate by Plan / Churn Rate by Support Tickets / Correlation Matrix', caption:'What you should see when you run the code above.' },
+    { type: 'code', lang: 'python', src: `# PART 3: PIPELINE & MODEL COMPARISON
+from sklearn.base import BaseEstimator, TransformerMixin
+
+class ChurnFeatureEngineer(BaseEstimator, TransformerMixin):
+    def fit(self, X, y=None): return self
+    def transform(self, X):
+        X = pd.DataFrame(X).copy()
+        X["tickets_per_month"] = (X["support_tickets_30d"].fillna(0)
+                                   / X["tenure_months"].fillna(1).clip(1))
+        X["recency_score"] = 1 - X["days_since_last_login"].fillna(45) / 90
+        return X
+
+X = df.drop(columns=["churned"]); y = df["churned"]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=.2, stratify=y, random_state=42)
+
+numeric_features =     ["tenure_months","avg_monthly_spend_90d","support_tickets_30d",
+                         "days_since_last_login","tickets_per_month","recency_score"]
+categorical_features = ["plan_type","payment_method","region"]
+
+def make_pipeline(model):
+    pre = ColumnTransformer([
+        ("num", Pipeline([(("imp"), SimpleImputer(strategy="median")),
+                          (("sc"),  RobustScaler())]), numeric_features),
+        ("cat", Pipeline([(("imp"), SimpleImputer(strategy="most_frequent")),
+                          (("enc"), OneHotEncoder(drop="first",
+                                                  handle_unknown="ignore",
+                                                  sparse_output=False))]),
+         categorical_features)
+    ], remainder="drop")
+    return Pipeline([("eng", ChurnFeatureEngineer()), ("pre", pre), ("clf", model)])
+
+models = {
+    "LogReg":      LogisticRegression(C=0.1, max_iter=500, class_weight="balanced"),
+    "RandomForest":RandomForestClassifier(n_estimators=200, max_depth=8,
+                                          class_weight="balanced", random_state=42),
+    "GradBoost":   GradientBoostingClassifier(n_estimators=300, learning_rate=0.05,
+                                              max_depth=4, subsample=0.8, random_state=42)
+}
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+results = {}
+for name, model in models.items():
+    pipe = make_pipeline(model)
+    cv_res = cross_validate(pipe, X_train, y_train, cv=cv,
+                            scoring=["roc_auc","f1","precision","recall"])
+    results[name] = {m: cv_res[f"test_{m}"].mean()
+                     for m in ["roc_auc","f1","precision","recall"]}
+    print(f"{name:15s} | AUC={results[name]['roc_auc']:.4f} "
+          f"F1={results[name]['f1']:.4f} P={results[name]['precision']:.4f} "
+          f"R={results[name]['recall']:.4f}")
+best_name = max(results, key=lambda k: results[k]["roc_auc"])
+print(f"Best model: {best_name}")`, out: `LogReg          | AUC=0.6753 F1=0.3742 P=0.2669 R=0.6275
+RandomForest    | AUC=0.6572 F1=0.3545 P=0.2972 R=0.4412
+GradBoost       | AUC=0.6404 F1=0.1162 P=0.3376 R=0.0702
+Best model: LogReg` },
+    { type: 'code', lang: 'python', src: `# PART 4: THRESHOLD TUNING FOR BUSINESS VALUE
+best_pipe = make_pipeline(models[best_name])
+best_pipe.fit(X_train, y_train)
+y_prob = best_pipe.predict_proba(X_test)[:, 1]
+precs, recs, thresholds = precision_recall_curve(y_test, y_prob)
+
+INTERVENTION_COST = 1650
+CHURN_VALUE       = 18000
+best_value, best_thresh, best_idx = -np.inf, 0.5, 0
+for i, t in enumerate(thresholds):
+    y_pred = (y_prob >= t).astype(int)
+    tp = ((y_pred==1) & (y_test==1)).sum()
+    fp = ((y_pred==1) & (y_test==0)).sum()
+    value = tp * CHURN_VALUE - (tp + fp) * INTERVENTION_COST
+    if value > best_value:
+        best_value, best_thresh, best_idx = value, t, i
+
+print(f"Optimal threshold: {best_thresh:.3f}")
+y_pred_final = (y_prob >= best_thresh).astype(int)
+print(classification_report(y_test, y_pred_final, target_names=["Retained","Churned"]))
+print(f"Estimated business value: Rs {best_value:,.0f}")
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+PrecisionRecallDisplay.from_predictions(y_test, y_prob, ax=axes[0], name=best_name)
+axes[0].scatter(recs[best_idx], precs[best_idx], s=120, zorder=5,
+                color="red", label=f"Optimum (t={best_thresh:.2f})")
+axes[0].legend(); axes[0].set_title("Precision-Recall Curve")
+RocCurveDisplay.from_predictions(y_test, y_prob, ax=axes[1], name=best_name)
+axes[1].set_title("ROC Curve")
+plt.tight_layout(); plt.savefig("churn_curves.png", dpi=150, bbox_inches="tight"); plt.show()`, out: `Optimal threshold: 0.366
+              precision    recall  f1-score   support
+
+    Retained       0.92      0.32      0.48       825
+     Churned       0.22      0.87      0.35       175
+
+    accuracy                           0.42      1000
+   macro avg       0.57      0.60      0.41      1000
+weighted avg       0.80      0.42      0.46      1000
+
+Estimated business value: Rs 1,582,500` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w8-l5-3.webp', alt:'Chart: Precision-Recall Curve / ROC Curve', caption:'What you should see when you run the code above.' },
+    { type: 'code', lang: 'python', src: `# PART 5: FEATURE IMPORTANCE
+clfstep = best_pipe.named_steps["clf"]
+if hasattr(clfstep, "feature_importances_"):
+    importances = clfstep.feature_importances_
+else:
+    importances = np.abs(clfstep.coef_[0])
+cat_names = (best_pipe.named_steps["pre"]
+               .named_transformers_["cat"]
+               .named_steps["enc"]
+               .get_feature_names_out(categorical_features).tolist())
+all_names = numeric_features + cat_names
+try:
+    fi = pd.Series(importances[:len(all_names)], index=all_names).sort_values(ascending=False)
+except Exception:
+    fi = pd.Series(importances).sort_values(ascending=False)
+fig, ax = plt.subplots(figsize=(8, 5))
+fi.head(10).sort_values().plot.barh(ax=ax, color="steelblue")
+ax.set_title("Top 10 Feature Importances"); ax.set_xlabel("Importance")
+plt.tight_layout(); plt.savefig("churn_importances.png", dpi=150, bbox_inches="tight"); plt.show()
+print("Top features:", fi.head(5).index.tolist())`, out: `Top features: ['plan_type_premium', 'tenure_months', 'plan_type_standard', 'support_tickets_30d', 'avg_monthly_spend_90d']` },
+    { type:'figure', src:'assets/lessons/ml/charts/ml-w8-l5-4.webp', alt:'Chart: Top 10 Feature Importances', caption:'What you should see when you run the code above.' },
+    { type: 'code', lang: 'python', src: `# PART 6: SAVE & VERIFY
+import joblib, json
+from pathlib import Path
+from datetime import datetime
+
+Path("models").mkdir(exist_ok=True)
+ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+model_path = f"models/churn_{ts}.joblib"
+joblib.dump(best_pipe, model_path, compress=3)
+meta = {
+    "model_name": "churn_predictor", "version": "1.0",
+    "trained_at": ts, "train_samples": len(X_train),
+    "test_auc": round(roc_auc_score(y_test, y_prob), 4),
+    "threshold": round(best_thresh, 4),
+    "features": list(X.columns),
+    "business_value_test": int(best_value)
+}
+with open(model_path.replace(".joblib","_meta.json"), "w") as f:
+    json.dump(meta, f, indent=2)
+print(f"Saved: {model_path}")
+print(json.dumps(meta, indent=2))
+
+# Round-trip verification
+loaded = joblib.load(model_path)
+test_preds = loaded.predict_proba(X_test[:5])[:, 1]
+print("Round-trip verification (5 probabilities):", test_preds.round(4))` },
+    { type: 'text', body: `<h3>Portfolio Presentation Checklist</h3><p>Your capstone is ready to show when you have:</p><ol><li><strong>Problem statement</strong>: clear business context, cost asymmetry, success metric</li><li><strong>EDA notebook</strong>: exploratory analysis with charts, key insights documented</li><li><strong>Pipeline code</strong>: reproducible, no bare preprocessing outside the pipeline</li><li><strong>Model comparison</strong>: at least 3 models, CV scores, not just test scores</li><li><strong>Threshold tuning</strong>: business-metric optimisation, not just accuracy</li><li><strong>Feature importance</strong>: interpretability section with visualisation</li><li><strong>Artefacts</strong>: saved joblib model + metadata JSON</li><li><strong>README</strong>: how to reproduce from scratch (data to pipeline to prediction)</li></ol>` },
+    { type: 'tip', title: 'You have completed the Machine Learning course', body: `You now have a full ML engineering toolkit: supervised and unsupervised models, rigorous evaluation, production pipelines, serialisation, and monitoring. The capstone project, polished into a GitHub repo with a clear README and visualisations, is a competitive portfolio piece that demonstrates real ML engineering — not just notebook experimentation.` },
+    { type:'mistakes', items:[{ title:`Choosing the threshold on the test set`, wrong:`best_t = max(thresholds, key=lambda t: value(y_te, p_te >= t))`, right:`p_oof = cross_val_predict(pipe, X_tr, y_tr, cv=5, method='predict_proba')[:, 1]
+best_t = max(thresholds, key=lambda t: value(y_tr, p_oof >= t))`, why:`The threshold is a model setting like any other. Pick it on out-of-fold training predictions, then report the test result once.` }] },
+    { type:'resources', items:[{ title:`Model Cards for Model Reporting`, url:`https://arxiv.org/abs/1810.03993`, kind:`Paper` }, { title:`Telco Customer Churn (real dataset to try next)`, url:`https://www.kaggle.com/datasets/blastchar/telco-customer-churn`, kind:`Dataset` }] }
   ]
 };
 
@@ -3477,7 +4594,7 @@ L['ml-w7-quiz'] = { duration_mins: 15, sections: [
 L['ml-w8-quiz'] = {
   duration_mins: 15,
   sections: [
-    { type: 'text', body: '<h2>Week 8 Quiz — End-to-End ML Projects</h2><p>Test your understanding of production ML practices, pipelines, and deployment concepts covered this week.</p>' }
+    { type: 'text', body: `<h2>Week 8 Quiz — End-to-End ML Projects</h2><p>Test your understanding of production ML practices, pipelines, and deployment concepts covered this week.</p>` }
   ]
 };
 
