@@ -167,7 +167,7 @@ def main() -> None:
         b1["figs"] = [f for f in b1["figs"] if f"src:'{f['src']}'" not in text]   # already added on an earlier run
         if a.fix and b1["figs"]:
             fig_js = "".join(
-                f",\n    {{ type:'figure', src:'{f['src']}', alt:'{tojs(('Chart: ' + ' / '.join(f['titles'])) if f['titles'] else 'Chart produced by the code above').replace(chr(39), chr(8217))}', "
+                f",\n    {{ type:'figure', src:'{f['src']}', alt:'{tojs(('Chart: ' + ' / '.join(' '.join(x.split()) for x in f['titles'])) if f['titles'] else 'Chart produced by the code above').replace(chr(39), chr(8217))}', "
                 f"caption:'What you should see when you run the code above.' }}" for f in b1["figs"])
             edits.append((close + 1, close + 1, fig_js))
             report.append(f"{key}#{n} + {len(b1['figs'])} chart(s)")
