@@ -411,3 +411,6 @@ select.fi{cursor:pointer;}
 .tl-code pre,.tl-mistake-pair,.tl-wrap code,.tl-quiz-code,.tl-output{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 .tl-cmd{background:#0B1B2C;color:#E9E5DC;font-family:var(--fm);font-size:.82rem;padding:.6rem 1rem;border-radius:8px;margin:1rem 0 1.4rem;overflow-x:auto}
 .tl-cmd::before{content:"$ ";color:#6FC2B8}
+/* <pre> blocks written inside text, tip and warn sections (DAX, M, config files): one dark block, not per-line chips */
+.tl-wrap>pre,.tl-tip pre,.tl-warn pre{background:#0E2236;color:#c8d3e8;border:1px solid var(--border2);border-radius:12px;margin:1rem 0 1.4rem;padding:1rem 1.25rem;overflow-x:auto;font-family:var(--fm);font-size:.83rem;line-height:1.65;white-space:pre;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.tl-wrap>pre code,.tl-tip pre code,.tl-warn pre code{background:none;border:0;padding:0;border-radius:0;color:inherit;font-size:inherit}

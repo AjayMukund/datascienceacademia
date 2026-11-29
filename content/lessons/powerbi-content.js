@@ -6,6 +6,7 @@ const L = window.DSA_LESSON_CONTENT;
 /* ─── MODULE 1 — Getting Started with Power BI ──────────────────────────── */
 
 L['powerbi-w1-l1'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'The Power BI Ecosystem — Desktop, Service, Mobile & Report Builder',
   sections: [
     { type: 'text', body: `<h2>What is Power BI?</h2>
@@ -18,15 +19,18 @@ L['powerbi-w1-l1'] = {
   <li><strong>Power BI Report Builder</strong> — a separate tool for creating paginated reports (pixel-perfect, print-ready layouts like invoices and statements). Different paradigm from standard Power BI reports.</li>
   <li><strong>Power BI Embedded</strong> — Azure service for embedding Power BI reports into your own web applications.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/workflow.svg`, alt:`Five steps: get data, Power Query, model, report in Power BI Desktop, then publish to the Power BI Service`, caption:`Desktop builds the report; the Service shares it, refreshes it and applies security.` },
     { type: 'text', body: `<h3>Licensing Overview</h3>
 <ul>
   <li><strong>Power BI Desktop</strong> — completely free. No account needed to build reports locally.</li>
   <li><strong>Power BI Free</strong> — sign in to Power BI Service but can only publish to "My Workspace". Cannot share with others.</li>
-  <li><strong>Power BI Pro</strong> — per-user licence (~$10/user/month). Required to publish to shared workspaces and share with other Pro users.</li>
-  <li><strong>Power BI Premium Per User (PPU)</strong> — per-user licence with all Premium features (paginated reports, AI insights, larger datasets).</li>
-  <li><strong>Power BI Premium (P SKUs)</strong> — capacity-based, org-wide. Allows free users to consume Pro-shared content. Very expensive.</li>
+  <li><strong>Power BI Pro</strong> — per-user licence (about US$14 per user per month). Required to publish to shared workspaces and share with other Pro users.</li>
+  <li><strong>Power BI Premium Per User (PPU)</strong> — per-user licence (about US$24 per user per month) with Premium features: larger models, more refreshes a day, deployment pipelines.</li>
+  <li><strong>Capacity (Microsoft Fabric F SKUs, formerly Premium P SKUs)</strong> — bought for the whole organisation. On F64 and larger, people with a free licence can view the content shared with them.</li>
 </ul>
-<p>For learning, Power BI Desktop + a free Service account is sufficient for everything in this course.</p>
+<p>Prices change — check the official pricing page before you quote them. For learning, Power BI Desktop is enough for Weeks 1–5; publishing and sharing in Week 6 need a work or school account (a Microsoft 365 developer or trial tenant works).</p>
+<h3>Your practice files</h3>
+<p>Every exercise in this course uses the same fictional company: a retailer selling technology, furniture and office supplies across India, 2023–2025. Download the practice files with the <strong>⬇ Practice files</strong> button at the top of any lesson and unzip them into one folder (for example <code>Documents\\DSA Power BI</code>). The main file is <code>dsa-retail-sales.xlsx</code> with five Excel tables: <strong>Sales</strong> (one row per order line), <strong>Products</strong>, <strong>Customers</strong>, <strong>Regions</strong> and <strong>Targets</strong>. Amounts are in rupees.</p>
 <h3>The Workflow</h3>
 <ol>
   <li>Connect to data and transform it in <strong>Power Query</strong> (inside Desktop).</li>
@@ -52,11 +56,13 @@ L['powerbi-w1-l1'] = {
    - Relationship icon = Model view
 4. Click Model view → it is empty (no data loaded yet).
 5. Click the "Get data" button in the ribbon → browse the connector list to see available sources.
-6. Close without connecting — you will connect to data in Lesson 3.` }
+6. Close without connecting — you will connect to data in Lesson 3.` },
+    { type:'resources', items:[{ title:`What is Power BI?`, url:`https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview`, kind:`Docs` }, { title:`Power BI pricing`, url:`https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/pricing`, kind:`Official`, note:`check current prices before quoting them` }] }
   ]
 };
 
 L['powerbi-w1-l2'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'The Power BI Desktop Interface — Report, Data & Model Views',
   sections: [
     { type: 'text', body: `<h2>The Three Views</h2>
@@ -92,21 +98,24 @@ L['powerbi-w1-l2'] = {
   <li><strong>Help</strong> — DAX reference, Community, Power BI blog.</li>
 </ul>` },
     { type: 'tip', body: `Use <strong>View → Performance Analyzer</strong> to see how long each visual takes to render and what DAX query it runs. This is the single most useful debugging tool for slow reports — open it, click "Start recording", then interact with your report to see query durations per visual.` },
-    { type: 'exercise', title: 'Navigate all three views and identify key panes', hint: 'Load a sample dataset via Get data → Samples → Sales & Returns, then explore all three views', solution: `1. Home ribbon → Get data → Samples → Sales & Returns Sample.
-2. Load the data. You are now in Report view with two tables in the Fields pane.
-3. Click the Data view icon (table icon) → click the "Sales" table → inspect columns.
-4. Click the Model view icon (relationship diagram) → notice the relationship between Sales and Returns.
-5. Back in Report view: drag "Gross Revenue" to the canvas → a card visual appears.
-6. Drag "Product" from the Fields pane to the Axis field in the Visualizations pane to build a bar chart.
-7. Open the Filters pane → drag "Country" from Fields → set it to "USA" to filter the report.` }
+    { type: 'exercise', title: 'Navigate all three views and identify key panes', hint: 'Load dsa-retail-sales.xlsx (Sales, Products and Customers tables), then explore all three views', solution: `1. Home → Get data → Excel workbook → choose dsa-retail-sales.xlsx.
+2. In the Navigator tick the tables Sales, Products and Customers (the ones with the table icon) → Load.
+3. Click the Data view icon (table grid) → click the Sales table → scroll through OrderID, OrderDate, Amount…
+4. Click the Model view icon → Power BI has already linked Sales to Products (ProductID) and Customers (CustomerID).
+   If a line is missing, drag Sales[ProductID] onto Products[ProductID].
+5. Back in Report view: tick Sales[Amount] in the Data pane → a column chart of the total appears. Change it to a Card.
+6. Click an empty part of the canvas, tick Products[Category] and then Sales[Amount] → a bar chart by category.
+7. Open the Filters pane → drag Customers[Region] to "Filters on this page" → tick South → both visuals now show South only.` },
+    { type:'resources', items:[{ title:`Get started with Power BI Desktop`, url:`https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started`, kind:`Tutorial` }, { title:`Use Performance Analyzer`, url:`https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w1-l3'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Connecting to Data Sources — Excel, CSV, SQL & Web',
   sections: [
     { type: 'text', body: `<h2>Get Data</h2>
-<p>Click <strong>Home → Get data</strong> (or the dropdown arrow) to see all available connectors. Power BI supports 100+ connectors out of the box. Common categories:</p>
+<p>Click <strong>Home → Get data</strong> (or the dropdown arrow) to see all available connectors. Power BI has well over 100 connectors built in. Common categories:</p>
 <ul>
   <li><strong>File</strong>: Excel, CSV/Text, XML, JSON, PDF, Parquet, Folder (bulk import all files in a folder).</li>
   <li><strong>Database</strong>: SQL Server, PostgreSQL, MySQL, Oracle, Amazon Redshift, Snowflake, BigQuery, Azure SQL.</li>
@@ -125,22 +134,27 @@ L['powerbi-w1-l3'] = {
 <p>Get data → Text/CSV → browse to file. Power BI detects the delimiter automatically (comma, semicolon, tab). If detection is wrong, change it in the preview dialog. CSV connects load all rows — no Navigator step needed.</p>
 <h3>Connecting to SQL Server</h3>
 <p>Get data → SQL Server → enter server name and (optionally) database name. Choose Import or DirectQuery mode. Import copies data into the .pbix file. DirectQuery sends live queries to the server on every interaction — no data is stored locally.</p>` },
-    { type: 'tip', body: `<strong>Import vs DirectQuery:</strong> Import is faster and supports all DAX functions. DirectQuery shows real-time data but many DAX time intelligence functions are unsupported and performance depends entirely on the source database. Start with Import; switch to DirectQuery only when data freshness requirements demand it and your DBA approves the query load.` },
+    { type: 'tip', body: `<strong>Import vs DirectQuery:</strong> Import is faster and supports every DAX and Power Query feature. DirectQuery shows current data, but some Power Query steps and DAX functions (especially in calculated columns) are not available, and every click sends a query to the source database, so speed depends on it. Start with Import; switch to DirectQuery only when data freshness requirements demand it and your DBA approves the query load.` },
     { type: 'text', body: `<h3>Connecting to a Web Page</h3>
 <p>Get data → Web → enter a URL. Power BI fetches the page and shows any HTML tables it finds. You can select the table you want. This works well for public data like Wikipedia tables, government statistics pages, and sports results.</p>
 <p>For REST APIs that return JSON, use Get data → Web with a URL that returns JSON, then use Power Query's JSON parsing functions to expand nested fields.</p>
 <h3>Managing Data Sources</h3>
 <p>After loading, go to <strong>Home → Transform data → Data source settings</strong> to see all connected sources. You can change credentials, update file paths, and remove connections here — without rebuilding your queries from scratch.</p>` },
-    { type: 'exercise', title: 'Connect to an Excel file and a CSV simultaneously', hint: 'Use Get data twice to connect to both sources, then load both tables into the model', solution: `1. Download a sample Excel file (e.g. Northwind orders spreadsheet) and a CSV of product details.
-2. Home → Get data → Excel → select your file → Navigator → tick the Orders table → Load.
-3. Home → Get data → Text/CSV → select your CSV → Transform Data (to preview) → Close & Apply.
-4. Model view → both tables now appear. Notice there is no relationship yet.
-5. In Model view, drag the "ProductID" column from Orders to ProductID in Products to create a relationship.
-6. Data view → click the Products table → verify all rows loaded correctly.` }
+    { type: 'exercise', title: 'Connect to an Excel file and a CSV simultaneously', hint: 'Use Get data twice: the Sales table from dsa-retail-sales.xlsx and products.csv, then relate them on ProductID', solution: `1. New report. Home → Get data → Excel workbook → dsa-retail-sales.xlsx → Navigator → tick only the Sales table → Load.
+2. Home → Get data → Text/CSV → products.csv → the preview shows 6 columns → Transform Data.
+3. Check the column types (ListPrice and UnitCost should be Whole Number) → rename the query "Products" → Close & Apply.
+4. Model view → both tables appear. If Power BI did not link them, drag Sales[ProductID] onto Products[ProductID].
+   Click the line: it should read Many to one (*:1), single direction.
+5. Data view → Products → the status bar shows 34 rows.
+6. Bonus — a web source: Get data → Web → paste
+   https://datascienceacademia.in/assets/data/powerbi/products.csv
+   Power BI downloads the same CSV straight from the internet.` },
+    { type:'resources', items:[{ title:`Data sources for Power BI`, url:`https://learn.microsoft.com/en-us/power-bi/connect-data/power-bi-data-sources`, kind:`Docs` }, { title:`DirectQuery in Power BI`, url:`https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w1-l4'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Power Query Basics — Loading & Shaping Your First Dataset',
   sections: [
     { type: 'text', body: `<h2>What is Power Query?</h2>
@@ -176,19 +190,30 @@ L['powerbi-w1-l4'] = {
 <p>When you are done with transformations, click <strong>Home → Close & Apply</strong>. Power Query executes all steps and loads the results into the Power BI data model. This is when the data physically enters the .pbix file.</p>
 <p>If you click <strong>Close & Apply → Apply</strong> (dropdown), Power Query applies pending changes without closing the editor — useful when you want to verify the model after partial changes.</p>
 <p>If you click <strong>Discard</strong>, all unapplied changes in the editor are discarded and the model is unchanged.</p>` },
-    { type: 'exercise', title: 'Load and clean a messy CSV in Power Query', hint: 'Promote headers, fix data types, remove blank rows, and rename columns before loading', solution: `1. Download a raw sales CSV (or create one with: Date, Product, Qty, Price — but with wrong types).
-2. Get data → Text/CSV → select file → Transform Data (not Load).
-3. Home → Use First Row as Headers (if headers are in row 1).
-4. Click the Date column icon → change type to Date.
-5. Click Qty column icon → Whole Number. Click Price → Decimal Number.
-6. Home → Remove Rows → Remove Blank Rows.
-7. Double-click "Product" column header → rename to "Product Name".
-8. Right-click the index/row number column → Remove Column.
-9. Home → Close & Apply → model now has a clean Sales table.` }
+    { type: 'exercise', title: 'Load and clean a messy CSV in Power Query', hint: 'Promote headers, fix data types, remove blank rows, and rename columns before loading', solution: `1. Get data → Text/CSV → sales-raw.csv → Transform Data (not Load).
+   Problems to fix: a "Row" index column, dates as DD-MM-YYYY text, prices like "₹1,250" (text), two blank rows, a TOTAL row at the end.
+2. Headers: Power Query already promoted the first row. If you see Column1, Column2… use Home → Use First Row as Headers.
+3. Right-click the Row column → Remove.
+4. Home → Remove Rows → Remove Blank Rows.
+5. Product column dropdown → untick TOTAL → OK (removes the footer row).
+6. Price: right-click → Replace Values → find ₹ → replace with nothing. Repeat for "," → nothing. Then type → Whole Number.
+7. Qty: type → Whole Number.
+8. Date: right-click → Change Type → Using Locale… → Data type Date, Locale English (India) → OK.
+   (A plain "Date" type uses your computer's locale — on a US-locale PC, 13-06-2025 becomes an error and 01-06-2025 becomes 6 January.)
+9. Double-click "Product" → rename to "Product Name".
+10. Check: 26 rows remain, no errors in any column (View → Column quality).
+11. Home → Close & Apply.` },
+    { type:'mistakes', lang:`m`, items:[{ title:`Changing a DD-MM-YYYY text column to Date with the default locale`, wrong:`Table.TransformColumnTypes(Source,
+  {{"Date", type date}})
+// 13-06-2025 → Error, 01-06-2025 → 6 January`, right:`Table.TransformColumnTypes(Source,
+  {{"Date", type date}}, "en-IN")
+// right-click → Change Type → Using Locale`, why:`A plain type change reads the text in your computer's regional format. On a US-format PC, day and month swap for days 1–12 and every later day becomes an error. Using Locale tells Power Query how the text is written.` }] },
+    { type:'resources', items:[{ title:`What is Power Query?`, url:`https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query`, kind:`Docs` }, { title:`Data types and locale in Power Query`, url:`https://learn.microsoft.com/en-us/power-query/data-types`, kind:`Docs`, note:`see 'Document or project locale'` }] }
   ]
 };
 
 L['powerbi-w1-l5'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Building Your First Report — A Simple Sales Dashboard',
   sections: [
     { type: 'text', body: `<h2>From Data to Report</h2>
@@ -214,20 +239,28 @@ L['powerbi-w1-l5'] = {
   <li>Resize a visual by dragging its handles. Move it by dragging from the centre.</li>
 </ul>` },
     { type: 'tip', body: `Hold <strong>Ctrl</strong> and click multiple visuals to select them all. Then use <strong>Format → Align</strong> in the ribbon to align left edges, centres, or right edges. Use <strong>Distribute → Horizontally</strong> to space them evenly. This produces a much cleaner layout than manually pixel-nudging each visual.` },
-    { type: 'exercise', title: 'Build a 3-visual sales dashboard page', hint: 'Add a card for total sales, a bar chart by category, and a slicer by year', solution: `1. In Report view (with Sales data loaded):
-2. Click Slicer → drag [Year] from your date table to the Field well → place top-left.
-3. Click Card → drag [Sales] to Field well → place top-centre → format: title off, callout value 28pt.
-4. Click Clustered bar chart → Y-axis: [Category], X-axis: [Sales] → Data labels: on.
-5. Sort the bar chart descending by Sales: click the "…" menu on the visual → Sort descending → Sales.
+    { type: 'exercise', title: 'Build a 3-visual sales dashboard page', hint: 'Add a card for total sales, a bar chart by category, and a slicer by year', solution: `1. In Report view, with the Sales and Products tables from dsa-retail-sales.xlsx loaded:
+2. Click Slicer → drag Sales[OrderDate] to the Field well → in the well, click the arrow next to OrderDate and remove Quarter, Month and Day so only Year is left → place top-left.
+3. Click Card → drag Sales[Amount] to Field well → place top-centre → format: title off, callout value 28pt.
+4. Click Clustered bar chart → Y-axis: Products[Category], X-axis: Sales[Amount] → Data labels: on.
+5. Sort the bar chart descending: click the "…" menu on the visual → Sort axis → Sum of Amount, then Sort descending.
+   Check: with no year selected the card shows 125.85M; Technology is the longest bar.
 6. Resize and align the three visuals to form a clean row.
 7. Test: click a Year in the slicer → both the card and bar chart update.
-8. File → Save As → "My First Sales Report.pbix".` }
+8. Click 2025 in the slicer → the card shows 46.22M.
+9. File → Save As → "My First Sales Report.pbix".` },
+    { type:'mistakes', lang:`m`, items:[{ title:`Letting Power BI sum a column that should not be summed`, wrong:`Values: Sum of UnitPrice
+Values: Sum of Year`, right:`Values: Average of UnitPrice
+Year → Column tools →
+  Summarization: Don't summarize`, why:`Power BI sums every numeric column by default — prices, years and IDs included. Adding up unit prices or years gives a meaningless number. Change the aggregation in the field well, or set the column's default summarization once.` }] },
+    { type:'resources', items:[{ title:`Tutorial: from Excel workbook to report`, url:`https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-excel-stunning-report`, kind:`Tutorial` }, { title:`Slicers in Power BI`, url:`https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers`, kind:`Docs` }] }
   ]
 };
 
 /* ─── MODULE 2 — Data Transformation with Power Query ───────────────────── */
 
 L['powerbi-w2-l1'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Power Query Editor Deep Dive — Toolbar & Applied Steps',
   sections: [
     { type: 'text', body: `<h2>The Power Query Ribbon</h2>
@@ -245,6 +278,7 @@ L['powerbi-w2-l1'] = {
   <li><strong>Transpose</strong> — rotate the table (rows become columns, columns become rows).</li>
   <li><strong>Append Queries / Merge Queries</strong> — combine tables.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/applied-steps.svg`, alt:`Five applied steps from Source to Removed Duplicates, each an M expression that uses the step before it`, caption:`Every click in Power Query writes one line of M. The last step is what loads into the model.` },
     { type: 'text', body: `<h3>Transform Tab</h3>
 <ul>
   <li><strong>Data Type</strong> — change column type (same as clicking the type icon on a column header).</li>
@@ -282,11 +316,13 @@ L['powerbi-w2-l1'] = {
 5. Right-click "Changed Type" → Rename → type "Set column data types".
 6. Right-click "Filtered Rows" → Rename → type "Remove blank product rows".
 7. Right-click the last step → View Native Query (if available) to see the generated SQL.
-8. Home → Close & Apply.` }
+8. Home → Close & Apply.` },
+    { type:'resources', items:[{ title:`Query overview in Power BI Desktop`, url:`https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-query-overview`, kind:`Docs` }, { title:`Query folding`, url:`https://learn.microsoft.com/en-us/power-query/query-folding-basics`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w2-l2'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Column Operations — Split, Merge, Rename & Change Type',
   sections: [
     { type: 'text', body: `<h2>Working with Columns</h2>
@@ -299,39 +335,48 @@ L['powerbi-w2-l2'] = {
   <li><strong>By Positions</strong> — specify exact character positions for each split.</li>
   <li><strong>By Uppercase/Lowercase/Digit transition</strong> — useful for camelCase or mixed-format strings.</li>
 </ul>
-<p>Power Query creates new columns (Column.1, Column.2…) which you then rename. Use <strong>Add Column → Split Column</strong> instead of Transform → Split Column if you want to keep the original column.</p>` },
+<p>Power Query creates new columns (Full Name.1, Full Name.2…) which you then rename. Split replaces the original column — to keep it, right-click it → <strong>Duplicate Column</strong> first and split the copy.</p>` },
     { type: 'text', body: `<h3>Merging Columns</h3>
 <p>Select two or more columns (Ctrl+click) → Transform → Merge Columns. Choose a separator (space, dash, comma, none, or custom). Power Query concatenates the values and creates a new merged column, replacing the originals.</p>
 <p>Use <strong>Add Column → Merge Columns</strong> to keep the originals and add the merged result as a new column.</p>
-<p>Example: merging [First Name] and [Last Name] with a space separator gives "Ajay Mukund".</p>
+<p>Example: merging [First Name] and [Last Name] with a space separator turns "Priya" and "Sharma" into "Priya Sharma".</p>
 <h3>Renaming Columns</h3>
 <p>Double-click any column header to rename it inline. Or right-click header → Rename. Renaming early in the Applied Steps is good practice — subsequent steps reference column names, and renaming later can cause those references to break.</p>
 <h3>Changing Data Types</h3>
 <p>Click the data type icon (left of column name): ABC for text, 123 for whole number, 1.2 for decimal, a calendar icon for date, etc. Or Transform → Data Type → select type.</p>
 <p>Common type issues and fixes:</p>
 <ul>
-  <li>Dates imported as text → change to Date; Power Query parses most formats automatically.</li>
+  <li>Dates imported as text → change to Date. Power Query reads the text using your computer's regional format, so for DD-MM-YYYY dates use right-click → <strong>Change Type → Using Locale…</strong> → Date, English (India).</li>
   <li>Currency fields with $ or £ symbols → replace symbols (Replace Values), then change to Decimal.</li>
   <li>Boolean fields stored as 0/1 → change to True/False (Logical).</li>
   <li>Percentage stored as 0.15 → keep as Decimal; format as % in the report canvas, not in Power Query.</li>
 </ul>` },
-    { type: 'tip', body: `Use <strong>Add Column → Column From Examples</strong> for complex string operations. Just type the expected result for 2–3 rows and Power Query generates the M formula automatically. It handles patterns like extracting domain from email ("ajay@example.com" → "example.com") or reformatting dates ("01/05/2024" → "May 2024") without you needing to know the M syntax.` },
+    { type: 'tip', body: `Use <strong>Add Column → Column From Examples</strong> for complex string operations. Just type the expected result for 2–3 rows and Power Query generates the M formula automatically. It handles patterns like extracting the domain from an email ("priya@example.com" → "example.com") or reformatting dates ("01/05/2024" → "May 2024") without you needing to know the M syntax.` },
     { type: 'text', body: `<h3>Removing and Reordering Columns</h3>
 <p>To remove columns: select them (Ctrl+click multiple) → right-click → Remove Columns. Or use <strong>Home → Choose Columns</strong> to select only the columns to keep — useful when a source has 80 columns but you need 10.</p>
-<p>To reorder columns: drag column headers left or right. Or: Add Column → select the new position. Reordering does not affect query performance but makes the data preview and the Fields pane more navigable.</p>
+<p>To reorder columns: drag column headers left or right, or right-click a header → <strong>Move</strong> → Left, Right, To Beginning or To End. Reordering does not affect query performance but makes the data preview and the Fields pane more navigable.</p>
 <p>Always remove columns you don't need — every unused column occupies RAM in the VertiPaq engine and slows model compression.</p>` },
-    { type: 'exercise', title: 'Split a full name column and clean a date column', hint: 'Use Split Column by delimiter for names, Replace Values + Change Type for dates', solution: `1. Load a CSV with columns: "Full Name", "Join Date" (as text "DD-MM-YYYY"), "Department".
-2. Select "Full Name" → Transform → Split Column → By Delimiter → Space → Split at each occurrence.
-3. Rename the resulting columns to "First Name" and "Last Name".
-4. Select "Join Date" → Transform → Replace Values → find "-" → replace with "/" → OK.
-5. With "Join Date" selected → click its type icon → change to Date.
-6. Verify: Data view should show dates as 01/05/2024 format.
-7. Home → Choose Columns → untick any columns you don't need → OK.
-8. Close & Apply.` }
+    { type: 'exercise', title: 'Split a full name column and clean a date column', hint: 'Use Split Column by delimiter for names, Replace Values + Change Type for dates', solution: `1. Get data → Text/CSV → employees.csv → Transform Data. Columns: Full Name, Join Date (text "DD-MM-YYYY"), Department, Email.
+2. Right-click "Full Name" → Duplicate Column (keeps the original).
+3. Select the copy → Transform → Split Column → By Delimiter → Space → Left-most delimiter.
+4. Rename the two new columns "First Name" and "Last Name".
+5. Right-click "Join Date" → Change Type → Using Locale… → Data Type: Date, Locale: English (India) → OK.
+   Do not find-and-replace "-" with "/": the text would still be read as month/day on a US-locale computer, so 05-01-2021 would become 1 May.
+6. Check: the column now has a calendar icon and no errors (View → Column quality shows 100% valid).
+7. Add Column → Extract → Text After Delimiter on Email → delimiter "@" → a "domain" column (all example.com).
+8. Home → Choose Columns → untick the domain column → OK.
+9. Close & Apply.` },
+    { type:'mistakes', lang:`m`, items:[{ title:`Splitting names at every space`, wrong:`Split Column → By Delimiter → Space
+  → Each occurrence
+"Priya Devi Sharma" → 3 columns`, right:`Split Column → By Delimiter → Space
+  → Left-most delimiter
+"Priya" | "Devi Sharma"`, why:`Names have different numbers of parts, so splitting at every space makes a different number of columns per row and later steps break. Split once (left-most or right-most) when you only need first name and the rest.` }] },
+    { type:'resources', items:[{ title:`Split columns by delimiter`, url:`https://learn.microsoft.com/en-us/power-query/split-columns-delimiter`, kind:`Docs` }, { title:`Data profiling tools (column quality)`, url:`https://learn.microsoft.com/en-us/power-query/data-profiling-tools`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w2-l3'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Filtering, Sorting & Grouping Rows',
   sections: [
     { type: 'text', body: `<h2>Filtering Rows in Power Query</h2>
@@ -365,17 +410,25 @@ L['powerbi-w2-l3'] = {
 <p>You can add multiple aggregations at once (click "Add aggregation"). Example: Group by [Region] → Sum of Sales, Count of Orders.</p>
 <p>Group By is useful for pre-aggregating large datasets before loading — e.g. collapsing 10M row transaction data to monthly totals if row-level granularity is not needed.</p>` },
     { type: 'tip', body: `When filtering dates in Power Query, prefer <strong>relative date filters</strong> ("in the previous 12 months") over absolute date filters ("after 01/01/2024"). Relative filters stay correct at every refresh — absolute filters become stale and require manual updates. Access them via column header dropdown → Date Filters → In the Previous…` },
-    { type: 'exercise', title: 'Filter, deduplicate, and summarise a transactions table', hint: 'Filter to completed orders, remove duplicates on order ID, then Group By region and sum sales', solution: `1. Load a transactions CSV with columns: OrderID, Region, Status, Sales.
+    { type: 'exercise', title: 'Filter, deduplicate, and summarise a transactions table', hint: 'Filter to completed orders, remove duplicates on order ID, then Group By region and sum sales', solution: `1. Get data → Text/CSV → transactions.csv → Transform Data. Columns: OrderID, Region, Status, Sales (269 rows, some exported twice).
 2. Column header dropdown on "Status" → Text Filters → Equals → "Completed" → OK.
 3. Select the "OrderID" column → Home → Remove Rows → Remove Duplicates.
 4. Home → Group By → Group by: Region → New column: "Total Sales" → Operation: Sum → Column: Sales → OK.
 5. Data preview now shows one row per Region with a Total Sales column.
-6. Rename the query to "Sales by Region" in the Queries pane.
-7. Close & Apply.` }
+6. Check: South 2,337,372, East 1,033,454, West 1,070,649.5, North 764,457.5 (220 completed orders after removing duplicates).
+7. Rename the query to "Sales by Region" in the Queries pane.
+8. Close & Apply.` },
+    { type:'mistakes', lang:`m`, items:[{ title:`Removing duplicates across all columns`, wrong:`Table.Distinct(Source)
+// rows that differ in any column stay`, right:`Table.Distinct(Source, {"OrderID"})
+// select OrderID first, then Remove Duplicates`, why:`With no column selected, two rows count as duplicates only when every column matches. Select the key column(s) first so Power Query keeps one row per OrderID.` }, { title:`Filtering text with the wrong case`, wrong:`Table.SelectRows(Source,
+  each [Status] = "completed")   // 0 rows`, right:`Table.SelectRows(Source,
+  each [Status] = "Completed")`, why:`Power Query text comparisons are case-sensitive. Pick values from the filter list rather than typing them, or use Text.Lower on both sides.` }] },
+    { type:'resources', items:[{ title:`Group by in Power Query`, url:`https://learn.microsoft.com/en-us/power-query/group-by`, kind:`Docs` }, { title:`Filter by values in a column`, url:`https://learn.microsoft.com/en-us/power-query/filter-values`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w2-l4'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Merging and Appending Queries',
   sections: [
     { type: 'text', body: `<h2>Combining Queries</h2>
@@ -399,6 +452,7 @@ L['powerbi-w2-l4'] = {
   <li><strong>Left Anti</strong> — rows in left that have NO match in right (find orphaned records).</li>
   <li><strong>Right Anti</strong> — rows in right with no match in left.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/merge-append.svg`, alt:`Merge joins a Category column onto Sales rows by ProductID; Append stacks January and February rows into one table`, caption:`Merge makes a table wider, Append makes it longer.` },
     { type: 'text', body: `<h3>Expanding Merged Columns</h3>
 <p>After merging, the right table appears as a single "Table" column. Click the expand icon (two arrows) in the column header to select which columns from the right table to bring across. Uncheck "Use original column name as prefix" to get clean column names without the table prefix.</p>
 <p>If you merged a large right table but only need 2 columns from it, expand only those 2 — this reduces memory usage.</p>
@@ -410,7 +464,8 @@ L['powerbi-w2-l4'] = {
   <li>Combining data from multiple regional databases with the same schema.</li>
   <li>Unifying current-year and prior-year tables.</li>
 </ul>
-<p>Use <strong>Append Queries as New</strong> to create a third query (leaving the originals intact), or <strong>Append Queries</strong> to append into the currently selected query.</p>` },
+<p>Use <strong>Append Queries as New</strong> to create a third query (leaving the originals intact), or <strong>Append Queries</strong> to append into the currently selected query.</p>
+<p>Try it with the practice files: load the three CSVs in <code>monthly-sales</code> (196, 184 and 278 rows) → Home → Append Queries as New → Three or more tables → add all three → the new query has 658 rows.</p>` },
     { type: 'tip', body: `For bulk appending of many files (e.g. 12 monthly CSVs in a folder), use <strong>Get data → Folder</strong> instead of Append. Power Query lists all files in the folder, and you can add a custom step to combine them all into one table automatically. New files added to the folder are picked up on the next refresh — no manual re-appending needed.` },
     { type: 'text', body: `<h3>Merge vs Relationship</h3>
 <p>A common question: should I merge tables in Power Query, or create a relationship in the Model view?</p>
@@ -419,30 +474,37 @@ L['powerbi-w2-l4'] = {
   <li><strong>Use a Power Query Merge</strong> when you need to bring a lookup value physically into a table (e.g. add a "Category" column from a product table into the fact table, so you can build a calculated column that references it). Also use Merge when you are building a single flat table for a specific purpose and do not need both tables separately.</li>
 </ul>
 <p>In general, prefer Model relationships — they are more flexible and produce better DAX performance than denormalised merged tables.</p>` },
-    { type: 'exercise', title: 'Merge a product lookup table into a sales facts table', hint: 'Left join Sales to Products on ProductID, then expand Category and UnitCost', solution: `1. Ensure you have two queries: "Sales" (with ProductID) and "Products" (with ProductID, Category, UnitCost).
+    { type: 'exercise', title: 'Merge a product lookup table into a sales facts table', hint: 'Left join Sales to Products on ProductID, then expand Category and UnitCost', solution: `1. Load two queries: "Sales" from dsa-retail-sales.xlsx (has ProductID) and "Products" from products.csv (ProductID, Category, UnitCost…).
 2. Click the "Sales" query in the Queries pane.
 3. Home → Merge Queries → Right table: Products → match on ProductID (both sides) → Join Kind: Left Outer → OK.
 4. A new "Products" column appears at the right. Click its expand icon.
 5. Select only "Category" and "UnitCost" → uncheck "Use original column name as prefix" → OK.
 6. The Sales query now has Category and UnitCost columns from Products.
 7. Rename steps: "Merged Products", "Expanded product columns".
-8. Close & Apply → verify in Data view that the new columns appear.` }
+8. Close & Apply → verify in Data view that the new columns appear.` },
+    { type:'mistakes', lang:`m`, items:[{ title:`Using an inner join to add a lookup column`, wrong:`Table.NestedJoin(Sales, {"ProductID"},
+  Products, {"ProductID"}, "P",
+  JoinKind.Inner)`, right:`Table.NestedJoin(Sales, {"ProductID"},
+  Products, {"ProductID"}, "P",
+  JoinKind.LeftOuter)`, why:`An inner join silently drops every sale whose ProductID is missing from the product list, so totals shrink. Left Outer keeps all sales; check the unmatched ones with a Left Anti join.` }] },
+    { type:'resources', items:[{ title:`Merge queries overview`, url:`https://learn.microsoft.com/en-us/power-query/merge-queries-overview`, kind:`Docs` }, { title:`Append queries`, url:`https://learn.microsoft.com/en-us/power-query/append-queries`, kind:`Docs` }, { title:`Combine files overview (Folder connector)`, url:`https://learn.microsoft.com/en-us/power-query/combine-files-overview`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w2-l5'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Custom Columns, Conditional Columns & the M Language',
   sections: [
     { type: 'text', body: `<h2>Adding Calculated Columns in Power Query</h2>
 <p>You can add new derived columns in Power Query (before loading) or in the data model (calculated columns in DAX). Which to choose?</p>
 <ul>
   <li><strong>Power Query (M)</strong>: use when the calculation is purely a data-shaping operation — concatenating text, extracting parts of strings, arithmetic on loaded columns, or conditional text labels. Runs at refresh time, not at query time.</li>
-  <li><strong>DAX Calculated Column</strong>: use when the formula needs to reference measures or other model constructs. Evaluated after load, in row context.</li>
+  <li><strong>DAX Calculated Column</strong>: use when the formula needs other tables in the model (for example <code>RELATED</code>) or a value that depends on the whole table, such as a rank. Evaluated after load, in row context.</li>
 </ul>
 <h3>Custom Column</h3>
 <p>Add Column → Custom Column. A dialog appears with a formula editor. Write an M expression in the formula box. Available columns appear in the right-hand list — double-click to insert them. Example:</p>
-<pre><code>// Profit margin column
-[Revenue] - [Cost]</code></pre>
+<pre><code>// Profit column
+[Amount] - [Cost]</code></pre>
 <pre><code>// Full name from first + last
 [First Name] & " " & [Last Name]</code></pre>
 <pre><code>// Extract year from a date column
@@ -462,14 +524,14 @@ else "Low"</code></pre>
 <h3>Column From Examples</h3>
 <p>Add Column → Column From Examples → From All Columns. A column appears on the right where you type examples of the expected output. Power Query infers the pattern:</p>
 <ul>
-  <li>Type "ajay@example.com" → expected: "example.com" → Power Query generates: <code>Text.AfterDelimiter([Email], "@")</code></li>
+  <li>Type "priya@example.com" → expected: "example.com" → Power Query generates: <code>Text.AfterDelimiter([Email], "@")</code></li>
   <li>Type "2024-05-15" with expected "May 2024" → generates date formatting logic automatically.</li>
 </ul>` },
     { type: 'text', body: `<h3>Introduction to the M Language</h3>
 <p>M (Power Query Formula Language) is a functional language designed for data transformation. Every step in Applied Steps is an M expression. The full query is a <strong>let…in</strong> expression:</p>
 <pre><code>let
   Source = Excel.Workbook(File.Contents("C:\\data.xlsx"), null, true),
-  Orders = Source{[Item="Orders",Kind="Table"]}[Data],
+  Orders = Source{[Item="Orders",Kind="Sheet"]}[Data],     // a sheet: first row is still data
   #"Promoted Headers" = Table.PromoteHeaders(Orders, [PromoteAllScalars=true]),
   #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",
     {{"Date", type date}, {"Sales", type number}})
@@ -477,22 +539,32 @@ in
   #"Changed Type"</code></pre>
 <p>Each step references the output of the previous step by name. The final step name after <code>in</code> is what the query returns. Understanding this structure lets you write steps directly in the Advanced Editor (Home → Advanced Editor) for operations no dialog supports.</p>` },
     { type: 'tip', body: `Open the <strong>Advanced Editor</strong> (Home → Advanced Editor) to see the full M script for a query. You can edit it directly — paste M from documentation, Stack Overflow, or AI assistants. This is the escape hatch for any transformation the dialog-based UI cannot express. Always click "Done" and check for syntax errors before closing.` },
-    { type: 'exercise', title: 'Add a profit margin column and a tier label using M', hint: 'Use Custom Column for the margin calculation and Conditional Column for the tier', solution: `1. In Power Query, ensure your Sales query has [Revenue] and [Cost] columns.
-2. Add Column → Custom Column → Name: "Profit" → Formula: [Revenue] - [Cost] → OK.
-3. Add Column → Custom Column → Name: "Profit Margin %" → Formula: ([Revenue] - [Cost]) / [Revenue] → OK.
-4. Change "Profit Margin %" type to Percentage (or leave as Decimal and format in the report).
+    { type: 'exercise', title: 'Add a profit margin column and a tier label using M', hint: 'Use Custom Column for the margin calculation and Conditional Column for the tier', solution: `1. In Power Query, open the Sales query from dsa-retail-sales.xlsx (it has [Amount] and [Cost] columns).
+2. Add Column → Custom Column → Name: "Profit" → Formula: [Amount] - [Cost] → OK.
+3. Add Column → Custom Column → Name: "Profit Margin %" → Formula: ([Amount] - [Cost]) / [Amount] → OK.
+4. Set both new columns' type to Decimal Number (a custom column starts as "any" type — ABC123 icon).
 5. Add Column → Conditional Column → Name: "Tier":
    - If [Profit Margin %] > 0.3 then "High Margin"
    - Else If [Profit Margin %] > 0.15 then "Medium Margin"
    - Else "Low Margin"
 6. Home → Advanced Editor → review the generated M → close.
-7. Close & Apply → verify new columns in Data view.` }
+7. Close & Apply → verify new columns in Data view.
+   (You will build Profit again in Week 3 as a DAX column, to compare the two approaches — delete these two
+   Power Query columns before then, or name the DAX one differently.)` },
+    { type:'mistakes', lang:`m`, items:[{ title:`Leaving a custom column untyped`, wrong:`Table.AddColumn(Sales, "Profit",
+  each [Amount] - [Cost])
+// type: any (ABC123)`, right:`Table.AddColumn(Sales, "Profit",
+  each [Amount] - [Cost], type number)`, why:`A new custom column has type any. It loads as text or a decimal guess, cannot be summed reliably and wastes memory. Set the type in the same step or right after.` }, { title:`Wrong capitalisation in M`, wrong:`each text.upper([Name])
+each [name]`, right:`each Text.Upper([Name])
+each [Name]`, why:`M is case-sensitive: function names, column names and step names must match exactly. DAX, by contrast, is not case-sensitive.` }] },
+    { type:'resources', items:[{ title:`Add a custom column`, url:`https://learn.microsoft.com/en-us/power-query/add-custom-column`, kind:`Docs` }, { title:`Add a column from examples`, url:`https://learn.microsoft.com/en-us/power-query/column-from-example`, kind:`Docs` }, { title:`Power Query M function reference`, url:`https://learn.microsoft.com/en-us/powerquery-m/power-query-m-function-reference`, kind:`Reference` }] }
   ]
 };
 
 /* ─── MODULE 3 — Data Modeling ──────────────────────────────────────────── */
 
 L['powerbi-w3-l1'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Star Schema & Snowflake Schema — Data Modeling Fundamentals',
   sections: [
     { type: 'text', body: `<h2>Why Data Modeling Matters</h2>
@@ -500,10 +572,11 @@ L['powerbi-w3-l1'] = {
 <h3>The Star Schema</h3>
 <p>A star schema has two types of tables:</p>
 <ul>
-  <li><strong>Fact tables</strong> — store transactional or event data: sales, orders, payments, clicks. Each row is one event. Fact tables are wide (many rows) and skinny (few columns). Columns are primarily foreign keys to dimension tables and numeric measures.</li>
+  <li><strong>Fact tables</strong> — store transactional or event data: sales, orders, payments, clicks. Each row is one event. Fact tables are long (many rows) and narrow (few columns). Columns are primarily foreign keys to dimension tables and numeric measures.</li>
   <li><strong>Dimension tables</strong> — store descriptive attributes used for filtering and grouping: products, customers, dates, regions. Each row is one entity. Dimension tables are short (fewer rows) and wide (many descriptive columns).</li>
 </ul>
 <p>In the Model view, a star schema looks like a star: fact table in the centre, dimension tables radiating outward. Relationships connect fact foreign keys to dimension primary keys (many-to-one).</p>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/star-schema.svg`, alt:`Sales fact table in the centre linked many-to-one to Products, Customers and DateTable, with Targets linked to DateTable`, caption:`The practice workbook as a star schema. Every relationship is many-to-one and filters flow from the dimensions to the fact.` },
     { type: 'text', body: `<h3>Why Not a Flat Table?</h3>
 <p>A common mistake is importing one giant denormalised flat table (all data in a single sheet with many columns). Problems:</p>
 <ul>
@@ -514,8 +587,19 @@ L['powerbi-w3-l1'] = {
 </ul>
 <h3>The Date Dimension</h3>
 <p>Every Power BI model with time-series data needs a proper Date dimension table — a table with one row per calendar date and columns for Year, Quarter, Month, Week, Day, IsWeekend, IsHoliday, etc. This enables time intelligence DAX functions (TOTALYTD, SAMEPERIODLASTYEAR, etc.).</p>
-<p>Mark it as a Date Table: Model view → right-click the date table → Mark as Date Table → select the date column.</p>` },
-    { type: 'tip', body: `Create a Date table using DAX: Modeling → New Table → <code>DateTable = CALENDAR(DATE(2020,1,1), DATE(2026,12,31))</code>. Then add columns for Year, Month, Quarter using DAX calculated columns on the DateTable. Alternatively, use M in Power Query to generate a full date table — many templates are available online. Never use your fact table's date column as the date axis without a dedicated date dimension.` },
+<p>Mark it as a Date Table: select the table → <strong>Table tools → Mark as date table</strong> → choose the Date column. Then relate it to the fact table: drag <code>Sales[OrderDate]</code> onto <code>DateTable[Date]</code>.</p>` },
+    { type: 'tip', body: `Create a Date table with DAX: Modeling → New Table, then paste the formula below. Cover whole years (1 Jan to 31 Dec) so year-to-date and last-year comparisons work at the edges. Then select <code>Month</code> → Column tools → Sort by column → <code>Month Number</code>, and <code>MonthYear</code> → Sort by column → <code>YearMonth</code>, so months sort Jan → Dec instead of alphabetically.
+<pre><code>DateTable =
+ADDCOLUMNS(
+  CALENDAR(DATE(2023, 1, 1), DATE(2025, 12, 31)),
+  "Year", YEAR([Date]),
+  "Quarter", "Q" &amp; QUARTER([Date]),
+  "Month Number", MONTH([Date]),
+  "Month", FORMAT([Date], "MMM"),
+  "YearMonth", FORMAT([Date], "YYYY-MM"),
+  "MonthYear", FORMAT([Date], "MMM YYYY")
+)</code></pre>
+The rest of the course uses this DateTable and its column names.` },
     { type: 'text', body: `<h3>Snowflake Schema</h3>
 <p>A snowflake schema normalises dimension tables further — one dimension references another. Example: Product → Sub-Category → Category, each as a separate table linked by foreign keys.</p>
 <p>Power BI supports snowflake schemas but star schemas are preferred because:</p>
@@ -525,21 +609,30 @@ L['powerbi-w3-l1'] = {
   <li>Flattening Product → Sub-Category → Category into a single Product dimension is simpler and equally performant.</li>
 </ul>
 <p>Only use a snowflake when the source data is normalised and flattening it would require complex Power Query joins that are harder to maintain.</p>` },
-    { type: 'exercise', title: 'Design a star schema from a flat CSV', hint: 'Identify fact and dimension columns, split the flat table in Power Query, create relationships in Model view', solution: `1. Load a flat sales CSV: OrderID, Date, CustomerID, CustomerName, CustomerCity, ProductID, ProductName, Category, Quantity, UnitPrice, TotalSales.
+    { type: 'exercise', title: 'Design a star schema from a flat CSV', hint: 'Identify fact and dimension columns, split the flat table in Power Query, create relationships in Model view', solution: `1. Get data → Text/CSV → flat-sales.csv → Transform Data. One wide table (921 rows): OrderID, Date, CustomerID, CustomerName, CustomerCity, ProductID, ProductName, Category, Quantity, UnitPrice, TotalSales.
 2. In Power Query, duplicate the query twice.
 3. Query 1 (Facts): keep OrderID, Date, CustomerID, ProductID, Quantity, UnitPrice, TotalSales.
 4. Query 2 (Customers): keep CustomerID, CustomerName, CustomerCity → Remove Duplicates on CustomerID.
 5. Query 3 (Products): keep ProductID, ProductName, Category → Remove Duplicates on ProductID.
-6. Add a Date table: Modeling → New Table → DateTable = CALENDAR(MIN(Facts[Date]), MAX(Facts[Date])).
+   Check: 183 customers and 34 products after removing duplicates.
+6. Add a Date table that covers whole years: Modeling → New Table →
+   DateTable = CALENDAR(DATE(YEAR(MIN(Facts[Date])), 1, 1), DATE(YEAR(MAX(Facts[Date])), 12, 31))
 7. Model view → create relationships:
    - Facts[CustomerID] → Customers[CustomerID] (many-to-one)
    - Facts[ProductID] → Products[ProductID] (many-to-one)
    - Facts[Date] → DateTable[Date] (many-to-one)
-8. Mark DateTable as the Date Table.` }
+8. Mark DateTable as the Date Table.` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`A date table built from the first and last sale`, wrong:`DateTable = CALENDAR(
+  MIN(Sales[OrderDate]),
+  MAX(Sales[OrderDate]))`, right:`DateTable = CALENDAR(
+  DATE(2023, 1, 1),
+  DATE(2025, 12, 31))`, why:`If the first sale is on 2 January, the table starts there, and year-to-date and last-year comparisons go wrong at the edges. A date table should cover whole years, every day included (CALENDARAUTO() also gives whole years).` }] },
+    { type:'resources', items:[{ title:`Understand star schema and why it matters`, url:`https://learn.microsoft.com/en-us/power-bi/guidance/star-schema`, kind:`Guide` }, { title:`Date table guidance`, url:`https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables`, kind:`Guide` }] }
   ]
 };
 
 L['powerbi-w3-l2'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Relationships — Cardinality, Direction & Managing Ambiguity',
   sections: [
     { type: 'text', body: `<h2>Relationships in Power BI</h2>
@@ -550,8 +643,9 @@ L['powerbi-w3-l2'] = {
 <ul>
   <li><strong>Many-to-One (*:1)</strong> — each row in the fact table matches one row in the dimension. The most common and recommended cardinality. Example: many sales rows, one product per sale.</li>
   <li><strong>One-to-One (1:1)</strong> — each row in one table matches exactly one row in the other. Rare; usually the tables should be merged.</li>
-  <li><strong>Many-to-Many (*:*)</strong> — rows on both sides can match multiple rows on the other. Supported in Power BI but requires a bridge table or composite model. Avoid unless necessary — it complicates DAX and produces unexpected filter behaviour.</li>
+  <li><strong>Many-to-Many (*:*)</strong> — the key repeats on both sides (for example monthly Targets by Region joined to a Region column that repeats). Power BI supports it directly, but totals can surprise you. Prefer adding a proper dimension table (a bridge) so both tables relate to it many-to-one.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/filter-direction.svg`, alt:`A Technology slicer on Products filters Sales through a one-to-many relationship but does not reach Customers`, caption:`With single-direction relationships, filters never travel from the many side back to the one side.` },
     { type: 'text', body: `<h3>Cross-Filter Direction</h3>
 <ul>
   <li><strong>Single (→)</strong> — filters flow from the "one" side (dimension) to the "many" side (fact). This is the default and recommended direction. Dimension filters the fact, not the other way around.</li>
@@ -566,18 +660,24 @@ L['powerbi-w3-l2'] = {
     { type: 'text', body: `<h3>Role-Playing Dimensions</h3>
 <p>A "role-playing dimension" is a dimension table that serves multiple roles in a fact table. The Date table is the most common example — a sales fact might have OrderDate, ShipDate, and DeliveryDate, all referencing the same Date table.</p>
 <p>Power BI's approach: create multiple inactive relationships (one per date column), make the most common one active, and use USERELATIONSHIP in measures for the others. Alternatively, create multiple copies of the Date table (DateOrder, DateShip, DateDelivery) — more memory but simpler DAX and model diagram.</p>` },
-    { type: 'exercise', title: 'Create and validate a star schema with two date roles', hint: 'Add OrderDate and ShipDate relationships to the Date table, make one active, write a USERELATIONSHIP measure', solution: `1. Ensure your model has: Sales (OrderDate, ShipDate, Amount), DateTable (Date).
+    { type: 'exercise', title: 'Create and validate a star schema with two date roles', hint: 'Add OrderDate and ShipDate relationships to the Date table, make one active, write a USERELATIONSHIP measure', solution: `1. Use the Sales table from dsa-retail-sales.xlsx (OrderDate, ShipDate, Amount) and the DateTable from Lesson 1.
 2. Model view → drag Sales[OrderDate] to DateTable[Date] → relationship created (active by default).
 3. Drag Sales[ShipDate] to DateTable[Date] → second relationship (inactive — shown as dashed line).
 4. Modeling → New Measure:
    Shipped Amount = CALCULATE(SUM(Sales[Amount]), USERELATIONSHIP(Sales[ShipDate], DateTable[Date]))
 5. Report view: add a matrix with DateTable[Year] on rows, SUM(Sales[Amount]) and [Shipped Amount] as values.
 6. Both measures should show for each year — Amount uses OrderDate, Shipped Amount uses ShipDate.
-7. Confirm by checking: orders placed in December but shipped in January should appear in year N for Amount and year N+1 for Shipped Amount.` }
+7. Confirm by checking: orders placed in December but shipped in January appear in year N for Amount and year N+1 for Shipped Amount.
+   Check: 2025 Amount = 46,224,007.50; 2025 Shipped Amount = 46,309,616.50.` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`Switching a relationship to Both to answer one question`, wrong:`Products ↔ Sales ↔ Customers
+Cross filter direction: Both`, right:`Customers Buying =
+  DISTINCTCOUNT(Sales[CustomerID])`, why:`Bidirectional relationships slow the model and can make filter paths ambiguous. A measure that counts through the fact table answers "how many customers bought Technology?" with single-direction relationships.` }] },
+    { type:'resources', items:[{ title:`Model relationships in Power BI Desktop`, url:`https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand`, kind:`Docs` }, { title:`Active vs inactive relationship guidance`, url:`https://learn.microsoft.com/en-us/power-bi/guidance/relationships-active-inactive`, kind:`Guide` }, { title:`Bi-directional relationship guidance`, url:`https://learn.microsoft.com/en-us/power-bi/guidance/relationships-bidirectional-filtering`, kind:`Guide` }] }
   ]
 };
 
 L['powerbi-w3-l3'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Calculated Columns vs Measures — When to Use Each',
   sections: [
     { type: 'text', body: `<h2>Two Ways to Add Calculations to Your Model</h2>
@@ -589,14 +689,15 @@ L['powerbi-w3-l3'] = {
   <li>Is computed <strong>row by row</strong> at model refresh time (not at report query time).</li>
   <li>Is stored physically in the model — it occupies RAM and increases .pbix file size.</li>
   <li>Evaluates in <strong>row context</strong> — each row can reference other columns in the same row.</li>
-  <li>Appears as a new column in Data view with a calculator icon.</li>
+  <li>Appears as a new column in Data view, marked with a column-and-fx icon in the Data pane.</li>
   <li>Can be used as an axis, legend, slicer, or filter field (like any regular column).</li>
 </ul>
 <pre><code>// Example calculated column on the Sales table
-Profit = Sales[Revenue] - Sales[Cost]
+Profit = Sales[Amount] - Sales[Cost]
 
 // Profit Margin %
-Profit Margin = DIVIDE(Sales[Revenue] - Sales[Cost], Sales[Revenue])</code></pre>` },
+Profit Margin = DIVIDE(Sales[Amount] - Sales[Cost], Sales[Amount])</code></pre>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/column-vs-measure.svg`, alt:`A calculated column stores Profit for each row at refresh; a measure returns 20.2M, 9.0M or 3.5M depending on the filters`, caption:`Same arithmetic, different timing: a column is fixed per row, a measure answers each cell's question.` },
     { type: 'text', body: `<h3>Measures</h3>
 <p>Created via: Modeling → New Measure (or right-click a table → New Measure).</p>
 <p>A measure:</p>
@@ -608,11 +709,11 @@ Profit Margin = DIVIDE(Sales[Revenue] - Sales[Cost], Sales[Revenue])</code></pre
   <li>Must be an aggregation (returns a scalar, not a column).</li>
 </ul>
 <pre><code>// Simple measure
-Total Sales = SUM(Sales[Revenue])
+Total Sales = SUM(Sales[Amount])
 
 // Dynamic ratio — recalculates per filter context
-Profit Margin % = DIVIDE(SUM(Sales[Revenue]) - SUM(Sales[Cost]), SUM(Sales[Revenue]))</code></pre>` },
-    { type: 'tip', body: `Default rule: <strong>prefer measures over calculated columns</strong>. Measures are computed on demand and do not consume RAM at rest. Use calculated columns only when you need to: (1) use the result as an axis, legend, or slicer, (2) reference the value in a relationship, or (3) use it in a Power Query Merge. If it's just a number you want to summarise in a visual, it's a measure.` },
+Profit Margin % = DIVIDE(SUM(Sales[Amount]) - SUM(Sales[Cost]), SUM(Sales[Amount]))</code></pre>` },
+    { type: 'tip', body: `Default rule: <strong>prefer measures over calculated columns</strong>. Measures are computed on demand and do not consume RAM at rest. Use calculated columns only when you need to: (1) use the result as an axis, legend, or slicer, (2) use the value as a relationship key, or (3) filter or group rows by a fixed per-row value. (Power Query cannot see DAX columns — they are calculated after Power Query has loaded the data.) If it's just a number you want to summarise in a visual, it's a measure.` },
     { type: 'text', body: `<h3>Decision Framework</h3>
 <table>
   <tr><th>Scenario</th><th>Use</th></tr>
@@ -627,21 +728,30 @@ Profit Margin % = DIVIDE(SUM(Sales[Revenue]) - SUM(Sales[Cost]), SUM(Sales[Reven
 <p>Best practice: create a dedicated empty table (Modeling → New Table → <code>_Measures = {0}</code>) and store all your measures in it. This keeps the Fields pane organised and makes it obvious that these are calculations, not columns from a source table. Hide the "Value" column from the _Measures table.</p>` },
     { type: 'exercise', title: 'Create a profit column and a dynamic profit measure', hint: 'Add a calculated column for per-row profit, then a measure for aggregate profit ratio', solution: `1. In Data view, click the Sales table.
 2. Modeling → New Column:
-   Profit = Sales[Revenue] - Sales[Cost]
+   Profit = Sales[Amount] - Sales[Cost]
 3. Verify: Data view shows Profit column with per-row values.
 4. Modeling → New Measure:
    Total Profit = SUM(Sales[Profit])
 5. Modeling → New Measure:
-   Profit Margin % = DIVIDE([Total Profit], SUM(Sales[Revenue]), 0)
+   Profit Margin % = DIVIDE([Total Profit], SUM(Sales[Amount]), 0)
 6. Report view: add a Card visual → drag [Profit Margin %] → format as percentage.
-7. Add a slicer on [Region] → notice the margin updates per region.
-8. Add a calculated column for categorisation:
+   Check: 16.1% for all years.
+7. Add a slicer on Customers[Region] → notice the margin updates per region.
+8. Add a per-row margin column, then a tier column that uses it:
+   Profit Margin = DIVIDE(Sales[Profit], Sales[Amount])
    Profit Tier = IF(Sales[Profit Margin] > 0.3, "High", IF(Sales[Profit Margin] > 0.15, "Medium", "Low"))
-9. Use [Profit Tier] as a slicer — this works only because it is a column, not a measure.` }
+9. Use [Profit Tier] as a slicer — this works only because it is a column, not a measure.` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`Averaging a per-row margin column`, wrong:`Margin = DIVIDE(Sales[Profit],
+  Sales[Amount])     // column
+Visual: Average of Margin`, right:`Margin % = DIVIDE(
+  SUM(Sales[Profit]),
+  SUM(Sales[Amount]))   // measure`, why:`The average of row margins gives a ₹300 order the same weight as a ₹7 lakh order. The overall margin is total profit ÷ total sales — a measure, recalculated for every filter.` }] },
+    { type:'resources', items:[{ title:`Calculated columns in Power BI Desktop`, url:`https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-calculated-columns`, kind:`Docs` }, { title:`Measures in Power BI Desktop`, url:`https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w3-l4'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Introduction to DAX — SUM, COUNT, AVERAGE & DISTINCTCOUNT',
   sections: [
     { type: 'text', body: `<h2>What is DAX?</h2>
@@ -658,21 +768,24 @@ L['powerbi-w3-l4'] = {
   <li><code>DISTINCTCOUNT(column)</code> — count of unique values (ignores blanks).</li>
 </ul>` },
     { type: 'text', body: `<h3>Writing Your First Measures</h3>
-<pre><code>// Total number of orders
-Order Count = COUNTROWS(Sales)
+<pre><code>// Number of order lines (one row per product in an order)
+Order Lines = COUNTROWS(Sales)
+
+// Number of orders — an order with 3 products has 3 rows but one OrderID
+Order Count = DISTINCTCOUNT(Sales[OrderID])
 
 // Unique customers
 Unique Customers = DISTINCTCOUNT(Sales[CustomerID])
 
-// Average order value
-Avg Order Value = AVERAGE(Sales[OrderAmount])
+// Average value of an order line
+Avg Line Value = AVERAGE(Sales[Amount])
 
 // Minimum and maximum sale
-Min Sale = MIN(Sales[OrderAmount])
-Max Sale = MAX(Sales[OrderAmount])</code></pre>
+Min Sale = MIN(Sales[Amount])
+Max Sale = MAX(Sales[Amount])</code></pre>
 <h3>DIVIDE — Safe Division</h3>
-<p>Never use the <code>/</code> operator for division in DAX — if the denominator is zero or blank, it returns an error. Use <code>DIVIDE(numerator, denominator, [alternate_result])</code> instead:</p>
-<pre><code>// Returns 0 if denominator is 0 (instead of divide-by-zero error)
+<p>The <code>/</code> operator does not raise an error when the denominator is zero: it returns <em>Infinity</em> (or <em>NaN</em> for 0 / 0), which then shows up in visuals as ∞ or breaks totals and charts. <code>DIVIDE(numerator, denominator, [alternate_result])</code> returns BLANK (or your alternate result) instead:</p>
+<pre><code>// Returns 0 when there are no sales (instead of Infinity)
 Return Rate = DIVIDE(COUNTROWS(Returns), COUNTROWS(Sales), 0)</code></pre>
 <h3>Implicit vs Explicit Measures</h3>
 <p>When you drag a numeric column to a visual's value field, Power BI creates an <em>implicit</em> measure (SUM by default). These are convenient but:</p>
@@ -693,18 +806,26 @@ Return Rate = DIVIDE(COUNTROWS(Returns), COUNTROWS(Sales), 0)</code></pre>
 <p>Currency measures should be formatted as Currency with 2 decimal places. Ratios should be Percentage. Counts should be Whole Number. Setting formats on measures avoids the need to format every visual that uses them.</p>` },
     { type: 'exercise', title: 'Build a KPI card row using basic aggregation measures', hint: 'Create measures for Total Sales, Order Count, Unique Customers, and Avg Order Value, then display them as cards', solution: `1. Modeling → New Table → _Measures = {0} → hide the "Value" column.
 2. Click the _Measures table → New Measure:
-   Total Sales = SUM(Sales[OrderAmount])
+   Total Sales = SUM(Sales[Amount])
    (Format: Currency, 2 decimal places)
-3. New Measure: Order Count = COUNTROWS(Sales) (Format: Whole Number)
+3. New Measure: Order Count = DISTINCTCOUNT(Sales[OrderID]) (Format: Whole Number)
 4. New Measure: Unique Customers = DISTINCTCOUNT(Sales[CustomerID]) (Format: Whole Number)
 5. New Measure: Avg Order Value = DIVIDE([Total Sales], [Order Count], 0) (Format: Currency)
 6. Report view: add 4 Card visuals in a row, one for each measure.
 7. Format each card: turn off title, set font size to 24, background to a subtle grey.
-8. Add a Year slicer → verify all four cards update when you filter to a year.` }
+8. Add a slicer on DateTable[Year] → verify all four cards update when you filter to a year.
+   Check for 2025: Total Sales 46,224,007.50 · Order Count 2,029 · Unique Customers 250 · Avg Order Value 22,781.67.
+   (COUNTROWS(Sales) would give 3,036 for 2025 — that counts order lines, not orders.)` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`Counting order lines as orders`, wrong:`Order Count = COUNTROWS(Sales)
+// 3,036 for 2025`, right:`Order Count =
+  DISTINCTCOUNT(Sales[OrderID])
+// 2,029 for 2025`, why:`The Sales table has one row per product in an order. COUNTROWS counts lines; an order is one OrderID however many lines it has.` }, { title:`Dividing with /`, wrong:`Margin % = [Total Profit] / [Total Sales]`, right:`Margin % = DIVIDE([Total Profit], [Total Sales])`, why:`When Total Sales is 0, / returns Infinity (or NaN for 0/0), which shows as ∞ and breaks charts. DIVIDE returns BLANK, so the row simply disappears.` }] },
+    { type:'resources', items:[{ title:`DAX overview`, url:`https://learn.microsoft.com/en-us/dax/dax-overview`, kind:`Docs` }, { title:`DAX: DIVIDE function vs divide operator`, url:`https://learn.microsoft.com/en-us/dax/best-practices/dax-divide-function-operator`, kind:`Guide` }] }
   ]
 };
 
 L['powerbi-w3-l5'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'CALCULATE & FILTER — The Heart of DAX',
   sections: [
     { type: 'text', body: `<h2>CALCULATE</h2>
@@ -720,7 +841,8 @@ L['powerbi-w3-l5'] = {
 Technology Sales = CALCULATE(SUM(Sales[Amount]), Products[Category] = "Technology")
 
 // Sales in the West region specifically
-West Sales = CALCULATE(SUM(Sales[Amount]), Regions[Region] = "West")</code></pre>` },
+West Sales = CALCULATE(SUM(Sales[Amount]), Customers[Region] = "West")</code></pre>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/calculate.svg`, alt:`CALCULATE takes the filters South, 2025, Furniture, replaces Furniture with Technology and evaluates Total Sales`, caption:`CALCULATE edits the filter context first, then evaluates the expression.` },
     { type: 'text', body: `<h3>ALL — Removing Filters</h3>
 <p><code>ALL(table or column)</code> removes all filters from a table or specific column. Use it inside CALCULATE to create measures that ignore certain filters:</p>
 <pre><code>// Total Sales ignoring all filters (useful for % of total calculations)
@@ -751,10 +873,10 @@ CALCULATE(
     { type: 'tip', body: `For simple column equality filters inside CALCULATE, prefer the direct syntax (<code>Table[Column] = "Value"</code>) over <code>FILTER(Table, Table[Column] = "Value")</code>. The direct syntax is more readable and Power BI optimises it better. Use FILTER only when you need row-by-row evaluation — e.g. comparing a column value to a calculated result rather than a constant.` },
     { type: 'text', body: `<h3>ALLEXCEPT</h3>
 <p><code>ALLEXCEPT(table, column1, column2, ...)</code> removes all filters from a table <em>except</em> the specified columns. Useful for "% of subtotal within group" calculations:</p>
-<pre><code>// % of sales within each Region (ignores Category filter, keeps Region filter)
+<pre><code>// Share of the region's sales: keeps the Region filter, removes every other filter that reaches Sales (Category, Year…)
 % of Region = DIVIDE(
   SUM(Sales[Amount]),
-  CALCULATE(SUM(Sales[Amount]), ALLEXCEPT(Sales, Regions[Region])),
+  CALCULATE(SUM(Sales[Amount]), ALLEXCEPT(Sales, Customers[Region])),
   0
 )</code></pre>
 <h3>A Mental Model for CALCULATE</h3>
@@ -778,15 +900,28 @@ CALCULATE(
 3. Report view: add a matrix with Products[Category] on rows.
 4. Values: [Total Sales], [% of Grand Total], [Technology Sales].
 5. Observe: [% of Grand Total] sums to 100% across all categories.
-6. [Technology Sales] is the same value for every row — it ignores the row filter.
-7. Add a Region slicer → [% of Grand Total] recalculates within the region (denominator still ignores Region because ALL(Sales) removes all filters).
-8. Change to: CALCULATE(SUM(Sales[Amount]), ALL(Products[Category])) → now the denominator respects Region but ignores Category.` }
+6. [Technology Sales] is the same value for every row — its filter replaces the row's Category filter.
+   Check (all years): Technology is 69.0% of the grand total.
+7. Add a slicer on Customers[Region] and pick South → the percentages now add up to South's share of all sales (43.8%), not 100%:
+   ALL(Sales) removes every filter on Sales and on the tables it is related to, including the Region slicer.
+8. Change the denominator to CALCULATE(SUM(Sales[Amount]), ALL(Products[Category])) → now it keeps the Region filter and only
+   ignores Category, so the column adds up to 100% within South.` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`Using FILTER over the whole fact table`, wrong:`CALCULATE([Total Sales],
+  FILTER(Sales,
+    RELATED(Products[Category])
+      = "Technology"))`, right:`CALCULATE([Total Sales],
+  Products[Category] = "Technology")`, why:`FILTER(Sales, …) makes the engine walk every sales row. A plain column filter is shorter, faster and does the same job. Keep FILTER for conditions on measures, such as customers with more than 5 orders.` }, { title:`ALL on the whole table for a % of category`, wrong:`DIVIDE([Total Sales],
+  CALCULATE([Total Sales], ALL(Sales)))`, right:`DIVIDE([Total Sales],
+  CALCULATE([Total Sales],
+    ALL(Products[Category])))`, why:`ALL(Sales) removes every filter that reaches Sales — slicers on Region and Year too — so the percentages no longer add up to 100% within the selection. Remove only the filter you mean to ignore.` }] },
+    { type:'resources', items:[{ title:`CALCULATE function`, url:`https://learn.microsoft.com/en-us/dax/calculate-function-dax`, kind:`Reference` }, { title:`Avoid using FILTER as a filter argument`, url:`https://learn.microsoft.com/en-us/dax/best-practices/dax-avoid-avoid-filter-as-filter-argument`, kind:`Guide` }] }
   ]
 };
 
 /* ─── MODULE 4 — DAX Deep Dive ───────────────────────────────────────────── */
 
 L['powerbi-w4-l1'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Row Context vs Filter Context',
   sections: [
     { type: 'text', body: `<h2>The Two Contexts</h2>
@@ -806,45 +941,61 @@ L['powerbi-w4-l1'] = {
   <li><strong>Calculated columns</strong> — each row of the table is processed in its own row context, giving access to that row's column values.</li>
   <li><strong>Iterator functions</strong>: SUMX, AVERAGEX, MINX, MAXX, COUNTAX, FILTER, ADDCOLUMNS, etc. — these iterate over a table and evaluate an expression for each row.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/context-transition.svg`, alt:`In a Customers calculated column, CALCULATE turns customer C1002 into a filter on Sales and sums that customer's rows`, caption:`Context transition: the current row becomes a filter. Without CALCULATE, every row gets the grand total.` },
     { type: 'text', body: `<h3>Context Transition</h3>
 <p>Context transition is when a row context is automatically converted into an equivalent filter context. This happens when you call CALCULATE inside a calculated column or an iterator function.</p>
-<pre><code>// Calculated column — row context
-Sales[Customer Total] =
-  CALCULATE(SUM(Sales[Amount]))
-  // CALCULATE triggers context transition:
-  // the current row's CustomerID value becomes a filter,
-  // so this returns total sales for the customer on that row.</code></pre>
-<p>Without CALCULATE, a measure inside a calculated column evaluates in filter context only (no row context active for the measure). With CALCULATE, the row context of the calculated column transitions into a filter context that includes "CustomerID = this row's CustomerID".</p>
+<pre><code>// Calculated column on the Customers table
+Customer Total = CALCULATE(SUM(Sales[Amount]))
+  // CALCULATE turns the current row into a filter
+  // (CustomerID = this row's ID, and every other column of the row),
+  // and the filter flows through the relationship to Sales:
+  // the result is that customer's total sales.
+
+// Without CALCULATE — no context transition
+Customer Total Wrong = SUM(Sales[Amount])
+  // Row context does not filter anything, so every customer gets the grand total.</code></pre>
+<p>A measure reference behaves like the CALCULATE version: <code>Customer Total = [Total Sales]</code> also gives each customer their own total, because Power BI wraps every measure in an invisible CALCULATE. Be careful on the fact table itself: a CALCULATE column on Sales filters by <em>all</em> of the row's columns, so it returns that row's own amount (or the sum of identical rows), not a customer total.</p>
 <h3>Iterator Functions</h3>
 <p>SUMX iterates over each row of a table and evaluates an expression per row, then sums the results:</p>
-<pre><code>// Line-item profit: Revenue × Margin per row, then sum
-Total Profit = SUMX(Sales, Sales[Revenue] * Sales[Margin %])
+<pre><code>// Gross sales before discount: Quantity × UnitPrice on every row, then sum
+Gross Sales = SUMX(Sales, Sales[Quantity] * Sales[UnitPrice])
 
 // Weighted average price
 Avg Price Weighted = DIVIDE(SUMX(Sales, Sales[Qty] * Sales[UnitPrice]), SUM(Sales[Qty]))</code></pre>
-<p>Use SUMX (not SUM) when the calculation involves per-row arithmetic before aggregation. SUM(Sales[Revenue] * Sales[Margin]) would fail because you cannot multiply columns directly inside SUM — SUM only takes a single column.</p>` },
-    { type: 'tip', body: `A common mistake: writing <code>SUM(Sales[Revenue]) - SUM(Sales[Cost])</code> vs <code>SUMX(Sales, Sales[Revenue] - Sales[Cost])</code>. The first computes (total revenue) minus (total cost) = correct for profit. The second computes (per-row revenue minus per-row cost), then sums = also profit. Both give the same answer here. They differ when rows have different patterns — use SUMX when the per-row calculation matters before aggregation.` },
+<p>Use SUMX (not SUM) when the calculation involves per-row arithmetic before aggregation. SUM(Sales[Quantity] * Sales[UnitPrice]) would fail because you cannot multiply columns inside SUM — SUM only takes a single column.</p>` },
+    { type: 'tip', body: `When do you need SUMX? <code>SUM(Sales[Amount]) - SUM(Sales[Cost])</code> and <code>SUMX(Sales, Sales[Amount] - Sales[Cost])</code> <em>always</em> give the same answer — a sum of differences equals the difference of the sums, so use the simpler SUM version. Multiplication and division are different: <code>SUM(Sales[Quantity]) * SUM(Sales[UnitPrice])</code> multiplies two totals and is meaningless, while <code>SUMX(Sales, Sales[Quantity] * Sales[UnitPrice])</code> multiplies on each row first. Reach for SUMX when the per-row step is a multiplication, division or IF.` },
     { type: 'text', body: `<h3>Common Context Mistakes</h3>
 <p><strong>Mistake 1: Expecting a measure to work like a calculated column.</strong><br>
 A measure does not have row context. <code>SUM(Sales[Amount]) * Sales[Discount]</code> inside a measure will error because <code>Sales[Discount]</code> expects row context. Fix: use SUMX to iterate.</p>
-<p><strong>Mistake 2: Using ALL inside a calculated column.</strong><br>
-ALL only removes filter context — it has no effect inside a calculated column where the context is row-based. The fix is usually to restructure as a measure.</p>
+<p><strong>Mistake 2: Expecting a calculated column to react to slicers.</strong><br>
+Calculated columns are computed once, at refresh, before anyone clicks anything. A slicer never changes them. If a number should change with the slicer selection, it must be a measure.</p>
 <p><strong>Mistake 3: Forgetting that CALCULATE triggers context transition.</strong><br>
 Inside an iterator (like SUMX), if you wrap an expression in CALCULATE, the current row context transitions to a filter. This is powerful but can produce unexpected results if misunderstood.</p>` },
-    { type: 'exercise', title: 'Write SUMX measures and observe context differences', hint: 'Build a Total Revenue measure, a per-row SUMX profit measure, and compare them in a matrix', solution: `1. Ensure Sales has: Amount, UnitCost, Quantity columns.
+    { type: 'exercise', title: 'Write SUMX measures and observe context differences', hint: 'Build a Total Revenue measure, a per-row SUMX profit measure, and compare them in a matrix', solution: `1. Sales has Quantity, UnitPrice, Discount, Amount and Cost columns.
 2. New Measure: Total Revenue = SUM(Sales[Amount])
-3. New Measure: Total Profit SUMX = SUMX(Sales, Sales[Amount] - (Sales[UnitCost] * Sales[Quantity]))
-4. New Measure: Total Profit Columns = SUM(Sales[Amount]) - SUM(Sales[UnitCost] * Sales[Quantity])
-   // This will error — can't multiply columns inside SUM directly
-   // Fix: = SUM(Sales[Amount]) - SUMX(Sales, Sales[UnitCost] * Sales[Quantity])
-5. Add a matrix with Products[Category] on rows, both profit measures as values.
-6. Observe: results match at the total level; may differ at the row level if data has different patterns.
-7. Add a calculated column: Sales[Row Profit] = Sales[Amount] - Sales[UnitCost] * Sales[Quantity]
-8. New Measure: Total Profit Col = SUM(Sales[Row Profit]) — compare to SUMX version.` }
+3. New Measure: Gross Sales = SUMX(Sales, Sales[Quantity] * Sales[UnitPrice])
+4. New Measure: Gross Sales Wrong = SUM(Sales[Quantity] * Sales[UnitPrice])
+   // Error: SUM accepts only a column — you cannot multiply inside it.
+   // Change it to: Gross Sales Wrong = SUM(Sales[Quantity]) * SUM(Sales[UnitPrice])
+   // It runs now, but multiplies two totals — a meaningless, huge number.
+5. New Measure: Discount Given = [Gross Sales] - [Total Revenue]
+6. Add a matrix with Products[Category] on rows and Total Revenue, Gross Sales, Gross Sales Wrong, Discount Given as values.
+7. Observe: Gross Sales Wrong is far too large on every row — per-row multiplication needs SUMX.
+8. New Measures: Profit A = SUM(Sales[Amount]) - SUM(Sales[Cost]) and Profit B = SUMX(Sales, Sales[Amount] - Sales[Cost])
+   → identical on every row: subtraction can be done before or after summing.
+9. Calculated column on Customers: Customer Sales = CALCULATE(SUM(Sales[Amount]))
+   and Customer Sales Wrong = SUM(Sales[Amount]) → compare them in Data view (context transition).` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`Multiplying inside SUM`, wrong:`Gross Sales =
+  SUM(Sales[Quantity] * Sales[UnitPrice])`, right:`Gross Sales =
+  SUMX(Sales, Sales[Quantity] * Sales[UnitPrice])`, why:`SUM accepts one column, nothing else. SUMX goes row by row, multiplies, then adds up. SUM(Quantity) * SUM(UnitPrice) runs but multiplies two totals — a meaningless number.` }, { title:`A calculated column on Customers without CALCULATE`, wrong:`Customer Total = SUM(Sales[Amount])
+// every row: 125,848,255`, right:`Customer Total = CALCULATE(SUM(Sales[Amount]))
+// or: = [Total Sales]`, why:`Row context does not filter other tables. CALCULATE (or a measure reference, which has a hidden CALCULATE) turns the current customer into a filter.` }] },
+    { type:'resources', items:[{ title:`Understanding context transition`, url:`https://www.sqlbi.com/articles/understanding-context-transition/`, kind:`Article`, note:`SQLBI` }, { title:`Row context and filter context in DAX`, url:`https://www.sqlbi.com/articles/row-context-and-filter-context-in-dax/`, kind:`Article`, note:`SQLBI` }] }
   ]
 };
 
 L['powerbi-w4-l2'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Time Intelligence — TOTALYTD, SAMEPERIODLASTYEAR & DATEADD',
   sections: [
     { type: 'text', body: `<h2>Time Intelligence in DAX</h2>
@@ -863,6 +1014,7 @@ Sales YTD = TOTALYTD(SUM(Sales[Amount]), DateTable[Date])
 // With custom fiscal year end (e.g. 31 March)
 Sales Fiscal YTD = TOTALYTD(SUM(Sales[Amount]), DateTable[Date], "03-31")</code></pre>
 <p>TOTALYTD is equivalent to: <code>CALCULATE(SUM(Sales[Amount]), DATESYTD(DateTable[Date]))</code></p>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/time-intelligence.svg`, alt:`Grid of 24 months: for May 2025 year-to-date covers January to May 2025, same period last year May 2024, previous month April 2025, three-month window March to May 2025`, caption:`Each time-intelligence function returns a set of dates — read the rows to see which months each one adds up.` },
     { type: 'text', body: `<h3>Prior Period Comparisons</h3>
 <pre><code>// Sales in the same period last year
 Sales LY = CALCULATE(SUM(Sales[Amount]), SAMEPERIODLASTYEAR(DateTable[Date]))
@@ -889,20 +1041,16 @@ Sales 1Y Ago = CALCULATE(SUM(Sales[Amount]), DATEADD(DateTable[Date], -1, YEAR))
 
 // Sales 2 quarters ahead (forecast comparison)
 Sales Next 2Q = CALCULATE(SUM(Sales[Amount]), DATEADD(DateTable[Date], 2, QUARTER))</code></pre>` },
-    { type: 'tip', body: `Time intelligence functions <strong>do not work on DirectQuery models</strong> unless the date table is imported (composite model). They also fail silently if the Date table is not properly marked, or if the date column has gaps. If TOTALYTD returns blank or wrong values, the first check is: right-click the Date table → Mark as Date Table — is it marked? Is the correct date column selected?` },
+    { type: 'tip', body: `Time intelligence gives blank or wrong results, without any error, when the Date table has gaps, does not cover whole years, is not related to the fact table, or when the visual uses the fact table's own date column instead of the Date table's. If TOTALYTD looks wrong, check in this order: is the axis <code>DateTable[...]</code> (not <code>Sales[OrderDate]</code>)? Is DateTable marked as a date table (Table tools → Mark as date table)? Does it run from 1 January to 31 December?` },
     { type: 'text', body: `<h3>Rolling Averages</h3>
-<pre><code>// 3-month rolling average of sales
+<pre><code>// Average of the last 3 monthly totals (this month and the two before it)
 Rolling 3M Avg =
-VAR LastDate = MAX(DateTable[Date])
-VAR StartDate = DATEADD(DateTable[Date], -2, MONTH)
-RETURN
-  CALCULATE(
-    AVERAGEX(
-      VALUES(DateTable[Month]),
-      [Total Sales]
-    ),
-    DATESBETWEEN(DateTable[Date], EOMONTH(StartDate, -1) + 1, LastDate)
-  )</code></pre>
+CALCULATE(
+  AVERAGEX(VALUES(DateTable[YearMonth]), [Total Sales]),
+  DATESINPERIOD(DateTable[Date], MAX(DateTable[Date]), -3, MONTH)
+)
+// DATESINPERIOD returns the dates of the 3 months ending on the last visible date;
+// AVERAGEX then averages one total per month (YearMonth), not one per day.</code></pre>
 <h3>MTD / QTD</h3>
 <pre><code>// Month-to-date
 Sales MTD = TOTALMTD(SUM(Sales[Amount]), DateTable[Date])
@@ -918,11 +1066,19 @@ Sales QTD = TOTALQTD(SUM(Sales[Amount]), DateTable[Date])</code></pre>` },
 6. Add a matrix: Rows = DateTable[Year], Columns = DateTable[Month Number].
    Values = [Total Sales], [Sales YTD], [Sales LY], [YoY %].
 7. Verify: Sales YTD should accumulate month over month, resetting at year boundary.
-8. Verify: YoY% for January 2024 = ([Jan 2024 Sales] - [Jan 2023 Sales]) / [Jan 2023 Sales].` }
+8. Verify: YoY% for January 2025 = ([Jan 2025 Sales] - [Jan 2024 Sales]) / [Jan 2024 Sales].
+   Check: 2025 total 46,224,007.50 vs 2024 42,333,209.50 → YoY 9.2%. Sales YTD in December 2025 equals the 2025 total.` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`Time intelligence on the fact table's date column`, wrong:`Sales YTD = TOTALYTD([Total Sales],
+  Sales[OrderDate])`, right:`Sales YTD = TOTALYTD([Total Sales],
+  DateTable[Date])`, why:`Sales[OrderDate] has gaps (days without sales) and repeats, so the date arithmetic misses days. Use the Date table's column in the measure and on the visual's axis.` }, { title:`Showing 0% when there is nothing to compare`, wrong:`YoY % = DIVIDE([Total Sales] - [Sales LY],
+  [Sales LY], 0)`, right:`YoY % = DIVIDE([Total Sales] - [Sales LY],
+  [Sales LY])`, why:`For the first year there is no last year. An alternate result of 0 says "no growth", which is wrong; BLANK says "nothing to compare" and hides the cell.` }] },
+    { type:'resources', items:[{ title:`Time intelligence functions`, url:`https://learn.microsoft.com/en-us/dax/time-intelligence-functions-dax`, kind:`Reference` }, { title:`Rolling 12 months average in DAX`, url:`https://www.sqlbi.com/articles/rolling-12-months-average-in-dax/`, kind:`Article`, note:`SQLBI` }] }
   ]
 };
 
 L['powerbi-w4-l3'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Ranking & Conditional Logic — RANKX, TOPN, SWITCH & SELECTEDVALUE',
   sections: [
     { type: 'text', body: `<h2>RANKX</h2>
@@ -943,14 +1099,14 @@ RANKX(
   <li><strong>expression</strong>: the measure to rank by.</li>
   <li><strong>value</strong>: (optional) the specific value to rank. Omit to rank the current context's value.</li>
   <li><strong>order</strong>: ASC (smallest = rank 1) or DESC (largest = rank 1, default).</li>
-  <li><strong>ties</strong>: SKIP (1,2,2,4) or DENSE (1,2,2,3, default).</li>
+  <li><strong>ties</strong>: SKIP (1,2,2,4 — the default) or DENSE (1,2,2,3).</li>
 </ul>` },
     { type: 'text', body: `<h3>TOPN</h3>
 <p>TOPN returns a table of the top N rows by a specified expression:</p>
-<pre><code>// Top 5 customers by sales (returns a table)
+<pre><code>// Calculated table (Modeling → New table) — TOPN returns a table, so it cannot be a measure
 Top 5 Customers = TOPN(5, Customers, [Total Sales], DESC)
 
-// Use inside CALCULATE to filter to top N
+// In a measure, use TOPN as a filter inside CALCULATE
 Top 5 Sales = CALCULATE(
   [Total Sales],
   TOPN(5, ALL(Customers[CustomerID]), [Total Sales], DESC)
@@ -959,7 +1115,7 @@ Top 5 Sales = CALCULATE(
 <p>SWITCH evaluates an expression against a list of values and returns the matching result. Cleaner than nested IF for multiple conditions:</p>
 <pre><code>// Based on a slicer selection
 Metric Label = SWITCH(
-  SELECTEDVALUE(MetricPicker[Metric]),
+  SELECTEDVALUE(MetricTable[MetricName]),
   "Sales", "Total Revenue",
   "Profit", "Net Profit",
   "Quantity", "Units Sold",
@@ -977,7 +1133,7 @@ Sales Tier Label = SWITCH(
     { type: 'text', body: `<h3>SELECTEDVALUE</h3>
 <p>SELECTEDVALUE returns the single value of a column when exactly one value is in the filter context. If multiple values or no value is selected, it returns the alternate result (default: BLANK):</p>
 <pre><code>// Returns the selected region name (blank if multiple selected)
-Selected Region = SELECTEDVALUE(Regions[Region], "All Regions")
+Selected Region = SELECTEDVALUE(Customers[Region], "All Regions")
 
 // Dynamic measure based on slicer selection
 Dynamic Metric =
@@ -991,11 +1147,12 @@ RETURN
     [Total Sales]
   )</code></pre>
 <p>This pattern — a MetricTable with metric names, a slicer on the report, and SELECTEDVALUE in a measure — creates a dynamic metric switcher that lets users toggle between KPIs without changing visuals.</p>` },
-    { type: 'tip', body: `For the dynamic metric switcher, create a disconnected table (not related to any fact/dimension) containing metric names. Use Get data → Enter Data or Modeling → New Table: <code>MetricTable = {"Sales", "Profit", "Quantity"}</code>. Since it is disconnected, selecting a value in the slicer does not filter the model — it only sets SELECTEDVALUE, which your measure reads.` },
-    { type: 'exercise', title: 'Build a product rank column and a dynamic metric switcher', hint: 'Use RANKX with ALL for ranking, create a disconnected MetricTable, and write a SWITCH/SELECTEDVALUE measure', solution: `1. New Measure:
+    { type: 'tip', body: `For the dynamic metric switcher, create a disconnected table (not related to any fact/dimension) containing metric names. Use Home → Enter data, or Modeling → New table: <code>MetricTable = DATATABLE("MetricName", STRING, {{"Sales"}, {"Profit"}, {"Quantity"}})</code>. (The shorter <code>{"Sales", "Profit", "Quantity"}</code> also works, but its column is called <code>Value</code>.) Since it is disconnected, selecting a value in the slicer does not filter the model — it only sets SELECTEDVALUE, which your measure reads.` },
+    { type: 'exercise', title: 'Build a product rank measure and a dynamic metric switcher', hint: 'Use RANKX with ALL for ranking, create a disconnected MetricTable, and write a SWITCH/SELECTEDVALUE measure', solution: `1. New Measure:
    Product Rank = RANKX(ALL(Products[ProductName]), [Total Sales], , DESC, DENSE)
 2. Add a table visual: Products[ProductName], [Total Sales], [Product Rank].
 3. Sort by [Product Rank] ascending — verify top product = rank 1.
+   Check (all years): rank 1 is Laptop 14" Core i5.
 4. Modeling → New Table:
    MetricTable = DATATABLE("MetricName", STRING, {{"Sales"}, {"Profit"}, {"Quantity"}})
 5. New Measure:
@@ -1008,11 +1165,21 @@ RETURN
    )
 6. Add a slicer on MetricTable[MetricName] (single select).
 7. Add a bar chart with Products[Category] on axis, [Dynamic KPI] as value.
-8. Switching the slicer changes the bar chart metric.` }
+8. Switching the slicer changes the bar chart metric.` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`Ranking over the filtered table`, wrong:`Product Rank =
+  RANKX(Products, [Total Sales])
+// every row shows 1`, right:`Product Rank =
+  RANKX(ALL(Products[ProductName]),
+    [Total Sales])`, why:`On a table visual row, Products is filtered to that one product, so it ranks first among one. ALL(...) gives RANKX the full list to rank against.` }, { title:`Writing TOPN as a measure`, wrong:`Top 5 = TOPN(5, Customers, [Total Sales])
+// measure → error: returns a table`, right:`Top 5 Sales = CALCULATE([Total Sales],
+  TOPN(5, ALL(Customers[CustomerID]),
+    [Total Sales]))`, why:`TOPN returns a table. Use it in a calculated table, or as a filter inside CALCULATE when you want a number.` }] },
+    { type:'resources', items:[{ title:`RANKX function`, url:`https://learn.microsoft.com/en-us/dax/rankx-function-dax`, kind:`Reference` }, { title:`SWITCH function`, url:`https://learn.microsoft.com/en-us/dax/switch-function-dax`, kind:`Reference` }, { title:`SELECTEDVALUE function`, url:`https://learn.microsoft.com/en-us/dax/selectedvalue-function-dax`, kind:`Reference` }] }
   ]
 };
 
 L['powerbi-w4-l4'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Variables in DAX — VAR/RETURN Pattern',
   sections: [
     { type: 'text', body: `<h2>Why Use Variables?</h2>
@@ -1094,29 +1261,38 @@ RETURN
      IF(ISBLANK(Rate), "No prior data",
         IF(Rate >= 0, "▲ " & FORMAT(Rate, "+0.0%;-0.0%"), "▼ " & FORMAT(ABS(Rate), "0.0%")))
 
-4. Add both [YoY Clean] and [YoY Display] to a table visual. Verify they match.` }
+4. Add both [YoY Clean] and [YoY Display] to a table visual. Verify they match.` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`Expecting CALCULATE to change a variable`, wrong:`VAR s = [Total Sales]
+RETURN
+  CALCULATE(s, Products[Category]
+    = "Technology")`, right:`VAR s = CALCULATE([Total Sales],
+  Products[Category] = "Technology")
+RETURN s`, why:`A variable is calculated once, where it is defined, and then it is a constant. CALCULATE cannot re-evaluate it in a new filter context, so the first version simply returns Total Sales.` }] },
+    { type:'resources', items:[{ title:`Use variables to improve your DAX formulas`, url:`https://learn.microsoft.com/en-us/dax/best-practices/dax-variables`, kind:`Guide` }, { title:`VAR keyword`, url:`https://learn.microsoft.com/en-us/dax/var-dax`, kind:`Reference` }] }
   ]
 };
 
 L['powerbi-w4-l5'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Advanced DAX Patterns — Rolling Averages, Pareto & YoY%',
   sections: [
     { type: 'text', body: `<h2>Rolling Average</h2>
 <p>A rolling (moving) average smooths out short-term fluctuations. For a 3-month rolling average:</p>
 <pre><code>Rolling 3M Avg =
 VAR LastDate = MAX(DateTable[Date])
-VAR RollingStart = DATEADD(LASTDATE(DateTable[Date]), -2, MONTH)
+VAR Months = DATESINPERIOD(DateTable[Date], LastDate, -3, MONTH)
 RETURN
-  AVERAGEX(
-    DATESBETWEEN(DateTable[Date], RollingStart, LastDate),
-    [Total Sales]
-  )</code></pre>
-<p>Or using DATESINPERIOD:</p>
+  CALCULATE(AVERAGEX(VALUES(DateTable[YearMonth]), [Total Sales]), Months)
+// Averages the three monthly totals. AVERAGEX over the dates themselves would
+// average daily sales instead — a number 30 times smaller.</code></pre>
+<p>A simpler version — the 3-month total divided by 3:</p>
 <pre><code>Rolling 3M Avg v2 =
-CALCULATE(
-  [Total Sales],
-  DATESINPERIOD(DateTable[Date], LASTDATE(DateTable[Date]), -3, MONTH)
-) / 3</code></pre>
+DIVIDE(
+  CALCULATE([Total Sales], DATESINPERIOD(DateTable[Date], MAX(DateTable[Date]), -3, MONTH)),
+  3
+)
+// In the first two months of the data this still divides by 3, so it reads too low there.</code></pre>
+<p>Check: for December 2025 both give 4,334,921 (October 5,069,448.50 + November 4,081,718 + December 3,853,597.50, divided by 3).</p>
 <h3>Cumulative Total (Running Total)</h3>
 <pre><code>Cumulative Sales =
 VAR CurrentDate = MAX(DateTable[Date])
@@ -1133,17 +1309,21 @@ Product Rank = RANKX(ALL(Products[ProductName]), [Total Sales], , DESC, DENSE)
 
 // Step 2: cumulative sales up to and including this product's rank
 Cumulative Sales Pareto =
+VAR CurrentRank = [Product Rank]          // the rank of the product on this row of the visual
+RETURN
 CALCULATE(
   [Total Sales],
   FILTER(
     ALL(Products[ProductName]),
-    [Product Rank] <= MAX([Product Rank])
+    [Product Rank] <= CurrentRank        // every product ranked at or above it
   )
 )
+// MAX([Product Rank]) would not work: MAX accepts a column, not a measure.
 
 // Step 3: % of grand total
 Cumulative % = DIVIDE([Cumulative Sales Pareto], CALCULATE([Total Sales], ALL(Products)), 0)</code></pre>
 <p>Plot: bar chart of Sales by Product (sorted descending) + line chart of Cumulative % on a secondary Y-axis. The crossover at 80% shows your Pareto threshold.</p>` },
+    { type:'figure', src:`assets/lessons/powerbi/charts/pareto.png`, alt:`Bar chart of total sales for 34 products, sorted from largest, with a cumulative percentage line that passes 80% at the 13th product`, caption:`What your Pareto chart should look like with the practice data: 13 of 34 products bring in 80% of sales.` },
     { type: 'text', body: `<h3>Period-over-Period % with DATEADD</h3>
 <pre><code>// Generic prior period comparison — works for any granularity
 MoM % =
@@ -1173,8 +1353,10 @@ RETURN
    Grand Total Sales = CALCULATE([Total Sales], ALL(Products))
 
    Cumulative Sales =
+   VAR CurrentRank = [Product Rank]
+   RETURN
    CALCULATE([Total Sales],
-     FILTER(ALL(Products[ProductName]), [Product Rank] <= MAX([Product Rank])))
+     FILTER(ALL(Products[ProductName]), [Product Rank] <= CurrentRank))
 
    Cumulative % = DIVIDE([Cumulative Sales], [Grand Total Sales], 0)
 
@@ -1188,13 +1370,28 @@ RETURN
 
 5. Add a constant line at 80% on the secondary Y-axis (Analytics pane → Constant Line → 0.8).
 
-6. Products left of where the line crosses the 80% mark are your Pareto A items.` }
+6. Products left of where the line crosses the 80% mark are your Pareto A items.
+   Check (all years): the line passes 80% at the 13th of 34 products — 38% of products bring in 80% of sales.` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`MAX of a measure in a Pareto filter`, wrong:`FILTER(ALL(Products[ProductName]),
+  [Product Rank] <= MAX([Product Rank]))`, right:`VAR CurrentRank = [Product Rank]
+RETURN CALCULATE([Total Sales],
+  FILTER(ALL(Products[ProductName]),
+    [Product Rank] <= CurrentRank))`, why:`MAX takes a column, not a measure, so the first version is an error. Store the current product's rank in a variable before FILTER changes the context.` }, { title:`Averaging days instead of months`, wrong:`AVERAGEX(
+  DATESINPERIOD(DateTable[Date],
+    MAX(DateTable[Date]), -3, MONTH),
+  [Total Sales])`, right:`CALCULATE(
+  AVERAGEX(VALUES(DateTable[YearMonth]),
+    [Total Sales]),
+  DATESINPERIOD(DateTable[Date],
+    MAX(DateTable[Date]), -3, MONTH))`, why:`Iterating over dates averages daily sales — about 30 times smaller than a monthly figure. Iterate over the months (YearMonth) to average three monthly totals.` }] },
+    { type:'resources', items:[{ title:`ABC classification pattern`, url:`https://www.daxpatterns.com/abc-classification/`, kind:`Pattern`, note:`DAX Patterns` }, { title:`Cumulative total pattern`, url:`https://www.daxpatterns.com/cumulative-total/`, kind:`Pattern`, note:`DAX Patterns` }] }
   ]
 };
 
 /* ─── MODULE 5 — Visualisations & Reports ───────────────────────────────── */
 
 L['powerbi-w5-l1'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Core Chart Types — Bar, Line, Scatter, Pie & Map',
   sections: [
     { type: 'text', body: `<h2>Choosing the Right Chart</h2>
@@ -1233,21 +1430,29 @@ L['powerbi-w5-l1'] = {
 <ul>
   <li><strong>Map (bubble map)</strong> — circles at geocoded locations, sized by a measure. Best for point data (stores, cities).</li>
   <li><strong>Filled map (choropleth)</strong> — shades regions (countries, states) by a measure. Best for regional aggregates. Requires a geographic hierarchy or correctly assigned geographic roles on the column.</li>
-  <li><strong>Azure Maps</strong> — more powerful mapping visual with street-level tiles.</li>
+  <li><strong>Azure Maps</strong> — Microsoft's newer map visual (layers, heat maps, reference layers). Microsoft is moving the older Map and Filled map visuals to Azure Maps; if they are missing or disabled in your organisation, use Azure Maps.</li>
   <li><strong>Shape map</strong> — use custom TopoJSON/GeoJSON shapes (e.g. custom territories, floor plans).</li>
 </ul>
 <p>Ensure geographic columns have their Data Category set: select the column in Model/Data view → Column tools tab → Data category → Country, State/Province, City, Postal Code, etc.</p>` },
     { type: 'tip', body: `For map visuals with ambiguous location names (e.g. "Springfield" exists in multiple states), add a full hierarchy: City + State + Country. Drag all three to the Location field and Power BI disambiguates using the full address. If you only pass "Springfield", the map may plot it in the wrong country.` },
-    { type: 'exercise', title: 'Build one of each core chart type from the same dataset', hint: 'Use Superstore-style data: bar chart by Category, line chart by Month, scatter by Discount vs Profit, filled map by Region', solution: `1. Bar chart: X-axis = SUM(Sales), Y-axis = Products[Category]. Sort descending.
-2. Line chart: X-axis = DateTable[Month] (Month Name, sort by Month Number), Values = [Total Sales], [Sales LY].
-3. Scatter: X-axis = AVERAGE(Sales[Discount]), Y-axis = SUM(Sales[Profit]), Details = Products[SubCategory], Size = [Total Sales].
-4. Filled map: Location = Regions[Region] (set Data Category = "State or Province"), Values = [Total Sales] (colour saturation).
+    { type: 'exercise', title: 'Build one of each core chart type from the same dataset', hint: 'With dsa-retail-sales.xlsx: bar chart by Category, line chart by Month, scatter of Discount vs Profit, map by State', solution: `1. Bar chart: X-axis = [Total Sales], Y-axis = Products[Category]. Sort descending.
+2. Line chart: X-axis = DateTable[Month] (sorted by Month Number), Values = [Total Sales], [Sales LY]. Add a DateTable[Year] slicer set to 2025.
+3. Scatter: X-axis = Average of Sales[Discount], Y-axis = [Total Profit], Values (Details) = Products[SubCategory], Size = [Total Sales].
+   Look for sub-categories with high discounts and low profit — Tables is the one to investigate.
+4. Map: Location = Customers[State] (Column tools → Data category = State or Province), Bubble size = [Total Sales].
+   Tip: Indian state names are found more reliably when you add a Country column with "India" (or use the Azure Maps visual).
 5. Donut: Legend = Products[Category], Values = [Total Sales]. Limit to 4 categories using a top N visual-level filter.
-6. Format each: turn on data labels, remove chart borders, set consistent title font.` }
+6. Format each: turn on data labels, remove chart borders, set consistent title font.` },
+    { type:'mistakes', lang:`m`, items:[{ title:`A pie chart with 34 slices`, wrong:`Pie chart
+  Legend: Products[ProductName]`, right:`Bar chart, sorted descending
+  Y-axis: Products[ProductName]
+  Filter: Top N = 10 by Total Sales`, why:`People cannot compare dozens of thin slices. A sorted bar chart shows the ranking at a glance; keep pies for 2–4 parts of a whole.` }] },
+    { type:'resources', items:[{ title:`Overview of visualizations in Power BI`, url:`https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview`, kind:`Docs` }, { title:`Get started with the Azure Maps Power BI visual`, url:`https://learn.microsoft.com/en-us/azure/azure-maps/power-bi-visual-get-started`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w5-l2'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Slicers, Cards & KPI Visuals',
   sections: [
     { type: 'text', body: `<h2>Slicers</h2>
@@ -1289,9 +1494,10 @@ L['powerbi-w5-l2'] = {
 <ul>
   <li><strong>Indicator</strong>: the measure to display (e.g. Total Sales).</li>
   <li><strong>Target goals</strong>: a target measure or value (e.g. Sales Target).</li>
-  <li><strong>Trend axis</strong>: a date field for the sparkline (e.g. DateTable[Month]).</li>
+  <li><strong>Trend axis</strong>: a date field for the sparkline (e.g. DateTable[MonthYear], sorted by YearMonth).</li>
 </ul>
 <p>The KPI visual is ideal for executive dashboards where the primary question is "are we on track?" rather than "what is the breakdown?".</p>` },
+    { type:'figure', src:`assets/lessons/powerbi/charts/monthly-sales-vs-target.png`, alt:`Line chart of monthly total sales and the monthly sales target from 2023 to 2025; sales swing above and below the smoother target line`, caption:`Monthly sales against the Targets table — the line your KPI visual's trend is built from. 2025 finishes just under target.` },
     { type: 'tip', body: `For a row of KPI cards at the top of a dashboard, use a <strong>single multi-row card</strong> rather than four separate cards if space is tight. But for full formatting control — individual colours, conditional formatting, custom labels, different font sizes per card — use separate Card visuals inside a horizontal container. The extra effort is worth it for polished executive dashboards.` },
     { type: 'exercise', title: 'Build a KPI header with cards and a date slicer', hint: 'Add 3 card visuals for Sales, Profit, and Order Count, plus a relative date slicer', solution: `1. Add a Slicer → DateTable[Date] → Format → Slicer settings → Style: Relative date.
    Set to "Last 12 months" — this slicer now auto-updates every day.
@@ -1299,13 +1505,18 @@ L['powerbi-w5-l2'] = {
 3. Add Card → [Total Profit] → Conditional format: callout colour → Rules:
    If value < 0 → red; else → green.
 4. Add Card → [Order Count] → Format: category label "Orders".
-5. Add KPI visual → Indicator: [Total Sales], Target goals: [Sales Target] (create a simple measure returning a fixed budget), Trend axis: DateTable[MonthYear].
+5. Load the Targets table from dsa-retail-sales.xlsx and relate Targets[MonthStart] → DateTable[Date] (many-to-one).
+   New measure: Sales Target = SUM(Targets[Target])
+   Add KPI visual → Indicator: [Total Sales], Target: [Sales Target], Trend axis: DateTable[MonthYear].
+   Check: for 2025, sales 46.22M vs target 46.60M — just under target (99.2%), so the KPI shows red.
 6. Align all 4 visuals in a row using Format → Align → Distribute horizontally.
-7. Group them: Ctrl+click all → right-click → Group.` }
+7. Group them: Ctrl+click all → right-click → Group.` },
+    { type:'resources', items:[{ title:`KPI visuals`, url:`https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-kpi`, kind:`Docs` }, { title:`Card visualizations`, url:`https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-card`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w5-l3'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Conditional Formatting & Data Bars',
   sections: [
     { type: 'text', body: `<h2>Conditional Formatting in Power BI</h2>
@@ -1323,7 +1534,7 @@ L['powerbi-w5-l3'] = {
 <p>In the conditional formatting dialog, choose the formatting type:</p>
 <ul>
   <li><strong>Gradient</strong> — continuous colour scale from minimum to maximum. Lowest value = one colour, highest = another. Good for heat maps.</li>
-  <li><strong>Rules</strong> — define if/else conditions with threshold values. Example: if value &lt; 0 → red, if value between 0–0.1 → amber, else → green. Rules override gradient.</li>
+  <li><strong>Rules</strong> — define if/else conditions with threshold values. Example: if value &lt; 0 → red, if value between 0–0.1 → amber, else → green.</li>
   <li><strong>Field value</strong> — a measure returns a hex colour code string ("#FF0000") which becomes the colour. Maximum flexibility — the DAX measure can compute the colour based on any logic.</li>
 </ul>
 <h3>Field Value Conditional Formatting</h3>
@@ -1347,7 +1558,8 @@ RETURN
 <p>Choose whether to show icons only (hide the numeric value) or icons alongside the value. "Icons only" creates a compact traffic light column for executive summaries.</p>
 <h3>Applying to Matrix Rows</h3>
 <p>In a matrix, conditional formatting applies to the cell at the intersection of rows and columns. You can apply different formatting to different measures — e.g. green/red on Profit Margin but data bars on Total Sales — within the same matrix visual.</p>` },
-    { type: 'exercise', title: 'Apply gradient and icon conditional formatting to a matrix', hint: 'Build a Region × Category matrix, add gradient on Sales and traffic light icons on YoY%', solution: `1. Add a matrix: Rows = Regions[Region], Columns = Products[Category], Values = [Total Sales], [YoY %].
+    { type: 'exercise', title: 'Apply gradient and icon conditional formatting to a matrix', hint: 'Build a Region × Category matrix, add gradient on Sales and traffic light icons on YoY%', solution: `1. Add a matrix: Rows = Customers[Region], Columns = Products[Category], Values = [Total Sales], [YoY %].
+   Add a slicer on DateTable[Year] and select 2025 (YoY % compares with 2024 — without a year selected it has nothing sensible to compare).
 2. Click [Total Sales] dropdown in Values → Conditional formatting → Background color.
    Format style: Gradient. Minimum: white. Maximum: your theme's primary colour. Apply.
 3. Click [YoY %] dropdown → Conditional formatting → Icons.
@@ -1357,11 +1569,16 @@ RETURN
    Rule 3: if value >= 0.05 → green up arrow.
    Icon placement: Left of data. Apply.
 4. Format → Style: no gridlines, alternate row colour: light grey.
-5. Observe: the matrix now communicates Sales volume (gradient) and growth trend (icons) simultaneously.` }
+5. Observe: the matrix now communicates Sales volume (gradient) and growth trend (icons) simultaneously.` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`Returning colour names a formatting rule cannot read`, wrong:`Profit Color = IF([Profit Margin %] < 0,
+  "dark red", "green")`, right:`Profit Color = IF([Profit Margin %] < 0,
+  "#B3261E", "#2E7A72")`, why:`Field-value formatting needs a valid colour: a hex code such as "#B3261E" (named CSS colours like "Red" also work, but "dark red" does not). Hex codes keep you on your theme's exact colours.` }] },
+    { type:'resources', items:[{ title:`Apply conditional table formatting`, url:`https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-conditional-table-formatting`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w5-l4'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Drill-Through, Drill-Down & Cross-Report Drill-Through',
   sections: [
     { type: 'text', body: `<h2>Drill-Down</h2>
@@ -1372,7 +1589,7 @@ L['powerbi-w5-l4'] = {
 <p>When a visual has a hierarchy on the axis, drill controls appear in the top-right of the visual on hover:</p>
 <ul>
   <li><strong>↓ (Go to next level)</strong> — expands all marks to the next level simultaneously.</li>
-  <li><strong>∀ (Expand all levels)</strong> — shows parent and child simultaneously (expanded view).</li>
+  <li><strong>Expand all down one level</strong> (forked double-arrow icon) — shows the next level while keeping the parent labels (for example "2025 Q1").</li>
   <li><strong>↑ (Drill up)</strong> — returns to the parent level.</li>
   <li><strong>Click a specific mark</strong> (when drill mode is on) — drills down into only that mark's children. Enable by clicking the drill mode toggle (forked arrow icon).</li>
 </ul>` },
@@ -1391,32 +1608,30 @@ L['powerbi-w5-l4'] = {
     { type: 'tip', body: `Add a <strong>formatted Back button</strong> to every drill-through page. Power BI's auto-generated button is plain. Replace it: Insert → Buttons → Back. Format it with your theme colours and add an icon. Place it consistently in the same location on all detail pages so users can intuitively navigate back.` },
     { type: 'text', body: `<h3>Cross-Report Drill-Through</h3>
 <p>Cross-report drill-through navigates from one .pbix report to a detail page in a <em>different</em> .pbix report published to the same Power BI Service workspace.</p>
-<p>Setup on the <strong>target report</strong> (the detail report):</p>
-<ol>
-  <li>Go to File → Options → Current File → Report settings → Enable cross-report drillthrough.</li>
-  <li>Set up the drill-through field on the target page as usual.</li>
-</ol>
-<p>Setup on the <strong>source report</strong>: right-click a mark → Drill through → Other reports → select the target report and page.</p>
-<p>Both reports must be published to the same workspace. Useful for separating a high-level executive dashboard from detailed operational reports while keeping them navigable.</p>` },
-    { type: 'exercise', title: 'Build a drill-through from a region summary to a customer detail page', hint: 'Set up drill-through field on the detail page, then right-click a region bar to test', solution: `1. Report view: rename the current page "Region Summary".
-2. Add a new page → rename "Customer Detail".
-3. On Customer Detail: Filters pane → Drill through field well → drag Customers[CustomerName].
-4. Add a table on Customer Detail: CustomerName, [Total Sales], [Order Count], [Profit Margin %].
-5. Add a line chart: DateTable[Month] on X-axis, [Total Sales] on Y-axis.
-   (Both will filter to the drilled-through customer.)
-6. Go to Region Summary page → add a bar chart: Regions[Region] vs [Total Sales].
-7. Right-click any region bar → Drill through → (it shows no target yet — the drill-through field is CustomerName, not Region).
-8. Fix: on Customer Detail, also drag Regions[Region] to the Drill through field well.
-9. Back on Region Summary → right-click a bar → Drill through → Customer Detail.
-   All customer-level visuals now filter to that region.` }
+<p>Setup on the <strong>target report</strong> (the detail report): add the drill-through field to the target page as usual and switch <strong>Cross-report</strong> to On in the drill-through settings.</p>
+<p>Setup on the <strong>source report</strong>: File → Options and settings → Options → Current file → Report settings → turn on <em>Allow visuals in this report to use drillthrough targets from other reports</em>. After publishing, right-click a mark → Drill through → the target page appears with the other report's name.</p>
+<p>Both reports must be published to the same workspace (or the same app), and the field names and types must match. Useful for separating a high-level executive dashboard from detailed operational reports while keeping them navigable.</p>` },
+    { type: 'exercise', title: 'Build a drill-through from a region summary to a customer detail page', hint: 'Set up drill-through field on the detail page, then right-click a region bar to test', solution: `1. Report view: rename the current page "Region Summary". Add a bar chart: Customers[Region] vs [Total Sales].
+2. Add a new page → rename "Region Detail".
+3. On Region Detail: Visualizations pane → Drill through → drag Customers[Region] into "Add drill-through fields here".
+   Power BI adds a Back button to the page.
+4. On Region Detail add a table: Customers[CustomerName], [Total Sales], [Order Count], [Profit Margin %] — sort by Total Sales.
+5. Add a line chart: DateTable[MonthYear] on the X-axis, [Total Sales] on the Y-axis.
+6. Go back to Region Summary → right-click the South bar → Drill through → Region Detail.
+   The page opens filtered to South: the table lists only South's customers.
+7. Ctrl+click the Back button to return.
+8. Extension: make a third page "Customer Detail" with Customers[CustomerName] as its drill-through field,
+   then right-click a customer in the Region Detail table → Drill through → Customer Detail.` },
+    { type:'resources', items:[{ title:`Set up drillthrough in Power BI reports`, url:`https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough`, kind:`Docs` }, { title:`Drill mode in visuals (drill down and up)`, url:`https://learn.microsoft.com/en-us/power-bi/explore-reports/end-user-drill`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w5-l5'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Bookmarks, Buttons & Report Navigation',
   sections: [
     { type: 'text', body: `<h2>Bookmarks</h2>
-<p>A bookmark captures the current state of a report page: which filters are active, which slicers are selected, which visuals are visible, and the scroll position. Viewers can click a bookmark to restore that exact state.</p>
+<p>A bookmark captures the current state of a report page: which filters are active, which slicers are selected, which visuals are visible, sort order and drill level. Viewers can click a bookmark to restore that exact state.</p>
 <h3>Creating Bookmarks</h3>
 <p>View → Bookmarks pane → Add. Power BI captures the current state. Name it descriptively ("Sales View — Q4 2024"). Create multiple bookmarks to represent different "views" of the same page.</p>
 <h3>Bookmark Options</h3>
@@ -1428,7 +1643,7 @@ L['powerbi-w5-l5'] = {
   <li><strong>All visuals / Selected visuals</strong>: whether the bookmark affects all visuals or only selected ones. "Selected visuals" bookmarks are the key to building toggle patterns.</li>
 </ul>` },
     { type: 'text', body: `<h3>Buttons</h3>
-<p>Insert → Buttons provides a gallery of button types: Back, Blank, Bookmark, Drill through, Navigator, Q&A, Reset. Buttons can be assigned actions.</p>
+<p>Insert → Buttons provides a gallery of button types: arrows, Reset, Back, Information, Help, Q&A, Bookmark, Blank and Navigator. Any button can be given an action: Back, Bookmark, Drill through, Page navigation, Q&A or Web URL.</p>
 <p>Assign a bookmark to a button: Format → Action → Type: Bookmark → select a bookmark. When a viewer clicks the button, the bookmark is applied.</p>
 <h3>Show/Hide Toggle Pattern</h3>
 <ol>
@@ -1445,7 +1660,7 @@ L['powerbi-w5-l5'] = {
 <p>Hide pages you don't want in the navigator: right-click a page tab → Hide page. The page is still accessible for drill-through and bookmarks, but does not appear in the navigator.</p>
 <h3>Bookmark Navigator</h3>
 <p>Insert → Buttons → Navigator → Bookmark Navigator. Shows all bookmarks as buttons — useful for "chapter" navigation in a story-style report (similar to Tableau Story Points).</p>
-<p>Group bookmarks: in the Bookmarks pane, select multiple bookmarks → "…" → Group. The Bookmark Navigator shows each group as a dropdown.</p>` },
+<p>Group bookmarks: in the Bookmarks pane, Ctrl+click several bookmarks → "…" → Group. Then select the Bookmark Navigator → Format → Bookmarks → choose which group it shows, so one page can have several navigators.</p>` },
     { type: 'exercise', title: 'Build a tabbed navigation system using buttons and bookmarks', hint: 'Create two visual groups, one bookmark per group, two buttons — clicking each shows only that group', solution: `1. On the canvas, build two visual groups side by side:
    Group A: a bar chart and a slicer.
    Group B: a table and a map.
@@ -1457,17 +1672,19 @@ L['powerbi-w5-l5'] = {
 6. Insert → Buttons → Blank → label "Charts" → Format → Action: Bookmark: "Sales Charts View".
 7. Duplicate → label "Table & Map" → Action: Bookmark: "Table & Map View".
 8. Test: clicking "Charts" shows Group A; clicking "Table & Map" shows Group B.
-9. Hold Ctrl and click each button in report view to verify the toggle works.` }
+9. Hold Ctrl and click each button in report view to verify the toggle works.` },
+    { type:'resources', items:[{ title:`Create bookmarks`, url:`https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks`, kind:`Docs` }, { title:`Create buttons in Power BI reports`, url:`https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-buttons`, kind:`Docs` }] }
   ]
 };
 
 /* ─── MODULE 6 — Publishing, Security & Capstone ────────────────────────── */
 
 L['powerbi-w6-l1'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Power BI Service — Workspaces, Dashboards vs Reports',
   sections: [
     { type: 'text', body: `<h2>Power BI Service Overview</h2>
-<p>Power BI Service (app.powerbi.com) is the cloud platform for publishing, sharing, and governing Power BI content. It organises content into <strong>Workspaces</strong>.</p>
+<p>Power BI Service (app.powerbi.com) is the cloud platform for publishing, sharing, and governing Power BI content. It organises content into <strong>Workspaces</strong>. Note the name change: what Desktop calls your data model, and older guides call a <em>dataset</em>, is called a <strong>semantic model</strong> in the Service.</p>
 <h3>My Workspace vs Shared Workspaces</h3>
 <ul>
   <li><strong>My Workspace</strong> — personal sandbox. Only you can see content here. Use for testing and personal analysis. Content cannot be shared via Apps from My Workspace.</li>
@@ -1476,7 +1693,7 @@ L['powerbi-w6-l1'] = {
 <h3>Workspace Roles</h3>
 <ul>
   <li><strong>Admin</strong> — full control including workspace settings and member management.</li>
-  <li><strong>Member</strong> — publish content, manage datasets, create Apps.</li>
+  <li><strong>Member</strong> — everything a Contributor can do, plus add members with lower roles and publish or update the workspace App.</li>
   <li><strong>Contributor</strong> — publish and edit content, but cannot manage members.</li>
   <li><strong>Viewer</strong> — view content only. Cannot edit or republish.</li>
 </ul>` },
@@ -1488,7 +1705,7 @@ L['powerbi-w6-l1'] = {
   <tr><td>Creation</td><td>Power BI Desktop or web authoring</td><td>Power BI Service only (pin tiles from reports)</td></tr>
   <tr><td>Filters</td><td>Full filter panel, slicers, drill-through</td><td>Tile-level filters only; no page-level filtering</td></tr>
   <tr><td>Real-time</td><td>Not real-time (refreshes on schedule)</td><td>Supports streaming tiles for real-time data</td></tr>
-  <tr><td>Mobile</td><td>Automatic phone layout</td><td>Customisable phone view</td></tr>
+  <tr><td>Mobile</td><td>Phone layout designed in Desktop (View → Mobile layout)</td><td>Phone view arranged in the Service</td></tr>
 </table>
 <h3>Pinning Visuals to a Dashboard</h3>
 <p>Open a published report in Power BI Service → hover over a visual → click the pin icon → choose dashboard (existing or new). Pinned tiles are static snapshots that refresh when the dataset refreshes.</p>` },
@@ -1497,7 +1714,7 @@ L['powerbi-w6-l1'] = {
 <ol>
   <li>Power BI Desktop → Home → Publish → sign in if prompted → choose the destination workspace → Publish.</li>
   <li>After publishing: a link appears to open the report in Service. Click it to verify the published version.</li>
-  <li>Publishing again (same filename) overwrites the existing report and dataset in Service.</li>
+  <li>Publishing again (same filename) overwrites the existing report and semantic model in Service.</li>
 </ol>
 <h3>Web Authoring</h3>
 <p>In Power BI Service, open a report → Edit. A limited but capable web authoring interface opens — you can add visuals, modify DAX measures, change formatting, and add pages without going back to Desktop. Useful for quick fixes after publishing. Complex model changes (relationships, Power Query) still require Desktop.</p>` },
@@ -1509,11 +1726,13 @@ L['powerbi-w6-l1'] = {
 6. Navigate to the workspace → click "Sales Overview Dashboard".
 7. Rearrange tiles by dragging. Resize tiles by dragging the bottom-right corner.
 8. Add a text tile: Edit → Add tile → Text → enter the dashboard title.
-9. Click a pinned tile → it navigates to the source report page.` }
+9. Click a pinned tile → it navigates to the source report page.` },
+    { type:'resources', items:[{ title:`Roles in workspaces`, url:`https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces`, kind:`Docs` }, { title:`Publish an app`, url:`https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w6-l2'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Row-Level Security — Static & Dynamic RLS',
   sections: [
     { type: 'text', body: `<h2>What is Row-Level Security?</h2>
@@ -1523,56 +1742,73 @@ L['powerbi-w6-l2'] = {
 <ol>
   <li>Modeling tab → Manage roles → Create.</li>
   <li>Name the role (e.g. "West Region").</li>
-  <li>Select the table to filter (e.g. Regions).</li>
+  <li>Select the table to filter (e.g. Customers).</li>
   <li>Enter a DAX filter expression: <code>[Region] = "West"</code></li>
   <li>Create another role: "East Region" → <code>[Region] = "East"</code></li>
   <li>Save → Publish to Service.</li>
 </ol>
-<p>In Power BI Service → workspace → Datasets → the published dataset → Security → assign users (email addresses or security groups) to each role.</p>
+<p>In Power BI Service → workspace → the semantic model → "…" → <strong>Security</strong> → assign users (email addresses or security groups) to each role.</p>
 <p>To test before assigning: Modeling → View as → select a role → the report re-renders as if you were a member of that role.</p>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/rls.svg`, alt:`The viewer's sign-in email is looked up in UserRegionMap, which limits Customers to North and East and therefore Sales`, caption:`Dynamic RLS: one role, one rule — the mapping table decides what each person sees.` },
     { type: 'text', body: `<h3>Dynamic RLS</h3>
 <p>Dynamic RLS uses the viewer's login email to filter data automatically — one role, unlimited users. No need to assign individual users to roles.</p>
 <p>Setup:</p>
 <ol>
-  <li>Add a "Users" table to the model: columns for Email and Region (or whatever dimension to filter by). Load from your HR/AD system or maintain manually in Excel.</li>
-  <li>Create a relationship: Users[Email] to the relevant dimension table (or use the Users table directly).</li>
-  <li>In Manage Roles, create one role: "Dynamic RLS".</li>
-  <li>Filter the Users table with: <code>[Email] = USERPRINCIPALNAME()</code></li>
-  <li>USERPRINCIPALNAME() returns the logged-in user's Azure AD email at query time.</li>
-  <li>Through the relationship chain, this filters the Regions table and therefore the fact table.</li>
+  <li>Add a mapping table to the model: one row per person and region they may see (Email, Region). Keep it in a maintained source — a SharePoint list, a SQL table or an Excel file in OneDrive. Hide it from report view.</li>
+  <li>Leave it <em>unrelated</em> to the other tables (or see the note below).</li>
+  <li>In Manage roles, create one role, "Dynamic", and put the rule on the table you want to filter — here Customers:</li>
 </ol>
-<pre><code>// DAX filter on Users table
-[Email] = USERPRINCIPALNAME()</code></pre>` },
+<pre><code>// DAX filter on the Customers table
+[Region] IN
+  CALCULATETABLE(
+    VALUES(UserRegionMap[Region]),
+    UserRegionMap[Email] = USERPRINCIPALNAME()
+  )</code></pre>
+<p><code>USERPRINCIPALNAME()</code> returns the viewer's Microsoft Entra ID (formerly Azure AD) sign-in name — usually their work email. The rule keeps the customers in the regions mapped to that email; the Customers → Sales relationship then filters the sales. A person mapped to two regions sees both.</p>
+<p>Why not simply filter <code>UserRegionMap[Email] = USERPRINCIPALNAME()</code> and relate the map to Customers? Filters flow from the "one" side to the "many" side. A Region → map relationship points the wrong way, so the filter on the map would not reach Customers unless you set it to both directions and tick <em>Apply security filter in both directions</em>. The rule above avoids that.</p>` },
     { type: 'tip', body: `Test dynamic RLS with a specific user's perspective using <strong>View as → Other user</strong> (enter their email). This simulates what they will see when they open the published report. Always test with at least 2–3 user emails before releasing to production — a misconfigured relationship in the RLS chain can accidentally show all data to all users or no data to any user.` },
     { type: 'text', body: `<h3>RLS Best Practices</h3>
 <ul>
   <li>Use Dynamic RLS for any deployment with more than ~5 distinct roles — static roles become a maintenance burden as the team grows.</li>
-  <li>Keep the Users table in a secure, maintainable location (SharePoint, SQL table, or Azure Active Directory group membership) rather than hardcoded in Power Query.</li>
-  <li>RLS applies to the <strong>dataset</strong>, not the report — if the same dataset is used by multiple reports, RLS protects all of them automatically.</li>
-  <li>RLS does NOT protect the underlying .pbix file if it is downloaded. If a user downloads the file, they can see all data. Control .pbix download permissions in Service → Dataset settings.</li>
-  <li>Admin and Member workspace roles bypass RLS — they always see all data. Only Viewer-role users (or users accessing via an App) are subject to RLS.</li>
+  <li>Keep the mapping table in a secure, maintainable location (SharePoint list, SQL table, or Microsoft Entra security groups) rather than typed into Power Query.</li>
+  <li>RLS applies to the <strong>semantic model</strong>, not the report — if several reports use the same model, RLS protects all of them.</li>
+  <li>Anyone who can download the .pbix or edit the model can see all the data. Give report readers the Viewer role or App access, never edit rights.</li>
+  <li>Workspace Admins, Members and Contributors are not filtered by RLS — they always see all data. RLS applies to Viewers and to people who get the report through an App or sharing.</li>
 </ul>` },
-    { type: 'exercise', title: 'Set up Dynamic RLS with a user-region mapping table', hint: 'Create the Users table, link it to Regions, define the USERPRINCIPALNAME() filter, test with View as', solution: `1. In Power BI Desktop: Modeling → Enter Data → create a table:
-   | Email               | Region |
-   | you@company.com     | West   |
-   | colleague@company.com | East |
-   Name the table "UserRegionMap".
+    { type: 'exercise', title: 'Set up Dynamic RLS with a user-region mapping table', hint: 'Create the Users table, link it to Regions, define the USERPRINCIPALNAME() filter, test with View as', solution: `1. In Power BI Desktop (model from dsa-retail-sales.xlsx): Home → Enter data → create a table:
+   | Email                      | Region |
+   | (your sign-in email)       | West   |
+   | south.manager@example.com  | South  |
+   | north.manager@example.com  | North  |
+   | north.manager@example.com  | East   |
+   Name it "UserRegionMap" → Load. Do not relate it to any table. Right-click → Hide in report view.
 
-2. Model view → create relationship: UserRegionMap[Region] → Regions[Region] (many-to-one).
+2. Modeling → Manage roles → New → name "Dynamic" → table Customers → switch to the DAX editor:
+   [Region] IN CALCULATETABLE(VALUES(UserRegionMap[Region]), UserRegionMap[Email] = USERPRINCIPALNAME())
+   → Save.
 
-3. Modeling → Manage Roles → Create → name "Dynamic" → select UserRegionMap table.
-   DAX filter: [Email] = USERPRINCIPALNAME()
+3. Add a card with [Total Sales] and a table with Customers[Region] and [Total Sales].
 
-4. Modeling → View as → Dynamic role → report now shows only "West" data (your email maps to West).
+4. Modeling → View as → tick "Other user", type south.manager@example.com, tick the Dynamic role → OK.
+   Only South appears. Check: Total Sales = 55,097,165.50 for all years.
 
-5. View as → Other user → enter colleague@company.com → report shows "East" data only.
+5. View as → Other user → north.manager@example.com → North and East both appear (two rows in the map).
 
-6. Publish to Service → dataset → Security → assign the "Dynamic" role to ALL users
-   (everyone gets the role; USERPRINCIPALNAME() determines what they see within it).` }
+6. Publish → in the Service open the semantic model → "…" → Security → add everyone who needs access
+   (or a security group) to the Dynamic role. USERPRINCIPALNAME() decides what each person sees.` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`Filtering the mapping table on the many side of a relationship`, wrong:`// on UserRegionMap, related *:1 to Regions
+[Email] = USERPRINCIPALNAME()`, right:`// on Customers
+[Region] IN CALCULATETABLE(
+  VALUES(UserRegionMap[Region]),
+  UserRegionMap[Email] = USERPRINCIPALNAME())`, why:`Filters flow from the one side to the many side. A filter on the mapping table (the many side) never reaches Regions, Customers or Sales, so everyone sees everything. Put the rule on the table you want filtered.` }, { title:`USERNAME instead of USERPRINCIPALNAME`, wrong:`[Email] = USERNAME()
+// Desktop: DOMAIN\\priya`, right:`[Email] = USERPRINCIPALNAME()
+// priya@company.com`, why:`USERNAME() returns DOMAIN\\user in Desktop, so tests do not match the emails in your table. USERPRINCIPALNAME() returns the sign-in name in both Desktop and the Service.` }] },
+    { type:'resources', items:[{ title:`Row-level security (RLS) with Power BI`, url:`https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security`, kind:`Docs` }, { title:`Row-level security guidance`, url:`https://learn.microsoft.com/en-us/power-bi/guidance/rls-guidance`, kind:`Guide` }] }
   ]
 };
 
 L['powerbi-w6-l3'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Scheduled Refresh & On-Premises Data Gateway',
   sections: [
     { type: 'text', body: `<h2>Keeping Data Fresh</h2>
@@ -1585,15 +1821,16 @@ L['powerbi-w6-l3'] = {
   <li>Power BI Service can then refresh by re-reading the file from OneDrive/SharePoint on schedule — no gateway needed.</li>
 </ul>
 <h3>Refresh for Cloud Databases</h3>
-<p>SQL Server on Azure, Snowflake, BigQuery, Azure SQL — Power BI Service connects directly. Go to dataset settings → Data source credentials → enter credentials → configure scheduled refresh. No gateway needed for cloud sources.</p>` },
+<p>Azure SQL Database, Snowflake, BigQuery and other cloud sources — Power BI Service connects directly. Go to semantic model settings → Data source credentials → enter credentials → configure scheduled refresh. No gateway needed for cloud sources.</p>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/gateway.svg`, alt:`Cloud sources such as OneDrive and Azure SQL connect to the Power BI Service directly; on-premises sources go through a data gateway`, caption:`If the Service cannot reach a source, it cannot refresh it.` },
     { type: 'text', body: `<h3>On-Premises Data Gateway</h3>
 <p>If your data is on a server inside your corporate network (on-premises SQL Server, Oracle, SAP, on-premises SharePoint), Power BI Service cannot reach it directly. The <strong>On-Premises Data Gateway</strong> bridges this gap.</p>
 <p>Setup:</p>
 <ol>
-  <li>Download the Gateway installer from Power BI Service → Settings → Manage gateways → Download gateway.</li>
+  <li>Download the installer from Power BI Service → the download arrow (top right) → <strong>Data Gateway</strong>.</li>
   <li>Install on a Windows machine that: (a) is inside the corporate network, (b) is always on, (c) has network access to the data source.</li>
   <li>Register the gateway with Power BI Service using your Power BI credentials.</li>
-  <li>In Power BI Service → dataset settings → Gateway connection → select your gateway → map data sources.</li>
+  <li>In Power BI Service → semantic model settings → Gateway and cloud connections → select your gateway → map data sources.</li>
   <li>Configure scheduled refresh — Power BI Service sends the refresh request to the gateway, which queries the on-premises source and returns data.</li>
 </ol>
 <h3>Gateway Modes</h3>
@@ -1603,7 +1840,7 @@ L['powerbi-w6-l3'] = {
 </ul>` },
     { type: 'tip', body: `Install the gateway on a <strong>dedicated server</strong>, not someone's laptop. If the laptop is shut down or off the corporate network, scheduled refreshes fail silently and users see stale data without knowing why. A dedicated server (or VM) that is always on and always connected to the network ensures reliable, automatic refreshes.` },
     { type: 'text', body: `<h3>Configuring Scheduled Refresh</h3>
-<p>Power BI Service → Workspace → click the three dots next to a dataset → Settings → Scheduled refresh.</p>
+<p>Power BI Service → Workspace → click the three dots next to the semantic model → Settings → Refresh.</p>
 <ul>
   <li><strong>Refresh frequency</strong>: Daily or Weekly.</li>
   <li><strong>Time</strong>: add up to 8 refresh times per day (Pro) or 48 (Premium).</li>
@@ -1613,24 +1850,30 @@ L['powerbi-w6-l3'] = {
 <h3>Incremental Refresh</h3>
 <p>For large datasets, full refresh every night is expensive. Incremental Refresh loads only new or changed rows since the last refresh:</p>
 <ol>
-  <li>In Power Query: add parameters RangeStart and RangeEnd (Date/Time type).</li>
-  <li>Filter your date column: <code>[Date] >= RangeStart and [Date] < RangeEnd</code></li>
-  <li>In Power BI Service → dataset settings → Incremental refresh → define the archive window and refresh window.</li>
+  <li>In Power Query: add parameters named exactly RangeStart and RangeEnd (Date/Time type).</li>
+  <li>Filter your date column: <code>[Date] &gt;= RangeStart and [Date] &lt; RangeEnd</code> (one side inclusive, so no row is loaded twice).</li>
+  <li>Back in Desktop, right-click the table in the Data pane → <strong>Incremental refresh</strong> → set how many years to keep and how many days to refresh → publish. The Service then creates and refreshes the partitions.</li>
 </ol>` },
     { type: 'exercise', title: 'Publish a report and configure scheduled daily refresh', hint: 'Publish to Service, enter data source credentials, enable daily refresh at 6am', solution: `1. In Power BI Desktop: publish to your workspace.
-2. Power BI Service → your workspace → Datasets → click "…" next to your dataset → Settings.
+2. Power BI Service → your workspace → click "…" next to the semantic model → Settings.
+   (A model built on local files needs a gateway or the files moved to OneDrive/SharePoint first — see above.)
 3. Under "Data source credentials": click "Edit credentials" → enter your database username and password → Save.
 4. Under "Scheduled refresh": toggle "Keep your data up to date" → On.
 5. Refresh frequency: Daily. Time zone: your timezone.
 6. Add time: 06:00 AM. (For testing, add a time 2 minutes from now.)
 7. "Send refresh failure notifications to me": toggle On.
 8. Click Apply.
-9. After the refresh runs: workspace → Datasets → check the "Refreshed" timestamp confirms the refresh ran.
-10. Open the report → verify the data is current.` }
+9. After the refresh runs: the workspace list shows the new "Refreshed" time; "…" → Refresh history shows each run.
+10. Open the report → verify the data is current.` },
+    { type:'mistakes', lang:`m`, items:[{ title:`Overlapping incremental refresh boundaries`, wrong:`each [OrderDate] >= RangeStart
+  and [OrderDate] <= RangeEnd`, right:`each [OrderDate] >= RangeStart
+  and [OrderDate] < RangeEnd`, why:`Partitions sit side by side: one partition's RangeEnd is the next one's RangeStart. With <= on both ends, rows exactly on a boundary load twice and totals are inflated.` }] },
+    { type:'resources', items:[{ title:`Data refresh in Power BI`, url:`https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data`, kind:`Docs` }, { title:`What is an on-premises data gateway?`, url:`https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-onprem`, kind:`Docs` }, { title:`Incremental refresh overview`, url:`https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview`, kind:`Docs` }] }
   ]
 };
 
 L['powerbi-w6-l4'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Performance Optimisation — Star Schema, Aggregations & Best Practices',
   sections: [
     { type: 'text', body: `<h2>Why Reports Become Slow</h2>
@@ -1655,14 +1898,14 @@ L['powerbi-w6-l4'] = {
   <li>Use <strong>DIVIDE</strong> instead of <code>/</code> — handles zero-denominator gracefully without an error branch.</li>
   <li>Use <strong>VAR</strong> — computes subexpressions once; avoids repeated evaluation.</li>
   <li>Prefer <strong>column filters in CALCULATE</strong> over FILTER() when possible — column filters are optimised by the engine, FILTER() iterates.</li>
-  <li>Avoid <strong>ISINSCOPE</strong> inside heavy measures called from large matrices — it forces row-by-row evaluation.</li>
+  <li>Avoid <strong>FILTER over a whole fact table</strong> (<code>FILTER(Sales, …)</code>) when a column filter would do — it makes the engine scan every row.</li>
 </ul>` },
     { type: 'tip', body: `Use <strong>Performance Analyzer</strong> (View → Performance Analyzer → Start Recording) to identify which visuals are slow. Click "Copy query" on a slow visual to get the DAX query, then paste it into <strong>DAX Studio</strong> (free, downloadable) to profile it. DAX Studio shows which storage engine calls are expensive and whether the formula engine is bottlenecking — far more detail than the Power BI built-in analyzer.` },
     { type: 'text', body: `<h3>Report Page Optimisation</h3>
 <ul>
   <li><strong>Reduce visual count</strong> — aim for 8 or fewer visuals per page. Split dense pages into two pages linked by navigation.</li>
-  <li><strong>Use Query Reduction options</strong> (View → Optimize → Query reduction settings): Add an "Apply" button to slicers so filters only apply when the user clicks Apply — prevents a query for every slicer click.</li>
-  <li><strong>Disable cross-filtering on non-essential visuals</strong> — select a visual → Format → Edit interactions → set some visuals to "None" so they don't re-query when other visuals are clicked.</li>
+  <li><strong>Use Query reduction options</strong> (Optimize ribbon → Optimization presets → Query reduction, or File → Options and settings → Options → Query reduction): add an "Apply" button to slicers so filters only apply when the user clicks Apply — prevents a query for every slicer click.</li>
+  <li><strong>Disable cross-filtering on non-essential visuals</strong> — select a visual → Format ribbon → Edit interactions → set some visuals to "None" so they don't re-query when other visuals are clicked.</li>
   <li><strong>Use import mode</strong> — DirectQuery fires a database query on every interaction. Import mode queries the in-memory VertiPaq engine, which is 10–100× faster for analytical queries.</li>
   <li><strong>Pre-aggregate large tables</strong> in Power Query when row-level detail is not needed — load monthly summaries instead of daily transactions if the report never shows daily data.</li>
 </ul>` },
@@ -1676,11 +1919,17 @@ L['powerbi-w6-l4'] = {
    - If "DAX query" is >500ms: the measure is expensive. Add VAR, remove nested FILTER.
    - If "Direct query" shows: switch from DirectQuery to Import mode.
    - If many visuals are slow: reduce visual count or add Query Reduction settings.
-8. Make one change → re-record → compare total render time before vs after.` }
+8. Make one change → re-record → compare total render time before vs after.` },
+    { type:'mistakes', lang:`dax`, items:[{ title:`Evaluating the same measure twice`, wrong:`IF([Total Sales] > 1000000,
+  [Total Sales] * 1.05,
+  [Total Sales])`, right:`VAR s = [Total Sales]
+RETURN IF(s > 1000000, s * 1.05, s)`, why:`Each reference to a measure can be evaluated again, for every cell of a large matrix. A variable computes it once and reuses the result — faster and easier to read.` }] },
+    { type:'resources', items:[{ title:`Optimization guide for Power BI`, url:`https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization`, kind:`Guide` }, { title:`DAX Studio`, url:`https://daxstudio.org/`, kind:`Tool`, note:`free` }] }
   ]
 };
 
 L['powerbi-w6-l5'] = {
+  practice: 'assets/data/powerbi/dsa-powerbi-practice.zip',
   title: 'Capstone — End-to-End Sales Analytics Report',
   sections: [
     { type: 'text', body: `<h2>Capstone Overview</h2>
@@ -1695,20 +1944,20 @@ L['powerbi-w6-l5'] = {
 </ol>
 <p>The report must support regional managers seeing only their region's data (Dynamic RLS), work on mobile, and refresh daily from the source system.</p>` },
     { type: 'text', body: `<h3>Step 1 — Data Model</h3>
-<p>Load the following tables from the Superstore Excel workbook:</p>
+<p>Load the tables from <code>dsa-retail-sales.xlsx</code> and rename them to the names below (double-click a table in the Data pane):</p>
 <ul>
-  <li><strong>FactSales</strong>: OrderID, OrderDate, ShipDate, CustomerID, ProductID, Quantity, UnitPrice, Discount, Sales, Profit.</li>
-  <li><strong>DimProduct</strong>: ProductID, ProductName, SubCategory, Category. (Remove Duplicates on ProductID.)</li>
-  <li><strong>DimCustomer</strong>: CustomerID, CustomerName, Segment, City, State, Region. (Remove Duplicates on CustomerID.)</li>
-  <li><strong>DimDate</strong>: generate with DAX: <code>DimDate = CALENDAR(DATE(2021,1,1), DATE(2025,12,31))</code>. Add columns: Year, Month, MonthName, Quarter, WeekDay.</li>
-  <li><strong>UserRegionMap</strong>: Email, Region (for Dynamic RLS — add your own email for testing).</li>
-  <li><strong>Budget</strong>: Year, Month, BudgetAmount (enter manually or load from Excel).</li>
+  <li><strong>FactSales</strong> (Sales): OrderID, OrderDate, ShipDate, CustomerID, ProductID, Region, Quantity, UnitPrice, Discount, Amount, Cost.</li>
+  <li><strong>DimProduct</strong> (Products): ProductID, ProductName, SubCategory, Category, ListPrice, UnitCost.</li>
+  <li><strong>DimCustomer</strong> (Customers): CustomerID, CustomerName, Segment, City, State, Region.</li>
+  <li><strong>DimDate</strong>: the DateTable formula from Week 3 (2023–2025), named DimDate. Mark it as a date table.</li>
+  <li><strong>Budget</strong> (Targets): MonthStart, Region, Target — one row per region per month.</li>
+  <li><strong>UserRegionMap</strong>: Email, Region (Enter data — for Dynamic RLS; add your own email for testing).</li>
 </ul>
-<p>Star schema relationships: FactSales → DimProduct, DimCustomer, DimDate (on OrderDate). Mark DimDate as Date Table.</p>` },
+<p>Relationships (all many-to-one, single direction): FactSales[ProductID] → DimProduct, FactSales[CustomerID] → DimCustomer, FactSales[OrderDate] → DimDate[Date], Budget[MonthStart] → DimDate[Date]. Budget's region needs a small region dimension shared with the customers: New table → <code>DimRegion = DISTINCT(DimCustomer[Region])</code>, then relate DimCustomer[Region] → DimRegion[Region] and Budget[Region] → DimRegion[Region], and use DimRegion[Region] in slicers. UserRegionMap stays unrelated.</p>` },
     { type: 'text', body: `<h3>Step 2 — DAX Measures</h3>
 <p>Create a <code>_Measures</code> table. Build these measures:</p>
-<pre><code>Total Sales = SUM(FactSales[Sales])
-Total Profit = SUM(FactSales[Profit])
+<pre><code>Total Sales = SUM(FactSales[Amount])
+Total Profit = SUM(FactSales[Amount]) - SUM(FactSales[Cost])
 Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
 Order Count = DISTINCTCOUNT(FactSales[OrderID])
 Avg Order Value = DIVIDE([Total Sales], [Order Count], 0)
@@ -1717,26 +1966,28 @@ Sales LY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(DimDate[Date]))
 Sales YTD = TOTALYTD([Total Sales], DimDate[Date])
 YoY % = DIVIDE([Total Sales] - [Sales LY], [Sales LY], 0)
 
-Budget Total = SUM(Budget[BudgetAmount])
+Budget Total = SUM(Budget[Target])
 vs Budget % = DIVIDE([Total Sales] - [Budget Total], [Budget Total], 0)
 
 Dynamic KPI = SWITCH(
-  SELECTEDVALUE(MetricTable[Metric], "Sales"),
+  SELECTEDVALUE(MetricTable[MetricName], "Sales"),
   "Sales", [Total Sales], "Profit", [Total Profit],
-  "Orders", [Order Count], [Total Sales])</code></pre>` },
+  "Orders", [Order Count], [Total Sales])</code></pre>
+<p>MetricTable is the disconnected table from Week 4: <code>MetricTable = DATATABLE("MetricName", STRING, {{"Sales"}, {"Profit"}, {"Orders"}})</code>.</p>
+<p>Check your numbers for 2025: Total Sales 46,224,007.50 · Total Profit 7,496,237.50 · Profit Margin 16.2% · Order Count 2,029 · YoY +9.2% · Budget 46,600,000 → vs Budget −0.8%.</p>` },
     { type: 'text', body: `<h3>Step 3 — Report Pages</h3>
 <p>Build 4 pages:</p>
 <p><strong>Page 1 — Executive Summary</strong></p>
 <ul>
   <li>KPI header row: 4 Card visuals (Total Sales, YoY %, Profit Margin %, vs Budget %).</li>
   <li>Line chart: DimDate[MonthYear] vs [Total Sales] + [Sales LY] + [Budget Total].</li>
-  <li>Bar chart: DimCustomer[Region] vs [Dynamic KPI] (colour-coded by [vs Budget %]).</li>
+  <li>Bar chart: DimRegion[Region] vs [Dynamic KPI] (colour-coded by [vs Budget %]).</li>
   <li>MetricTable slicer (single select) + Year slicer + Region slicer (synced to all pages).</li>
 </ul>
 <p><strong>Page 2 — Product Analysis</strong></p>
 <ul>
   <li>Matrix: DimProduct[Category] → DimProduct[SubCategory] on rows, Values: [Total Sales], [Total Profit], [Profit Margin %], [YoY %]. Conditional formatting on margins.</li>
-  <li>Treemap: DimProduct[SubCategory] on Category, [Total Sales] on Size.</li>
+  <li>Treemap: DimProduct[Category] then DimProduct[SubCategory] in Category (Details), [Total Sales] in Values.</li>
 </ul>
 <p><strong>Page 3 — Customer Detail</strong> (drill-through from Page 1 by Region)</p>
 <ul>
@@ -1753,13 +2004,16 @@ Dynamic KPI = SWITCH(
 2. Increase card font sizes to 28pt. Remove data labels from bar chart.
 
 Step 5 — Security:
-1. Modeling → Manage Roles → Dynamic → UserRegionMap[Email] = USERPRINCIPALNAME()
+1. Modeling → Manage roles → Dynamic → on DimCustomer:
+   [Region] IN CALCULATETABLE(VALUES(UserRegionMap[Region]), UserRegionMap[Email] = USERPRINCIPALNAME())
+   (The Budget table is filtered by region too: add the same rule on DimRegion.)
 2. View as → your role → verify you see only your mapped region's data.
 3. Publish to Service.
-4. Service → Dataset → Security → assign "Dynamic" role to all regional users.
+4. Service → semantic model → "…" → Security → assign the "Dynamic" role to all regional users.
 
 Step 6 — Refresh:
-1. Service → Dataset → Settings → Data source credentials → enter credentials.
+1. Move dsa-retail-sales.xlsx to OneDrive or SharePoint and reconnect to it there (or install a gateway).
+   Service → semantic model → Settings → Data source credentials → sign in.
 2. Scheduled refresh: Daily, 06:00 AM, your timezone.
 3. Refresh failure notifications: on.
 
@@ -1770,33 +2024,34 @@ Step 7 — App:
 4. Publish App → share the App link with your manager for review.
 
 Step 8 — Final test:
-Open the App as a Viewer → confirm RLS filters correctly, drill-through works, mobile page renders on phone browser.` }
+Open the App as a Viewer → confirm RLS filters correctly, drill-through works, and the mobile layout renders in the Power BI mobile app.` },
+    { type:'resources', items:[{ title:`Create mobile-optimized reports`, url:`https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-create-mobile-optimized-report-about`, kind:`Docs` }, { title:`Publish an app`, url:`https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps`, kind:`Docs` }] }
   ]
 };
 
 
 L['powerbi-w1-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 1 Quiz — Getting Started with Power BI</h2><p>Test your knowledge of the Power BI ecosystem (Desktop, Service, Mobile), the three views (Report, Data, Model), connecting to data sources, and building your first report and visualisation.</p>` }
+  { type:'text', body:`<h2>Module 1 Quiz — Getting Started with Power BI</h2><p>Test your knowledge of the Power BI product family and licences, the three views of Desktop, connecting to data (Import vs DirectQuery), Power Query basics, and building your first report.</p>` }
 ]};
 
 L['powerbi-w2-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 2 Quiz — Data Transformation with Power Query</h2><p>Test your knowledge of the Power Query Editor, M language fundamentals, common transformations (split, merge, pivot, unpivot), data type conversion, and combining queries with Append and Merge.</p>` }
+  { type:'text', body:`<h2>Module 2 Quiz — Data Transformation with Power Query</h2><p>Test your knowledge of the Power Query Editor, Applied Steps and M, column operations, filtering, removing duplicates and grouping, merging and appending queries, and query folding.</p>` }
 ]};
 
 L['powerbi-w3-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 3 Quiz — Data Modeling</h2><p>Test your knowledge of star and snowflake schema design, creating relationships (cardinality, cross-filter direction), calculated columns vs measures, and best practices for an efficient Power BI data model.</p>` }
+  { type:'text', body:`<h2>Module 3 Quiz — Data Modeling</h2><p>Test your knowledge of star schemas, relationships (cardinality, direction, active and inactive), calculated columns vs measures, basic DAX aggregations, and CALCULATE.</p>` }
 ]};
 
 L['powerbi-w4-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 4 Quiz — DAX Deep Dive</h2><p>Test your knowledge of CALCULATE, FILTER, ALL/ALLEXCEPT, time intelligence functions (TOTALYTD, SAMEPERIODLASTYEAR), iterator functions (SUMX, AVERAGEX), and writing efficient DAX measures.</p>` }
+  { type:'text', body:`<h2>Module 4 Quiz — DAX Deep Dive</h2><p>Test your knowledge of row and filter context, context transition, iterators, time intelligence, RANKX and TOPN, variables, and advanced patterns like Pareto.</p>` }
 ]};
 
 L['powerbi-w5-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 5 Quiz — Visualisations &amp; Reports</h2><p>Test your knowledge of Power BI chart types, bookmarks and buttons for navigation, drill-through and drill-down, tooltips, custom visuals from AppSource, and report design best practices.</p>` }
+  { type:'text', body:`<h2>Module 5 Quiz — Visualisations &amp; Reports</h2><p>Test your knowledge of choosing chart types, slicers, cards and KPI visuals, conditional formatting, drill-down and drill-through, and bookmarks and buttons.</p>` }
 ]};
 
 L['powerbi-w6-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 6 Quiz — Publishing, Security &amp; Capstone</h2><p>Test your knowledge of publishing to Power BI Service, workspaces and apps, row-level security (RLS) setup, scheduled refresh, sharing and embedding reports, and the end-to-end capstone dashboard.</p>` }
+  { type:'text', body:`<h2>Module 6 Quiz — Publishing, Security &amp; Capstone</h2><p>Test your knowledge of the Power BI Service, workspace roles and apps, row-level security, scheduled refresh and gateways, and performance tuning.</p>` }
 ]};
 
 })();

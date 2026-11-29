@@ -1,0 +1,922 @@
+OrderID,Date,CustomerID,CustomerName,CustomerCity,ProductID,ProductName,Category,Quantity,UnitPrice,TotalSales
+SO-54862,2025-10-01,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,1,360,288.0
+SO-54863,2025-10-01,C1096,Sameer Srinivasan,New Delhi,P101,"Laptop 14"" Core i5",Technology,1,58000,58000
+SO-54863,2025-10-01,C1096,Sameer Srinivasan,New Delhi,P126,Ring Binders (pack of 6),Office Supplies,1,780,780
+SO-54864,2025-10-01,C1241,Bluewave Enterprises,Hyderabad,P126,Ring Binders (pack of 6),Office Supplies,4,780,3120
+SO-54864,2025-10-01,C1241,Bluewave Enterprises,Hyderabad,P125,Lever Arch Files (pack of 10),Office Supplies,3,1350,4050
+SO-54865,2025-10-01,C1087,Suresh Kulkarni,Noida,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-54866,2025-10-01,C1154,Pooja Srinivasan,Chennai,P130,Desk Organiser,Office Supplies,5,1100,4675.0
+SO-54867,2025-10-01,C1124,Cedar Consulting,Noida,P101,"Laptop 14"" Core i5",Technology,2,58000,104400.0
+SO-54868,2025-10-02,C1115,Lotus Technologies Pvt Ltd,Bengaluru,P126,Ring Binders (pack of 6),Office Supplies,1,780,702.0
+SO-54869,2025-10-02,C1217,Rahul Rao,Mysuru,P112,Webcam 1080p,Technology,1,3200,3200
+SO-54870,2025-10-02,C1154,Pooja Srinivasan,Chennai,P104,Smartphone 5G 128GB,Technology,1,21000,21000
+SO-54871,2025-10-02,C1225,Nikhil Rao,New Delhi,P109,"27"" Monitor",Technology,1,16500,15675.0
+SO-54872,2025-10-02,C1032,Aarav Banerjee,New Delhi,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2320.0
+SO-54872,2025-10-02,C1032,Aarav Banerjee,New Delhi,P114,Mesh Task Chair,Furniture,2,6800,12920.0
+SO-54873,2025-10-02,C1005,Uday Das,Chandigarh,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1282.5
+SO-54873,2025-10-02,C1005,Uday Das,Chandigarh,P111,Noise-Cancelling Headset,Technology,1,9500,9500
+SO-54873,2025-10-02,C1005,Uday Das,Chandigarh,P111,Noise-Cancelling Headset,Technology,2,9500,16150.0
+SO-54874,2025-10-02,C1075,Bhavya Saxena,Chandigarh,P101,"Laptop 14"" Core i5",Technology,1,58000,49300.0
+SO-54875,2025-10-02,C1076,Ananya Iyer,Bengaluru,P128,Highlighters (pack of 12),Office Supplies,3,360,972.0
+SO-54876,2025-10-02,C1188,Pinnacle Consulting Pvt Ltd,Kolkata,P125,Lever Arch Files (pack of 10),Office Supplies,4,1350,5400
+SO-54877,2025-10-02,C1050,Zoya Mishra,Ahmedabad,P110,USB-C Dock,Technology,2,7800,14040.0
+SO-54877,2025-10-02,C1050,Zoya Mishra,Ahmedabad,P117,Standing Desk,Furniture,3,31000,88350.0
+SO-54878,2025-10-02,C1182,Gautam Pandey,Patna,P121,Mobile Pedestal,Furniture,1,8900,8900
+SO-54879,2025-10-03,C1127,Greenfield Traders Pvt Ltd,Hyderabad,P112,Webcam 1080p,Technology,5,3200,15200.0
+SO-54880,2025-10-03,C1084,Nisha Iyer,Mysuru,P124,Sticky Notes Mega Pack,Office Supplies,5,380,1615.0
+SO-54880,2025-10-03,C1084,Nisha Iyer,Mysuru,P134,Laminator A3,Office Supplies,3,4700,11985.0
+SO-54880,2025-10-03,C1084,Nisha Iyer,Mysuru,P107,Wireless Mouse,Technology,1,900,810.0
+SO-54881,2025-10-03,C1047,Rahul Iyer,Lucknow,P128,Highlighters (pack of 12),Office Supplies,3,360,918.0
+SO-54882,2025-10-03,C1047,Rahul Iyer,Lucknow,P107,Wireless Mouse,Technology,3,900,2430.0
+SO-54883,2025-10-03,C1039,Coastal Consulting Pvt Ltd,Chennai,P101,"Laptop 14"" Core i5",Technology,1,58000,58000
+SO-54884,2025-10-03,C1095,Shreya Pillai,Surat,P105,Smartphone Pro 256GB,Technology,1,64000,64000
+SO-54885,2025-10-03,C1154,Pooja Srinivasan,Chennai,P118,Study Table,Furniture,1,7400,7030.0
+SO-54885,2025-10-03,C1154,Pooja Srinivasan,Chennai,P131,Archive Boxes (pack of 10),Office Supplies,3,1250,3750
+SO-54886,2025-10-04,C1152,Cedar Traders Pvt Ltd,Chennai,P115,Executive Leather Chair,Furniture,2,26000,36400.0
+SO-54886,2025-10-04,C1152,Cedar Traders Pvt Ltd,Chennai,P128,Highlighters (pack of 12),Office Supplies,2,360,684.0
+SO-54887,2025-10-04,C1008,Indigo Systems Pvt Ltd,New Delhi,P127,Ball Pens (box of 50),Office Supplies,4,450,1620.0
+SO-54888,2025-10-04,C1096,Sameer Srinivasan,New Delhi,P119,Steel Filing Cabinet,Furniture,2,11200,20160.0
+SO-54889,2025-10-04,C1235,Rohan Shah,Chandigarh,P124,Sticky Notes Mega Pack,Office Supplies,1,380,342.0
+SO-54890,2025-10-04,C1075,Bhavya Saxena,Chandigarh,P131,Archive Boxes (pack of 10),Office Supplies,2,1250,2250.0
+SO-54891,2025-10-04,C1124,Cedar Consulting,Noida,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1232.5
+SO-54892,2025-10-04,C1191,Lotus Consulting Pvt Ltd,Kochi,P128,Highlighters (pack of 12),Office Supplies,4,360,1440
+SO-54893,2025-10-04,C1017,Janani Ghosh,Bhubaneswar,P118,Study Table,Furniture,1,7400,6290.0
+SO-54894,2025-10-04,C1223,Sneha Pillai,Bengaluru,P129,Whiteboard 4x3 ft,Office Supplies,1,3600,3060.0
+SO-54894,2025-10-04,C1223,Sneha Pillai,Bengaluru,P124,Sticky Notes Mega Pack,Office Supplies,1,380,342.0
+SO-54895,2025-10-05,C1119,Ramya Gupta,Bhubaneswar,P124,Sticky Notes Mega Pack,Office Supplies,1,380,342.0
+SO-54895,2025-10-05,C1119,Ramya Gupta,Bhubaneswar,P128,Highlighters (pack of 12),Office Supplies,2,360,684.0
+SO-54896,2025-10-05,C1016,Ananya Kulkarni,Bengaluru,P120,Bookshelf 5-tier,Furniture,3,5600,15960.0
+SO-54896,2025-10-05,C1016,Ananya Kulkarni,Bengaluru,P108,Mechanical Keyboard,Technology,1,4200,4200
+SO-54897,2025-10-05,C1108,Coastal Enterprises Pvt Ltd,Bengaluru,P124,Sticky Notes Mega Pack,Office Supplies,2,380,646.0
+SO-54898,2025-10-05,C1162,Bluewave Traders Pvt Ltd,Hyderabad,P130,Desk Organiser,Office Supplies,5,1100,5500
+SO-54899,2025-10-05,C1222,Manoj Khan,Jaipur,P101,"Laptop 14"" Core i5",Technology,1,58000,52200.0
+SO-54900,2025-10-05,C1028,Deepa Khan,Surat,P114,Mesh Task Chair,Furniture,1,6800,6800
+SO-54901,2025-10-05,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-54901,2025-10-05,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,3,360,1026.0
+SO-54902,2025-10-06,C1010,Bhavya Patel,Thiruvananthapuram,P110,USB-C Dock,Technology,2,7800,13260.0
+SO-54903,2025-10-06,C1154,Pooja Srinivasan,Chennai,P126,Ring Binders (pack of 6),Office Supplies,8,780,6240
+SO-54903,2025-10-06,C1154,Pooja Srinivasan,Chennai,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1187.5
+SO-54904,2025-10-06,C1029,Horizon Technologies Pvt Ltd,Nagpur,P126,Ring Binders (pack of 6),Office Supplies,1,780,741.0
+SO-54905,2025-10-06,C1146,Yash Kulkarni,Nagpur,P124,Sticky Notes Mega Pack,Office Supplies,1,380,380
+SO-54906,2025-10-06,C1038,Rohan Varma,Mysuru,P127,Ball Pens (box of 50),Office Supplies,1,450,382.5
+SO-54906,2025-10-06,C1038,Rohan Varma,Mysuru,P111,Noise-Cancelling Headset,Technology,1,9500,9025.0
+SO-54907,2025-10-07,C1120,Cedar Technologies Pvt Ltd,New Delhi,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,520
+SO-54908,2025-10-07,C1242,Orbit Enterprises,Pune,P101,"Laptop 14"" Core i5",Technology,5,58000,290000
+SO-54909,2025-10-07,C1166,Cedar Consulting Pvt Ltd,Ludhiana,P109,"27"" Monitor",Technology,3,16500,49500
+SO-54910,2025-10-07,C1087,Suresh Kulkarni,Noida,P127,Ball Pens (box of 50),Office Supplies,1,450,382.5
+SO-54910,2025-10-07,C1087,Suresh Kulkarni,Noida,P104,Smartphone 5G 128GB,Technology,1,21000,19950.0
+SO-54911,2025-10-07,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,5,360,1800
+SO-54912,2025-10-07,C1028,Deepa Khan,Surat,P127,Ball Pens (box of 50),Office Supplies,1,450,427.5
+SO-54913,2025-10-07,C1067,Ramya Kulkarni,Mumbai,P124,Sticky Notes Mega Pack,Office Supplies,1,380,380
+SO-54913,2025-10-07,C1067,Ramya Kulkarni,Mumbai,P102,"Laptop 15"" Ryzen 7",Technology,3,72000,216000
+SO-54914,2025-10-08,C1154,Pooja Srinivasan,Chennai,P118,Study Table,Furniture,1,7400,7400
+SO-54915,2025-10-08,C1005,Uday Das,Chandigarh,P107,Wireless Mouse,Technology,4,900,3420.0
+SO-54916,2025-10-08,C1132,Meridian Logistics,Bengaluru,P130,Desk Organiser,Office Supplies,3,1100,2970.0
+SO-54917,2025-10-08,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2610.0
+SO-54918,2025-10-08,C1005,Uday Das,Chandigarh,P127,Ball Pens (box of 50),Office Supplies,5,450,2137.5
+SO-54919,2025-10-08,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,1,900,810.0
+SO-54920,2025-10-08,C1087,Suresh Kulkarni,Noida,P122,Copier Paper A4 (5 reams),Office Supplies,3,1450,3480.0
+SO-54921,2025-10-08,C1087,Suresh Kulkarni,Noida,P124,Sticky Notes Mega Pack,Office Supplies,5,380,1710.0
+SO-54921,2025-10-08,C1087,Suresh Kulkarni,Noida,P127,Ball Pens (box of 50),Office Supplies,2,450,855.0
+SO-54922,2025-10-08,C1088,Greenfield Solutions,Chennai,P127,Ball Pens (box of 50),Office Supplies,1,450,450
+SO-54922,2025-10-08,C1088,Greenfield Solutions,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,3,520,1092.0
+SO-54923,2025-10-08,C1154,Pooja Srinivasan,Chennai,P114,Mesh Task Chair,Furniture,1,6800,6460.0
+SO-54924,2025-10-08,C1174,Vertex Enterprises Pvt Ltd,Bengaluru,P117,Standing Desk,Furniture,1,31000,24800.0
+SO-54925,2025-10-09,C1032,Aarav Banerjee,New Delhi,P131,Archive Boxes (pack of 10),Office Supplies,3,1250,3750
+SO-54926,2025-10-09,C1077,Coastal Consulting,Panaji,P113,Ergonomic Office Chair,Furniture,1,14500,14500
+SO-54927,2025-10-09,C1087,Suresh Kulkarni,Noida,P108,Mechanical Keyboard,Technology,1,4200,3990.0
+SO-54928,2025-10-09,C1087,Suresh Kulkarni,Noida,P101,"Laptop 14"" Core i5",Technology,1,58000,55100.0
+SO-54928,2025-10-09,C1087,Suresh Kulkarni,Noida,P104,Smartphone 5G 128GB,Technology,1,21000,21000
+SO-54929,2025-10-09,C1154,Pooja Srinivasan,Chennai,P112,Webcam 1080p,Technology,1,3200,3200
+SO-54929,2025-10-09,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,1,900,900
+SO-54930,2025-10-09,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,1,450,405.0
+SO-54930,2025-10-09,C1154,Pooja Srinivasan,Chennai,P112,Webcam 1080p,Technology,2,3200,5760.0
+SO-54931,2025-10-09,C1087,Suresh Kulkarni,Noida,P114,Mesh Task Chair,Furniture,1,6800,6800
+SO-54931,2025-10-09,C1087,Suresh Kulkarni,Noida,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1350
+SO-54932,2025-10-10,C1120,Cedar Technologies Pvt Ltd,New Delhi,P113,Ergonomic Office Chair,Furniture,4,14500,52200.0
+SO-54932,2025-10-10,C1120,Cedar Technologies Pvt Ltd,New Delhi,P107,Wireless Mouse,Technology,1,900,855.0
+SO-54932,2025-10-10,C1120,Cedar Technologies Pvt Ltd,New Delhi,P108,Mechanical Keyboard,Technology,3,4200,12600
+SO-54933,2025-10-10,C1028,Deepa Khan,Surat,P126,Ring Binders (pack of 6),Office Supplies,1,780,780
+SO-54934,2025-10-11,C1216,Arcadia Logistics Pvt Ltd,Mumbai,P123,Ruled Notebooks (pack of 10),Office Supplies,4,520,1872.0
+SO-54934,2025-10-11,C1216,Arcadia Logistics Pvt Ltd,Mumbai,P112,Webcam 1080p,Technology,4,3200,12800
+SO-54935,2025-10-11,C1167,Cedar Systems Pvt Ltd,Ahmedabad,P110,USB-C Dock,Technology,4,7800,31200
+SO-54936,2025-10-11,C1225,Nikhil Rao,New Delhi,P121,Mobile Pedestal,Furniture,1,8900,8900
+SO-54936,2025-10-11,C1225,Nikhil Rao,New Delhi,P102,"Laptop 15"" Ryzen 7",Technology,2,72000,115200.0
+SO-54937,2025-10-11,C1075,Bhavya Saxena,Chandigarh,P107,Wireless Mouse,Technology,1,900,720.0
+SO-54937,2025-10-11,C1075,Bhavya Saxena,Chandigarh,P114,Mesh Task Chair,Furniture,1,6800,6120.0
+SO-54938,2025-10-11,C1154,Pooja Srinivasan,Chennai,P129,Whiteboard 4x3 ft,Office Supplies,1,3600,3600
+SO-54938,2025-10-11,C1154,Pooja Srinivasan,Chennai,P105,Smartphone Pro 256GB,Technology,1,64000,64000
+SO-54939,2025-10-11,C1154,Pooja Srinivasan,Chennai,P105,Smartphone Pro 256GB,Technology,1,64000,64000
+SO-54939,2025-10-11,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,3,360,1080
+SO-54940,2025-10-11,C1143,Harini Ghosh,Panaji,P109,"27"" Monitor",Technology,1,16500,14850.0
+SO-54941,2025-10-11,C1240,Kavya Patel,Kolkata,P112,Webcam 1080p,Technology,1,3200,2720.0
+SO-54942,2025-10-11,C1154,Pooja Srinivasan,Chennai,P131,Archive Boxes (pack of 10),Office Supplies,5,1250,5937.5
+SO-54943,2025-10-11,C1169,Pinnacle Enterprises Pvt Ltd,Patna,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1350
+SO-54943,2025-10-11,C1169,Pinnacle Enterprises Pvt Ltd,Patna,P114,Mesh Task Chair,Furniture,1,6800,6120.0
+SO-54944,2025-10-12,C1237,Crescent Systems,Kolkata,P124,Sticky Notes Mega Pack,Office Supplies,2,380,646.0
+SO-54944,2025-10-12,C1237,Crescent Systems,Kolkata,P126,Ring Binders (pack of 6),Office Supplies,1,780,741.0
+SO-54945,2025-10-12,C1087,Suresh Kulkarni,Noida,P130,Desk Organiser,Office Supplies,10,1100,11000
+SO-54946,2025-10-12,C1154,Pooja Srinivasan,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,4,520,1976.0
+SO-54946,2025-10-12,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,1,450,405.0
+SO-54947,2025-10-12,C1154,Pooja Srinivasan,Chennai,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1125.0
+SO-54947,2025-10-12,C1154,Pooja Srinivasan,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,1,380,342.0
+SO-54948,2025-10-12,C1032,Aarav Banerjee,New Delhi,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,520
+SO-54948,2025-10-12,C1032,Aarav Banerjee,New Delhi,P124,Sticky Notes Mega Pack,Office Supplies,4,380,1520
+SO-54949,2025-10-12,C1087,Suresh Kulkarni,Noida,P124,Sticky Notes Mega Pack,Office Supplies,1,380,304.0
+SO-54949,2025-10-12,C1087,Suresh Kulkarni,Noida,P130,Desk Organiser,Office Supplies,1,1100,1100
+SO-54950,2025-10-12,C1028,Deepa Khan,Surat,P127,Ball Pens (box of 50),Office Supplies,8,450,3600
+SO-54951,2025-10-12,C1161,Kavya Srinivasan,Jaipur,P125,Lever Arch Files (pack of 10),Office Supplies,5,1350,6750
+SO-54952,2025-10-12,C1181,Meridian Enterprises Pvt Ltd,Chennai,P127,Ball Pens (box of 50),Office Supplies,4,450,1800
+SO-54952,2025-10-12,C1181,Meridian Enterprises Pvt Ltd,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,10,520,5200
+SO-54953,2025-10-13,C1238,Crescent Solutions,Hyderabad,P120,Bookshelf 5-tier,Furniture,3,5600,15960.0
+SO-54954,2025-10-13,C1091,Rohan Pillai,Chandigarh,P107,Wireless Mouse,Technology,1,900,900
+SO-54954,2025-10-13,C1091,Rohan Pillai,Chandigarh,P101,"Laptop 14"" Core i5",Technology,1,58000,52200.0
+SO-54954,2025-10-13,C1091,Rohan Pillai,Chandigarh,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1125.0
+SO-54955,2025-10-13,C1181,Meridian Enterprises Pvt Ltd,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,1,380,342.0
+SO-54956,2025-10-13,C1154,Pooja Srinivasan,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,1,380,380
+SO-54956,2025-10-13,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,2,900,1440.0
+SO-54957,2025-10-13,C1191,Lotus Consulting Pvt Ltd,Kochi,P130,Desk Organiser,Office Supplies,8,1100,8800
+SO-54957,2025-10-13,C1191,Lotus Consulting Pvt Ltd,Kochi,P127,Ball Pens (box of 50),Office Supplies,1,450,450
+SO-54958,2025-10-13,C1068,Meridian Consulting Pvt Ltd,Jaipur,P107,Wireless Mouse,Technology,2,900,1800
+SO-54959,2025-10-13,C1077,Coastal Consulting,Panaji,P120,Bookshelf 5-tier,Furniture,5,5600,28000
+SO-54960,2025-10-13,C1237,Crescent Systems,Kolkata,P106,Feature Phone,Technology,3,1800,4320.0
+SO-54960,2025-10-13,C1237,Crescent Systems,Kolkata,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1250
+SO-54961,2025-10-13,C1147,Ananya Thomas,Jaipur,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1350
+SO-54962,2025-10-13,C1260,Divya Joshi,Ludhiana,P104,Smartphone 5G 128GB,Technology,1,21000,16800.0
+SO-54963,2025-10-14,C1168,Northstar Traders Pvt Ltd,Lucknow,P124,Sticky Notes Mega Pack,Office Supplies,1,380,380
+SO-54964,2025-10-14,C1244,Divya Reddy,Chennai,P125,Lever Arch Files (pack of 10),Office Supplies,8,1350,8640.0
+SO-54965,2025-10-14,C1107,Indigo Traders Pvt Ltd,Madurai,P114,Mesh Task Chair,Furniture,5,6800,30600.0
+SO-54965,2025-10-14,C1107,Indigo Traders Pvt Ltd,Madurai,P131,Archive Boxes (pack of 10),Office Supplies,4,1250,5000
+SO-54966,2025-10-14,C1154,Pooja Srinivasan,Chennai,P129,Whiteboard 4x3 ft,Office Supplies,1,3600,3600
+SO-54967,2025-10-14,C1154,Pooja Srinivasan,Chennai,P118,Study Table,Furniture,1,7400,7400
+SO-54968,2025-10-14,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,1,450,450
+SO-54969,2025-10-14,C1214,Vertex Technologies Pvt Ltd,Kolkata,P107,Wireless Mouse,Technology,2,900,1800
+SO-54970,2025-10-14,C1010,Bhavya Patel,Thiruvananthapuram,P123,Ruled Notebooks (pack of 10),Office Supplies,4,520,1872.0
+SO-54970,2025-10-14,C1010,Bhavya Patel,Thiruvananthapuram,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,1040
+SO-54971,2025-10-15,C1146,Yash Kulkarni,Nagpur,P124,Sticky Notes Mega Pack,Office Supplies,10,380,3800
+SO-54971,2025-10-15,C1146,Yash Kulkarni,Nagpur,P109,"27"" Monitor",Technology,1,16500,16500
+SO-54972,2025-10-15,C1019,Orbit Consulting Pvt Ltd,New Delhi,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2900
+SO-54973,2025-10-15,C1087,Suresh Kulkarni,Noida,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,64800.0
+SO-54974,2025-10-15,C1170,Sapphire Solutions Pvt Ltd,Hyderabad,P124,Sticky Notes Mega Pack,Office Supplies,2,380,608.0
+SO-54974,2025-10-15,C1170,Sapphire Solutions Pvt Ltd,Hyderabad,P113,Ergonomic Office Chair,Furniture,2,14500,29000
+SO-54975,2025-10-15,C1181,Meridian Enterprises Pvt Ltd,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,5,380,1805.0
+SO-54975,2025-10-15,C1181,Meridian Enterprises Pvt Ltd,Chennai,P108,Mechanical Keyboard,Technology,2,4200,6720.0
+SO-54976,2025-10-15,C1067,Ramya Kulkarni,Mumbai,P128,Highlighters (pack of 12),Office Supplies,1,360,288.0
+SO-54977,2025-10-15,C1018,Sapphire Logistics Pvt Ltd,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-54977,2025-10-15,C1018,Sapphire Logistics Pvt Ltd,Chennai,P109,"27"" Monitor",Technology,1,16500,16500
+SO-54978,2025-10-15,C1059,Riverside Industries Pvt Ltd,Bengaluru,P101,"Laptop 14"" Core i5",Technology,5,58000,232000.0
+SO-54979,2025-10-15,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,8,450,3060.0
+SO-54980,2025-10-16,C1075,Bhavya Saxena,Chandigarh,P115,Executive Leather Chair,Furniture,1,26000,26000
+SO-54981,2025-10-16,C1154,Pooja Srinivasan,Chennai,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1282.5
+SO-54982,2025-10-16,C1084,Nisha Iyer,Mysuru,P123,Ruled Notebooks (pack of 10),Office Supplies,3,520,1560
+SO-54982,2025-10-16,C1084,Nisha Iyer,Mysuru,P128,Highlighters (pack of 12),Office Supplies,3,360,1080
+SO-54983,2025-10-17,C1154,Pooja Srinivasan,Chennai,P114,Mesh Task Chair,Furniture,3,6800,18360.0
+SO-54983,2025-10-17,C1154,Pooja Srinivasan,Chennai,P110,USB-C Dock,Technology,1,7800,6630.0
+SO-54984,2025-10-17,C1109,Zenith Industries Pvt Ltd,Mumbai,P123,Ruled Notebooks (pack of 10),Office Supplies,4,520,2080
+SO-54984,2025-10-17,C1109,Zenith Industries Pvt Ltd,Mumbai,P128,Highlighters (pack of 12),Office Supplies,4,360,1224.0
+SO-54984,2025-10-17,C1109,Zenith Industries Pvt Ltd,Mumbai,P112,Webcam 1080p,Technology,1,3200,3200
+SO-54985,2025-10-17,C1212,Quantum Consulting,New Delhi,P110,USB-C Dock,Technology,2,7800,14040.0
+SO-54985,2025-10-17,C1212,Quantum Consulting,New Delhi,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1377.5
+SO-54985,2025-10-17,C1212,Quantum Consulting,New Delhi,P108,Mechanical Keyboard,Technology,1,4200,4200
+SO-54986,2025-10-17,C1092,Horizon Traders,Kolkata,P109,"27"" Monitor",Technology,10,16500,132000.0
+SO-54986,2025-10-17,C1092,Horizon Traders,Kolkata,P130,Desk Organiser,Office Supplies,2,1100,2200
+SO-54987,2025-10-17,C1195,Pooja Khan,Surat,P114,Mesh Task Chair,Furniture,1,6800,5780.0
+SO-54988,2025-10-17,C1087,Suresh Kulkarni,Noida,P133,Paper Shredder,Office Supplies,10,9800,98000
+SO-54988,2025-10-17,C1087,Suresh Kulkarni,Noida,P132,Label Printer,Office Supplies,1,6400,5120.0
+SO-54989,2025-10-18,C1154,Pooja Srinivasan,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,3,520,1404.0
+SO-54990,2025-10-18,C1005,Uday Das,Chandigarh,P128,Highlighters (pack of 12),Office Supplies,1,360,360
+SO-54990,2025-10-18,C1005,Uday Das,Chandigarh,P106,Feature Phone,Technology,1,1800,1800
+SO-54991,2025-10-18,C1172,Gautam Patel,Jaipur,P107,Wireless Mouse,Technology,3,900,2700
+SO-54991,2025-10-18,C1172,Gautam Patel,Jaipur,P124,Sticky Notes Mega Pack,Office Supplies,1,380,380
+SO-54992,2025-10-18,C1216,Arcadia Logistics Pvt Ltd,Mumbai,P128,Highlighters (pack of 12),Office Supplies,1,360,360
+SO-54992,2025-10-18,C1216,Arcadia Logistics Pvt Ltd,Mumbai,P122,Copier Paper A4 (5 reams),Office Supplies,10,1450,14500
+SO-54993,2025-10-18,C1225,Nikhil Rao,New Delhi,P129,Whiteboard 4x3 ft,Office Supplies,1,3600,3600
+SO-54993,2025-10-18,C1225,Nikhil Rao,New Delhi,P122,Copier Paper A4 (5 reams),Office Supplies,10,1450,13775.0
+SO-54994,2025-10-18,C1049,Zoya Srinivasan,Mumbai,P110,USB-C Dock,Technology,2,7800,15600
+SO-54995,2025-10-19,C1248,Varun Agarwal,New Delhi,P107,Wireless Mouse,Technology,1,900,810.0
+SO-54996,2025-10-19,C1178,Pooja Mehta,Madurai,P101,"Laptop 14"" Core i5",Technology,1,58000,58000
+SO-54996,2025-10-19,C1178,Pooja Mehta,Madurai,P131,Archive Boxes (pack of 10),Office Supplies,3,1250,3562.5
+SO-54997,2025-10-19,C1107,Indigo Traders Pvt Ltd,Madurai,P127,Ball Pens (box of 50),Office Supplies,1,450,360.0
+SO-54998,2025-10-20,C1154,Pooja Srinivasan,Chennai,P104,Smartphone 5G 128GB,Technology,1,21000,19950.0
+SO-54998,2025-10-20,C1154,Pooja Srinivasan,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,3,520,1326.0
+SO-54999,2025-10-20,C1124,Cedar Consulting,Noida,P107,Wireless Mouse,Technology,2,900,1800
+SO-55000,2025-10-20,C1087,Suresh Kulkarni,Noida,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,936.0
+SO-55001,2025-10-20,C1154,Pooja Srinivasan,Chennai,P118,Study Table,Furniture,3,7400,15540.0
+SO-55001,2025-10-20,C1154,Pooja Srinivasan,Chennai,P126,Ring Binders (pack of 6),Office Supplies,2,780,1404.0
+SO-55001,2025-10-20,C1154,Pooja Srinivasan,Chennai,P120,Bookshelf 5-tier,Furniture,1,5600,4480.0
+SO-55002,2025-10-20,C1223,Sneha Pillai,Bengaluru,P124,Sticky Notes Mega Pack,Office Supplies,5,380,1520.0
+SO-55003,2025-10-20,C1109,Zenith Industries Pvt Ltd,Mumbai,P107,Wireless Mouse,Technology,2,900,1800
+SO-55003,2025-10-20,C1109,Zenith Industries Pvt Ltd,Mumbai,P110,USB-C Dock,Technology,3,7800,23400
+SO-55004,2025-10-20,C1062,Brightpath Industries Pvt Ltd,Bhubaneswar,P119,Steel Filing Cabinet,Furniture,2,11200,21280.0
+SO-55004,2025-10-20,C1062,Brightpath Industries Pvt Ltd,Bhubaneswar,P122,Copier Paper A4 (5 reams),Office Supplies,10,1450,13050.0
+SO-55005,2025-10-20,C1239,Sanjana Srinivasan,Bengaluru,P124,Sticky Notes Mega Pack,Office Supplies,8,380,2888.0
+SO-55005,2025-10-20,C1239,Sanjana Srinivasan,Bengaluru,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2900
+SO-55006,2025-10-20,C1150,Shreya Kumar,Patna,P114,Mesh Task Chair,Furniture,1,6800,6800
+SO-55007,2025-10-20,C1125,Pinnacle Solutions Pvt Ltd,Bengaluru,P104,Smartphone 5G 128GB,Technology,1,21000,18900.0
+SO-55007,2025-10-20,C1125,Pinnacle Solutions Pvt Ltd,Bengaluru,P129,Whiteboard 4x3 ft,Office Supplies,3,3600,9720.0
+SO-55007,2025-10-20,C1125,Pinnacle Solutions Pvt Ltd,Bengaluru,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2900
+SO-55008,2025-10-20,C1076,Ananya Iyer,Bengaluru,P130,Desk Organiser,Office Supplies,5,1100,5225.0
+SO-55009,2025-10-20,C1110,Sanjana Mishra,Mumbai,P121,Mobile Pedestal,Furniture,1,8900,8900
+SO-55010,2025-10-20,C1076,Ananya Iyer,Bengaluru,P103,"Ultrabook 13""",Technology,1,94000,94000
+SO-55010,2025-10-20,C1076,Ananya Iyer,Bengaluru,P124,Sticky Notes Mega Pack,Office Supplies,1,380,266.0
+SO-55011,2025-10-20,C1206,Pooja Joshi,Kolkata,P104,Smartphone 5G 128GB,Technology,1,21000,21000
+SO-55012,2025-10-20,C1221,Aditi Mishra,Madurai,P104,Smartphone 5G 128GB,Technology,1,21000,17850.0
+SO-55013,2025-10-21,C1114,Vidya Jain,Hyderabad,P121,Mobile Pedestal,Furniture,1,8900,7565.0
+SO-55013,2025-10-21,C1114,Vidya Jain,Hyderabad,P131,Archive Boxes (pack of 10),Office Supplies,4,1250,4500.0
+SO-55014,2025-10-21,C1154,Pooja Srinivasan,Chennai,P104,Smartphone 5G 128GB,Technology,5,21000,94500.0
+SO-55014,2025-10-21,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1305.0
+SO-55015,2025-10-21,C1154,Pooja Srinivasan,Chennai,P117,Standing Desk,Furniture,1,31000,31000
+SO-55016,2025-10-21,C1131,Rahul Ghosh,Chennai,P113,Ergonomic Office Chair,Furniture,1,14500,14500
+SO-55017,2025-10-21,C1090,Akash Pillai,Mumbai,P127,Ball Pens (box of 50),Office Supplies,1,450,427.5
+SO-55017,2025-10-21,C1090,Akash Pillai,Mumbai,P134,Laminator A3,Office Supplies,2,4700,9400
+SO-55018,2025-10-21,C1178,Pooja Mehta,Madurai,P104,Smartphone 5G 128GB,Technology,1,21000,17850.0
+SO-55018,2025-10-21,C1178,Pooja Mehta,Madurai,P114,Mesh Task Chair,Furniture,1,6800,6800
+SO-55019,2025-10-21,C1107,Indigo Traders Pvt Ltd,Madurai,P103,"Ultrabook 13""",Technology,2,94000,188000
+SO-55020,2025-10-21,C1154,Pooja Srinivasan,Chennai,P129,Whiteboard 4x3 ft,Office Supplies,5,3600,14400.0
+SO-55021,2025-10-22,C1124,Cedar Consulting,Noida,P127,Ball Pens (box of 50),Office Supplies,1,450,405.0
+SO-55022,2025-10-22,C1154,Pooja Srinivasan,Chennai,P134,Laminator A3,Office Supplies,3,4700,12690.0
+SO-55022,2025-10-22,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,1,360,342.0
+SO-55023,2025-10-22,C1241,Bluewave Enterprises,Hyderabad,P113,Ergonomic Office Chair,Furniture,2,14500,27550.0
+SO-55023,2025-10-22,C1241,Bluewave Enterprises,Hyderabad,P130,Desk Organiser,Office Supplies,1,1100,1100
+SO-55024,2025-10-22,C1255,Karthik Khan,Noida,P125,Lever Arch Files (pack of 10),Office Supplies,3,1350,4050
+SO-55024,2025-10-22,C1255,Karthik Khan,Noida,P112,Webcam 1080p,Technology,1,3200,2880.0
+SO-55025,2025-10-22,C1167,Cedar Systems Pvt Ltd,Ahmedabad,P126,Ring Binders (pack of 6),Office Supplies,1,780,624.0
+SO-55025,2025-10-22,C1167,Cedar Systems Pvt Ltd,Ahmedabad,P110,USB-C Dock,Technology,1,7800,7800
+SO-55026,2025-10-22,C1153,Orbit Industries,New Delhi,P105,Smartphone Pro 256GB,Technology,1,64000,64000
+SO-55026,2025-10-22,C1153,Orbit Industries,New Delhi,P120,Bookshelf 5-tier,Furniture,1,5600,3920.0
+SO-55026,2025-10-22,C1153,Orbit Industries,New Delhi,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,494.0
+SO-55027,2025-10-22,C1154,Pooja Srinivasan,Chennai,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1282.5
+SO-55028,2025-10-22,C1216,Arcadia Logistics Pvt Ltd,Mumbai,P113,Ergonomic Office Chair,Furniture,1,14500,14500
+SO-55029,2025-10-22,C1251,Ananya Chatterjee,Bengaluru,P128,Highlighters (pack of 12),Office Supplies,1,360,288.0
+SO-55030,2025-10-23,C1124,Cedar Consulting,Noida,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1187.5
+SO-55031,2025-10-23,C1027,Divya Kulkarni,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1305.0
+SO-55031,2025-10-23,C1027,Divya Kulkarni,Chennai,P111,Noise-Cancelling Headset,Technology,1,9500,9500
+SO-55032,2025-10-23,C1069,Zenith Technologies Pvt Ltd,Kolkata,P124,Sticky Notes Mega Pack,Office Supplies,1,380,380
+SO-55033,2025-10-23,C1207,Ananya Das,Patna,P129,Whiteboard 4x3 ft,Office Supplies,2,3600,5760.0
+SO-55034,2025-10-23,C1249,Tanvi Banerjee,Ahmedabad,P107,Wireless Mouse,Technology,1,900,855.0
+SO-55034,2025-10-23,C1249,Tanvi Banerjee,Ahmedabad,P109,"27"" Monitor",Technology,2,16500,28050.0
+SO-55034,2025-10-23,C1249,Tanvi Banerjee,Ahmedabad,P107,Wireless Mouse,Technology,2,900,1800
+SO-55035,2025-10-23,C1108,Coastal Enterprises Pvt Ltd,Bengaluru,P120,Bookshelf 5-tier,Furniture,2,5600,9520.0
+SO-55036,2025-10-24,C1231,Pinnacle Traders,Coimbatore,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,494.0
+SO-55036,2025-10-24,C1231,Pinnacle Traders,Coimbatore,P127,Ball Pens (box of 50),Office Supplies,1,450,450
+SO-55037,2025-10-24,C1154,Pooja Srinivasan,Chennai,P114,Mesh Task Chair,Furniture,1,6800,5780.0
+SO-55038,2025-10-24,C1087,Suresh Kulkarni,Noida,P111,Noise-Cancelling Headset,Technology,1,9500,9500
+SO-55039,2025-10-24,C1154,Pooja Srinivasan,Chennai,P119,Steel Filing Cabinet,Furniture,1,11200,8960.0
+SO-55040,2025-10-24,C1154,Pooja Srinivasan,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,494.0
+SO-55040,2025-10-24,C1154,Pooja Srinivasan,Chennai,P119,Steel Filing Cabinet,Furniture,1,11200,10640.0
+SO-55040,2025-10-24,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,1,450,405.0
+SO-55041,2025-10-24,C1133,Nisha Nair,New Delhi,P111,Noise-Cancelling Headset,Technology,1,9500,9500
+SO-55042,2025-10-24,C1163,Orbit Technologies Pvt Ltd,Hyderabad,P128,Highlighters (pack of 12),Office Supplies,2,360,720
+SO-55042,2025-10-24,C1163,Orbit Technologies Pvt Ltd,Hyderabad,P128,Highlighters (pack of 12),Office Supplies,1,360,324.0
+SO-55043,2025-10-25,C1163,Orbit Technologies Pvt Ltd,Hyderabad,P104,Smartphone 5G 128GB,Technology,2,21000,42000
+SO-55043,2025-10-25,C1163,Orbit Technologies Pvt Ltd,Hyderabad,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1305.0
+SO-55044,2025-10-25,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,2,360,612.0
+SO-55044,2025-10-25,C1154,Pooja Srinivasan,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,2,380,722.0
+SO-55045,2025-10-26,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,1,360,342.0
+SO-55046,2025-10-26,C1222,Manoj Khan,Jaipur,P109,"27"" Monitor",Technology,1,16500,16500
+SO-55046,2025-10-26,C1222,Manoj Khan,Jaipur,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55046,2025-10-26,C1222,Manoj Khan,Jaipur,P134,Laminator A3,Office Supplies,5,4700,23500
+SO-55047,2025-10-26,C1240,Kavya Patel,Kolkata,P121,Mobile Pedestal,Furniture,1,8900,8455.0
+SO-55048,2025-10-26,C1124,Cedar Consulting,Noida,P126,Ring Binders (pack of 6),Office Supplies,1,780,780
+SO-55049,2025-10-26,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,1,450,405.0
+SO-55050,2025-10-27,C1100,Arjun Pillai,Madurai,P111,Noise-Cancelling Headset,Technology,1,9500,9025.0
+SO-55051,2025-10-27,C1216,Arcadia Logistics Pvt Ltd,Mumbai,P113,Ergonomic Office Chair,Furniture,3,14500,43500
+SO-55052,2025-10-27,C1214,Vertex Technologies Pvt Ltd,Kolkata,P112,Webcam 1080p,Technology,8,3200,21760.0
+SO-55052,2025-10-27,C1214,Vertex Technologies Pvt Ltd,Kolkata,P113,Ergonomic Office Chair,Furniture,1,14500,12325.0
+SO-55053,2025-10-27,C1195,Pooja Khan,Surat,P120,Bookshelf 5-tier,Furniture,1,5600,5600
+SO-55053,2025-10-27,C1195,Pooja Khan,Surat,P120,Bookshelf 5-tier,Furniture,1,5600,5320.0
+SO-55054,2025-10-27,C1230,Gautam Gupta,Lucknow,P131,Archive Boxes (pack of 10),Office Supplies,2,1250,2125.0
+SO-55054,2025-10-27,C1230,Gautam Gupta,Lucknow,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1250
+SO-55055,2025-10-27,C1154,Pooja Srinivasan,Chennai,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1187.5
+SO-55055,2025-10-27,C1154,Pooja Srinivasan,Chennai,P104,Smartphone 5G 128GB,Technology,1,21000,19950.0
+SO-55056,2025-10-27,C1154,Pooja Srinivasan,Chennai,P115,Executive Leather Chair,Furniture,1,26000,26000
+SO-55057,2025-10-27,C1223,Sneha Pillai,Bengaluru,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,72000
+SO-55057,2025-10-27,C1223,Sneha Pillai,Bengaluru,P121,Mobile Pedestal,Furniture,5,8900,42275.0
+SO-55058,2025-10-27,C1151,Ramya Banerjee,Pune,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,442.0
+SO-55059,2025-10-27,C1127,Greenfield Traders Pvt Ltd,Hyderabad,P111,Noise-Cancelling Headset,Technology,5,9500,45125.0
+SO-55059,2025-10-27,C1127,Greenfield Traders Pvt Ltd,Hyderabad,P126,Ring Binders (pack of 6),Office Supplies,1,780,780
+SO-55060,2025-10-28,C1124,Cedar Consulting,Noida,P110,USB-C Dock,Technology,10,7800,78000
+SO-55061,2025-10-28,C1223,Sneha Pillai,Bengaluru,P128,Highlighters (pack of 12),Office Supplies,5,360,1800
+SO-55061,2025-10-28,C1223,Sneha Pillai,Bengaluru,P123,Ruled Notebooks (pack of 10),Office Supplies,5,520,2600
+SO-55062,2025-10-28,C1154,Pooja Srinivasan,Chennai,P109,"27"" Monitor",Technology,3,16500,44550.0
+SO-55062,2025-10-28,C1154,Pooja Srinivasan,Chennai,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,61200.0
+SO-55063,2025-10-28,C1154,Pooja Srinivasan,Chennai,P105,Smartphone Pro 256GB,Technology,1,64000,60800.0
+SO-55064,2025-10-28,C1084,Nisha Iyer,Mysuru,P112,Webcam 1080p,Technology,1,3200,2880.0
+SO-55064,2025-10-28,C1084,Nisha Iyer,Mysuru,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,68400.0
+SO-55065,2025-10-28,C1154,Pooja Srinivasan,Chennai,P120,Bookshelf 5-tier,Furniture,1,5600,5600
+SO-55066,2025-10-28,C1167,Cedar Systems Pvt Ltd,Ahmedabad,P104,Smartphone 5G 128GB,Technology,2,21000,39900.0
+SO-55066,2025-10-28,C1167,Cedar Systems Pvt Ltd,Ahmedabad,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,1040
+SO-55067,2025-10-28,C1028,Deepa Khan,Surat,P120,Bookshelf 5-tier,Furniture,1,5600,5600
+SO-55067,2025-10-28,C1028,Deepa Khan,Surat,P128,Highlighters (pack of 12),Office Supplies,3,360,1080
+SO-55067,2025-10-28,C1028,Deepa Khan,Surat,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1350
+SO-55068,2025-10-28,C1079,Lotus Enterprises Pvt Ltd,New Delhi,P109,"27"" Monitor",Technology,1,16500,14850.0
+SO-55068,2025-10-28,C1079,Lotus Enterprises Pvt Ltd,New Delhi,P124,Sticky Notes Mega Pack,Office Supplies,10,380,3230.0
+SO-55068,2025-10-28,C1079,Lotus Enterprises Pvt Ltd,New Delhi,P110,USB-C Dock,Technology,2,7800,15600
+SO-55069,2025-10-28,C1016,Ananya Kulkarni,Bengaluru,P125,Lever Arch Files (pack of 10),Office Supplies,10,1350,12825.0
+SO-55070,2025-10-29,C1154,Pooja Srinivasan,Chennai,P130,Desk Organiser,Office Supplies,1,1100,1100
+SO-55071,2025-10-29,C1203,Horizon Solutions Pvt Ltd,Lucknow,P110,USB-C Dock,Technology,1,7800,7800
+SO-55072,2025-10-29,C1050,Zoya Mishra,Ahmedabad,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2465.0
+SO-55073,2025-10-29,C1194,Sanjana Desai,Pune,P123,Ruled Notebooks (pack of 10),Office Supplies,3,520,1560
+SO-55074,2025-10-29,C1200,Deepa Kumar,New Delhi,P126,Ring Binders (pack of 6),Office Supplies,1,780,780
+SO-55074,2025-10-29,C1200,Deepa Kumar,New Delhi,P114,Mesh Task Chair,Furniture,5,6800,34000
+SO-55074,2025-10-29,C1200,Deepa Kumar,New Delhi,P126,Ring Binders (pack of 6),Office Supplies,3,780,2340
+SO-55075,2025-10-29,C1028,Deepa Khan,Surat,P113,Ergonomic Office Chair,Furniture,1,14500,11600.0
+SO-55075,2025-10-29,C1028,Deepa Khan,Surat,P107,Wireless Mouse,Technology,1,900,900
+SO-55076,2025-10-29,C1154,Pooja Srinivasan,Chennai,P131,Archive Boxes (pack of 10),Office Supplies,2,1250,2500
+SO-55076,2025-10-29,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,3,900,2700
+SO-55077,2025-10-29,C1035,Dev Varma,Thiruvananthapuram,P126,Ring Binders (pack of 6),Office Supplies,1,780,780
+SO-55077,2025-10-29,C1035,Dev Varma,Thiruvananthapuram,P121,Mobile Pedestal,Furniture,1,8900,8010.0
+SO-55078,2025-10-29,C1095,Shreya Pillai,Surat,P109,"27"" Monitor",Technology,4,16500,52800.0
+SO-55078,2025-10-29,C1095,Shreya Pillai,Surat,P101,"Laptop 14"" Core i5",Technology,1,58000,58000
+SO-55079,2025-10-29,C1181,Meridian Enterprises Pvt Ltd,Chennai,P127,Ball Pens (box of 50),Office Supplies,3,450,1080.0
+SO-55080,2025-10-29,C1124,Cedar Consulting,Noida,P124,Sticky Notes Mega Pack,Office Supplies,3,380,1083.0
+SO-55081,2025-10-29,C1075,Bhavya Saxena,Chandigarh,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1350
+SO-55081,2025-10-29,C1075,Bhavya Saxena,Chandigarh,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55082,2025-10-30,C1149,Pinnacle Technologies,Mumbai,P124,Sticky Notes Mega Pack,Office Supplies,2,380,760
+SO-55082,2025-10-30,C1149,Pinnacle Technologies,Mumbai,P122,Copier Paper A4 (5 reams),Office Supplies,3,1450,4350
+SO-55082,2025-10-30,C1149,Pinnacle Technologies,Mumbai,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,832.0
+SO-55083,2025-10-30,C1171,Nisha Patel,Surat,P109,"27"" Monitor",Technology,1,16500,16500
+SO-55083,2025-10-30,C1171,Nisha Patel,Surat,P114,Mesh Task Chair,Furniture,1,6800,5440.0
+SO-55084,2025-10-30,C1226,Divya Mehta,New Delhi,P128,Highlighters (pack of 12),Office Supplies,1,360,342.0
+SO-55084,2025-10-30,C1226,Divya Mehta,New Delhi,P111,Noise-Cancelling Headset,Technology,1,9500,8550.0
+SO-55084,2025-10-30,C1226,Divya Mehta,New Delhi,P105,Smartphone Pro 256GB,Technology,1,64000,64000
+SO-55085,2025-10-31,C1075,Bhavya Saxena,Chandigarh,P134,Laminator A3,Office Supplies,1,4700,4230.0
+SO-55086,2025-10-31,C1124,Cedar Consulting,Noida,P128,Highlighters (pack of 12),Office Supplies,4,360,1368.0
+SO-55087,2025-10-31,C1081,Apex Traders Pvt Ltd,Lucknow,P107,Wireless Mouse,Technology,1,900,900
+SO-55087,2025-10-31,C1081,Apex Traders Pvt Ltd,Lucknow,P122,Copier Paper A4 (5 reams),Office Supplies,5,1450,7250
+SO-55088,2025-10-31,C1056,Meridian Logistics Pvt Ltd,Bengaluru,P124,Sticky Notes Mega Pack,Office Supplies,1,380,380
+SO-55089,2025-11-01,C1052,Rohan Agarwal,Lucknow,P109,"27"" Monitor",Technology,2,16500,28050.0
+SO-55090,2025-11-01,C1095,Shreya Pillai,Surat,P131,Archive Boxes (pack of 10),Office Supplies,3,1250,3750
+SO-55091,2025-11-01,C1178,Pooja Mehta,Madurai,P121,Mobile Pedestal,Furniture,1,8900,7565.0
+SO-55092,2025-11-01,C1113,Bluewave Solutions Pvt Ltd,Jaipur,P128,Highlighters (pack of 12),Office Supplies,2,360,504.0
+SO-55093,2025-11-01,C1150,Shreya Kumar,Patna,P122,Copier Paper A4 (5 reams),Office Supplies,8,1450,11020.0
+SO-55093,2025-11-01,C1150,Shreya Kumar,Patna,P120,Bookshelf 5-tier,Furniture,2,5600,9520.0
+SO-55094,2025-11-01,C1124,Cedar Consulting,Noida,P127,Ball Pens (box of 50),Office Supplies,1,450,427.5
+SO-55095,2025-11-01,C1048,Evergreen Logistics Pvt Ltd,Jaipur,P112,Webcam 1080p,Technology,2,3200,6400
+SO-55096,2025-11-02,C1172,Gautam Patel,Jaipur,P125,Lever Arch Files (pack of 10),Office Supplies,10,1350,13500
+SO-55096,2025-11-02,C1172,Gautam Patel,Jaipur,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,72000
+SO-55097,2025-11-02,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,3,360,1080
+SO-55097,2025-11-02,C1154,Pooja Srinivasan,Chennai,P112,Webcam 1080p,Technology,1,3200,2560.0
+SO-55098,2025-11-02,C1168,Northstar Traders Pvt Ltd,Lucknow,P121,Mobile Pedestal,Furniture,1,8900,7120.0
+SO-55099,2025-11-02,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,10,450,4500
+SO-55099,2025-11-02,C1154,Pooja Srinivasan,Chennai,P110,USB-C Dock,Technology,1,7800,6630.0
+SO-55100,2025-11-02,C1154,Pooja Srinivasan,Chennai,P108,Mechanical Keyboard,Technology,1,4200,3990.0
+SO-55101,2025-11-03,C1245,Divya Thomas,Nagpur,P115,Executive Leather Chair,Furniture,1,26000,22100.0
+SO-55101,2025-11-03,C1245,Divya Thomas,Nagpur,P123,Ruled Notebooks (pack of 10),Office Supplies,3,520,1248.0
+SO-55102,2025-11-03,C1032,Aarav Banerjee,New Delhi,P104,Smartphone 5G 128GB,Technology,5,21000,94500.0
+SO-55102,2025-11-03,C1032,Aarav Banerjee,New Delhi,P127,Ball Pens (box of 50),Office Supplies,5,450,1912.5
+SO-55102,2025-11-03,C1032,Aarav Banerjee,New Delhi,P124,Sticky Notes Mega Pack,Office Supplies,2,380,760
+SO-55103,2025-11-03,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,1,360,360
+SO-55103,2025-11-03,C1154,Pooja Srinivasan,Chennai,P112,Webcam 1080p,Technology,1,3200,3040.0
+SO-55104,2025-11-03,C1154,Pooja Srinivasan,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,5,380,1615.0
+SO-55105,2025-11-04,C1154,Pooja Srinivasan,Chennai,P110,USB-C Dock,Technology,1,7800,6240.0
+SO-55106,2025-11-04,C1107,Indigo Traders Pvt Ltd,Madurai,P132,Label Printer,Office Supplies,1,6400,6400
+SO-55107,2025-11-04,C1157,Quantum Traders,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,2,380,684.0
+SO-55107,2025-11-04,C1157,Quantum Traders,Chennai,P108,Mechanical Keyboard,Technology,1,4200,4200
+SO-55108,2025-11-04,C1087,Suresh Kulkarni,Noida,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,72000
+SO-55109,2025-11-04,C1154,Pooja Srinivasan,Chennai,P130,Desk Organiser,Office Supplies,1,1100,1045.0
+SO-55109,2025-11-04,C1154,Pooja Srinivasan,Chennai,P108,Mechanical Keyboard,Technology,2,4200,7140.0
+SO-55110,2025-11-04,C1178,Pooja Mehta,Madurai,P122,Copier Paper A4 (5 reams),Office Supplies,3,1450,4132.5
+SO-55111,2025-11-04,C1032,Aarav Banerjee,New Delhi,P125,Lever Arch Files (pack of 10),Office Supplies,2,1350,2700
+SO-55112,2025-11-04,C1038,Rohan Varma,Mysuru,P123,Ruled Notebooks (pack of 10),Office Supplies,3,520,1560
+SO-55113,2025-11-04,C1154,Pooja Srinivasan,Chennai,P130,Desk Organiser,Office Supplies,2,1100,2200
+SO-55113,2025-11-04,C1154,Pooja Srinivasan,Chennai,P114,Mesh Task Chair,Furniture,1,6800,4760.0
+SO-55114,2025-11-05,C1167,Cedar Systems Pvt Ltd,Ahmedabad,P128,Highlighters (pack of 12),Office Supplies,1,360,324.0
+SO-55115,2025-11-05,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55115,2025-11-05,C1154,Pooja Srinivasan,Chennai,P101,"Laptop 14"" Core i5",Technology,1,58000,58000
+SO-55116,2025-11-05,C1238,Crescent Solutions,Hyderabad,P123,Ruled Notebooks (pack of 10),Office Supplies,3,520,1560
+SO-55116,2025-11-05,C1238,Crescent Solutions,Hyderabad,P109,"27"" Monitor",Technology,3,16500,49500
+SO-55117,2025-11-05,C1154,Pooja Srinivasan,Chennai,P103,"Ultrabook 13""",Technology,1,94000,94000
+SO-55118,2025-11-05,C1128,Suresh Banerjee,Kolkata,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,1040
+SO-55118,2025-11-05,C1128,Suresh Banerjee,Kolkata,P128,Highlighters (pack of 12),Office Supplies,2,360,720
+SO-55118,2025-11-05,C1128,Suresh Banerjee,Kolkata,P130,Desk Organiser,Office Supplies,1,1100,990.0
+SO-55119,2025-11-05,C1154,Pooja Srinivasan,Chennai,P118,Study Table,Furniture,2,7400,13320.0
+SO-55120,2025-11-05,C1123,Northstar Enterprises Pvt Ltd,Bengaluru,P126,Ring Binders (pack of 6),Office Supplies,3,780,2340
+SO-55121,2025-11-06,C1119,Ramya Gupta,Bhubaneswar,P114,Mesh Task Chair,Furniture,1,6800,6800
+SO-55122,2025-11-06,C1151,Ramya Banerjee,Pune,P124,Sticky Notes Mega Pack,Office Supplies,2,380,684.0
+SO-55123,2025-11-06,C1108,Coastal Enterprises Pvt Ltd,Bengaluru,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2900
+SO-55123,2025-11-06,C1108,Coastal Enterprises Pvt Ltd,Bengaluru,P124,Sticky Notes Mega Pack,Office Supplies,2,380,760
+SO-55124,2025-11-06,C1028,Deepa Khan,Surat,P123,Ruled Notebooks (pack of 10),Office Supplies,10,520,4680.0
+SO-55124,2025-11-06,C1028,Deepa Khan,Surat,P117,Standing Desk,Furniture,1,31000,31000
+SO-55124,2025-11-06,C1028,Deepa Khan,Surat,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1160.0
+SO-55125,2025-11-06,C1153,Orbit Industries,New Delhi,P110,USB-C Dock,Technology,2,7800,14040.0
+SO-55126,2025-11-06,C1154,Pooja Srinivasan,Chennai,P104,Smartphone 5G 128GB,Technology,1,21000,21000
+SO-55127,2025-11-06,C1207,Ananya Das,Patna,P127,Ball Pens (box of 50),Office Supplies,5,450,2250
+SO-55128,2025-11-06,C1154,Pooja Srinivasan,Chennai,P106,Feature Phone,Technology,4,1800,7200
+SO-55128,2025-11-06,C1154,Pooja Srinivasan,Chennai,P109,"27"" Monitor",Technology,5,16500,82500
+SO-55128,2025-11-06,C1154,Pooja Srinivasan,Chennai,P115,Executive Leather Chair,Furniture,1,26000,23400.0
+SO-55129,2025-11-07,C1217,Rahul Rao,Mysuru,P127,Ball Pens (box of 50),Office Supplies,1,450,450
+SO-55130,2025-11-07,C1026,Harini Agarwal,Kochi,P126,Ring Binders (pack of 6),Office Supplies,1,780,702.0
+SO-55130,2025-11-07,C1026,Harini Agarwal,Kochi,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1350
+SO-55131,2025-11-07,C1154,Pooja Srinivasan,Chennai,P120,Bookshelf 5-tier,Furniture,1,5600,5600
+SO-55131,2025-11-07,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,10,360,3600
+SO-55132,2025-11-07,C1094,Nikhil Shah,Bengaluru,P127,Ball Pens (box of 50),Office Supplies,5,450,2025.0
+SO-55133,2025-11-07,C1128,Suresh Banerjee,Kolkata,P118,Study Table,Furniture,1,7400,7400
+SO-55134,2025-11-07,C1154,Pooja Srinivasan,Chennai,P114,Mesh Task Chair,Furniture,1,6800,5440.0
+SO-55134,2025-11-07,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,1,900,900
+SO-55135,2025-11-07,C1094,Nikhil Shah,Bengaluru,P126,Ring Binders (pack of 6),Office Supplies,2,780,1560
+SO-55136,2025-11-07,C1124,Cedar Consulting,Noida,P124,Sticky Notes Mega Pack,Office Supplies,1,380,323.0
+SO-55137,2025-11-07,C1124,Cedar Consulting,Noida,P126,Ring Binders (pack of 6),Office Supplies,1,780,546.0
+SO-55137,2025-11-07,C1124,Cedar Consulting,Noida,P101,"Laptop 14"" Core i5",Technology,10,58000,522000.0
+SO-55138,2025-11-07,C1087,Suresh Kulkarni,Noida,P128,Highlighters (pack of 12),Office Supplies,1,360,360
+SO-55139,2025-11-08,C1055,Indigo Solutions Pvt Ltd,Bengaluru,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,416.0
+SO-55140,2025-11-08,C1069,Zenith Technologies Pvt Ltd,Kolkata,P119,Steel Filing Cabinet,Furniture,1,11200,10640.0
+SO-55141,2025-11-08,C1154,Pooja Srinivasan,Chennai,P118,Study Table,Furniture,1,7400,7400
+SO-55141,2025-11-08,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,1,360,324.0
+SO-55141,2025-11-08,C1154,Pooja Srinivasan,Chennai,P114,Mesh Task Chair,Furniture,1,6800,6800
+SO-55142,2025-11-08,C1161,Kavya Srinivasan,Jaipur,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1250
+SO-55143,2025-11-09,C1166,Cedar Consulting Pvt Ltd,Ludhiana,P113,Ergonomic Office Chair,Furniture,1,14500,14500
+SO-55144,2025-11-09,C1087,Suresh Kulkarni,Noida,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55145,2025-11-09,C1154,Pooja Srinivasan,Chennai,P113,Ergonomic Office Chair,Furniture,1,14500,14500
+SO-55145,2025-11-09,C1154,Pooja Srinivasan,Chennai,P115,Executive Leather Chair,Furniture,2,26000,52000
+SO-55146,2025-11-10,C1231,Pinnacle Traders,Coimbatore,P118,Study Table,Furniture,2,7400,13320.0
+SO-55147,2025-11-10,C1034,Northstar Systems Pvt Ltd,Hyderabad,P111,Noise-Cancelling Headset,Technology,1,9500,9025.0
+SO-55147,2025-11-10,C1034,Northstar Systems Pvt Ltd,Hyderabad,P107,Wireless Mouse,Technology,1,900,900
+SO-55148,2025-11-10,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,5,450,1575.0
+SO-55149,2025-11-10,C1087,Suresh Kulkarni,Noida,P114,Mesh Task Chair,Furniture,1,6800,6800
+SO-55150,2025-11-11,C1241,Bluewave Enterprises,Hyderabad,P107,Wireless Mouse,Technology,2,900,1800
+SO-55151,2025-11-11,C1221,Aditi Mishra,Madurai,P104,Smartphone 5G 128GB,Technology,1,21000,21000
+SO-55152,2025-11-11,C1154,Pooja Srinivasan,Chennai,P131,Archive Boxes (pack of 10),Office Supplies,2,1250,2500
+SO-55153,2025-11-11,C1098,Yash Mehta,Madurai,P114,Mesh Task Chair,Furniture,4,6800,21760.0
+SO-55154,2025-11-11,C1124,Cedar Consulting,Noida,P127,Ball Pens (box of 50),Office Supplies,1,450,450
+SO-55155,2025-11-11,C1154,Pooja Srinivasan,Chennai,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,68400.0
+SO-55156,2025-11-11,C1195,Pooja Khan,Surat,P124,Sticky Notes Mega Pack,Office Supplies,2,380,760
+SO-55157,2025-11-12,C1066,Gautam Shah,Bengaluru,P131,Archive Boxes (pack of 10),Office Supplies,2,1250,1750.0
+SO-55157,2025-11-12,C1066,Gautam Shah,Bengaluru,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55158,2025-11-12,C1154,Pooja Srinivasan,Chennai,P130,Desk Organiser,Office Supplies,1,1100,1100
+SO-55158,2025-11-12,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,1,900,765.0
+SO-55159,2025-11-12,C1075,Bhavya Saxena,Chandigarh,P130,Desk Organiser,Office Supplies,4,1100,4180.0
+SO-55160,2025-11-12,C1179,Apex Systems Pvt Ltd,Jaipur,P127,Ball Pens (box of 50),Office Supplies,2,450,855.0
+SO-55161,2025-11-12,C1154,Pooja Srinivasan,Chennai,P103,"Ultrabook 13""",Technology,2,94000,169200.0
+SO-55162,2025-11-12,C1124,Cedar Consulting,Noida,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1250
+SO-55163,2025-11-13,C1129,Bluewave Industries Pvt Ltd,Guwahati,P126,Ring Binders (pack of 6),Office Supplies,1,780,702.0
+SO-55163,2025-11-13,C1129,Bluewave Industries Pvt Ltd,Guwahati,P126,Ring Binders (pack of 6),Office Supplies,1,780,624.0
+SO-55164,2025-11-13,C1232,Zoya Iyer,New Delhi,P113,Ergonomic Office Chair,Furniture,1,14500,13050.0
+SO-55165,2025-11-13,C1154,Pooja Srinivasan,Chennai,P126,Ring Binders (pack of 6),Office Supplies,5,780,3900
+SO-55165,2025-11-13,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55166,2025-11-13,C1136,Vidya Banerjee,Kolkata,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1377.5
+SO-55167,2025-11-13,C1117,Arcadia Logistics,Thiruvananthapuram,P126,Ring Binders (pack of 6),Office Supplies,2,780,1560
+SO-55168,2025-11-13,C1154,Pooja Srinivasan,Chennai,P110,USB-C Dock,Technology,1,7800,7410.0
+SO-55168,2025-11-13,C1154,Pooja Srinivasan,Chennai,P130,Desk Organiser,Office Supplies,3,1100,3300
+SO-55168,2025-11-13,C1154,Pooja Srinivasan,Chennai,P121,Mobile Pedestal,Furniture,1,8900,8900
+SO-55169,2025-11-13,C1009,Vertex Industries,Noida,P101,"Laptop 14"" Core i5",Technology,4,58000,185600.0
+SO-55170,2025-11-13,C1214,Vertex Technologies Pvt Ltd,Kolkata,P106,Feature Phone,Technology,1,1800,1800
+SO-55170,2025-11-13,C1214,Vertex Technologies Pvt Ltd,Kolkata,P125,Lever Arch Files (pack of 10),Office Supplies,3,1350,3847.5
+SO-55170,2025-11-13,C1214,Vertex Technologies Pvt Ltd,Kolkata,P119,Steel Filing Cabinet,Furniture,1,11200,10080.0
+SO-55171,2025-11-13,C1154,Pooja Srinivasan,Chennai,P119,Steel Filing Cabinet,Furniture,1,11200,11200
+SO-55171,2025-11-13,C1154,Pooja Srinivasan,Chennai,P110,USB-C Dock,Technology,1,7800,7410.0
+SO-55172,2025-11-13,C1166,Cedar Consulting Pvt Ltd,Ludhiana,P120,Bookshelf 5-tier,Furniture,3,5600,16800
+SO-55172,2025-11-13,C1166,Cedar Consulting Pvt Ltd,Ludhiana,P112,Webcam 1080p,Technology,2,3200,6080.0
+SO-55173,2025-11-13,C1221,Aditi Mishra,Madurai,P118,Study Table,Furniture,1,7400,7400
+SO-55174,2025-11-13,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,1,450,427.5
+SO-55175,2025-11-14,C1060,Lotus Traders,Madurai,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,494.0
+SO-55176,2025-11-14,C1016,Ananya Kulkarni,Bengaluru,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,520
+SO-55177,2025-11-14,C1214,Vertex Technologies Pvt Ltd,Kolkata,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1250
+SO-55178,2025-11-14,C1128,Suresh Banerjee,Kolkata,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55178,2025-11-14,C1128,Suresh Banerjee,Kolkata,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,936.0
+SO-55179,2025-11-14,C1087,Suresh Kulkarni,Noida,P113,Ergonomic Office Chair,Furniture,1,14500,14500
+SO-55179,2025-11-14,C1087,Suresh Kulkarni,Noida,P123,Ruled Notebooks (pack of 10),Office Supplies,5,520,2470.0
+SO-55180,2025-11-14,C1182,Gautam Pandey,Patna,P114,Mesh Task Chair,Furniture,1,6800,6120.0
+SO-55181,2025-11-14,C1214,Vertex Technologies Pvt Ltd,Kolkata,P126,Ring Binders (pack of 6),Office Supplies,1,780,624.0
+SO-55181,2025-11-14,C1214,Vertex Technologies Pvt Ltd,Kolkata,P128,Highlighters (pack of 12),Office Supplies,4,360,1296.0
+SO-55182,2025-11-14,C1087,Suresh Kulkarni,Noida,P112,Webcam 1080p,Technology,1,3200,2880.0
+SO-55182,2025-11-14,C1087,Suresh Kulkarni,Noida,P126,Ring Binders (pack of 6),Office Supplies,3,780,2106.0
+SO-55182,2025-11-14,C1087,Suresh Kulkarni,Noida,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,520
+SO-55183,2025-11-15,C1214,Vertex Technologies Pvt Ltd,Kolkata,P107,Wireless Mouse,Technology,1,900,855.0
+SO-55183,2025-11-15,C1214,Vertex Technologies Pvt Ltd,Kolkata,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,468.0
+SO-55184,2025-11-15,C1211,Crescent Industries,Guwahati,P118,Study Table,Furniture,1,7400,7400
+SO-55184,2025-11-15,C1211,Crescent Industries,Guwahati,P124,Sticky Notes Mega Pack,Office Supplies,1,380,361.0
+SO-55185,2025-11-15,C1154,Pooja Srinivasan,Chennai,P104,Smartphone 5G 128GB,Technology,1,21000,21000
+SO-55185,2025-11-15,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,5,450,2025.0
+SO-55185,2025-11-15,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,2,900,1710.0
+SO-55186,2025-11-15,C1206,Pooja Joshi,Kolkata,P128,Highlighters (pack of 12),Office Supplies,2,360,648.0
+SO-55187,2025-11-15,C1097,Zenith Enterprises Pvt Ltd,Kochi,P111,Noise-Cancelling Headset,Technology,1,9500,7600.0
+SO-55188,2025-11-16,C1005,Uday Das,Chandigarh,P106,Feature Phone,Technology,3,1800,5130.0
+SO-55188,2025-11-16,C1005,Uday Das,Chandigarh,P114,Mesh Task Chair,Furniture,2,6800,13600
+SO-55189,2025-11-16,C1154,Pooja Srinivasan,Chennai,P109,"27"" Monitor",Technology,1,16500,16500
+SO-55189,2025-11-16,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,4,360,1440
+SO-55190,2025-11-16,C1028,Deepa Khan,Surat,P107,Wireless Mouse,Technology,1,900,810.0
+SO-55191,2025-11-16,C1032,Aarav Banerjee,New Delhi,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1187.5
+SO-55192,2025-11-16,C1032,Aarav Banerjee,New Delhi,P127,Ball Pens (box of 50),Office Supplies,5,450,2250
+SO-55193,2025-11-16,C1078,Arcadia Systems Pvt Ltd,Madurai,P104,Smartphone 5G 128GB,Technology,1,21000,21000
+SO-55194,2025-11-16,C1154,Pooja Srinivasan,Chennai,P126,Ring Binders (pack of 6),Office Supplies,5,780,3315.0
+SO-55195,2025-11-16,C1154,Pooja Srinivasan,Chennai,P120,Bookshelf 5-tier,Furniture,1,5600,5040.0
+SO-55196,2025-11-16,C1107,Indigo Traders Pvt Ltd,Madurai,P109,"27"" Monitor",Technology,8,16500,118800.0
+SO-55197,2025-11-17,C1217,Rahul Rao,Mysuru,P128,Highlighters (pack of 12),Office Supplies,10,360,3600
+SO-55198,2025-11-17,C1191,Lotus Consulting Pvt Ltd,Kochi,P114,Mesh Task Chair,Furniture,3,6800,17340.0
+SO-55199,2025-11-17,C1154,Pooja Srinivasan,Chennai,P108,Mechanical Keyboard,Technology,1,4200,3780.0
+SO-55200,2025-11-17,C1245,Divya Thomas,Nagpur,P130,Desk Organiser,Office Supplies,1,1100,880.0
+SO-55201,2025-11-17,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1160.0
+SO-55202,2025-11-17,C1154,Pooja Srinivasan,Chennai,P106,Feature Phone,Technology,1,1800,1800
+SO-55203,2025-11-17,C1095,Shreya Pillai,Surat,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1350
+SO-55203,2025-11-17,C1095,Shreya Pillai,Surat,P123,Ruled Notebooks (pack of 10),Office Supplies,4,520,2080
+SO-55204,2025-11-18,C1208,Kavya Shah,Lucknow,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,936.0
+SO-55205,2025-11-18,C1154,Pooja Srinivasan,Chennai,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1125.0
+SO-55206,2025-11-19,C1191,Lotus Consulting Pvt Ltd,Kochi,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1350
+SO-55207,2025-11-19,C1154,Pooja Srinivasan,Chennai,P111,Noise-Cancelling Headset,Technology,1,9500,9025.0
+SO-55208,2025-11-19,C1118,Coastal Systems,Patna,P123,Ruled Notebooks (pack of 10),Office Supplies,3,520,1560
+SO-55208,2025-11-19,C1118,Coastal Systems,Patna,P101,"Laptop 14"" Core i5",Technology,5,58000,290000
+SO-55209,2025-11-19,C1211,Crescent Industries,Guwahati,P109,"27"" Monitor",Technology,1,16500,15675.0
+SO-55209,2025-11-19,C1211,Crescent Industries,Guwahati,P124,Sticky Notes Mega Pack,Office Supplies,4,380,1444.0
+SO-55209,2025-11-19,C1211,Crescent Industries,Guwahati,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2900
+SO-55210,2025-11-19,C1214,Vertex Technologies Pvt Ltd,Kolkata,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2610.0
+SO-55210,2025-11-19,C1214,Vertex Technologies Pvt Ltd,Kolkata,P113,Ergonomic Office Chair,Furniture,1,14500,14500
+SO-55210,2025-11-19,C1214,Vertex Technologies Pvt Ltd,Kolkata,P128,Highlighters (pack of 12),Office Supplies,1,360,324.0
+SO-55211,2025-11-19,C1092,Horizon Traders,Kolkata,P114,Mesh Task Chair,Furniture,1,6800,4760.0
+SO-55212,2025-11-20,C1064,Northstar Solutions Pvt Ltd,Kolkata,P107,Wireless Mouse,Technology,1,900,900
+SO-55212,2025-11-20,C1064,Northstar Solutions Pvt Ltd,Kolkata,P124,Sticky Notes Mega Pack,Office Supplies,1,380,361.0
+SO-55213,2025-11-20,C1221,Aditi Mishra,Madurai,P130,Desk Organiser,Office Supplies,1,1100,1100
+SO-55213,2025-11-20,C1221,Aditi Mishra,Madurai,P128,Highlighters (pack of 12),Office Supplies,1,360,324.0
+SO-55213,2025-11-20,C1221,Aditi Mishra,Madurai,P118,Study Table,Furniture,1,7400,7400
+SO-55214,2025-11-20,C1154,Pooja Srinivasan,Chennai,P110,USB-C Dock,Technology,1,7800,7410.0
+SO-55215,2025-11-20,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55216,2025-11-21,C1154,Pooja Srinivasan,Chennai,P129,Whiteboard 4x3 ft,Office Supplies,4,3600,14400
+SO-55216,2025-11-21,C1154,Pooja Srinivasan,Chennai,P126,Ring Binders (pack of 6),Office Supplies,4,780,2652.0
+SO-55216,2025-11-21,C1154,Pooja Srinivasan,Chennai,P131,Archive Boxes (pack of 10),Office Supplies,5,1250,6250
+SO-55217,2025-11-21,C1004,Coastal Logistics,Pune,P127,Ball Pens (box of 50),Office Supplies,3,450,1282.5
+SO-55217,2025-11-21,C1004,Coastal Logistics,Pune,P124,Sticky Notes Mega Pack,Office Supplies,5,380,1710.0
+SO-55218,2025-11-21,C1154,Pooja Srinivasan,Chennai,P112,Webcam 1080p,Technology,1,3200,2720.0
+SO-55219,2025-11-21,C1214,Vertex Technologies Pvt Ltd,Kolkata,P128,Highlighters (pack of 12),Office Supplies,1,360,342.0
+SO-55220,2025-11-21,C1154,Pooja Srinivasan,Chennai,P104,Smartphone 5G 128GB,Technology,1,21000,16800.0
+SO-55220,2025-11-21,C1154,Pooja Srinivasan,Chennai,P121,Mobile Pedestal,Furniture,1,8900,8455.0
+SO-55221,2025-11-21,C1051,Akash Saxena,Surat,P121,Mobile Pedestal,Furniture,5,8900,40050.0
+SO-55221,2025-11-21,C1051,Akash Saxena,Surat,P130,Desk Organiser,Office Supplies,10,1100,8800.0
+SO-55222,2025-11-21,C1106,Trident Logistics,Pune,P129,Whiteboard 4x3 ft,Office Supplies,3,3600,8640.0
+SO-55223,2025-11-21,C1087,Suresh Kulkarni,Noida,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,520
+SO-55224,2025-11-21,C1209,Bluewave Technologies Pvt Ltd,Nagpur,P112,Webcam 1080p,Technology,1,3200,3200
+SO-55225,2025-11-21,C1175,Coastal Technologies Pvt Ltd,New Delhi,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55225,2025-11-21,C1175,Coastal Technologies Pvt Ltd,New Delhi,P108,Mechanical Keyboard,Technology,3,4200,12600
+SO-55226,2025-11-21,C1116,Farhan Srinivasan,New Delhi,P120,Bookshelf 5-tier,Furniture,1,5600,5600
+SO-55226,2025-11-21,C1116,Farhan Srinivasan,New Delhi,P126,Ring Binders (pack of 6),Office Supplies,2,780,1248.0
+SO-55227,2025-11-21,C1154,Pooja Srinivasan,Chennai,P126,Ring Binders (pack of 6),Office Supplies,1,780,780
+SO-55228,2025-11-22,C1181,Meridian Enterprises Pvt Ltd,Chennai,P106,Feature Phone,Technology,1,1800,1620.0
+SO-55228,2025-11-22,C1181,Meridian Enterprises Pvt Ltd,Chennai,P111,Noise-Cancelling Headset,Technology,1,9500,9500
+SO-55228,2025-11-22,C1181,Meridian Enterprises Pvt Ltd,Chennai,P101,"Laptop 14"" Core i5",Technology,1,58000,49300.0
+SO-55229,2025-11-22,C1088,Greenfield Solutions,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,8,1450,11020.0
+SO-55230,2025-11-22,C1124,Cedar Consulting,Noida,P128,Highlighters (pack of 12),Office Supplies,1,360,306.0
+SO-55231,2025-11-22,C1162,Bluewave Traders Pvt Ltd,Hyderabad,P120,Bookshelf 5-tier,Furniture,2,5600,9520.0
+SO-55232,2025-11-22,C1154,Pooja Srinivasan,Chennai,P112,Webcam 1080p,Technology,1,3200,2880.0
+SO-55233,2025-11-22,C1168,Northstar Traders Pvt Ltd,Lucknow,P124,Sticky Notes Mega Pack,Office Supplies,5,380,1520.0
+SO-55234,2025-11-23,C1256,Evergreen Traders,Pune,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55234,2025-11-23,C1256,Evergreen Traders,Pune,P128,Highlighters (pack of 12),Office Supplies,1,360,324.0
+SO-55235,2025-11-23,C1124,Cedar Consulting,Noida,P131,Archive Boxes (pack of 10),Office Supplies,2,1250,2500
+SO-55236,2025-11-23,C1224,Varun Patel,Jaipur,P127,Ball Pens (box of 50),Office Supplies,1,450,450
+SO-55236,2025-11-23,C1224,Varun Patel,Jaipur,P114,Mesh Task Chair,Furniture,2,6800,12920.0
+SO-55237,2025-11-23,C1100,Arjun Pillai,Madurai,P108,Mechanical Keyboard,Technology,1,4200,2940.0
+SO-55238,2025-11-24,C1049,Zoya Srinivasan,Mumbai,P105,Smartphone Pro 256GB,Technology,1,64000,64000
+SO-55239,2025-11-24,C1078,Arcadia Systems Pvt Ltd,Madurai,P128,Highlighters (pack of 12),Office Supplies,3,360,918.0
+SO-55239,2025-11-24,C1078,Arcadia Systems Pvt Ltd,Madurai,P132,Label Printer,Office Supplies,1,6400,5440.0
+SO-55240,2025-11-24,C1077,Coastal Consulting,Panaji,P107,Wireless Mouse,Technology,2,900,1710.0
+SO-55241,2025-11-24,C1233,Priya Gupta,Thiruvananthapuram,P130,Desk Organiser,Office Supplies,5,1100,5500
+SO-55242,2025-11-24,C1076,Ananya Iyer,Bengaluru,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1350
+SO-55243,2025-11-24,C1154,Pooja Srinivasan,Chennai,P105,Smartphone Pro 256GB,Technology,1,64000,64000
+SO-55244,2025-11-25,C1180,Dev Desai,Bengaluru,P124,Sticky Notes Mega Pack,Office Supplies,2,380,760
+SO-55245,2025-11-25,C1164,Ramya Singh,Kochi,P110,USB-C Dock,Technology,1,7800,7800
+SO-55246,2025-11-25,C1154,Pooja Srinivasan,Chennai,P120,Bookshelf 5-tier,Furniture,3,5600,16800
+SO-55247,2025-11-25,C1154,Pooja Srinivasan,Chennai,P125,Lever Arch Files (pack of 10),Office Supplies,8,1350,10800
+SO-55248,2025-11-25,C1154,Pooja Srinivasan,Chennai,P116,Conference Table 8-seat,Furniture,2,48000,96000
+SO-55249,2025-11-25,C1087,Suresh Kulkarni,Noida,P128,Highlighters (pack of 12),Office Supplies,5,360,1800
+SO-55250,2025-11-25,C1200,Deepa Kumar,New Delhi,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,416.0
+SO-55251,2025-11-25,C1214,Vertex Technologies Pvt Ltd,Kolkata,P118,Study Table,Furniture,4,7400,28120.0
+SO-55251,2025-11-25,C1214,Vertex Technologies Pvt Ltd,Kolkata,P123,Ruled Notebooks (pack of 10),Office Supplies,4,520,1872.0
+SO-55252,2025-11-25,C1032,Aarav Banerjee,New Delhi,P119,Steel Filing Cabinet,Furniture,1,11200,11200
+SO-55253,2025-11-25,C1155,Horizon Traders Pvt Ltd,Noida,P134,Laminator A3,Office Supplies,3,4700,14100
+SO-55254,2025-11-25,C1168,Northstar Traders Pvt Ltd,Lucknow,P128,Highlighters (pack of 12),Office Supplies,1,360,342.0
+SO-55255,2025-11-26,C1032,Aarav Banerjee,New Delhi,P104,Smartphone 5G 128GB,Technology,1,21000,21000
+SO-55255,2025-11-26,C1032,Aarav Banerjee,New Delhi,P109,"27"" Monitor",Technology,1,16500,14025.0
+SO-55256,2025-11-26,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,1,900,855.0
+SO-55256,2025-11-26,C1154,Pooja Srinivasan,Chennai,P108,Mechanical Keyboard,Technology,1,4200,3780.0
+SO-55257,2025-11-26,C1032,Aarav Banerjee,New Delhi,P112,Webcam 1080p,Technology,1,3200,3200
+SO-55257,2025-11-26,C1032,Aarav Banerjee,New Delhi,P127,Ball Pens (box of 50),Office Supplies,2,450,810.0
+SO-55258,2025-11-26,C1091,Rohan Pillai,Chandigarh,P105,Smartphone Pro 256GB,Technology,1,64000,54400.0
+SO-55258,2025-11-26,C1091,Rohan Pillai,Chandigarh,P131,Archive Boxes (pack of 10),Office Supplies,10,1250,11250.0
+SO-55258,2025-11-26,C1091,Rohan Pillai,Chandigarh,P123,Ruled Notebooks (pack of 10),Office Supplies,10,520,4160.0
+SO-55259,2025-11-26,C1154,Pooja Srinivasan,Chennai,P110,USB-C Dock,Technology,1,7800,7020.0
+SO-55260,2025-11-26,C1124,Cedar Consulting,Noida,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55260,2025-11-26,C1124,Cedar Consulting,Noida,P111,Noise-Cancelling Headset,Technology,1,9500,9500
+SO-55260,2025-11-26,C1124,Cedar Consulting,Noida,P124,Sticky Notes Mega Pack,Office Supplies,1,380,342.0
+SO-55261,2025-11-26,C1179,Apex Systems Pvt Ltd,Jaipur,P128,Highlighters (pack of 12),Office Supplies,5,360,1440.0
+SO-55262,2025-11-26,C1154,Pooja Srinivasan,Chennai,P103,"Ultrabook 13""",Technology,1,94000,84600.0
+SO-55263,2025-11-26,C1091,Rohan Pillai,Chandigarh,P119,Steel Filing Cabinet,Furniture,2,11200,21280.0
+SO-55264,2025-11-27,C1067,Ramya Kulkarni,Mumbai,P114,Mesh Task Chair,Furniture,1,6800,5440.0
+SO-55265,2025-11-27,C1095,Shreya Pillai,Surat,P128,Highlighters (pack of 12),Office Supplies,10,360,3060.0
+SO-55266,2025-11-27,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,3,1450,3697.5
+SO-55267,2025-11-27,C1108,Coastal Enterprises Pvt Ltd,Bengaluru,P107,Wireless Mouse,Technology,3,900,2700
+SO-55267,2025-11-27,C1108,Coastal Enterprises Pvt Ltd,Bengaluru,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1377.5
+SO-55268,2025-11-27,C1197,Arcadia Consulting Pvt Ltd,Surat,P126,Ring Binders (pack of 6),Office Supplies,1,780,663.0
+SO-55268,2025-11-27,C1197,Arcadia Consulting Pvt Ltd,Surat,P127,Ball Pens (box of 50),Office Supplies,2,450,900
+SO-55268,2025-11-27,C1197,Arcadia Consulting Pvt Ltd,Surat,P130,Desk Organiser,Office Supplies,3,1100,3300
+SO-55269,2025-11-27,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,1,360,360
+SO-55270,2025-11-27,C1214,Vertex Technologies Pvt Ltd,Kolkata,P123,Ruled Notebooks (pack of 10),Office Supplies,4,520,2080
+SO-55270,2025-11-27,C1214,Vertex Technologies Pvt Ltd,Kolkata,P124,Sticky Notes Mega Pack,Office Supplies,5,380,1710.0
+SO-55271,2025-11-28,C1107,Indigo Traders Pvt Ltd,Madurai,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1215.0
+SO-55272,2025-11-28,C1096,Sameer Srinivasan,New Delhi,P109,"27"" Monitor",Technology,1,16500,16500
+SO-55273,2025-11-28,C1100,Arjun Pillai,Madurai,P117,Standing Desk,Furniture,1,31000,21700.0
+SO-55273,2025-11-28,C1100,Arjun Pillai,Madurai,P128,Highlighters (pack of 12),Office Supplies,10,360,3240.0
+SO-55274,2025-11-28,C1227,Apex Logistics Pvt Ltd,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,4,520,2080
+SO-55275,2025-11-28,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,3,1450,4350
+SO-55275,2025-11-28,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,1,360,324.0
+SO-55276,2025-11-28,C1120,Cedar Technologies Pvt Ltd,New Delhi,P122,Copier Paper A4 (5 reams),Office Supplies,4,1450,5510.0
+SO-55276,2025-11-28,C1120,Cedar Technologies Pvt Ltd,New Delhi,P113,Ergonomic Office Chair,Furniture,2,14500,29000
+SO-55277,2025-11-28,C1230,Gautam Gupta,Lucknow,P104,Smartphone 5G 128GB,Technology,4,21000,84000
+SO-55278,2025-11-28,C1043,Uday Mehta,Panaji,P105,Smartphone Pro 256GB,Technology,1,64000,60800.0
+SO-55278,2025-11-28,C1043,Uday Mehta,Panaji,P129,Whiteboard 4x3 ft,Office Supplies,1,3600,3240.0
+SO-55279,2025-11-28,C1095,Shreya Pillai,Surat,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,988.0
+SO-55280,2025-11-28,C1028,Deepa Khan,Surat,P125,Lever Arch Files (pack of 10),Office Supplies,2,1350,2565.0
+SO-55280,2025-11-28,C1028,Deepa Khan,Surat,P108,Mechanical Keyboard,Technology,1,4200,4200
+SO-55281,2025-11-28,C1053,Vidya Chatterjee,Chennai,P127,Ball Pens (box of 50),Office Supplies,2,450,900
+SO-55281,2025-11-28,C1053,Vidya Chatterjee,Chennai,P128,Highlighters (pack of 12),Office Supplies,1,360,360
+SO-55281,2025-11-28,C1053,Vidya Chatterjee,Chennai,P114,Mesh Task Chair,Furniture,2,6800,13600
+SO-55282,2025-11-28,C1185,Lakshmi Ghosh,Guwahati,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,1040
+SO-55282,2025-11-28,C1185,Lakshmi Ghosh,Guwahati,P127,Ball Pens (box of 50),Office Supplies,5,450,2025.0
+SO-55282,2025-11-28,C1185,Lakshmi Ghosh,Guwahati,P107,Wireless Mouse,Technology,5,900,3825.0
+SO-55283,2025-11-28,C1154,Pooja Srinivasan,Chennai,P104,Smartphone 5G 128GB,Technology,1,21000,18900.0
+SO-55284,2025-11-28,C1221,Aditi Mishra,Madurai,P107,Wireless Mouse,Technology,1,900,900
+SO-55284,2025-11-28,C1221,Aditi Mishra,Madurai,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1215.0
+SO-55285,2025-11-28,C1154,Pooja Srinivasan,Chennai,P106,Feature Phone,Technology,2,1800,3600
+SO-55286,2025-11-29,C1207,Ananya Das,Patna,P127,Ball Pens (box of 50),Office Supplies,1,450,360.0
+SO-55287,2025-11-29,C1154,Pooja Srinivasan,Chennai,P125,Lever Arch Files (pack of 10),Office Supplies,3,1350,4050
+SO-55287,2025-11-29,C1154,Pooja Srinivasan,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,468.0
+SO-55287,2025-11-29,C1154,Pooja Srinivasan,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,5,380,1710.0
+SO-55288,2025-11-29,C1117,Arcadia Logistics,Thiruvananthapuram,P127,Ball Pens (box of 50),Office Supplies,2,450,810.0
+SO-55288,2025-11-29,C1117,Arcadia Logistics,Thiruvananthapuram,P108,Mechanical Keyboard,Technology,1,4200,3990.0
+SO-55288,2025-11-29,C1117,Arcadia Logistics,Thiruvananthapuram,P109,"27"" Monitor",Technology,1,16500,15675.0
+SO-55289,2025-11-29,C1077,Coastal Consulting,Panaji,P106,Feature Phone,Technology,2,1800,3420.0
+SO-55290,2025-11-29,C1251,Ananya Chatterjee,Bengaluru,P107,Wireless Mouse,Technology,1,900,900
+SO-55291,2025-11-29,C1087,Suresh Kulkarni,Noida,P104,Smartphone 5G 128GB,Technology,1,21000,19950.0
+SO-55292,2025-11-29,C1213,Aarav Kulkarni,Ahmedabad,P132,Label Printer,Office Supplies,1,6400,6400
+SO-55293,2025-11-30,C1067,Ramya Kulkarni,Mumbai,P126,Ring Binders (pack of 6),Office Supplies,2,780,1404.0
+SO-55293,2025-11-30,C1067,Ramya Kulkarni,Mumbai,P115,Executive Leather Chair,Furniture,2,26000,52000
+SO-55294,2025-11-30,C1154,Pooja Srinivasan,Chennai,P110,USB-C Dock,Technology,1,7800,7020.0
+SO-55295,2025-11-30,C1087,Suresh Kulkarni,Noida,P107,Wireless Mouse,Technology,3,900,2565.0
+SO-55295,2025-11-30,C1087,Suresh Kulkarni,Noida,P111,Noise-Cancelling Headset,Technology,1,9500,9500
+SO-55295,2025-11-30,C1087,Suresh Kulkarni,Noida,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,416.0
+SO-55296,2025-11-30,C1249,Tanvi Banerjee,Ahmedabad,P110,USB-C Dock,Technology,1,7800,7410.0
+SO-55297,2025-11-30,C1192,Dev Rao,Chennai,P114,Mesh Task Chair,Furniture,2,6800,11560.0
+SO-55298,2025-11-30,C1194,Sanjana Desai,Pune,P109,"27"" Monitor",Technology,1,16500,16500
+SO-55298,2025-11-30,C1194,Sanjana Desai,Pune,P128,Highlighters (pack of 12),Office Supplies,8,360,2880
+SO-55299,2025-12-01,C1046,Ramya Sharma,New Delhi,P126,Ring Binders (pack of 6),Office Supplies,2,780,1326.0
+SO-55300,2025-12-01,C1128,Suresh Banerjee,Kolkata,P114,Mesh Task Chair,Furniture,1,6800,6460.0
+SO-55301,2025-12-01,C1154,Pooja Srinivasan,Chennai,P108,Mechanical Keyboard,Technology,1,4200,3360.0
+SO-55302,2025-12-01,C1154,Pooja Srinivasan,Chennai,P121,Mobile Pedestal,Furniture,2,8900,16020.0
+SO-55302,2025-12-01,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,1,900,855.0
+SO-55303,2025-12-02,C1246,Harini Pandey,Jaipur,P127,Ball Pens (box of 50),Office Supplies,2,450,900
+SO-55303,2025-12-02,C1246,Harini Pandey,Jaipur,P131,Archive Boxes (pack of 10),Office Supplies,1,1250,1187.5
+SO-55304,2025-12-02,C1154,Pooja Srinivasan,Chennai,P119,Steel Filing Cabinet,Furniture,1,11200,9520.0
+SO-55304,2025-12-02,C1154,Pooja Srinivasan,Chennai,P111,Noise-Cancelling Headset,Technology,2,9500,19000
+SO-55304,2025-12-02,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,2,900,1620.0
+SO-55305,2025-12-02,C1241,Bluewave Enterprises,Hyderabad,P104,Smartphone 5G 128GB,Technology,3,21000,59850.0
+SO-55305,2025-12-02,C1241,Bluewave Enterprises,Hyderabad,P125,Lever Arch Files (pack of 10),Office Supplies,3,1350,3240.0
+SO-55305,2025-12-02,C1241,Bluewave Enterprises,Hyderabad,P127,Ball Pens (box of 50),Office Supplies,1,450,405.0
+SO-55306,2025-12-02,C1016,Ananya Kulkarni,Bengaluru,P112,Webcam 1080p,Technology,2,3200,6400
+SO-55306,2025-12-02,C1016,Ananya Kulkarni,Bengaluru,P113,Ergonomic Office Chair,Furniture,1,14500,14500
+SO-55307,2025-12-03,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2755.0
+SO-55307,2025-12-03,C1154,Pooja Srinivasan,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,1,380,323.0
+SO-55308,2025-12-03,C1195,Pooja Khan,Surat,P124,Sticky Notes Mega Pack,Office Supplies,1,380,266.0
+SO-55308,2025-12-03,C1195,Pooja Khan,Surat,P125,Lever Arch Files (pack of 10),Office Supplies,10,1350,13500
+SO-55309,2025-12-03,C1189,Apex Technologies Pvt Ltd,Chennai,P108,Mechanical Keyboard,Technology,4,4200,16800
+SO-55309,2025-12-03,C1189,Apex Technologies Pvt Ltd,Chennai,P107,Wireless Mouse,Technology,1,900,765.0
+SO-55309,2025-12-03,C1189,Apex Technologies Pvt Ltd,Chennai,P109,"27"" Monitor",Technology,5,16500,82500
+SO-55310,2025-12-03,C1154,Pooja Srinivasan,Chennai,P110,USB-C Dock,Technology,1,7800,7410.0
+SO-55311,2025-12-03,C1032,Aarav Banerjee,New Delhi,P122,Copier Paper A4 (5 reams),Office Supplies,3,1450,4132.5
+SO-55311,2025-12-03,C1032,Aarav Banerjee,New Delhi,P124,Sticky Notes Mega Pack,Office Supplies,2,380,760
+SO-55311,2025-12-03,C1032,Aarav Banerjee,New Delhi,P131,Archive Boxes (pack of 10),Office Supplies,2,1250,2250.0
+SO-55312,2025-12-03,C1127,Greenfield Traders Pvt Ltd,Hyderabad,P127,Ball Pens (box of 50),Office Supplies,8,450,3240.0
+SO-55313,2025-12-03,C1229,Ishaan Mehta,Bengaluru,P126,Ring Binders (pack of 6),Office Supplies,5,780,3900
+SO-55314,2025-12-04,C1154,Pooja Srinivasan,Chennai,P105,Smartphone Pro 256GB,Technology,1,64000,60800.0
+SO-55315,2025-12-04,C1026,Harini Agarwal,Kochi,P104,Smartphone 5G 128GB,Technology,1,21000,21000
+SO-55316,2025-12-04,C1016,Ananya Kulkarni,Bengaluru,P124,Sticky Notes Mega Pack,Office Supplies,5,380,1900
+SO-55317,2025-12-04,C1022,Trident Traders Pvt Ltd,Noida,P128,Highlighters (pack of 12),Office Supplies,1,360,342.0
+SO-55318,2025-12-04,C1157,Quantum Traders,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55318,2025-12-04,C1157,Quantum Traders,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,494.0
+SO-55319,2025-12-04,C1128,Suresh Banerjee,Kolkata,P104,Smartphone 5G 128GB,Technology,1,21000,18900.0
+SO-55320,2025-12-04,C1154,Pooja Srinivasan,Chennai,P132,Label Printer,Office Supplies,1,6400,6400
+SO-55320,2025-12-04,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2900
+SO-55321,2025-12-04,C1251,Ananya Chatterjee,Bengaluru,P119,Steel Filing Cabinet,Furniture,2,11200,22400
+SO-55321,2025-12-04,C1251,Ananya Chatterjee,Bengaluru,P111,Noise-Cancelling Headset,Technology,1,9500,9500
+SO-55321,2025-12-04,C1251,Ananya Chatterjee,Bengaluru,P128,Highlighters (pack of 12),Office Supplies,3,360,1026.0
+SO-55322,2025-12-05,C1106,Trident Logistics,Pune,P128,Highlighters (pack of 12),Office Supplies,3,360,918.0
+SO-55323,2025-12-05,C1154,Pooja Srinivasan,Chennai,P121,Mobile Pedestal,Furniture,1,8900,8900
+SO-55324,2025-12-05,C1208,Kavya Shah,Lucknow,P107,Wireless Mouse,Technology,1,900,900
+SO-55324,2025-12-05,C1208,Kavya Shah,Lucknow,P127,Ball Pens (box of 50),Office Supplies,5,450,2250
+SO-55325,2025-12-05,C1154,Pooja Srinivasan,Chennai,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,72000
+SO-55326,2025-12-05,C1006,Crescent Systems Pvt Ltd,Kochi,P107,Wireless Mouse,Technology,1,900,810.0
+SO-55327,2025-12-05,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,2,450,855.0
+SO-55328,2025-12-05,C1087,Suresh Kulkarni,Noida,P109,"27"" Monitor",Technology,1,16500,14025.0
+SO-55328,2025-12-05,C1087,Suresh Kulkarni,Noida,P127,Ball Pens (box of 50),Office Supplies,1,450,360.0
+SO-55329,2025-12-05,C1075,Bhavya Saxena,Chandigarh,P130,Desk Organiser,Office Supplies,1,1100,1100
+SO-55329,2025-12-05,C1075,Bhavya Saxena,Chandigarh,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,416.0
+SO-55330,2025-12-06,C1052,Rohan Agarwal,Lucknow,P122,Copier Paper A4 (5 reams),Office Supplies,4,1450,5220.0
+SO-55330,2025-12-06,C1052,Rohan Agarwal,Lucknow,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1350
+SO-55331,2025-12-06,C1050,Zoya Mishra,Ahmedabad,P110,USB-C Dock,Technology,1,7800,7020.0
+SO-55332,2025-12-06,C1083,Rohan Gupta,Chennai,P107,Wireless Mouse,Technology,2,900,1800
+SO-55332,2025-12-06,C1083,Rohan Gupta,Chennai,P105,Smartphone Pro 256GB,Technology,1,64000,64000
+SO-55332,2025-12-06,C1083,Rohan Gupta,Chennai,P110,USB-C Dock,Technology,1,7800,7800
+SO-55333,2025-12-07,C1087,Suresh Kulkarni,Noida,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,72000
+SO-55334,2025-12-07,C1120,Cedar Technologies Pvt Ltd,New Delhi,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,416.0
+SO-55335,2025-12-07,C1054,Sapphire Industries,Bengaluru,P123,Ruled Notebooks (pack of 10),Office Supplies,5,520,2600
+SO-55336,2025-12-07,C1057,Trident Solutions,Mumbai,P107,Wireless Mouse,Technology,1,900,900
+SO-55337,2025-12-08,C1028,Deepa Khan,Surat,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1282.5
+SO-55338,2025-12-08,C1154,Pooja Srinivasan,Chennai,P112,Webcam 1080p,Technology,1,3200,3040.0
+SO-55339,2025-12-08,C1034,Northstar Systems Pvt Ltd,Hyderabad,P124,Sticky Notes Mega Pack,Office Supplies,1,380,304.0
+SO-55340,2025-12-09,C1240,Kavya Patel,Kolkata,P105,Smartphone Pro 256GB,Technology,2,64000,121600.0
+SO-55340,2025-12-09,C1240,Kavya Patel,Kolkata,P123,Ruled Notebooks (pack of 10),Office Supplies,5,520,2470.0
+SO-55341,2025-12-09,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,3,360,1080
+SO-55342,2025-12-09,C1135,Meera Pillai,Noida,P113,Ergonomic Office Chair,Furniture,2,14500,26100.0
+SO-55343,2025-12-09,C1154,Pooja Srinivasan,Chennai,P111,Noise-Cancelling Headset,Technology,1,9500,9025.0
+SO-55344,2025-12-09,C1006,Crescent Systems Pvt Ltd,Kochi,P126,Ring Binders (pack of 6),Office Supplies,2,780,1326.0
+SO-55344,2025-12-09,C1006,Crescent Systems Pvt Ltd,Kochi,P131,Archive Boxes (pack of 10),Office Supplies,5,1250,5937.5
+SO-55345,2025-12-10,C1154,Pooja Srinivasan,Chennai,P102,"Laptop 15"" Ryzen 7",Technology,3,72000,205200.0
+SO-55346,2025-12-10,C1178,Pooja Mehta,Madurai,P111,Noise-Cancelling Headset,Technology,1,9500,9500
+SO-55347,2025-12-10,C1154,Pooja Srinivasan,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,2,380,760
+SO-55348,2025-12-10,C1128,Suresh Banerjee,Kolkata,P113,Ergonomic Office Chair,Furniture,1,14500,13775.0
+SO-55349,2025-12-10,C1093,Brightpath Traders,Lucknow,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1282.5
+SO-55349,2025-12-10,C1093,Brightpath Traders,Lucknow,P101,"Laptop 14"" Core i5",Technology,1,58000,55100.0
+SO-55350,2025-12-10,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,1,900,900
+SO-55350,2025-12-10,C1154,Pooja Srinivasan,Chennai,P134,Laminator A3,Office Supplies,2,4700,9400
+SO-55350,2025-12-10,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,5,360,1530.0
+SO-55351,2025-12-11,C1153,Orbit Industries,New Delhi,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2755.0
+SO-55351,2025-12-11,C1153,Orbit Industries,New Delhi,P130,Desk Organiser,Office Supplies,2,1100,2200
+SO-55352,2025-12-11,C1154,Pooja Srinivasan,Chennai,P131,Archive Boxes (pack of 10),Office Supplies,8,1250,9000.0
+SO-55353,2025-12-11,C1214,Vertex Technologies Pvt Ltd,Kolkata,P124,Sticky Notes Mega Pack,Office Supplies,4,380,1216.0
+SO-55354,2025-12-11,C1005,Uday Das,Chandigarh,P123,Ruled Notebooks (pack of 10),Office Supplies,3,520,1560
+SO-55355,2025-12-13,C1037,Lotus Solutions Pvt Ltd,Bengaluru,P124,Sticky Notes Mega Pack,Office Supplies,4,380,1520
+SO-55355,2025-12-13,C1037,Lotus Solutions Pvt Ltd,Bengaluru,P125,Lever Arch Files (pack of 10),Office Supplies,10,1350,12825.0
+SO-55356,2025-12-13,C1203,Horizon Solutions Pvt Ltd,Lucknow,P101,"Laptop 14"" Core i5",Technology,3,58000,174000
+SO-55356,2025-12-13,C1203,Horizon Solutions Pvt Ltd,Lucknow,P127,Ball Pens (box of 50),Office Supplies,5,450,2250
+SO-55357,2025-12-13,C1018,Sapphire Logistics Pvt Ltd,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,2,380,722.0
+SO-55358,2025-12-13,C1132,Meridian Logistics,Bengaluru,P127,Ball Pens (box of 50),Office Supplies,4,450,1800
+SO-55358,2025-12-13,C1132,Meridian Logistics,Bengaluru,P128,Highlighters (pack of 12),Office Supplies,3,360,918.0
+SO-55359,2025-12-13,C1115,Lotus Technologies Pvt Ltd,Bengaluru,P107,Wireless Mouse,Technology,5,900,4050.0
+SO-55360,2025-12-13,C1193,Crescent Logistics Pvt Ltd,Kolkata,P128,Highlighters (pack of 12),Office Supplies,1,360,324.0
+SO-55361,2025-12-13,C1121,Apex Traders,Kolkata,P113,Ergonomic Office Chair,Furniture,1,14500,14500
+SO-55362,2025-12-13,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,1,900,855.0
+SO-55363,2025-12-13,C1076,Ananya Iyer,Bengaluru,P134,Laminator A3,Office Supplies,1,4700,4700
+SO-55363,2025-12-13,C1076,Ananya Iyer,Bengaluru,P127,Ball Pens (box of 50),Office Supplies,1,450,427.5
+SO-55364,2025-12-14,C1087,Suresh Kulkarni,Noida,P124,Sticky Notes Mega Pack,Office Supplies,1,380,380
+SO-55364,2025-12-14,C1087,Suresh Kulkarni,Noida,P104,Smartphone 5G 128GB,Technology,1,21000,18900.0
+SO-55365,2025-12-14,C1214,Vertex Technologies Pvt Ltd,Kolkata,P128,Highlighters (pack of 12),Office Supplies,5,360,1710.0
+SO-55366,2025-12-15,C1102,Ananya Fernandes,Hyderabad,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,520
+SO-55367,2025-12-15,C1241,Bluewave Enterprises,Hyderabad,P127,Ball Pens (box of 50),Office Supplies,1,450,382.5
+SO-55368,2025-12-15,C1032,Aarav Banerjee,New Delhi,P110,USB-C Dock,Technology,1,7800,7800
+SO-55369,2025-12-15,C1232,Zoya Iyer,New Delhi,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2900
+SO-55369,2025-12-15,C1232,Zoya Iyer,New Delhi,P133,Paper Shredder,Office Supplies,1,9800,8820.0
+SO-55369,2025-12-15,C1232,Zoya Iyer,New Delhi,P128,Highlighters (pack of 12),Office Supplies,1,360,360
+SO-55370,2025-12-15,C1031,Crescent Enterprises Pvt Ltd,Coimbatore,P127,Ball Pens (box of 50),Office Supplies,4,450,1620.0
+SO-55371,2025-12-15,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,1,450,450
+SO-55372,2025-12-15,C1139,Karthik Pillai,Ahmedabad,P122,Copier Paper A4 (5 reams),Office Supplies,2,1450,2900
+SO-55372,2025-12-15,C1139,Karthik Pillai,Ahmedabad,P120,Bookshelf 5-tier,Furniture,3,5600,15960.0
+SO-55373,2025-12-16,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55374,2025-12-16,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,1,450,360.0
+SO-55375,2025-12-16,C1128,Suresh Banerjee,Kolkata,P127,Ball Pens (box of 50),Office Supplies,2,450,855.0
+SO-55375,2025-12-16,C1128,Suresh Banerjee,Kolkata,P126,Ring Binders (pack of 6),Office Supplies,1,780,624.0
+SO-55375,2025-12-16,C1128,Suresh Banerjee,Kolkata,P124,Sticky Notes Mega Pack,Office Supplies,1,380,342.0
+SO-55376,2025-12-16,C1166,Cedar Consulting Pvt Ltd,Ludhiana,P103,"Ultrabook 13""",Technology,1,94000,84600.0
+SO-55377,2025-12-16,C1214,Vertex Technologies Pvt Ltd,Kolkata,P125,Lever Arch Files (pack of 10),Office Supplies,5,1350,6750
+SO-55378,2025-12-16,C1131,Rahul Ghosh,Chennai,P107,Wireless Mouse,Technology,1,900,855.0
+SO-55379,2025-12-16,C1102,Ananya Fernandes,Hyderabad,P126,Ring Binders (pack of 6),Office Supplies,1,780,780
+SO-55380,2025-12-16,C1087,Suresh Kulkarni,Noida,P125,Lever Arch Files (pack of 10),Office Supplies,5,1350,5737.5
+SO-55381,2025-12-16,C1128,Suresh Banerjee,Kolkata,P132,Label Printer,Office Supplies,1,6400,6400
+SO-55382,2025-12-16,C1158,Meridian Industries,Ludhiana,P125,Lever Arch Files (pack of 10),Office Supplies,5,1350,6750
+SO-55383,2025-12-16,C1128,Suresh Banerjee,Kolkata,P118,Study Table,Furniture,1,7400,6660.0
+SO-55383,2025-12-16,C1128,Suresh Banerjee,Kolkata,P119,Steel Filing Cabinet,Furniture,1,11200,10080.0
+SO-55383,2025-12-16,C1128,Suresh Banerjee,Kolkata,P113,Ergonomic Office Chair,Furniture,1,14500,12325.0
+SO-55384,2025-12-17,C1154,Pooja Srinivasan,Chennai,P109,"27"" Monitor",Technology,1,16500,15675.0
+SO-55385,2025-12-17,C1128,Suresh Banerjee,Kolkata,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,520
+SO-55385,2025-12-17,C1128,Suresh Banerjee,Kolkata,P113,Ergonomic Office Chair,Furniture,1,14500,13050.0
+SO-55385,2025-12-17,C1128,Suresh Banerjee,Kolkata,P104,Smartphone 5G 128GB,Technology,2,21000,42000
+SO-55386,2025-12-17,C1157,Quantum Traders,Chennai,P128,Highlighters (pack of 12),Office Supplies,2,360,648.0
+SO-55386,2025-12-17,C1157,Quantum Traders,Chennai,P107,Wireless Mouse,Technology,1,900,720.0
+SO-55387,2025-12-17,C1087,Suresh Kulkarni,Noida,P123,Ruled Notebooks (pack of 10),Office Supplies,10,520,4420.0
+SO-55388,2025-12-17,C1194,Sanjana Desai,Pune,P126,Ring Binders (pack of 6),Office Supplies,10,780,6630.0
+SO-55389,2025-12-17,C1131,Rahul Ghosh,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,988.0
+SO-55390,2025-12-17,C1007,Meridian Solutions,Patna,P129,Whiteboard 4x3 ft,Office Supplies,3,3600,10260.0
+SO-55390,2025-12-17,C1007,Meridian Solutions,Patna,P104,Smartphone 5G 128GB,Technology,2,21000,37800.0
+SO-55390,2025-12-17,C1007,Meridian Solutions,Patna,P115,Executive Leather Chair,Furniture,1,26000,24700.0
+SO-55391,2025-12-18,C1229,Ishaan Mehta,Bengaluru,P130,Desk Organiser,Office Supplies,3,1100,3300
+SO-55392,2025-12-18,C1046,Ramya Sharma,New Delhi,P126,Ring Binders (pack of 6),Office Supplies,1,780,702.0
+SO-55392,2025-12-18,C1046,Ramya Sharma,New Delhi,P107,Wireless Mouse,Technology,2,900,1620.0
+SO-55393,2025-12-18,C1009,Vertex Industries,Noida,P128,Highlighters (pack of 12),Office Supplies,4,360,1440
+SO-55394,2025-12-18,C1216,Arcadia Logistics Pvt Ltd,Mumbai,P128,Highlighters (pack of 12),Office Supplies,2,360,720
+SO-55395,2025-12-18,C1137,Cedar Logistics Pvt Ltd,Thiruvananthapuram,P124,Sticky Notes Mega Pack,Office Supplies,1,380,361.0
+SO-55396,2025-12-18,C1166,Cedar Consulting Pvt Ltd,Ludhiana,P105,Smartphone Pro 256GB,Technology,5,64000,256000.0
+SO-55397,2025-12-18,C1154,Pooja Srinivasan,Chennai,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55398,2025-12-19,C1005,Uday Das,Chandigarh,P122,Copier Paper A4 (5 reams),Office Supplies,3,1450,4132.5
+SO-55399,2025-12-19,C1260,Divya Joshi,Ludhiana,P116,Conference Table 8-seat,Furniture,1,48000,48000
+SO-55400,2025-12-19,C1128,Suresh Banerjee,Kolkata,P126,Ring Binders (pack of 6),Office Supplies,1,780,702.0
+SO-55401,2025-12-19,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,1,450,405.0
+SO-55402,2025-12-19,C1163,Orbit Technologies Pvt Ltd,Hyderabad,P127,Ball Pens (box of 50),Office Supplies,5,450,2250
+SO-55403,2025-12-19,C1087,Suresh Kulkarni,Noida,P108,Mechanical Keyboard,Technology,2,4200,7560.0
+SO-55404,2025-12-19,C1154,Pooja Srinivasan,Chennai,P130,Desk Organiser,Office Supplies,1,1100,990.0
+SO-55405,2025-12-20,C1098,Yash Mehta,Madurai,P107,Wireless Mouse,Technology,4,900,3420.0
+SO-55405,2025-12-20,C1098,Yash Mehta,Madurai,P126,Ring Binders (pack of 6),Office Supplies,1,780,780
+SO-55406,2025-12-20,C1154,Pooja Srinivasan,Chennai,P118,Study Table,Furniture,2,7400,14800
+SO-55407,2025-12-20,C1147,Ananya Thomas,Jaipur,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1147.5
+SO-55408,2025-12-20,C1154,Pooja Srinivasan,Chennai,P114,Mesh Task Chair,Furniture,1,6800,6800
+SO-55408,2025-12-20,C1154,Pooja Srinivasan,Chennai,P105,Smartphone Pro 256GB,Technology,1,64000,51200.0
+SO-55409,2025-12-20,C1029,Horizon Technologies Pvt Ltd,Nagpur,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,1040
+SO-55409,2025-12-20,C1029,Horizon Technologies Pvt Ltd,Nagpur,P119,Steel Filing Cabinet,Furniture,3,11200,31920.0
+SO-55409,2025-12-20,C1029,Horizon Technologies Pvt Ltd,Nagpur,P130,Desk Organiser,Office Supplies,3,1100,2805.0
+SO-55410,2025-12-20,C1177,Uday Banerjee,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,1040
+SO-55410,2025-12-20,C1177,Uday Banerjee,Chennai,P107,Wireless Mouse,Technology,1,900,720.0
+SO-55410,2025-12-20,C1177,Uday Banerjee,Chennai,P120,Bookshelf 5-tier,Furniture,1,5600,5600
+SO-55411,2025-12-20,C1204,Vertex Traders Pvt Ltd,Chennai,P104,Smartphone 5G 128GB,Technology,1,21000,21000
+SO-55411,2025-12-20,C1204,Vertex Traders Pvt Ltd,Chennai,P108,Mechanical Keyboard,Technology,1,4200,4200
+SO-55412,2025-12-21,C1249,Tanvi Banerjee,Ahmedabad,P104,Smartphone 5G 128GB,Technology,2,21000,39900.0
+SO-55412,2025-12-21,C1249,Tanvi Banerjee,Ahmedabad,P124,Sticky Notes Mega Pack,Office Supplies,1,380,380
+SO-55413,2025-12-21,C1087,Suresh Kulkarni,Noida,P118,Study Table,Furniture,2,7400,13320.0
+SO-55413,2025-12-21,C1087,Suresh Kulkarni,Noida,P127,Ball Pens (box of 50),Office Supplies,1,450,450
+SO-55414,2025-12-21,C1232,Zoya Iyer,New Delhi,P126,Ring Binders (pack of 6),Office Supplies,1,780,624.0
+SO-55414,2025-12-21,C1232,Zoya Iyer,New Delhi,P114,Mesh Task Chair,Furniture,2,6800,13600
+SO-55415,2025-12-21,C1034,Northstar Systems Pvt Ltd,Hyderabad,P120,Bookshelf 5-tier,Furniture,3,5600,16800
+SO-55416,2025-12-21,C1154,Pooja Srinivasan,Chennai,P130,Desk Organiser,Office Supplies,2,1100,2200
+SO-55417,2025-12-21,C1098,Yash Mehta,Madurai,P101,"Laptop 14"" Core i5",Technology,1,58000,58000
+SO-55417,2025-12-21,C1098,Yash Mehta,Madurai,P110,USB-C Dock,Technology,1,7800,7410.0
+SO-55418,2025-12-21,C1028,Deepa Khan,Surat,P130,Desk Organiser,Office Supplies,1,1100,935.0
+SO-55418,2025-12-21,C1028,Deepa Khan,Surat,P124,Sticky Notes Mega Pack,Office Supplies,3,380,1083.0
+SO-55419,2025-12-22,C1092,Horizon Traders,Kolkata,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,1040
+SO-55419,2025-12-22,C1092,Horizon Traders,Kolkata,P129,Whiteboard 4x3 ft,Office Supplies,1,3600,2880.0
+SO-55420,2025-12-22,C1154,Pooja Srinivasan,Chennai,P126,Ring Binders (pack of 6),Office Supplies,1,780,702.0
+SO-55421,2025-12-22,C1239,Sanjana Srinivasan,Bengaluru,P127,Ball Pens (box of 50),Office Supplies,2,450,855.0
+SO-55421,2025-12-22,C1239,Sanjana Srinivasan,Bengaluru,P108,Mechanical Keyboard,Technology,1,4200,4200
+SO-55422,2025-12-22,C1067,Ramya Kulkarni,Mumbai,P105,Smartphone Pro 256GB,Technology,1,64000,64000
+SO-55423,2025-12-23,C1223,Sneha Pillai,Bengaluru,P120,Bookshelf 5-tier,Furniture,1,5600,5600
+SO-55423,2025-12-23,C1223,Sneha Pillai,Bengaluru,P111,Noise-Cancelling Headset,Technology,2,9500,17100.0
+SO-55424,2025-12-23,C1108,Coastal Enterprises Pvt Ltd,Bengaluru,P125,Lever Arch Files (pack of 10),Office Supplies,2,1350,2565.0
+SO-55424,2025-12-23,C1108,Coastal Enterprises Pvt Ltd,Bengaluru,P107,Wireless Mouse,Technology,1,900,810.0
+SO-55425,2025-12-23,C1045,Trident Systems,Chennai,P104,Smartphone 5G 128GB,Technology,1,21000,21000
+SO-55426,2025-12-23,C1039,Coastal Consulting Pvt Ltd,Chennai,P104,Smartphone 5G 128GB,Technology,10,21000,210000
+SO-55426,2025-12-23,C1039,Coastal Consulting Pvt Ltd,Chennai,P111,Noise-Cancelling Headset,Technology,2,9500,17100.0
+SO-55426,2025-12-23,C1039,Coastal Consulting Pvt Ltd,Chennai,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,68400.0
+SO-55427,2025-12-23,C1153,Orbit Industries,New Delhi,P105,Smartphone Pro 256GB,Technology,4,64000,256000
+SO-55428,2025-12-24,C1087,Suresh Kulkarni,Noida,P127,Ball Pens (box of 50),Office Supplies,5,450,2250
+SO-55428,2025-12-24,C1087,Suresh Kulkarni,Noida,P132,Label Printer,Office Supplies,2,6400,12800
+SO-55429,2025-12-24,C1011,Zoya Fernandes,Noida,P110,USB-C Dock,Technology,1,7800,7410.0
+SO-55429,2025-12-24,C1011,Zoya Fernandes,Noida,P124,Sticky Notes Mega Pack,Office Supplies,1,380,380
+SO-55429,2025-12-24,C1011,Zoya Fernandes,Noida,P114,Mesh Task Chair,Furniture,2,6800,11560.0
+SO-55430,2025-12-24,C1032,Aarav Banerjee,New Delhi,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1305.0
+SO-55431,2025-12-24,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,4,360,1440
+SO-55431,2025-12-24,C1154,Pooja Srinivasan,Chennai,P128,Highlighters (pack of 12),Office Supplies,3,360,1080
+SO-55431,2025-12-24,C1154,Pooja Srinivasan,Chennai,P111,Noise-Cancelling Headset,Technology,1,9500,9500
+SO-55432,2025-12-25,C1103,Zoya Nair,Kochi,P114,Mesh Task Chair,Furniture,1,6800,6800
+SO-55433,2025-12-25,C1065,Coastal Traders,Bengaluru,P128,Highlighters (pack of 12),Office Supplies,5,360,1530.0
+SO-55434,2025-12-25,C1154,Pooja Srinivasan,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,8,380,2584.0
+SO-55435,2025-12-25,C1237,Crescent Systems,Kolkata,P125,Lever Arch Files (pack of 10),Office Supplies,1,1350,1215.0
+SO-55436,2025-12-25,C1128,Suresh Banerjee,Kolkata,P123,Ruled Notebooks (pack of 10),Office Supplies,1,520,520
+SO-55436,2025-12-25,C1128,Suresh Banerjee,Kolkata,P127,Ball Pens (box of 50),Office Supplies,5,450,2137.5
+SO-55437,2025-12-25,C1010,Bhavya Patel,Thiruvananthapuram,P134,Laminator A3,Office Supplies,1,4700,4700
+SO-55437,2025-12-25,C1010,Bhavya Patel,Thiruvananthapuram,P127,Ball Pens (box of 50),Office Supplies,2,450,900
+SO-55437,2025-12-25,C1010,Bhavya Patel,Thiruvananthapuram,P123,Ruled Notebooks (pack of 10),Office Supplies,4,520,1768.0
+SO-55438,2025-12-25,C1172,Gautam Patel,Jaipur,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1450
+SO-55439,2025-12-26,C1130,Pinnacle Systems,Ahmedabad,P122,Copier Paper A4 (5 reams),Office Supplies,1,1450,1305.0
+SO-55439,2025-12-26,C1130,Pinnacle Systems,Ahmedabad,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,1040
+SO-55440,2025-12-26,C1070,Quantum Solutions Pvt Ltd,Kolkata,P104,Smartphone 5G 128GB,Technology,1,21000,19950.0
+SO-55441,2025-12-26,C1210,Akash Nair,Mumbai,P123,Ruled Notebooks (pack of 10),Office Supplies,5,520,2340.0
+SO-55441,2025-12-26,C1210,Akash Nair,Mumbai,P118,Study Table,Furniture,5,7400,37000
+SO-55442,2025-12-26,C1154,Pooja Srinivasan,Chennai,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,68400.0
+SO-55443,2025-12-26,C1023,Yash Singh,Nagpur,P114,Mesh Task Chair,Furniture,1,6800,6800
+SO-55443,2025-12-26,C1023,Yash Singh,Nagpur,P107,Wireless Mouse,Technology,1,900,810.0
+SO-55444,2025-12-27,C1087,Suresh Kulkarni,Noida,P128,Highlighters (pack of 12),Office Supplies,1,360,324.0
+SO-55445,2025-12-27,C1091,Rohan Pillai,Chandigarh,P128,Highlighters (pack of 12),Office Supplies,2,360,684.0
+SO-55445,2025-12-27,C1091,Rohan Pillai,Chandigarh,P127,Ball Pens (box of 50),Office Supplies,8,450,3060.0
+SO-55446,2025-12-27,C1154,Pooja Srinivasan,Chennai,P126,Ring Binders (pack of 6),Office Supplies,3,780,1989.0
+SO-55447,2025-12-27,C1012,Varun Joshi,Patna,P126,Ring Binders (pack of 6),Office Supplies,1,780,780
+SO-55447,2025-12-27,C1012,Varun Joshi,Patna,P102,"Laptop 15"" Ryzen 7",Technology,1,72000,72000
+SO-55448,2025-12-27,C1088,Greenfield Solutions,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,10,380,3800
+SO-55449,2025-12-28,C1128,Suresh Banerjee,Kolkata,P121,Mobile Pedestal,Furniture,1,8900,8900
+SO-55450,2025-12-28,C1160,Farhan Fernandes,Mysuru,P106,Feature Phone,Technology,1,1800,1440.0
+SO-55451,2025-12-28,C1094,Nikhil Shah,Bengaluru,P116,Conference Table 8-seat,Furniture,1,48000,45600.0
+SO-55451,2025-12-28,C1094,Nikhil Shah,Bengaluru,P101,"Laptop 14"" Core i5",Technology,1,58000,58000
+SO-55452,2025-12-28,C1178,Pooja Mehta,Madurai,P123,Ruled Notebooks (pack of 10),Office Supplies,10,520,5200
+SO-55453,2025-12-28,C1256,Evergreen Traders,Pune,P124,Sticky Notes Mega Pack,Office Supplies,5,380,1900
+SO-55453,2025-12-28,C1256,Evergreen Traders,Pune,P113,Ergonomic Office Chair,Furniture,2,14500,27550.0
+SO-55453,2025-12-28,C1256,Evergreen Traders,Pune,P123,Ruled Notebooks (pack of 10),Office Supplies,4,520,1976.0
+SO-55454,2025-12-28,C1070,Quantum Solutions Pvt Ltd,Kolkata,P114,Mesh Task Chair,Furniture,5,6800,30600.0
+SO-55454,2025-12-28,C1070,Quantum Solutions Pvt Ltd,Kolkata,P104,Smartphone 5G 128GB,Technology,2,21000,42000
+SO-55455,2025-12-28,C1060,Lotus Traders,Madurai,P134,Laminator A3,Office Supplies,3,4700,14100
+SO-55456,2025-12-29,C1087,Suresh Kulkarni,Noida,P109,"27"" Monitor",Technology,1,16500,15675.0
+SO-55457,2025-12-29,C1260,Divya Joshi,Ludhiana,P124,Sticky Notes Mega Pack,Office Supplies,1,380,323.0
+SO-55457,2025-12-29,C1260,Divya Joshi,Ludhiana,P106,Feature Phone,Technology,3,1800,5130.0
+SO-55458,2025-12-29,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,1,450,450
+SO-55459,2025-12-29,C1237,Crescent Systems,Kolkata,P108,Mechanical Keyboard,Technology,1,4200,4200
+SO-55459,2025-12-29,C1237,Crescent Systems,Kolkata,P114,Mesh Task Chair,Furniture,4,6800,25840.0
+SO-55459,2025-12-29,C1237,Crescent Systems,Kolkata,P111,Noise-Cancelling Headset,Technology,5,9500,45125.0
+SO-55460,2025-12-29,C1154,Pooja Srinivasan,Chennai,P124,Sticky Notes Mega Pack,Office Supplies,10,380,3800
+SO-55461,2025-12-29,C1154,Pooja Srinivasan,Chennai,P107,Wireless Mouse,Technology,1,900,900
+SO-55461,2025-12-29,C1154,Pooja Srinivasan,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,2,520,832.0
+SO-55461,2025-12-29,C1154,Pooja Srinivasan,Chennai,P109,"27"" Monitor",Technology,1,16500,14850.0
+SO-55462,2025-12-30,C1093,Brightpath Traders,Lucknow,P129,Whiteboard 4x3 ft,Office Supplies,5,3600,18000
+SO-55463,2025-12-30,C1135,Meera Pillai,Noida,P111,Noise-Cancelling Headset,Technology,1,9500,7600.0
+SO-55463,2025-12-30,C1135,Meera Pillai,Noida,P114,Mesh Task Chair,Furniture,1,6800,5780.0
+SO-55463,2025-12-30,C1135,Meera Pillai,Noida,P126,Ring Binders (pack of 6),Office Supplies,1,780,780
+SO-55464,2025-12-30,C1154,Pooja Srinivasan,Chennai,P113,Ergonomic Office Chair,Furniture,1,14500,14500
+SO-55465,2025-12-30,C1154,Pooja Srinivasan,Chennai,P127,Ball Pens (box of 50),Office Supplies,5,450,2250
+SO-55465,2025-12-30,C1154,Pooja Srinivasan,Chennai,P108,Mechanical Keyboard,Technology,1,4200,3990.0
+SO-55466,2025-12-30,C1154,Pooja Srinivasan,Chennai,P111,Noise-Cancelling Headset,Technology,1,9500,9025.0
+SO-55467,2025-12-30,C1028,Deepa Khan,Surat,P127,Ball Pens (box of 50),Office Supplies,1,450,450
+SO-55467,2025-12-30,C1028,Deepa Khan,Surat,P114,Mesh Task Chair,Furniture,1,6800,5440.0
+SO-55467,2025-12-30,C1028,Deepa Khan,Surat,P113,Ergonomic Office Chair,Furniture,3,14500,43500
+SO-55468,2025-12-31,C1192,Dev Rao,Chennai,P109,"27"" Monitor",Technology,1,16500,14025.0
+SO-55469,2025-12-31,C1154,Pooja Srinivasan,Chennai,P126,Ring Binders (pack of 6),Office Supplies,2,780,1560
+SO-55470,2025-12-31,C1154,Pooja Srinivasan,Chennai,P132,Label Printer,Office Supplies,2,6400,10240.0
+SO-55471,2025-12-31,C1154,Pooja Srinivasan,Chennai,P123,Ruled Notebooks (pack of 10),Office Supplies,3,520,1482.0

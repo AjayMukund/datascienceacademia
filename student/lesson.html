@@ -276,11 +276,11 @@ html, body { height: 100%; overflow: hidden; }
 <script src="../content/lessons/ml-content.js?v=f11d4b25"></script>
 <script src="../content/lessons/dl-content.js?v=fe06b8d9"></script>
 <script src="../content/lessons/fe-content.js?v=001b1d52"></script>
-<script src="../content/lessons/nlp-content.js?v=4ad23097"></script>
+<script src="../content/lessons/nlp-content.js?v=48e27fae"></script>
 <script src="../content/lessons/cv-content.js?v=4d2cb836"></script>
 <script src="../content/lessons/excel-content.js?v=b0682fc5"></script>
 <script src="../content/lessons/tableau-content.js?v=52b2f7ba"></script>
-<script src="../content/lessons/powerbi-content.js?v=546112e1"></script>
+<script src="../content/lessons/powerbi-content.js?v=bcdd7c93"></script>
 <script src="../content/lessons/aws-content.js?v=42841f6e"></script>
 <script src="../content/lessons/azure-content.js?v=841a4e47"></script>
 <script src="../content/lessons/dataviz-content.js?v=4f3db3ab"></script>
@@ -344,8 +344,10 @@ function buildTextLesson(key, lesson){
   const weekLabel = lesson._module ? `<span class="tl-meta-week">${lesson._module}</span>` : '';
   // practice notebook: content.colab = repo path of the .ipynb (opens in Google Colab straight from GitHub)
   const colab = content.colab ? `<a class="tl-colab" href="https://colab.research.google.com/github/AjayMukund/datascienceacademia/blob/main/${content.colab}" target="_blank" rel="noopener">▶ Practise in Google Colab</a>` : '';
+  // practice files: content.practice = site path of a download (e.g. the Power BI practice zip)
+  const practice = content.practice ? `<a class="tl-colab" href="../${content.practice}" download>⬇ Practice files</a>` : '';
   return `<div class="tl-wrap">
-    <div class="tl-meta">${weekLabel}<span class="tl-meta-dur">⏱ ${content.duration_mins} min</span>${colab}</div>
+    <div class="tl-meta">${weekLabel}${(content.duration_mins||lesson.duration_mins)?`<span class="tl-meta-dur">⏱ ${content.duration_mins||lesson.duration_mins} min</span>`:''}${colab}${practice}</div>
     ${(content.sections||[]).map(renderTLSection).join('')}
   </div>`;
 }
@@ -386,11 +388,14 @@ const HL={
       re:/(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|[rbfuRBFU]{0,2}"(?:\\.|[^"\\\n])*"|[rbfuRBFU]{0,2}'(?:\\.|[^'\\\n])*')|(\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g},
   sql:{kw:new Set('select from where group by order having limit offset insert into values update set delete create alter drop table index view constraint add column primary key foreign references default unique not null check serial inner left right full outer cross join on using as with recursive case when then else end and or in exists between like is distinct asc desc over partition rows range unbounded preceding following current row nulls explain analyze refresh materialized concurrently union all except intersect returning if replace temp temporary begin commit rollback grant'.split(' ')),
       bi:new Set('count sum avg min max coalesce nullif cast round trunc abs now date_trunc extract row_number rank dense_rank ntile lag lead first_value last_value nth_value generate_series string_agg array_agg upper lower length substring concat date strftime julianday ifnull iif'.split(' ')),
-      re:/(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:''|[^'])*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g, ci:true}
+      re:/(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:''|[^'])*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g, ci:true},
+  dax:{kw:new Set('var return in let each if then else and or not true false asc desc skip dense'.split(' ')),
+      bi:new Set('calculate calculatetable filter all allexcept allselected removefilters values distinct related relatedtable sum sumx average averagex min max minx maxx count counta countrows distinctcount divide rankx topn switch selectedvalue hasonevalue isinscope isblank blank userelationship crossfilter totalytd totalmtd totalqtd datesytd datesinperiod datesbetween dateadd sameperiodlastyear previousmonth previousquarter parallelperiod calendar calendarauto addcolumns selectcolumns summarize summarizecolumns datatable format year month quarter day date eomonth today lookupvalue userprincipalname username iferror coalesce keepfilters'.split(' ')),
+      re:/(\/\/[^\n]*|--[^\n]*|\/\*[\s\S]*?\*\/)|("(?:""|[^"])*")|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_.]*)/g, ci:true}
 };
 function highlight(c, lang){
   const raw=c.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');   // callers pass escaped text
-  const g=HL[lang==='sql'?'sql':'py'];
+  const g=HL[lang]||HL.py;
   let out='',last=0,m;g.re.lastIndex=0;
   while((m=g.re.exec(raw))){
     out+=escHtml(raw.slice(last,m.index));

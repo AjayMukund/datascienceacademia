@@ -1,0 +1,35 @@
+ProductID,ProductName,SubCategory,Category,ListPrice,UnitCost
+P101,"Laptop 14"" Core i5",Laptops,Technology,58000,47500
+P102,"Laptop 15"" Ryzen 7",Laptops,Technology,72000,60000
+P103,"Ultrabook 13""",Laptops,Technology,94000,76000
+P104,Smartphone 5G 128GB,Phones,Technology,21000,17200
+P105,Smartphone Pro 256GB,Phones,Technology,64000,52500
+P106,Feature Phone,Phones,Technology,1800,1250
+P107,Wireless Mouse,Accessories,Technology,900,520
+P108,Mechanical Keyboard,Accessories,Technology,4200,2900
+P109,"27"" Monitor",Accessories,Technology,16500,13100
+P110,USB-C Dock,Accessories,Technology,7800,5600
+P111,Noise-Cancelling Headset,Accessories,Technology,9500,6900
+P112,Webcam 1080p,Accessories,Technology,3200,2100
+P113,Ergonomic Office Chair,Chairs,Furniture,14500,10800
+P114,Mesh Task Chair,Chairs,Furniture,6800,5200
+P115,Executive Leather Chair,Chairs,Furniture,26000,20500
+P116,Conference Table 8-seat,Tables,Furniture,48000,41000
+P117,Standing Desk,Tables,Furniture,31000,25500
+P118,Study Table,Tables,Furniture,7400,6100
+P119,Steel Filing Cabinet,Storage,Furniture,11200,8700
+P120,Bookshelf 5-tier,Storage,Furniture,5600,4300
+P121,Mobile Pedestal,Storage,Furniture,8900,6800
+P122,Copier Paper A4 (5 reams),Paper,Office Supplies,1450,1050
+P123,Ruled Notebooks (pack of 10),Paper,Office Supplies,520,330
+P124,Sticky Notes Mega Pack,Paper,Office Supplies,380,210
+P125,Lever Arch Files (pack of 10),Binders,Office Supplies,1350,900
+P126,Ring Binders (pack of 6),Binders,Office Supplies,780,480
+P127,Ball Pens (box of 50),Art & Writing,Office Supplies,450,260
+P128,Highlighters (pack of 12),Art & Writing,Office Supplies,360,200
+P129,Whiteboard 4x3 ft,Art & Writing,Office Supplies,3600,2500
+P130,Desk Organiser,Storage Supplies,Office Supplies,1100,720
+P131,Archive Boxes (pack of 10),Storage Supplies,Office Supplies,1250,820
+P132,Label Printer,Machines,Office Supplies,6400,4800
+P133,Paper Shredder,Machines,Office Supplies,9800,7600
+P134,Laminator A3,Machines,Office Supplies,4700,3500
