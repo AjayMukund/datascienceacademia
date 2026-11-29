@@ -12,15 +12,15 @@ L['tableau-w1-l1'] = {
 <p>Tableau is a leading data visualisation platform that lets you connect to virtually any data source and build interactive charts, dashboards, and stories without writing code. It sits at the intersection of data analysis and visual communication.</p>
 <h3>Tableau Product Family</h3>
 <ul>
-  <li><strong>Tableau Desktop</strong> — the authoring tool for building workbooks. Available as Creator licence.</li>
-  <li><strong>Tableau Public</strong> — free, cloud-hosted version with public-only publishing. Ideal for learning and portfolio work.</li>
+  <li><strong>Tableau Desktop</strong> — the authoring tool for building workbooks, part of the paid Creator licence (14-day free trial; students can apply for a free academic licence).</li>
+  <li><strong>Tableau Public</strong> — free: a desktop app (Tableau Public / Tableau Desktop Public Edition) plus the public.tableau.com website. Everything you save is public. Ideal for learning and portfolio work — every exercise in this course works in it.</li>
   <li><strong>Tableau Server / Tableau Cloud</strong> — enterprise platforms for publishing, sharing, and governing workbooks internally.</li>
   <li><strong>Tableau Prep</strong> — data preparation tool for cleaning and shaping data before analysis.</li>
 </ul>
 <h3>The Workspace</h3>
 <p>When you open a new worksheet, the key areas are:</p>
 <ul>
-  <li><strong>Data Pane</strong> (left) — all fields from the connected data source. Dimensions (blue) at the top, Measures (green) below the dividing line.</li>
+  <li><strong>Data Pane</strong> (left) — all fields from the connected data source. Dimensions sit above the dividing line, Measures below it. A field's colour shows something else: blue = discrete, green = continuous (see below).</li>
   <li><strong>Shelves</strong> — Rows, Columns, Filters, Pages. Drag fields here to build views.</li>
   <li><strong>Marks Card</strong> — controls how marks (data points) are rendered: Colour, Size, Label, Detail, Tooltip, Shape.</li>
   <li><strong>View / Canvas</strong> — the central area where the visualisation appears.</li>
@@ -29,8 +29,8 @@ L['tableau-w1-l1'] = {
     { type: 'text', body: `<h3>Dimensions vs Measures</h3>
 <p>This is the most fundamental concept in Tableau:</p>
 <ul>
-  <li><strong>Dimensions</strong> — categorical fields used to slice, group, and label data. Shown in blue. Examples: Region, Product, Customer Name, Date.</li>
-  <li><strong>Measures</strong> — numeric fields that are aggregated. Shown in green. Examples: Sales, Profit, Quantity, Temperature.</li>
+  <li><strong>Dimensions</strong> — fields used to slice, group, and label data. Examples: Region, Product, Customer Name, Order Date.</li>
+  <li><strong>Measures</strong> — numeric fields that are aggregated (summed, averaged…). Examples: Sales, Profit, Quantity.</li>
 </ul>
 <p>When you place a dimension on Rows/Columns, Tableau creates a header for each distinct member. When you place a measure, Tableau creates an axis and aggregates (SUM by default).</p>
 <h3>Discrete vs Continuous</h3>
@@ -38,22 +38,26 @@ L['tableau-w1-l1'] = {
   <li><strong>Discrete</strong> (blue pill) — creates individual headers/labels. Produces a categorical axis.</li>
   <li><strong>Continuous</strong> (green pill) — creates a quantitative axis with a range. Produces a number line.</li>
 </ul>
-<p>Right-click any field pill on a shelf to switch between Discrete and Continuous. Dates behave differently depending on which you choose — discrete dates group into buckets (Year, Quarter, Month headers); continuous dates produce a timeline axis.</p>` },
+<p>Dimension/measure and discrete/continuous are two separate choices: most dimensions are discrete (blue) and most measures continuous (green), but a measure can be made discrete and a date dimension continuous. Right-click any field pill on a shelf to switch between Discrete and Continuous. Dates behave differently depending on which you choose — discrete dates group into buckets (Year, Quarter, Month headers); continuous dates produce a timeline axis.</p>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/pills.svg`, alt:`Two-by-two grid: dimension or measure against discrete (blue) or continuous (green), with example pills in each cell`, caption:`Blue/green is about discrete vs continuous — not about dimension vs measure.` },
     { type: 'tip', body: `Press <strong>Ctrl+Z</strong> generously in Tableau — every action is undoable. Press <strong>Ctrl+Shift+Z</strong> to redo. If you accidentally drag a field to the wrong shelf, Ctrl+Z immediately reverses it. There is no "save as draft" risk in Tableau during exploration.` },
     { type: 'text', body: `<h3>The Show Me Panel</h3>
 <p>Click <strong>Show Me</strong> (top-right) to see all available chart types. Tableau highlights which charts are currently buildable based on your selected fields (bold border) and shows which are unavailable (greyed out). Hover over any chart type to see what fields are required.</p>
 <p>Show Me is a great starting point, but experienced users typically drag fields directly to the shelves for more control. Rely on it less as you build proficiency.</p>` },
-    { type: 'exercise', title: 'Navigate the workspace and build your first view', hint: 'Connect to Tableau\'s built-in Sample - Superstore data, drag Category to Rows and Sales to Columns', solution: `1. Open Tableau Desktop → Connect → Microsoft Excel → Sample - Superstore.xlsx.
-2. Drag the "Orders" sheet to the canvas → click "Sheet 1" tab.
+    { type: 'exercise', lang: 'text', title: 'Navigate the workspace and build your first view', hint: 'Connect to Tableau\'s built-in Sample - Superstore data, drag Category to Rows and Sales to Columns', solution: `1. Open Tableau (Desktop or Public) → on the start page, under Saved Data Sources, click "Sample - Superstore".
+   (Or Connect → Microsoft Excel → Documents\\My Tableau Repository\\Datasources → Sample - Superstore.xls.)
+2. Make sure the Orders sheet is on the data source canvas → click the "Sheet 1" tab.
 3. Drag [Category] to the Rows shelf.
 4. Drag [Sales] to the Columns shelf.
 5. Tableau auto-creates a horizontal bar chart (SUM of Sales per Category).
 6. Click Show Me → try different chart types — notice which fields satisfy each chart's requirements.
-7. Rename the sheet: double-click "Sheet 1" tab → type "Sales by Category".` }
+7. Rename the sheet: double-click "Sheet 1" tab → type "Sales by Category".` },
+    { type:'resources', items:[{ title:`Dimensions and measures, blue and green`, url:`https://help.tableau.com/current/pro/desktop/en-us/datafields_typesandroles.htm`, kind:`Docs` }, { title:`Tableau Public how-to videos`, url:`https://public.tableau.com/app/learn/how-to-videos`, kind:`Video`, note:`free` }] }
   ]
 };
 
 L['tableau-w1-l2'] = {
+  practice: 'assets/data/tableau/targets.csv',
   title: 'Connecting to Data — Files, Databases & Web Sources',
   sections: [
     { type: 'text', body: `<h2>Data Connections in Tableau</h2>
@@ -69,7 +73,7 @@ L['tableau-w1-l2'] = {
 <p>After connecting, the Data Source page lets you:</p>
 <ul>
   <li>Drag tables from the left panel to the canvas to create joins or unions.</li>
-  <li>View a sample of the data (first 1000 rows by default).</li>
+  <li>Preview the data in the grid below the canvas (the first 1,000 rows by default).</li>
   <li>Rename fields, change data types, and create aliases.</li>
   <li>Choose between <strong>Live</strong> connection (queries data source in real time) or <strong>Extract</strong> (copies data into a fast .hyper file).</li>
 </ul>` },
@@ -86,6 +90,7 @@ L['tableau-w1-l2'] = {
   <li>Numeric IDs stored as numbers → change to String (to prevent aggregation).</li>
   <li>Boolean text ("Yes"/"No") → Tableau can interpret automatically or use calculated fields.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/combine-data.svg`, alt:`A join adds a Returned column, a union stacks January and February rows, and a blend shows Superstore sales beside targets from a CSV`, caption:`Join or relate tables from the same source; union files with the same columns; blend when the data lives in different sources.` },
     { type: 'tip', body: `When connecting to a large database, always start with an <strong>Extract</strong> during development. Extracts make queries instant, let you work offline, and prevent accidentally running expensive full-table queries during exploration. Switch to Live connection only for production dashboards that need real-time data.` },
     { type: 'text', body: `<h3>Metadata Management</h3>
 <p>In the Data pane, right-click any field to:</p>
@@ -96,12 +101,17 @@ L['tableau-w1-l2'] = {
   <li><strong>Default Aggregation</strong> — set SUM, AVG, etc. as the default when the field is dragged to the view.</li>
   <li><strong>Geographic Role</strong> — assign Country, State, City, Postcode for mapping.</li>
 </ul>` },
-    { type: 'exercise', title: 'Connect to two sources and blend them', hint: 'Connect Superstore for sales data, a second CSV for regional targets, blend on Region', solution: `1. Connect to Superstore (primary source).
-2. Data menu → New Data Source → connect to targets.csv (Region, Target columns).
-3. In a new worksheet, drag [Region] and [Sales] from Superstore to the view.
-4. From the secondary source (targets.csv), drag [Target] to the view — Tableau blends on Region automatically.
-5. The orange chain link icon on [Region] in the secondary source confirms blending is active.
-6. Create a calculated field: [Sales] / [Target] to show attainment %.` }
+    { type: 'exercise', lang: 'calc', title: 'Connect to two sources and blend them', hint: 'Connect Superstore for sales data, a second CSV for regional targets, blend on Region', solution: `1. Download targets.csv with the Practice files button at the top of this lesson (Region, Target — one sales target per Superstore region).
+2. Connect to Sample - Superstore (primary source).
+3. Data menu → New Data Source → Text file → targets.csv.
+4. In a new worksheet, drag [Region] to Rows and [Sales] to Columns from Superstore.
+5. Click the targets.csv data source in the Data pane, drag [Target] onto the view — Tableau blends on Region automatically.
+6. The orange chain-link icon next to [Region] in targets.csv confirms the blend (click it to turn the link off and on).
+7. Back in Superstore, create a calculated field "Attainment" and drag [Target] from targets.csv into the formula:
+   SUM([Sales]) / SUM([targets.csv].[Target])
+   Blended fields must be aggregated; format the result as a percentage.` },
+    { type:'mistakes', lang:`calc`, items:[{ title:`Dividing by a blended field without aggregating it`, wrong:`[Sales] / [targets.csv].[Target]`, right:`SUM([Sales]) / SUM([targets.csv].[Target])`, why:`A blend joins the two sources after each is aggregated, so fields from the secondary source can only be used aggregated.` }] },
+    { type:'resources', items:[{ title:`Relate your data (relationships)`, url:`https://help.tableau.com/current/pro/desktop/en-us/relate_tables.htm`, kind:`Docs` }, { title:`Union your data`, url:`https://help.tableau.com/current/pro/desktop/en-us/union.htm`, kind:`Docs` }, { title:`Blend your data`, url:`https://help.tableau.com/current/pro/desktop/en-us/multiple_connections.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -118,7 +128,7 @@ L['tableau-w1-l3'] = {
   <li>To sort: click the Sort icon on the axis, or drag the dimension to the Sort icon in the toolbar.</li>
   <li>To add a second dimension for colour grouping: drag it to the <strong>Colour</strong> shelf on the Marks card → creates a stacked or grouped bar chart.</li>
 </ol>
-<p>Switch between Stacked and Grouped (Side-by-Side): Analysis menu → Stack Marks → On/Off.</p>` },
+<p>For side-by-side (grouped) bars instead of stacked ones, put the second dimension on the same shelf as the first (for example Region then Segment on Columns) rather than on Colour — or pick "side-by-side bars" in Show Me. (Analysis → Stack Marks → Off does not group the bars; it draws them on top of each other.)</p>` },
     { type: 'text', body: `<h3>Line Chart</h3>
 <p>Line charts show change over time. Tableau auto-creates a line chart when a Date field is on Columns and a Measure is on Rows.</p>
 <ol>
@@ -128,7 +138,7 @@ L['tableau-w1-l3'] = {
   <li>To add a Dimension as separate lines: drag it to the <strong>Colour</strong> shelf.</li>
 </ol>
 <h3>Pie Chart</h3>
-<p>Use sparingly — only for part-to-whole with ≤5 slices. In Show Me: select a Dimension + a Measure → click Pie. Or manually: Marks card → change type to Pie → Dimension to Colour, Measure to Angle (Size shelf becomes the Angle shelf for pies).</p>` },
+<p>Use sparingly — only for part-to-whole with ≤5 slices. In Show Me: select a Dimension + a Measure → click Pie. Or manually: Marks card → change type to Pie → an Angle shelf appears → Dimension to Colour, Measure to Angle.</p>` },
     { type: 'tip', body: `Never accept Tableau's default YEAR aggregation for date fields when you need monthly trends. Right-click the date pill on the shelf → select <strong>Month</strong> from the second section of the menu (continuous months, shown in green). The first section contains discrete date parts (truncated); the second section contains continuous date values — the difference is crucial for how the axis renders.` },
     { type: 'text', body: `<h3>Changing Mark Type</h3>
 <p>The Marks card dropdown (default: "Automatic") lets you override the chart type: Bar, Line, Area, Square, Circle, Shape, Text, Map, Pie, Gantt Bar, Polygon. Changing this gives you direct control — e.g. change from Bar to Circle for a dot plot, or to Text to show a table.</p>
@@ -138,14 +148,20 @@ L['tableau-w1-l3'] = {
   <li><strong>Size</strong> — drag a measure here to encode magnitude as mark size (bubble chart when combined with a scatter plot).</li>
   <li><strong>Label</strong> — drag a field or measure here to display text labels on marks. Click Label → check "Show mark labels" to label all marks.</li>
 </ul>` },
-    { type: 'exercise', title: 'Build a sorted bar chart with profit colour encoding', hint: 'Sub-Category on Rows, Sales on Columns, Profit on Colour, sort descending by Sales', solution: `1. Drag [Sub-Category] to Rows.
+    { type: 'exercise', lang: 'text', title: 'Build a sorted bar chart with profit colour encoding', hint: 'Sub-Category on Rows, Sales on Columns, Profit on Colour, sort descending by Sales', solution: `1. Drag [Sub-Category] to Rows.
 2. Drag [Sales] to Columns → horizontal bar chart.
 3. Drag [Profit] to the Colour shelf on the Marks card.
-4. Click Colour → Edit Colors → select the Red-Green Diverging palette → centre at 0 → OK.
-   (Negative profit = red, positive = green.)
+4. Click Colour → Edit Colors → select the Orange-Blue Diverging palette → Advanced → Center: 0 → OK.
+   (Negative profit = orange, positive = blue — readable for colour-blind viewers, unlike red-green.)
 5. Sort: click the Sort Descending icon on the Sales axis (or right-click [Sub-Category] → Sort → By Field → Sales → Descending).
 6. Drag [Sales] to the Label shelf → click Label → Font size 9pt → Align right.
-7. Rename sheet: "Sub-Category Performance".` }
+7. Rename sheet: "Sub-Category Performance".` },
+    { type:'mistakes', lang:`text`, items:[{ title:`A discrete month when you wanted a timeline`, wrong:`MONTH(Order Date)  — blue pill
+→ 12 headers, Jan–Dec,
+   all years added together`, right:`MONTH(Order Date)  — green pill
+→ one point per month
+   on a continuous time axis`, why:`The date menu has two MONTH entries. The first (discrete date part) groups every January together; the second (continuous date value) keeps each month of each year.` }] },
+    { type:'resources', items:[{ title:`Build a bar chart`, url:`https://help.tableau.com/current/pro/desktop/en-us/buildexamples_bar.htm`, kind:`Docs` }, { title:`Build a line chart`, url:`https://help.tableau.com/current/pro/desktop/en-us/buildexamples_line.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -164,6 +180,7 @@ L['tableau-w1-l4'] = {
 </ol>
 <h3>Adding a Filter</h3>
 <p>Drag any field to the <strong>Filters</strong> shelf → a dialog appears to select members (dimension filter) or set a range (measure filter). Right-click a filter pill → "Show Filter" to display it as an interactive control on the worksheet/dashboard.</p>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/order-of-operations.svg`, alt:`Tableau's order of operations from extract filters through context filters, sets and FIXED, dimension filters, INCLUDE and EXCLUDE, measure filters and table calculations`, caption:`When a filter seems to be ignored, check where it sits in this order.` },
     { type: 'text', body: `<h3>Filter Types (Display)</h3>
 <ul>
   <li><strong>Single Value (List)</strong> — radio buttons; one selection at a time.</li>
@@ -178,13 +195,21 @@ L['tableau-w1-l4'] = {
 <h3>Context Filters</h3>
 <p>When a Top N filter doesn't behave as expected (showing Top 10 of all data instead of Top 10 of the filtered subset), add the restricting filter to context: right-click the filter pill → "Add to Context". The context filter runs first, and the Top N operates on that reduced set.</p>` },
     { type: 'tip', body: `Use <strong>"Show Filter"</strong> on dimension filters and <strong>"Show Highlighter"</strong> (right-click → Show Highlighter) for a non-filtering search. Highlighters keep all marks visible but fade out non-matching ones — great for dashboards where viewers want to emphasise without losing context.` },
-    { type: 'exercise', title: 'Add interactive filters and a Top N context filter', hint: 'Add Region filter (shown), then a Top 10 Sub-Category by Sales filter as a context filter', solution: `1. In your Sub-Category bar chart, drag [Region] to Filters → select all → OK → right-click pill → Show Filter.
+    { type: 'exercise', lang: 'text', title: 'Add interactive filters and a Top N context filter', hint: 'Add Region filter (shown), then a Top 10 Sub-Category by Sales filter as a context filter', solution: `1. In your Sub-Category bar chart, drag [Region] to Filters → select all → OK → right-click pill → Show Filter.
 2. Set filter display type to Single Value (List).
 3. Drag [Sub-Category] to Filters → Top tab → By field → Top 10 → By SUM(Sales) → OK.
-4. Select "East" in the Region filter → notice the Top 10 shows East's top 10, not the global top 10.
-5. Right-click the [Region] filter pill → Add to Context.
-   Now the Top 10 correctly shows the top 10 Sub-Categories within East.
-6. Right-click the [Sub-Category] filter pill → Show Filter (slider showing 10).` }
+4. Select "East" in the Region filter. The bars show East's sales — but the 10 sub-categories are still the top 10 for ALL regions,
+   because the Top N filter is worked out before the Region filter is applied.
+5. Right-click the [Region] filter pill → Add to Context (the pill turns grey).
+   Now the Top 10 is calculated within East — compare the list with step 4; some sub-categories change.
+6. Optional: make N adjustable — edit the Sub-Category filter → Top tab → in the "10" box choose Create a New Parameter → OK,
+   then right-click the parameter → Show Parameter.` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Top N that ignores your Region filter`, wrong:`Filters: Region = East
+         Sub-Category: Top 10 by SUM(Sales)
+→ the overall top 10, shown for East`, right:`Filters: Region = East  (Add to Context)
+         Sub-Category: Top 10 by SUM(Sales)
+→ East's own top 10`, why:`Top N filters run before ordinary dimension filters. Putting the Region filter in context makes it run first.` }] },
+    { type:'resources', items:[{ title:`Tableau's order of operations`, url:`https://help.tableau.com/current/pro/desktop/en-us/order_of_operations.htm`, kind:`Docs` }, { title:`Filter data from your views`, url:`https://help.tableau.com/current/pro/desktop/en-us/filtering.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -194,14 +219,14 @@ L['tableau-w1-l5'] = {
     { type: 'text', body: `<h2>Tooltips</h2>
 <p>Tooltips appear when a viewer hovers over a mark. They are the primary way to show detail without cluttering the chart. By default, Tableau includes all fields in the view. Customise them via the <strong>Tooltip</strong> shelf on the Marks card.</p>
 <h3>Editing Tooltips</h3>
-<p>Click the Tooltip shelf to open the editor. Use Insert menu (top of dialog) to add field values, sheet names, or page names. Format with bold, italic, font size, and colour. Use <code>&lt;b&gt;</code> and other HTML-lite tags for rich text.</p>
+<p>Click the Tooltip shelf to open the editor. Use Insert menu (top of dialog) to add field values, sheet names, or page names. Format with bold, italic, font size, and colour using the editor's toolbar (it is a rich-text editor — HTML tags are shown as plain text).</p>
 <h3>Viz in Tooltip</h3>
 <p>Tableau supports embedding a mini-chart inside a tooltip (Viz in Tooltip). In the tooltip editor, click Insert → Sheets → select a worksheet. When a viewer hovers over a mark, a small chart appears showing detail for that mark's context — e.g. hover over a region bar → tooltip shows a line chart of that region's monthly trend.</p>
 <p>The tooltip sheet is filtered to the hovered mark's context automatically.</p>` },
     { type: 'text', body: `<h3>Formatting in Tableau</h3>
 <p>Tableau has multiple levels of formatting (from most specific to most general):</p>
 <ol>
-  <li><strong>Field-level format</strong> — right-click a field → Format. Applies to that field everywhere.</li>
+  <li><strong>Field defaults</strong> — right-click a field in the Data pane → Default Properties → Number Format. Applies wherever the field is used.</li>
   <li><strong>Worksheet format</strong> — Format menu → controls fonts, shading, borders, lines for the entire sheet.</li>
   <li><strong>Workbook-level defaults</strong> — Format → Workbook → sets defaults inherited by all sheets.</li>
 </ol>
@@ -221,7 +246,7 @@ L['tableau-w1-l5'] = {
 </ul>
 <p>Double-click an annotation to edit its text. Drag the annotation box to reposition. Use annotations sparingly to highlight key insights — too many clutter the view.</p>` },
     { type: 'tip', body: `For clean professional charts, use <strong>Format → Shading</strong> to set the worksheet background to white (not the default light grey), and remove the default worksheet border. These two changes alone make Tableau charts look significantly more polished when placed on dashboards.` },
-    { type: 'exercise', title: 'Build a rich tooltip with Viz in Tooltip', hint: 'Create a detail line chart sheet, then embed it in the tooltip of your main bar chart', solution: `1. Create a new sheet "Monthly Trend (Tooltip)":
+    { type: 'exercise', lang: 'text', title: 'Build a rich tooltip with Viz in Tooltip', hint: 'Create a detail line chart sheet, then embed it in the tooltip of your main bar chart', solution: `1. Create a new sheet "Monthly Trend (Tooltip)":
    - [Order Date] (Month, continuous) on Columns
    - [Sales] on Rows → line chart
    - Title: <Sheet Name> (auto-shows filtered context)
@@ -229,7 +254,9 @@ L['tableau-w1-l5'] = {
 3. Click Tooltip shelf on Marks card → Insert → Sheets → "Monthly Trend (Tooltip)".
 4. Set width 300, height 200 → OK.
 5. Hover over any Sub-Category bar → a mini line chart appears showing that category's monthly sales.
-6. Edit the tooltip text to add: "<b><Sub-Category></b>: £<SUM(Sales)>" above the chart.` }
+6. Edit the tooltip text above the chart: type <Sub-Category>: <SUM(Sales)> (use Insert to add the fields), select the first field and click B for bold.
+   Superstore is US data, so format Sales as currency in dollars.` },
+    { type:'resources', items:[{ title:`Annotate marks, points and areas`, url:`https://help.tableau.com/current/pro/desktop/en-us/annotations_annotations_add.htm`, kind:`Docs` }, { title:`Create views in tooltips (Viz in Tooltip)`, url:`https://help.tableau.com/current/pro/desktop/en-us/viz_in_tooltip.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -265,15 +292,16 @@ L['tableau-w2-l1'] = {
 </ul>
 <h3>Forecasting</h3>
 <p>Drag "Forecast" from the Analytics pane onto the view — Tableau's exponential smoothing model extends the trend into future periods. Tableau automatically determines the seasonality model (additive vs multiplicative). Right-click the forecast → Describe Forecast to see model details and prediction intervals.</p>
-<p>Requirements: at least 5 data points; date field with regular intervals (monthly, quarterly) on Columns.</p>` },
+<p>Requirements: a date (or a whole number) on the view and enough history — Tableau refuses to forecast very short series, and needs several full cycles to detect seasonality (for monthly data, ideally two or more years).</p>` },
     { type: 'tip', body: `Always check the <strong>R-squared and p-value</strong> before presenting a trend line. An R-squared near 0 means the trend line explains almost none of the variance — the trend is meaningless. A p-value above 0.05 means the trend is not statistically significant. Hover over the trend line to see these values in the tooltip.` },
-    { type: 'exercise', title: 'Build a monthly sales trend with forecast and target reference line', hint: 'Date on Columns (Month, continuous), Sales on Rows, add Trend Line + Forecast + Reference Line at target value', solution: `1. [Order Date] (continuous Month) on Columns, [Sales] on Rows → line chart.
+    { type: 'exercise', lang: 'text', title: 'Build a monthly sales trend with forecast and target reference line', hint: 'Date on Columns (Month, continuous), Sales on Rows, add Trend Line + Forecast + Reference Line at target value', solution: `1. [Order Date] (continuous Month) on Columns, [Sales] on Rows → line chart.
 2. Analytics pane → drag Trend Line onto the view → Linear.
 3. Hover over trend line: note R² and p-value.
 4. Analytics pane → drag Forecast onto the view.
 5. Right-click forecast area → Forecast Options → set 6 months forward.
 6. Right-click the Sales axis → Add Reference Line → set Value to Constant → 50000 → label "Target" → red dashed line.
-7. The view now shows actual sales (solid line), trend (dashed), forecast (shaded), and target reference.` }
+7. The view now shows actual sales, the trend line, the forecast (lighter colour with a shaded prediction interval) and the target line.` },
+    { type:'resources', items:[{ title:`Add trend lines`, url:`https://help.tableau.com/current/pro/desktop/en-us/trendlines_add.htm`, kind:`Docs` }, { title:`Forecast data`, url:`https://help.tableau.com/current/pro/desktop/en-us/forecast_create.htm`, kind:`Docs` }, { title:`Reference lines, bands and distributions`, url:`https://help.tableau.com/current/pro/desktop/en-us/reference_lines.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -302,14 +330,16 @@ L['tableau-w2-l2'] = {
 <p>Map menu → Map Layers → toggle satellite imagery, streets, terrain, borders, place names. Use the Washout slider to de-emphasise the base map and let data marks stand out. For a minimal dashboard, use "Light" or "None" as the base map and rely on borders only.</p>
 <h3>Spatial Files</h3>
 <p>Tableau connects directly to shapefiles (.shp), GeoJSON, KML, and TopoJSON. This enables mapping of custom geographies not in Tableau's built-in geocoding (e.g. sales territories, custom regions, store catchment areas).</p>` },
-    { type: 'tip', body: `For UK postcode data, Tableau's built-in geocoding works to postcode district level (the first 2–4 characters, e.g. "SW1"). For full UK postcodes, you'll need to join your data to a postcode → latitude/longitude lookup table and use custom Lat/Long coordinates instead of relying on the built-in geocoder.` },
-    { type: 'exercise', title: 'Build a state-level sales choropleth with drill-down', hint: 'State on Detail, SUM(Sales) on Colour, filled map type, add city-level symbol layer via dual axis', solution: `1. Double-click [State] in the Data pane → Tableau creates a symbol map automatically.
-2. Show Me → Filled Maps → Tableau fills each state by mark count; drag [Sales] to Colour.
-3. Edit Colors → choose Blue-Teal Sequential → set 5 steps → OK.
-4. Drag [Sales] to the Label shelf → Format as currency.
-5. For drill-down: duplicate the Latitude pill on the Rows shelf (Ctrl+drag) → creates a second map layer → change second Marks card type to Circle → drag [City] to Detail.
-6. Right-click the second Latitude axis → Dual Axis → synchronise axes.
-7. Now the map shows filled states (aggregate sales) with city circles overlaid.` }
+    { type: 'tip', body: `Built-in geocoding does not cover every kind of location in every country — postal codes in particular are supported only for some countries. If Tableau shows "unknown" locations it cannot place, join your data to a lookup table with Latitude and Longitude columns and plot those instead (see Custom Latitude &amp; Longitude above).` },
+    { type: 'exercise', lang: 'text', title: 'Build a state-level sales choropleth with drill-down', hint: 'State on Detail, SUM(Sales) on Colour, filled map type, add city-level symbol layer via dual axis', solution: `1. Double-click [State] (called State/Province in newer Superstore versions) → Tableau draws a map with one dot per state.
+2. Marks card → change the mark type to Map → each state is filled. Drag [Sales] to Colour.
+3. Edit Colors → choose a sequential palette (e.g. Blue-Teal) → Stepped Color: 5 → OK.
+4. Drag [Sales] to Label → right-click it → Format → Numbers → Currency (Custom) → Display Units: Thousands (K).
+5. Add a city layer: drag [City] onto the map and drop it on "Add a Marks Layer" (top-left of the map).
+   On the new layer's Marks card choose Circle, drag [Sales] to Size.
+   (Older versions: Ctrl+drag the Latitude pill to make a second axis → Dual Axis.)
+6. Now the map shows filled states (state sales) with city circles on top.` },
+    { type:'resources', items:[{ title:`Get started mapping with Tableau`, url:`https://help.tableau.com/current/pro/desktop/en-us/maps_build.htm`, kind:`Tutorial` }, { title:`Create maps with multiple marks layers`, url:`https://help.tableau.com/current/pro/desktop/en-us/maps_marks_layers.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -336,16 +366,23 @@ L['tableau-w2-l3'] = {
   <li>Right-click the y-axis → Add Reference Line → Distribution → Standard Deviation → ±2 standard deviations → fill the band with a light colour.</li>
   <li>Marks outside the band are visual outliers.</li>
 </ul>
-<p>Or use a calculated field: <code>IF [Profit] &lt; PERCENTILE([Profit], 0.05) THEN "Outlier" ELSE "Normal" END</code> — then colour by this field.</p>` },
+<p>Or use a calculated field: <code>IF [Profit] &lt; { FIXED : PERCENTILE([Profit], 0.05) } THEN "Outlier" ELSE "Normal" END</code> — then colour by this field. (The <code>{ FIXED : … }</code> wrapper computes the percentile over the whole table once; without it Tableau stops with "cannot mix aggregate and non-aggregate arguments". LOD expressions are covered in Week 3.)</p>` },
     { type: 'tip', body: `When you first create a scatter plot with two measures and no dimension on Detail, Tableau shows a <em>single mark</em> — the aggregate of the entire dataset. This is almost never what you want. Always drag a dimension to the <strong>Detail</strong> shelf to disaggregate into individual marks before drawing any conclusions from a scatter plot.` },
-    { type: 'exercise', title: 'Profit vs Discount scatter with clustering', hint: 'Discount on X, Profit on Y, Order ID on Detail, Category on Colour, add k-means clusters', solution: `1. [Discount] on Columns, [Profit] on Rows.
-2. Drag [Order ID] to Detail → one mark per order (thousands of marks appear).
+    { type: 'exercise', lang: 'text', title: 'Profit vs Discount scatter with clustering', hint: 'Discount on X, Profit on Y, Order ID on Detail, Category on Colour, add k-means clusters', solution: `1. [Discount] on Columns → right-click the pill → Measure → Average (an order's discounts must be averaged, not added up). [Profit] on Rows.
+2. Drag [Order ID] to Detail → one mark per order (about 5,000 marks appear).
 3. Drag [Category] to Colour — three-colour scatter by category.
 4. Analytics pane → drag Cluster onto the view → set 3 clusters → OK.
 5. The clusters override the Category colour — note which orders cluster together.
-6. Analytics pane → drag Trend Line → Linear → drop on "All" to show one overall trend.
+6. Analytics pane → drag Trend Line → drop on Linear. (Remove Category from Colour first if you want one overall line rather than one per colour.)
 7. The negative trend confirms: higher discounts correlate with lower profit.
-8. Right-click the x-axis → Format → set number format to Percentage.` }
+8. Right-click the x-axis → Format → set number format to Percentage.` },
+    { type:'mistakes', lang:`calc`, items:[{ title:`Mixing a row value with an aggregate`, wrong:`IF [Profit] < PERCENTILE([Profit], 0.05)
+THEN "Outlier" END`, right:`IF [Profit] < { FIXED : PERCENTILE([Profit], 0.05) }
+THEN "Outlier" END`, why:`[Profit] is one row; PERCENTILE(…) is an aggregate. Tableau refuses to mix them. A FIXED LOD turns the percentile into a value available on every row.` }, { title:`Adding up discounts`, wrong:`Columns: SUM(Discount)
+Detail: Order ID
+→ an order with 3 lines at 20% shows 60%`, right:`Columns: AVG(Discount)
+Detail: Order ID`, why:`Discount is a rate on each order line. Summing rates across an order's lines gives a meaningless number — average them.` }] },
+    { type:'resources', items:[{ title:`Build a scatter plot`, url:`https://help.tableau.com/current/pro/desktop/en-us/buildexamples_scatter.htm`, kind:`Docs` }, { title:`Find clusters in data`, url:`https://help.tableau.com/current/pro/desktop/en-us/clustering.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -371,15 +408,15 @@ L['tableau-w2-l4'] = {
 <ol>
   <li>[Order Date] (Month) on Columns, [Sales] and [Profit] both on Rows → two line panels.</li>
   <li>Right-click [Profit] pill → Dual Axis.</li>
-  <li>In the All Marks card, change type to Automatic (or Bar) for the first measure.</li>
-  <li>Click the second Marks card (the one for Profit) → change type to Line.</li>
-  <li>Right-click the secondary axis → Synchronise Axis → then un-synchronise if scales differ.</li>
+  <li>On the Marks card, open the SUM(Sales) tab → change the mark type to Bar.</li>
+  <li>Open the SUM(Profit) tab → change the mark type to Line.</li>
+  <li>Sales and Profit are both in dollars, so right-click the right axis → Synchronize Axis to compare them on one scale.</li>
   <li>Format each series with distinct colours (e.g. bar = teal, line = orange).</li>
 </ol>
 <h3>Shared Axis (Multiple Measures)</h3>
 <p>If both measures have the same unit, use a <strong>shared axis</strong> instead of dual axis: drag the second measure onto the existing axis (not the right edge) — when you see a green bar indicator, drop it. Both measures share one axis and are distinguished by colour in the Marks card.</p>` },
     { type: 'tip', body: `Always label both axes on a dual-axis chart and use contrasting colours for the two series. A common mistake is having the line and bar series in similar colours — viewers can't tell which axis belongs to which series. Add the axis title (right-click axis → Edit Axis → Axis Titles) and match the axis label colour to its series colour.` },
-    { type: 'exercise', title: 'Monthly Revenue bars with Profit Margin % line', hint: 'Sales on Columns (bar), Profit Ratio as a calculated field on dual axis (line), synchronise off', solution: `1. [Order Date] (Month, continuous) on Columns.
+    { type: 'exercise', lang: 'calc', title: 'Monthly Revenue bars with Profit Margin % line', hint: 'Sales on Columns (bar), Profit Ratio as a calculated field on dual axis (line), synchronise off', solution: `1. [Order Date] (Month, continuous) on Columns.
 2. [Sales] on Rows → bar chart (Marks card → Bar).
 3. Create calculated field "Profit Ratio": SUM([Profit]) / SUM([Sales])
 4. Drag [Profit Ratio] to Rows → right-click pill → Dual Axis.
@@ -387,7 +424,13 @@ L['tableau-w2-l4'] = {
 6. Right-click the right axis → Do NOT synchronise (scales differ: currency vs ratio).
 7. Right-click the right axis → Format Axis → Numbers → Percentage with 1 decimal.
 8. Right-click the right axis → Edit Axis → Title: "Profit Margin %".
-9. Format [Sales] axis → Numbers → Currency (millions: #,##0.0,,M).` }
+9. Format the Sales axis → Numbers → Currency (Custom) → Display Units: Thousands (K).` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Synchronising axes with different units`, wrong:`Dual axis: SUM(Sales) and [Profit Ratio]
+Right axis → Synchronize Axis
+→ the ratio line lies flat at 0`, right:`Dual axis: SUM(Sales) and [Profit Ratio]
+Leave the axes independent,
+title both axes`, why:`Synchronising forces both measures onto the same scale. Sales in thousands and a ratio below 1 cannot share a scale; synchronise only when the units match.` }] },
+    { type:'resources', items:[{ title:`Compare two measures using dual axes`, url:`https://help.tableau.com/current/pro/desktop/en-us/multiple_measures.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -404,7 +447,8 @@ L['tableau-w2-l5'] = {
   <li>Adjust bin size: right-click the bin field → Edit → change the size. A parameter can control this interactively.</li>
 </ol>
 <h3>Box Plot (Box-and-Whisker)</h3>
-<p>Box plots show the distribution's quartiles and outliers in a compact format. Drag a Dimension to Columns, a Measure to Rows, change Marks to Circle (to show individual points), then from Show Me → Box-and-Whisker plots. Or: Analytics pane → drag Box Plot onto the view.</p>` },
+<p>Box plots show the distribution's quartiles and outliers in a compact format. Drag a Dimension to Columns, a Measure to Rows, and a finer dimension to Detail (for example Order ID) so there is one point per order; change Marks to Circle; then Analytics pane → drag Box Plot onto the view (or Show Me → box-and-whisker plot).</p>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/box-plot.svg`, alt:`Annotated box plot: whiskers, first and third quartiles, the median and outliers beyond the whiskers`, caption:`Tableau's whiskers reach the furthest point within 1.5 × IQR of the box by default.` },
     { type: 'text', body: `<h3>Reading a Box Plot</h3>
 <ul>
   <li><strong>Box</strong> — spans from Q1 (25th percentile) to Q3 (75th percentile). Width = IQR (interquartile range).</li>
@@ -412,16 +456,16 @@ L['tableau-w2-l5'] = {
   <li><strong>Whiskers</strong> — extend to 1.5× IQR beyond Q1 and Q3 (Tableau's default).</li>
   <li><strong>Individual circles beyond whiskers</strong> — outliers.</li>
 </ul>
-<h3>Violin Plot Alternative</h3>
-<p>Tableau doesn't have a native violin plot, but you can approximate one by combining a mirrored density plot (Marks → Density) with a box plot overlay using a dual axis.</p>
+<h3>Other Distribution Views</h3>
+<p>Tableau has no built-in violin plot. For most audiences a histogram per category (Category on Rows, bins on Columns) or a box plot with the points shown answers the same question with less effort.</p>
 <h3>Calculated Percentiles</h3>
 <p>For threshold-based analysis, use Tableau's statistical functions in calculated fields:</p>
 <ul>
-  <li><code>PERCENTILE([Sales], 0.9)</code> — 90th percentile (table calculation).</li>
+  <li><code>PERCENTILE([Sales], 0.9)</code> — 90th percentile (an aggregate, like SUM or AVG).</li>
   <li><code>WINDOW_PERCENTILE(SUM([Sales]), 0.9)</code> — percentile across the window.</li>
 </ul>` },
     { type: 'tip', body: `When creating a histogram for customer order values, start with a bin size that gives 10–20 bins. Too many bins (bin size too small) creates a noisy, jagged histogram; too few (bin size too large) hides the distribution shape. A <strong>parameter</strong> controlling bin size lets dashboard users explore the distribution at different granularities interactively.` },
-    { type: 'exercise', title: 'Distribution analysis: histogram + box plot', hint: 'Build a histogram of Sales, then a box plot of Sales by Category side by side in a dashboard', solution: `Sheet 1 — Histogram:
+    { type: 'exercise', lang: 'text', title: 'Distribution analysis: histogram + box plot', hint: 'Build a histogram of Sales, then a box plot of Sales by Category side by side in a dashboard', solution: `Sheet 1 — Histogram:
 1. Right-click [Sales] → Create → Bins → size 500 → name "Sales (bin)".
 2. Drag [Sales (bin)] to Columns → Drag [Sales] to Rows → change to COUNT.
 3. Create parameter "Bin Size" (Integer, range 100–5000, step 100).
@@ -429,12 +473,13 @@ L['tableau-w2-l5'] = {
 5. Show the Bin Size parameter control.
 
 Sheet 2 — Box Plot:
-1. [Category] on Columns, [Sales] on Rows.
-2. Marks → Circle (show individual orders).
-3. Analytics pane → drag Box Plot onto view.
-4. Format whiskers to show mean as a cross.
+1. [Category] on Columns, [Sales] on Rows, [Order ID] on Detail (one point per order).
+2. Marks → Circle.
+3. Analytics pane → drag Box Plot onto the view.
+4. Right-click the Sales axis → Edit Axis → Logarithmic scale, so the box is not squashed by a few very large orders.
 
-Dashboard: place both sheets side by side.` }
+Dashboard: place both sheets side by side.` },
+    { type:'resources', items:[{ title:`Build a histogram`, url:`https://help.tableau.com/current/pro/desktop/en-us/buildexamples_histogram.htm`, kind:`Docs` }, { title:`Build a box plot`, url:`https://help.tableau.com/current/pro/desktop/en-us/buildexamples_boxplot.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -474,19 +519,24 @@ L['tableau-w3-l1'] = {
   <li><code>ABS([Profit])</code> — absolute value.</li>
   <li><code>MAX([Sales], [Target])</code> — larger of two values (row-level, not aggregate MAX).</li>
   <li><code>SQRT([Value])</code> — square root.</li>
-  <li><code>LOG([Revenue])</code> — natural log. <code>LOG([Revenue], 10)</code> — log base 10.</li>
+  <li><code>LOG([Sales])</code> — log base 10 (<code>LOG([Sales], 2)</code> for base 2). <code>LN([Sales])</code> — natural log.</li>
   <li><code>ZN([Profit])</code> — return 0 if null (prevents gaps in charts).</li>
 </ul>` },
     { type: 'tip', body: `Use <code>DATETRUNC('month', [Order Date])</code> (not <code>DATENAME</code>) as your "Month" grouping field in time-series charts. DATETRUNC returns an actual date (e.g. 01/01/2024) which sorts chronologically. DATENAME returns "January" which sorts alphabetically — April comes before August, which sorts before January, breaking your time axis.` },
-    { type: 'exercise', title: 'Build shipping performance calculated fields', hint: 'Days to Ship = DATEDIFF, Late Flag = IF Days > 3, Category from name prefix using CONTAINS', solution: `1. [Days to Ship]: DATEDIFF('day', [Order Date], [Ship Date])
+    { type: 'exercise', lang: 'calc', title: 'Build shipping performance calculated fields', hint: 'Days to Ship = DATEDIFF, Late Flag = IF Days > 3, Category from name prefix using CONTAINS', solution: `1. [Days to Ship]: DATEDIFF('day', [Order Date], [Ship Date])
 2. [Late Shipment]: IF [Days to Ship] > 3 THEN "Late" ELSE "On Time" END
 3. [Product Category from Name]:
    IF CONTAINS([Product Name], "Chair") THEN "Seating"
    ELSEIF CONTAINS([Product Name], "Table") THEN "Tables"
    ELSE "Other" END
 4. [Month Label]: DATENAME('month', [Order Date]) + " " + STR(YEAR([Order Date]))
-5. Drag [Late Shipment] to Colour on a bar chart of Sub-Category by SUM([Days to Ship]).
-   Red = Late average, green = On Time average.` }
+5. Bar chart: [Sub-Category] on Rows, COUNTD([Order ID]) on Columns, [Late Shipment] on Colour
+   → each bar splits into late and on-time orders.
+6. Right-click the COUNTD pill → Quick Table Calculation → Percent of Total → Edit Table Calculation → Compute Using: Late Shipment
+   → each bar now shows the share of late orders. Add AVG([Days to Ship]) to Label.` },
+    { type:'mistakes', lang:`calc`, items:[{ title:`Mixing aggregate and non-aggregate fields`, wrong:`[Profit] / SUM([Sales])`, right:`SUM([Profit]) / SUM([Sales])`, why:`Every field in a calculation must be at the same level: all row-level or all aggregated. For a ratio you usually want both aggregated, so the ratio is right at any level of the view.` }, { title:`Expecting LOG to be the natural log`, wrong:`LOG([Sales])   // log base 10 in Tableau`, right:`LN([Sales])    // natural log
+LOG([Sales], 2) // base 2`, why:`In Tableau LOG defaults to base 10. Use LN for the natural logarithm.` }] },
+    { type:'resources', items:[{ title:`Get started with calculations`, url:`https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_create.htm`, kind:`Docs` }, { title:`Date functions`, url:`https://help.tableau.com/current/pro/desktop/en-us/functions_functions_date.htm`, kind:`Reference` }] }
   ]
 };
 
@@ -530,30 +580,50 @@ END</pre>
 <pre>[Region] IN ("East", "West", "North")</pre>
 <p>Equivalent to <code>[Region]="East" OR [Region]="West" OR [Region]="North"</code> — cleaner for multiple exact matches.</p>` },
     { type: 'tip', body: `Avoid deeply nested IIF statements — they become unreadable quickly. If you find yourself writing <code>IIF(a, IIF(b, IIF(c, x, y), z), w)</code>, rewrite as an IF/ELSEIF/ELSE block or a CASE statement. Readability matters for maintenance and collaboration.` },
-    { type: 'exercise', title: 'Customer segmentation with CASE and IF/AND logic', hint: 'Use CASE for RFM segment labels, IF/AND for VIP flag (high recency AND high spend)', solution: `1. [Customer Tier] — using a pre-calculated score field:
-CASE
-  WHEN [RFM Score] >= 8 THEN "Champion"
-  WHEN [RFM Score] >= 6 THEN "Loyal"
-  WHEN [RFM Score] >= 4 THEN "At Risk"
-  ELSE "Churned"
+    { type: 'exercise', lang: 'calc', title: 'Customer segmentation with CASE and IF/AND logic', hint: 'Use CASE for RFM segment labels, IF/AND for VIP flag (high recency AND high spend)', solution: `// Superstore has no customer summary fields, so steps 2–3 build them with
+// { FIXED … } expressions — you will meet these properly in Lesson 4.
+
+1. [Customer Type] — CASE matches exact values:
+CASE [Segment]
+  WHEN "Consumer" THEN "B2C"
+  WHEN "Corporate" THEN "B2B"
+  WHEN "Home Office" THEN "B2B"
+  ELSE "Unknown"
 END
 
-2. [VIP Flag]:
-IF [Total Spend] >= 5000 AND [Orders Last 90 Days] >= 3
-THEN "VIP"
-ELSE "Standard"
+2. [Customer Spend]:  { FIXED [Customer ID] : SUM([Sales]) }
+   [Customer Orders]: { FIXED [Customer ID] : COUNTD([Order ID]) }
+   [Last Order Date]: { FIXED [Customer ID] : MAX([Order Date]) }
+
+3. [Days Since Last Order] — measured from the last date in the data (Superstore is historical, so TODAY() would make everyone look inactive):
+DATEDIFF('day', [Last Order Date], { FIXED : MAX([Order Date]) })
+
+4. [Customer Tier] — ranges need IF, not CASE:
+IF [Customer Spend] >= 10000 THEN "Champion"
+ELSEIF [Customer Spend] >= 5000 THEN "Loyal"
+ELSEIF [Customer Spend] >= 1000 THEN "Regular"
+ELSE "Occasional"
 END
 
-3. [Days Since Last Order]:
-DATEDIFF('day', [Last Order Date], TODAY())
+5. [VIP Flag]:
+IF [Customer Spend] >= 5000 AND [Customer Orders] >= 10 THEN "VIP" ELSE "Standard" END
 
-4. [Reactivation Needed]:
-IF [Days Since Last Order] > 180 AND [Customer Tier] = "Champion"
-THEN "High Priority Reactivation"
-ELSEIF [Days Since Last Order] > 90
-THEN "Monitor"
+6. [Reactivation Needed]:
+IF [Days Since Last Order] > 180 AND [Customer Tier] = "Champion" THEN "High Priority Reactivation"
+ELSEIF [Days Since Last Order] > 90 THEN "Monitor"
 ELSE "Active"
-END` }
+END
+
+7. Check: put [Customer Tier] on Rows and COUNTD([Customer ID]) on Text.` },
+    { type:'mistakes', lang:`calc`, items:[{ title:`Using CASE for ranges`, wrong:`CASE
+  WHEN [Sales] >= 10000 THEN "High"
+  WHEN [Sales] >= 5000 THEN "Medium"
+  ELSE "Low"
+END`, right:`IF [Sales] >= 10000 THEN "High"
+ELSEIF [Sales] >= 5000 THEN "Medium"
+ELSE "Low"
+END`, why:`Tableau's CASE compares one expression with exact values (CASE [Ship Mode] WHEN "First Class" …). It has no WHEN condition form — use IF/ELSEIF for ranges and conditions.` }] },
+    { type:'resources', items:[{ title:`Logical functions (IF, CASE, IIF…)`, url:`https://help.tableau.com/current/pro/desktop/en-us/functions_functions_logical.htm`, kind:`Reference` }] }
   ]
 };
 
@@ -581,16 +651,25 @@ L['tableau-w3-l3'] = {
 <p>In the Table Calculation dialog, "Compute Using" controls this. Options: Table (across), Table (down), Pane (across/down), Specific Dimensions (explicit control).</p>
 <h3>Quick Table Calculations</h3>
 <p>The fastest way to add common calculations: right-click a measure pill → Quick Table Calculation → select type. The calculation is applied immediately with default addressing settings.</p>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/table-calc.svg`, alt:`Monthly sales for 2023 and 2024 with a running total that moves across the months and restarts in 2024`, caption:`Addressing is the direction the calculation moves; partitioning is where it starts again.` },
     { type: 'tip', body: `When a table calculation produces unexpected results, edit the calculation and check the <strong>"Compute Using" setting</strong>. The orange highlighted cells in the preview show which marks are being calculated together. If the orange grouping doesn't match your intent, change the partitioning fields.` },
-    { type: 'exercise', title: 'Year-to-date running total and MoM % change', hint: 'Running Total (SUM) across Month for YTD, Percent Difference for MoM change, both as quick table calcs', solution: `1. [Order Date] (Month, continuous) on Columns, [Sales] on Rows → line chart.
-2. Duplicate [Sales] (Ctrl+drag pill) onto Rows → two panels.
-3. Right-click first [Sales] pill → Quick Table Calculation → Running Total.
-4. Rename axis: "YTD Sales (Running Total)".
-5. Right-click second [Sales] pill → Quick Table Calculation → Percent Difference.
-6. Change second Marks type to Bar (to distinguish from the running total line).
-7. Add a Reference Line at 0 on the Percent Difference axis.
-8. Red bars below 0 = MoM decline, green bars above 0 = growth.
-9. Add both to a dashboard for an executive performance summary.` }
+    { type: 'exercise', lang: 'text', title: 'Year-to-date running total and MoM % change', hint: 'Running Total (SUM) across Month for YTD, Percent Difference for MoM change, both as quick table calcs', solution: `1. Drag [Order Date] to Columns (YEAR, discrete), then drag [Order Date] again to Columns and choose MONTH (discrete).
+   Drag [Sales] to Rows → a line per year.
+2. Duplicate [Sales] (Ctrl+drag the pill) onto Rows → two panels.
+3. Right-click the first [Sales] pill → Quick Table Calculation → YTD Total.
+   (A plain Running Total across a continuous month axis keeps adding across years — that is a cumulative total, not year-to-date.
+   Edit the table calculation and note "Restarting every: Year of Order Date".)
+4. Right-click the second [Sales] pill → Quick Table Calculation → Percent Difference → Compute Using: Table (across).
+5. Change the second Marks card type to Bar.
+6. Ctrl+drag the second [Sales] pill onto Colour → Edit Colors → Orange-Blue Diverging, centred at 0:
+   orange bars = month-on-month decline, blue = growth.
+7. Right-click the Percent Difference axis → Add Reference Line → Constant 0.` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Calling a running total "year to date"`, wrong:`Running Total of SUM(Sales)
+along a continuous month axis
+→ keeps adding across years`, right:`YEAR(Order Date) and MONTH(Order Date) in the view
+Quick Table Calculation → YTD Total
+(restarts every year)`, why:`A running total only restarts where you partition it. To restart each January, Year must be in the view and the calculation must restart every year.` }] },
+    { type:'resources', items:[{ title:`Table calculations`, url:`https://help.tableau.com/current/pro/desktop/en-us/calculations_tablecalculations.htm`, kind:`Docs` }, { title:`Quick table calculations`, url:`https://help.tableau.com/current/pro/desktop/en-us/calculations_tablecalculations_quick.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -605,22 +684,23 @@ L['tableau-w3-l4'] = {
 <pre>{ FIXED [Region] : SUM([Sales]) }</pre>
 <p>Returns the total sales for each Region. This value is the same for every row within a Region, regardless of what other dimensions are in the view. Use cases:</p>
 <ul>
-  <li>Proportion of total: <code>SUM([Sales]) / { FIXED : SUM([Sales]) }</code> (the <code>{ FIXED : }</code> gives the grand total).</li>
+  <li>Proportion of total: <code>SUM([Sales]) / MIN({ FIXED : SUM([Sales]) })</code> (the <code>{ FIXED : }</code> gives the grand total; an LOD result is row-level, so wrap it in MIN, MAX or ATTR when you combine it with SUM).</li>
   <li>Customer first order date: <code>{ FIXED [Customer ID] : MIN([Order Date]) }</code></li>
   <li>Cohort analysis: group customers by acquisition month using their first order date.</li>
 </ul>` },
     { type: 'text', body: `<h3>INCLUDE</h3>
 <p>Computes at the view's level of detail <em>plus</em> the specified dimension — finer granularity than the view:</p>
-<pre>{ INCLUDE [Product ID] : AVG([Price]) }</pre>
-<p>If the view is at Category level, this computes the average price per Product ID and then averages those per Category — different from simply AVG(Price) at the Category level. Use for: average of customer averages (avoiding Simpson's paradox), per-product metrics averaged to a category level.</p>
+<pre>AVG({ INCLUDE [Customer ID] : SUM([Sales]) })</pre>
+<p>If the view is at Region level, this first totals sales per customer within each region, then averages those totals — "average sales per customer" rather than average sales per order line, which is what AVG([Sales]) would give. Use it for per-customer or per-product metrics shown at a higher level.</p>
 <h3>EXCLUDE</h3>
 <p>Computes at the view's level of detail <em>minus</em> the specified dimension — coarser granularity:</p>
 <pre>{ EXCLUDE [Month] : SUM([Sales]) }</pre>
-<p>When Month is in the view, this gives the annual total (ignoring Month) for each row — enabling ratio calculations like monthly % of annual total: <code>SUM([Sales]) / { EXCLUDE [Month] : SUM([Sales]) }</code></p>
+<p>When Month is in the view, this gives the annual total (ignoring Month) for each row — enabling ratio calculations like monthly % of annual total: <code>SUM([Sales]) / MIN({ EXCLUDE [Month] : SUM([Sales]) })</code></p>
 <h3>FIXED vs Filters</h3>
 <p>FIXED LOD expressions are computed <em>before</em> dimension filters but <em>after</em> context filters. If you want a FIXED LOD to respect a filter, add that filter to context (right-click filter → Add to Context).</p>` },
-    { type: 'tip', body: `The most common LOD use case is the <strong>"percent of total at a coarser grain"</strong> pattern: <code>SUM([Sales]) / { FIXED [Region] : SUM([Sales]) }</code>. This gives each sub-category's share of its region's total, regardless of how many sub-categories are in the view — a clean alternative to table calculations that can be unreliable when filtering.` },
-    { type: 'exercise', title: 'Customer cohort analysis with FIXED LOD', hint: 'First order date per customer (FIXED), then DATETRUNC to cohort month, show cohort size and retention', solution: `1. [First Order Date]: { FIXED [Customer ID] : MIN([Order Date]) }
+    { type:'figure', src:`assets/lessons/tableau/diagrams/lod-levels.svg`, alt:`FIXED Region is coarser than a Region by Category view, INCLUDE Customer ID is finer, and EXCLUDE removes one dimension`, caption:`An LOD expression changes the level at which the aggregation is done.` },
+    { type: 'tip', body: `The most common LOD use case is the <strong>"percent of total at a coarser grain"</strong> pattern: <code>SUM([Sales]) / MIN({ FIXED [Region] : SUM([Sales]) })</code>. This gives each sub-category's share of its region's total, regardless of how many sub-categories are in the view — a clean alternative to table calculations that can be unreliable when filtering.` },
+    { type: 'exercise', lang: 'calc', title: 'Customer cohort analysis with FIXED LOD', hint: 'First order date per customer (FIXED), then DATETRUNC to cohort month, show cohort size and retention', solution: `1. [First Order Date]: { FIXED [Customer ID] : MIN([Order Date]) }
 2. [Cohort Month]: DATETRUNC('month', [First Order Date])
 3. [Months Since First Order]: DATEDIFF('month', [First Order Date], [Order Date])
 4. Build the cohort table:
@@ -628,8 +708,15 @@ L['tableau-w3-l4'] = {
    - [Months Since First Order] on Columns (0, 1, 2... 11)
    - COUNTD([Customer ID]) on Text/Colour (how many customers from each cohort ordered in each subsequent month)
 5. Add a calculated field [Retention Rate]:
-   COUNTD([Customer ID]) / { FIXED [Cohort Month] : COUNTD([Customer ID]) }
-   Drag this to Colour with a sequential colour scale (higher = better retention).` }
+   COUNTD([Customer ID]) / MIN({ FIXED [Cohort Month] : COUNTD([Customer ID]) })
+   Drag this to Colour with a sequential colour scale (higher = better retention). Month 0 is always 100%.
+   Tip: Superstore has about 800 customers who mostly first ordered in the first year, so later cohorts are tiny —
+   group by quarter (DATETRUNC('quarter', …)) for a steadier picture.` },
+    { type:'mistakes', lang:`calc`, items:[{ title:`Dividing by an LOD without aggregating it`, wrong:`SUM([Sales]) / { FIXED [Region] : SUM([Sales]) }`, right:`SUM([Sales]) / MIN({ FIXED [Region] : SUM([Sales]) })`, why:`An LOD expression returns a row-level value, so mixing it with SUM gives "cannot mix aggregate and non-aggregate". Wrap it in MIN, MAX or ATTR — the value is the same on every row of the region.` }, { title:`A FIXED LOD that ignores your filter`, wrong:`Filter: Region = West (blue pill)
+{ FIXED [Customer ID] : SUM([Sales]) }
+→ still counts every region`, right:`Filter: Region = West → Add to Context (grey)
+{ FIXED [Customer ID] : SUM([Sales]) }`, why:`FIXED is computed before dimension filters. Context filters run before FIXED, so put the filter in context when the LOD should respect it.` }] },
+    { type:'resources', items:[{ title:`Level of detail expressions`, url:`https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod.htm`, kind:`Docs` }, { title:`FIXED level of detail expressions`, url:`https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod_fixed.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -673,7 +760,7 @@ END
   <li><strong>Hover over a bar → update a tooltip-like detail sheet in a fixed position on the dashboard</strong>.</li>
 </ul>` },
     { type: 'tip', body: `Use a <strong>dynamic metric selector parameter</strong> to let users switch between Sales, Profit, and Quantity in a single chart — the view reuses one axis and updates based on the parameter selection. This dramatically reduces the number of charts needed on a dashboard and keeps the interface clean.` },
-    { type: 'exercise', title: 'Build a dynamic top N chart with metric switcher', hint: 'Two parameters: Top N (integer, range 5-20) and Metric (string list: Sales/Profit/Quantity). One calculated field uses both.', solution: `1. Create parameter "Top N" — Integer, Range, 5 to 20, step 1, default 10.
+    { type: 'exercise', lang: 'calc', title: 'Build a dynamic top N chart with metric switcher', hint: 'Two parameters: Top N (integer, range 5-20) and Metric (string list: Sales/Profit/Quantity). One calculated field uses both.', solution: `1. Create parameter "Top N" — Integer, Range, 5 to 20, step 1, default 10.
 2. Create parameter "Metric" — String, List: Sales | Profit | Quantity.
 3. Calculated field "Selected Metric":
    IF [Metric] = "Sales" THEN SUM([Sales])
@@ -682,9 +769,13 @@ END
 4. Calculated field "In Top N":
    RANK([Selected Metric]) <= [Top N]  (use as a filter on the view)
 5. Build: [Sub-Category] on Rows, [Selected Metric] on Columns.
-6. Drag [In Top N] to Filters → select True.
-   (Right-click filter → Add to Context if needed for correct ranking.)
-7. Show both parameter controls → changing Metric updates the bars; changing Top N trims/expands the list.` }
+6. Drag [In Top N] to Filters → select True. Right-click the filter pill → Edit Table Calculation → Compute Using: Sub-Category.
+   (It is a table-calculation filter, so it runs last — after all other filters — and ranks only what is left.)
+7. Show both parameter controls → changing Metric updates the bars; changing Top N trims/expands the list.` },
+    { type:'mistakes', lang:`calc`, items:[{ title:`A parameter that nothing uses`, wrong:`Create Parameter "Top N" → Show Parameter
+// moving the slider changes nothing`, right:`[In Top N] = RANK(SUM([Sales])) <= [Top N]
+// put [In Top N] on Filters → True`, why:`A parameter is only a value. It does something once a calculated field, filter, reference line or bin size uses it.` }] },
+    { type:'resources', items:[{ title:`Create parameters`, url:`https://help.tableau.com/current/pro/desktop/en-us/parameters_create.htm`, kind:`Docs` }, { title:`Parameter actions`, url:`https://help.tableau.com/current/pro/desktop/en-us/actions_parameters.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -696,7 +787,7 @@ L['tableau-w4-l1'] = {
     { type: 'text', body: `<h2>What is a Tableau Dashboard?</h2>
 <p>A dashboard is a canvas that combines multiple sheets, images, text boxes, and web objects into a single view. Unlike a worksheet, a dashboard does not hold data directly — it displays sheets you have already built.</p>
 <h3>Creating a Dashboard</h3>
-<p>Click the <strong>New Dashboard</strong> icon (house icon at the bottom tab bar) or go to <strong>Dashboard → New Dashboard</strong>. The left panel shows:</p>
+<p>Click the <strong>New Dashboard</strong> icon (the grid icon next to the sheet tabs at the bottom) or go to <strong>Dashboard → New Dashboard</strong>. The left panel shows:</p>
 <ul>
   <li><strong>Sheets</strong> — all worksheets in the workbook; drag them onto the canvas.</li>
   <li><strong>Objects</strong> — Horizontal/Vertical containers, Text, Image, Web Page, Blank, Navigation, Extension.</li>
@@ -718,6 +809,7 @@ L['tableau-w4-l1'] = {
   <li><strong>Vertical container</strong> — children stack top-to-bottom.</li>
 </ul>
 <p>Containers nest inside each other, allowing sophisticated grid layouts. Select a container by clicking its grey border → use the Layout pane to set exact padding, background colour, and border.</p>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/containers.svg`, alt:`A vertical root container holding a title row and two horizontal containers of charts, with a floating legend on top`, caption:`Plan the containers first; drop the sheets in second.` },
     { type: 'tip', body: `Use the <strong>Layout</strong> tab (bottom of the left panel) when a dashboard object is selected. It shows exact X, Y, W, H values for floating objects and lets you set inner/outer padding precisely. For consistent spacing, set the same padding on every container rather than inserting Blank objects as spacers.` },
     { type: 'text', body: `<h3>Dashboard Best Practices</h3>
 <ul>
@@ -727,14 +819,16 @@ L['tableau-w4-l1'] = {
   <li>Use <em>Fit → Entire View</em> on each sheet before adding it to the dashboard so charts fill their container.</li>
   <li>Test with <strong>Device Preview</strong> before publishing — a layout that looks good on Desktop may be unusable on Phone.</li>
 </ul>` },
-    { type: 'exercise', title: 'Build a two-chart dashboard with header and filter', hint: 'Create a bar chart and a line chart, place them side-by-side in a Horizontal container, add a Region filter', solution: `1. Build Sheet 1: Category vs SUM(Sales) bar chart.
+    { type: 'exercise', lang: 'text', title: 'Build a two-chart dashboard with header and filter', hint: 'Create a bar chart and a line chart, place them side-by-side in a Horizontal container, add a Region filter', solution: `1. Build Sheet 1: Category vs SUM(Sales) bar chart.
 2. Build Sheet 2: Order Date (Month/Year) vs SUM(Sales) line chart.
 3. New Dashboard → Fixed size 1200×700.
 4. Drag a Horizontal Container onto the canvas (it fills the whole row).
 5. Drag Sheet 1 into the left half, Sheet 2 into the right half.
 6. Add a Text object at the top for a title: "Sales Overview".
-7. Click the Region filter dropdown on the bar chart → "Apply to Worksheets → All Using This Data Source".
-8. The line chart will now also filter when you select a Region.` }
+7. Select the bar chart on the dashboard → its More Options menu (▾ on the frame) → Filters → Region. The Region filter card appears.
+8. On the filter card's menu (▾) → Apply to Worksheets → All Using This Data Source.
+9. The line chart now also filters when you pick a Region.` },
+    { type:'resources', items:[{ title:`Size and lay out your dashboard`, url:`https://help.tableau.com/current/pro/desktop/en-us/dashboards_organize_floatingandtiled.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -764,7 +858,7 @@ L['tableau-w4-l2'] = {
 <p>Quick shortcut: click a sheet on the dashboard → click the funnel icon (top-right of the sheet) to create a filter action in one click. This creates a default action you can then customise.</p>
 <h3>Highlight Action</h3>
 <p>Highlight actions share colour encoding across sheets. If both a bar chart and a scatter plot are coloured by Segment, a Highlight action lets clicking "Consumer" in the bar highlight Consumer marks in the scatter. Create via Dashboard → Actions → Highlight. Choose the source, trigger, and target fields to match on.</p>` },
-    { type: 'tip', body: `For <strong>URL Actions</strong>, you can embed field values in the URL using angle-bracket syntax: <code>https://example.com/product/&lt;[Product ID]&gt;</code>. Tableau URL-encodes the value automatically. This makes each row in a table link to the corresponding product page or documentation without any custom code.` },
+    { type: 'tip', body: `For <strong>URL Actions</strong>, you can embed field values in the URL with the Insert menu, which adds them in angle brackets: <code>https://example.com/product/&lt;Product ID&gt;</code>. Tableau URL-encodes the value automatically. This makes each row in a table link to the corresponding product page or documentation without any custom code.` },
     { type: 'text', body: `<h3>Go to Sheet / Navigate Action</h3>
 <p>Use Navigate actions to build multi-page dashboard experiences. Example: a summary dashboard → clicking a region bar → navigates to a Region Detail dashboard filtered to that region.</p>
 <p>Pair this with a <strong>Navigation button</strong> (Dashboard → Objects → Navigation) for breadcrumb-style back navigation. Set the button text ("← Back to Summary") and target sheet.</p>
@@ -776,12 +870,15 @@ L['tableau-w4-l2'] = {
   <li>Dashboard → Actions → Change Parameter → source: bar chart, field: [Category], target parameter: [Selected Category].</li>
   <li>Now clicking a Category bar sets the parameter, updating all views that reference it.</li>
 </ol>` },
-    { type: 'exercise', title: 'Wire a filter action between two charts', hint: 'Click the funnel icon on a source sheet to auto-create a filter action, then test by clicking a bar', solution: `1. On the dashboard, click the bar chart sheet frame → a grey border appears.
+    { type: 'exercise', lang: 'text', title: 'Wire a filter action between two charts', hint: 'Click the funnel icon on a source sheet to auto-create a filter action, then test by clicking a bar', solution: `1. On the dashboard, click the bar chart sheet frame → a grey border appears.
 2. Click the funnel icon (Filter) in the top-right corner of the sheet frame.
 3. Tableau auto-creates a filter action: clicking any bar on the bar chart filters the line chart.
 4. Click a Category bar → the line chart now shows only that Category's trend.
 5. Click an empty area of the bar chart to clear the selection and restore all data.
-6. Go to Dashboard → Actions to inspect and rename the auto-created action.` }
+6. Go to Dashboard → Actions to inspect and rename the auto-created action.` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Typing field names into a URL action`, wrong:`https://example.com/product/[Product ID]`, right:`https://example.com/product/<Product ID>
+(insert it with the ▸ Insert menu)`, why:`URL actions replace fields written in angle brackets with the clicked mark's value. Square brackets are sent as literal text.` }] },
+    { type:'resources', items:[{ title:`Actions`, url:`https://help.tableau.com/current/pro/desktop/en-us/actions.htm`, kind:`Docs` }, { title:`URL actions`, url:`https://help.tableau.com/current/pro/desktop/en-us/actions_url.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -797,7 +894,7 @@ L['tableau-w4-l3'] = {
   <li><strong>Condition tab</strong> — define a condition (e.g., SUM(Sales) > 500,000). All members meeting the condition are In.</li>
   <li><strong>Top tab</strong> — top/bottom N by an aggregation (e.g., Top 5 Products by Sales).</li>
 </ul>
-<p>Fixed sets are static until you edit them. Condition and Top sets recalculate dynamically as filters change.</p>` },
+<p>Sets made by ticking members stay fixed until you edit them. Condition and Top sets are recomputed when the data changes; like FIXED LODs they are computed <em>before</em> ordinary dimension filters, so add a filter to context if the set should respect it.</p>` },
     { type: 'text', body: `<h3>Using Sets in a View</h3>
 <p>Drag a set to the Colour mark to shade In members one colour and Out members another. Drag it to Filters to show only In members. Drag it to Rows/Columns to create two groups: "In Set" and "Out of Set".</p>
 <p><strong>In/Out Field</strong>: right-click a set → Show In / Out of Set as a computed field, or use set membership directly in calculated fields:</p>
@@ -817,14 +914,15 @@ IF [Top Products] THEN "Top 5" ELSE "Others" END</code></pre>
 <h3>Classic Use Case — Comparative Analysis</h3>
 <p>Build a "Selected Products" set (initially empty). Build a bar chart showing SUM(Sales) for all products. Build a second chart showing only In-set products with a highlight colour. Wire a Set Action from the first chart to the set. Now clicking any product in the main chart adds it to the comparison panel.</p>` },
     { type: 'tip', body: `Set Actions combined with a sheet that shows "In Set" vs "Others" create a <strong>proportional highlight</strong> pattern: as the user clicks marks, the proportion of the selected group vs the whole updates in real time — no parameters, no calculated fields needed for the selection logic.` },
-    { type: 'exercise', title: 'Build a Top N set with a parameter', hint: 'Create a parameter N (integer), a Top N set using the Top tab, and colour the bar chart by the set', solution: `1. Create parameter "Top N": Integer, current value 5, allowable values: Range 1–20.
+    { type: 'exercise', lang: 'text', title: 'Build a Top N set with a parameter', hint: 'Create a parameter N (integer), a Top N set using the Top tab, and colour the bar chart by the set', solution: `1. Create parameter "Top N": Integer, current value 5, allowable values: Range 1–20.
 2. Show parameter control on the sheet.
 3. Right-click [Sub-Category] → Create → Set → "Top Sub-Categories".
 4. Top tab → By field: SUM(Sales), Top: By field → [Top N].
 5. Drag [Sub-Category] to Rows, SUM(Sales) to Columns.
 6. Drag [Top Sub-Categories] to Colour — blue for In, grey for Out.
 7. Sort descending by Sales.
-8. Changing [Top N] from 5 to 10 immediately recolours the chart.` }
+8. Changing [Top N] from 5 to 10 immediately recolours the chart.` },
+    { type:'resources', items:[{ title:`Create sets`, url:`https://help.tableau.com/current/pro/desktop/en-us/sortgroup_sets_create.htm`, kind:`Docs` }, { title:`Set actions`, url:`https://help.tableau.com/current/pro/desktop/en-us/actions_sets.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -856,7 +954,7 @@ L['tableau-w4-l4'] = {
 <ul>
   <li><strong>Annotate → Mark</strong> — pins a callout to a specific data mark (moves with the mark as data changes).</li>
   <li><strong>Annotate → Point</strong> — pins to a fixed coordinate on the axes.</li>
-  <li><strong>Annotate → Area</strong> — a free-form text box not attached to any mark.</li>
+  <li><strong>Annotate → Area</strong> — highlights a rectangular region of the view with a note.</li>
 </ul>` },
     { type: 'tip', body: `A strong data story follows the <strong>SCR</strong> framework: <em>Situation</em> (what is the context?), <em>Complication</em> (what problem or surprise does the data reveal?), <em>Resolution</em> (what should the audience do about it?). Each story point should advance one step of this arc — resist the urge to put all insights on a single slide.` },
     { type: 'text', body: `<h3>Exporting Stories</h3>
@@ -864,18 +962,19 @@ L['tableau-w4-l4'] = {
 <ul>
   <li><strong>Tableau Public/Server</strong> — published as an interactive story viewers navigate in the browser.</li>
   <li><strong>PDF</strong> — File → Print to PDF → Story. Each story point becomes a page.</li>
-  <li><strong>PowerPoint</strong> — File → Export as PowerPoint (Tableau Desktop 2020.4+). Each point becomes a static slide image.</li>
-  <li><strong>Image</strong> — Dashboard → Export as Image (per point).</li>
+  <li><strong>PowerPoint</strong> — File → Export as PowerPoint (Tableau Desktop 2019.1+). Each point becomes a static slide image.</li>
+  <li><strong>Image</strong> — Story → Export Image (the current point).</li>
 </ul>
 <p>For executive presentations, exporting to PowerPoint is popular because it embeds the Tableau visuals as high-resolution images the presenter can annotate with standard slide tools.</p>` },
-    { type: 'exercise', title: 'Build a 4-point story from a sales dashboard', hint: 'Use Duplicate to preserve state between points, add an annotation to the "Complication" point', solution: `1. Ensure you have a regional sales dashboard built.
+    { type: 'exercise', lang: 'text', title: 'Build a 4-point story from a sales dashboard', hint: 'Use Duplicate to preserve state between points, add an annotation to the "Complication" point', solution: `1. Ensure you have a regional sales dashboard built (Region bar chart + a category chart).
 2. New Story → drag the dashboard onto the canvas.
-3. Caption: "Company Sales Overview — FY2024".
-4. Click Duplicate. Apply a filter for "South" region (the weakest). Caption: "The South Region Lags Behind".
-5. Right-click the lowest bar → Annotate → Mark → "$1.2M — 18% below target". Format the annotation.
-6. Duplicate again. Highlight the "Office Supplies" sub-category in the South. Caption: "Office Supplies Drags Down the South".
-7. Blank point → drag in a Text object with the recommendation. Caption: "Recommendation".
-8. Present mode: click through the story as a viewer would.` }
+3. Caption: "Sales by region, all years".
+4. Click Duplicate. Click the South bar (or filter to South) — South has the lowest sales of the four regions. Caption: "The South sells the least".
+5. Right-click the South bar → Annotate → Mark → write what the number means, e.g. "Lowest of four regions". Format the annotation.
+6. Duplicate again. Highlight South's weakest category — look at the data to find it. Caption: "<Category> holds the South back".
+7. Blank point → drag in a Text object with your recommendation. Caption: "Recommendation".
+8. Click through the story as a viewer would (or Window → Presentation Mode).` },
+    { type:'resources', items:[{ title:`Stories`, url:`https://help.tableau.com/current/pro/desktop/en-us/stories.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -908,14 +1007,15 @@ L['tableau-w4-l5'] = {
   <li>Publish to Tableau Public/Server and access from an actual phone to verify — the Device Preview in Desktop is close but not pixel-perfect.</li>
   <li>Check that filter controls are visible and operable on small screens — QuickFilters can become very narrow.</li>
 </ol>` },
-    { type: 'exercise', title: 'Create a phone layout for a sales dashboard', hint: 'Open Device Preview → Phone → Add Phone Layout, then rearrange sheets into a single column', solution: `1. Open your sales dashboard (two charts side by side).
+    { type: 'exercise', lang: 'text', title: 'Create a phone layout for a sales dashboard', hint: 'Open Device Preview → Phone → Add Phone Layout, then rearrange sheets into a single column', solution: `1. Open your sales dashboard (two charts side by side).
 2. Toolbar → Device Preview → Phone → Add Phone Layout.
 3. Tableau stacks the two charts vertically. The layout may look cramped — let's fix it.
 4. Click the line chart → resize it taller (drag the bottom handle down to ~300px).
 5. Click the bar chart → set Fit to "Entire View" in the sheet options.
-6. Right-click the dashboard title text object → Remove from Layout (the title takes too much space on phone).
+6. Remove the long title from the phone layout (select it → the ✕ on its frame, or untick it in the Layout pane) — it takes too much space on a phone. The desktop layout keeps it.
 7. Add a shorter Text object: "Sales Dashboard" at the top.
-8. Publish to Tableau Public → open on your phone to verify.` }
+8. Publish to Tableau Public → open on your phone to verify.` },
+    { type:'resources', items:[{ title:`Create dashboard layouts for different device types`, url:`https://help.tableau.com/current/pro/desktop/en-us/dashboards_dsd_create.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -939,6 +1039,7 @@ L['tableau-w5-l1'] = {
   <tr><td>Working offline / travelling</td><td>Extract</td></tr>
   <tr><td>Publishing to Tableau Public (live connections not supported)</td><td>Extract (required)</td></tr>
 </table>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/live-extract.svg`, alt:`A live connection queries the source on every click; an extract answers from a local hyper file that is refreshed on a schedule`, caption:`Extracts trade freshness for speed — the refresh schedule decides how fresh.` },
     { type: 'text', body: `<h3>Creating an Extract</h3>
 <p>Data Source tab → top-right connection toggle → switch from <strong>Live</strong> to <strong>Extract</strong>. Click <strong>Edit</strong> next to Extract to configure:</p>
 <ul>
@@ -948,25 +1049,33 @@ L['tableau-w5-l1'] = {
   <li><strong>Number of rows</strong> — sample (first N rows) for development/testing without loading the full dataset.</li>
 </ul>
 <p>Save the workbook. Tableau prompts you to build the extract now or later. Building extracts from large datasets can take several minutes.</p>` },
-    { type: 'tip', body: `Check your extract file size with <strong>Data → Extract → Compute Calculations Now</strong> before publishing. Pre-computing calculated fields in the extract means Tableau runs them once at extract time rather than on every query — a big speed win for dashboards with many heavy calculations. After extract creation, the <code>.hyper</code> file lives in the Tableau repository's Datasources folder.` },
+    { type: 'tip', body: `<strong>Data → (your data source) → Extract → Compute Calculations Now</strong> stores the results of eligible calculated fields inside the extract, so Tableau computes them once instead of on every query — a speed win for dashboards with heavy row-level calculations. When you first create an extract, Tableau asks where to save the <code>.hyper</code> file; by default it goes next to the workbook (Documents\\My Tableau Repository\\Datasources).` },
     { type: 'text', body: `<h3>Refreshing Extracts</h3>
 <p>A stale extract shows outdated data. Options for keeping extracts fresh:</p>
 <ul>
   <li><strong>Manual refresh</strong>: Data → Extract → Refresh (updates the local .hyper file). Then re-publish.</li>
-  <li><strong>Tableau Server / Cloud scheduled refresh</strong>: after publishing an extract-based workbook or data source, set a refresh schedule in Tableau Server (Server → Schedules). Tableau Server connects to the source on your behalf — credentials must be embedded or managed via stored credentials.</li>
+  <li><strong>Tableau Server / Cloud scheduled refresh</strong>: after publishing an extract-based workbook or data source, set a refresh schedule on the data source or workbook page in Tableau Server / Cloud (Extract Refreshes → New Extract Refresh). Tableau Server connects to the source on your behalf — credentials must be embedded or managed via stored credentials.</li>
   <li><strong>Tableau Bridge</strong>: for on-premises data sources accessed from Tableau Cloud, Tableau Bridge runs on a local machine and performs refreshes through the corporate firewall.</li>
 </ul>
 <h3>Published Data Sources</h3>
 <p>Instead of embedding a data source inside a workbook, publish it as a <strong>Published Data Source</strong> on Tableau Server/Cloud. Multiple workbooks can then connect to the same published source — when you refresh the source once, all workbooks pick up the updated data automatically.</p>` },
-    { type: 'exercise', title: 'Convert a live connection to an extract with a date filter', hint: 'Switch to Extract mode, add a filter for the last 2 years of data, then verify the file size', solution: `1. Data Source tab → switch connection toggle from Live to Extract.
+    { type: 'exercise', lang: 'text', title: 'Convert a live connection to an extract with a date filter', hint: 'Switch to Extract mode, add a filter for the last 2 years of data, then verify the file size', solution: `1. Data Source tab → switch connection toggle from Live to Extract.
 2. Click Edit next to Extract.
-3. Add Filter: [Order Date] → Relative Date → Last 2 years.
+3. Add Filter: [Order Date] → Years → tick the two most recent years in your Superstore version.
+   (Not "Relative Date → Last 2 years": Superstore's dates are in the past, so a filter relative to today keeps no rows.)
 4. Leave aggregation off (keep row-level data).
 5. Close the dialog. Save the workbook.
 6. Tableau prompts "Build Extract Now" → confirm.
 7. Once built: Data → Extract → Compute Calculations Now (pre-computes formulas).
 8. Check the Tableau repository/Datasources folder for the .hyper file and note its size.
-9. Now switch back to Live → observe the difference in query time when loading the dashboard.` }
+9. Compare the row count with the full data (the extract keeps only two years). With a small Excel file the speed difference is small;
+   on a large database table it is often dramatic.` },
+    { type:'mistakes', lang:`text`, items:[{ title:`A relative date filter on historical data`, wrong:`Extract filter: Order Date
+→ Relative date → Last 2 years
+→ 0 rows`, right:`Extract filter: Order Date
+→ Years → tick the latest two
+   years in your data`, why:`Relative dates count back from today. Superstore's orders are years in the past, so "last 2 years" matches nothing. Filter on the years that exist.` }] },
+    { type:'resources', items:[{ title:`Extract your data`, url:`https://help.tableau.com/current/pro/desktop/en-us/extracting_data.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -996,24 +1105,25 @@ L['tableau-w5-l2'] = {
   <li><strong>Data source</strong> — embed credentials or use stored credentials on Server for scheduled refreshes.</li>
   <li><strong>Permissions</strong> — who can view, interact, or edit the published workbook.</li>
 </ul>` },
-    { type: 'tip', body: `Use <strong>Server → Edit Workbook</strong> (on Tableau Cloud) to edit a published workbook directly in the browser using Tableau's web authoring interface — no Desktop license needed for viewers who only need to make minor text or layout changes. Web authoring supports most chart types and all basic formatting.` },
+    { type: 'tip', body: `On Tableau Server or Cloud, open a published workbook and click <strong>Edit</strong> to change it in the browser (web authoring) — no Desktop needed. Web editing needs a Creator or Explorer licence; Viewer licences can only look and interact. Web authoring supports most chart types and formatting.` },
     { type: 'text', body: `<h3>Embedding Tableau Views</h3>
-<p>Every published view has an embed code (Share → Embed Code). This is an <code>&lt;iframe&gt;</code> or a JavaScript embed tag using the Tableau JavaScript API (tableau.extensions). Common embedding scenarios:</p>
+<p>Every published view has an embed code (Share → Embed Code). This is a short script plus a <code>&lt;tableau-viz&gt;</code> tag (Tableau's Embedding API v3) or, for older pages, an <code>&lt;iframe&gt;</code>. Common embedding scenarios:</p>
 <ul>
   <li>Embed a dashboard in a company intranet page (SharePoint, Confluence).</li>
   <li>Embed a public viz in a blog post or news article.</li>
-  <li>Use the Tableau JavaScript API to embed and programmatically control filters from your web application.</li>
+  <li>Use the Embedding API to embed a view and control its filters and parameters from your own web application.</li>
 </ul>
 <h3>Download Options for Viewers</h3>
 <p>Published dashboards offer viewers a Download menu: Image (PNG), PDF, PowerPoint, Data (the underlying data as CSV), or the full Workbook (if the publisher allows it). Control download permissions in the workbook's Server permissions settings.</p>` },
-    { type: 'exercise', title: 'Publish a workbook to Tableau Public', hint: 'File → Save to Tableau Public, name the workbook, then copy the embed code', solution: `1. Ensure your workbook has an extract (Tableau Public requires it).
+    { type: 'exercise', lang: 'text', title: 'Publish a workbook to Tableau Public', hint: 'File → Save to Tableau Public, name the workbook, then copy the embed code', solution: `1. Tableau Public saves data as an extract automatically — any live connection is converted when you save.
 2. File → Save to Tableau Public as... → sign in if prompted.
 3. Name: "Sales Analytics Demo".
 4. All sheets selected → Save.
 5. Wait for the upload (may take 30–60 seconds for larger extracts).
 6. Once in the browser, click Share → Embed Code. Copy the iframe snippet.
-7. In a blank HTML file: paste the snippet and open in browser to verify the embed works.
-8. Back on Public: click your profile → Edit Details → confirm the workbook is public (not hidden).` }
+7. In a blank HTML file: paste the snippet and open it in a browser to verify the embed works.
+8. On your Tableau Public profile, check the viz is visible (each viz has a visibility toggle) and add a description.` },
+    { type:'resources', items:[{ title:`Save workbooks to Tableau Public`, url:`https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm`, kind:`Docs` }, { title:`Tableau Embedding API v3`, url:`https://help.tableau.com/current/api/embedding_api/en-us/index.html`, kind:`Docs` }] }
   ]
 };
 
@@ -1028,16 +1138,15 @@ L['tableau-w5-l3'] = {
   <li><strong>Complex calculations at query time</strong> — heavy LOD expressions or row-level calculated fields on large datasets.</li>
   <li><strong>Live connections to slow sources</strong> — every interaction triggers a round trip to the database.</li>
   <li><strong>Unfiltered joins/blends</strong> — Tableau fetches all rows then joins, which can be enormous.</li>
-  <li><strong>Context filters not used</strong> — without context, Tableau must evaluate all filters independently.</li>
 </ul>` },
     { type: 'text', body: `<h3>Performance Recording</h3>
 <p>Help → Settings and Performance → Start Performance Recording. Interact with your dashboard normally. Stop recording. Tableau opens a new workbook showing a Gantt chart of every event (query, layout calculation, geocoding, rendering) with durations. This tells you exactly which query is slow — target that first.</p>
 <h3>Key Optimisation Techniques</h3>
 <ul>
-  <li><strong>Use Extracts</strong> — the .hyper columnar format is typically 10–100× faster than a live OLTP database for analytical queries.</li>
+  <li><strong>Use Extracts</strong> — the .hyper columnar format is usually much faster than a live transactional (OLTP) database for analytical queries.</li>
   <li><strong>Pre-compute calculations in the extract</strong> — Data → Extract → Compute Calculations Now.</li>
   <li><strong>Reduce mark count</strong> — aggregate to a higher grain. Show top 20 products, not all 10,000 SKUs.</li>
-  <li><strong>Context Filters</strong> — add the most restrictive filter (e.g., year) to context so subsequent filters operate on the smaller dataset.</li>
+  <li><strong>Context filters, sparingly</strong> — a context filter helps only when it cuts the data a lot (roughly ten times smaller); otherwise building the context costs more than it saves.</li>
   <li><strong>Materialise LODs in the data source</strong> — for expensive FIXED LODs, compute them in your data warehouse as a column instead of in Tableau at query time.</li>
   <li><strong>Reduce dashboard complexity</strong> — split a 10-chart dashboard into two 5-chart tabs. Users can navigate to what they need.</li>
 </ul>` },
@@ -1047,17 +1156,17 @@ L['tableau-w5-l3'] = {
   <li>Use <strong>Tableau's query fusion</strong> — if two sheets use the exact same data source, fields, and filters, Tableau may combine them into one query. Ensure sheets don't diverge unnecessarily.</li>
   <li><strong>Avoid blending where possible</strong> — database joins (in the data source) are faster than Tableau data blending, which happens in-memory after both queries complete.</li>
   <li><strong>Don't show all data in a table</strong> — a table with 50,000 rows renders slowly and is unreadable. Use aggregations, or add pagination via a parameter.</li>
-  <li><strong>Set Actions over Filter Actions for large dashboards</strong> — Set Actions pass membership (In/Out) rather than filter values, which can be faster to evaluate for complex logic.</li>
   <li><strong>Warm up the cache</strong> — on Tableau Server, use Subscriptions or a scheduled task to pre-render popular dashboards so the first user of the day doesn't wait for cold queries.</li>
 </ul>` },
-    { type: 'exercise', title: 'Run a Performance Recording and identify the slowest query', hint: 'Help → Settings and Performance → Start Performance Recording, navigate the dashboard, then stop', solution: `1. Help → Settings and Performance → Start Performance Recording.
+    { type: 'exercise', lang: 'text', title: 'Run a Performance Recording and identify the slowest query', hint: 'Help → Settings and Performance → Start Performance Recording, navigate the dashboard, then stop', solution: `1. Help → Settings and Performance → Start Performance Recording.
 2. Load your dashboard. Click a filter to change a value. Click another filter.
 3. Help → Settings and Performance → Stop Performance Recording.
 4. Tableau opens "Tableau Performance Summary" workbook.
 5. Look at the "Events Sorted by Time" bar chart — the longest bar is your bottleneck.
 6. Hover over the bar to see: Query text, duration, and which worksheet triggered it.
 7. If the slow event is a "Query", check: Is there an unfiltered LOD? Is the source a live connection?
-8. Apply one fix (e.g., switch to Extract) → re-record → compare total load time.` }
+8. Apply one fix (e.g., switch to Extract) → re-record → compare total load time.` },
+    { type:'resources', items:[{ title:`Create a performance recording`, url:`https://help.tableau.com/current/pro/desktop/en-us/perf_record_create_desktop.htm`, kind:`Docs` }, { title:`Optimise workbook performance`, url:`https://help.tableau.com/current/pro/desktop/en-us/performance_tips.htm`, kind:`Docs` }] }
   ]
 };
 
@@ -1093,20 +1202,23 @@ L['tableau-w5-l4'] = {
   <li><strong>Remove borders and shadows</strong> from dashboard objects (Layout pane → set border to None, shadow off).</li>
   <li><strong>Use a custom colour palette</strong> — Preferences.tps file in the Tableau repository. Define brand colours so all workbooks use consistent hex values.</li>
   <li><strong>Worksheet formatting</strong> — Format → Worksheet → set background to None (transparent), so the dashboard background colour shows through.</li>
-  <li><strong>Tooltips</strong> — customise every tooltip (Tooltip button in Marks card). Remove auto-generated field names and write natural language: "Sales: £<SUM(Sales)>" → "£<SUM(Sales)> in sales".</li>
+  <li><strong>Tooltips</strong> — customise every tooltip (Tooltip button in Marks card). Remove auto-generated field names and write natural language: "Sales: $<SUM(Sales)>" → "$<SUM(Sales)> in sales".</li>
   <li><strong>Consistent fonts</strong> — Format → Workbook (applies globally). Use a maximum of 2 font sizes: header and body.</li>
   <li><strong>Hide unnecessary sheet tabs</strong> — on published workbooks, hide worksheet tabs so viewers cannot navigate away from the intended dashboard.</li>
 </ul>` },
-    { type: 'exercise', title: 'Audit an existing dashboard against design principles', hint: 'Check colour consistency, remove gridlines, and rewrite a tooltip in natural language', solution: `1. Open a dashboard with multiple charts.
+    { type: 'exercise', lang: 'text', title: 'Audit an existing dashboard against design principles', hint: 'Check colour consistency, remove gridlines, and rewrite a tooltip in natural language', solution: `1. Open a dashboard with multiple charts.
 2. Colour audit: right-click a dimension on Colour → Edit Colors. Note which hex values are used.
    If different charts use slightly different shades for the same category, standardise to one.
 3. Remove gridlines: Format → Lines (on a worksheet) → Grid Lines → None.
 4. Remove row/column dividers: Format → Lines → Row/Column Dividers → None.
-5. Rewrite a tooltip: click Tooltip in the Marks card → edit the text from the auto-generated
-   "Category: <Category>" to "<Category> generated <SUM(Sales)> in sales, accounting for
-   <PERCENTOFTOTAL(SUM([Sales]))> of the total."
+5. Rewrite a tooltip: drag [Sales] onto the Tooltip shelf → right-click that pill → Quick Table Calculation → Percent of Total.
+   Click Tooltip → replace the auto-generated text with
+   "<Category> generated <SUM(Sales)> in sales — <% of Total SUM(Sales)> of the total." (insert each field with Insert).
 6. Check: does the title communicate the key insight? If it says "Sales by Category and Region",
-   rewrite it to something like "Technology Leads in All Regions".` }
+   rewrite it to the finding, for example "Technology brings in the most sales".` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Red–green for good and bad`, wrong:`Colour: Red-Green Diverging`, right:`Colour: Orange-Blue Diverging
+(or Tableau's Color Blind palette)`, why:`About 1 in 12 men cannot tell red from green. Orange–blue keeps the good/bad contrast for everyone.` }] },
+    { type:'resources', items:[{ title:`Visual best practices (Tableau Blueprint)`, url:`https://help.tableau.com/current/blueprint/en-us/bp_visual_best_practices.htm`, kind:`Guide` }] }
   ]
 };
 
@@ -1127,10 +1239,9 @@ L['tableau-w5-l5'] = {
     { type: 'text', body: `<h3>Step 1 — Data Preparation</h3>
 <p>Connect to Sample - Superstore (Excel). In the Data Source tab:</p>
 <ul>
-  <li>Join Orders to Returns on [Order ID] (Left Join) — adds a "Returned" field.</li>
-  <li>Create a calculated field: <code>Returned = IF ISNULL([Returned]) THEN "No" ELSE "Yes" END</code></li>
-  <li>Create an Extract with a filter: [Order Date] → Relative Date → Last 4 Years.</li>
-  <li>Compute Calculations Now to pre-aggregate where possible.</li>
+  <li>Drag the Returns sheet next to Orders and set the relationship (or a Left Join) on [Order ID] — adds a "Returned" field.</li>
+  <li>Create a calculated field <code>Return Status</code>: <code>IF ISNULL([Returned]) THEN "Not returned" ELSE "Returned" END</code> (a new name — a calculation cannot reuse an existing field's name).</li>
+  <li>Switch the connection to Extract (keep all years).</li>
 </ul>
 <h3>Step 2 — KPI Header Sheet</h3>
 <p>Build a "KPI Row" sheet with four BANs (Big Ass Numbers) using text marks:</p>
@@ -1138,15 +1249,15 @@ L['tableau-w5-l5'] = {
   <li>Total Sales: <code>SUM([Sales])</code> formatted as currency.</li>
   <li>Total Profit: <code>SUM([Profit])</code> with colour: green if positive, red if negative.</li>
   <li>Profit Ratio: <code>SUM([Profit])/SUM([Sales])</code> as percentage.</li>
-  <li>YoY Growth: <code>(SUM([Sales]) - LOOKUP(SUM([Sales]),-1)) / ABS(LOOKUP(SUM([Sales]),-1))</code> — table calc across years.</li>
+  <li>YoY Growth (latest year vs the year before), with no date needed in the view:<br><code>SUM(IF YEAR([Order Date]) = { MAX(YEAR([Order Date])) } THEN [Sales] END) / SUM(IF YEAR([Order Date]) = { MAX(YEAR([Order Date])) } - 1 THEN [Sales] END) - 1</code></li>
 </ul>` },
     { type: 'text', body: `<h3>Step 3 — Core Analysis Sheets</h3>
 <p>Build these sheets (aim for 6–8 total, keeping it focused):</p>
 <ul>
-  <li><strong>Regional Sales Bar</strong>: Region on Rows, SUM(Sales) on Columns. Colour by Profit Ratio (diverging palette: red-white-green). Sort descending. Add a reference line at the company average profit ratio.</li>
+  <li><strong>Regional Sales Bar</strong>: Region on Rows, SUM(Sales) on Columns. Colour by Profit Ratio (diverging palette, e.g. Orange-Blue). Sort descending. Add a reference line at the company average profit ratio.</li>
   <li><strong>Time Series Line</strong>: Order Date (continuous Month) on Columns, SUM(Sales) on Rows. Add Forecast (Analytics pane → Forecast → Show Forecast). Dual-axis with SUM(Profit) bars.</li>
-  <li><strong>Category Treemap</strong>: Sub-Category on Colour and Label, SUM(Sales) on Size, Profit Ratio on Colour. Reveals high-revenue but low-profit sub-categories instantly.</li>
-  <li><strong>Customer Scatter Plot</strong>: SUM(Sales) on Columns, SUM(Profit) on Rows, Customer Name on Detail. Colour: Returned = "Yes" → orange, "No" → blue. Quadrant reference lines at 0 profit and median sales. Top-left quadrant = high revenue, low profit (at-risk customers).</li>
+  <li><strong>Category Treemap</strong>: Sub-Category on Label, SUM(Sales) on Size, Profit Ratio on Colour. Reveals high-revenue but low-profit sub-categories instantly.</li>
+  <li><strong>Customer Scatter Plot</strong>: SUM(Sales) on Columns, SUM(Profit) on Rows, Customer Name on Detail, Segment on Colour. Reference lines at 0 profit and at median sales. The bottom-right area = high sales but low or negative profit (at-risk customers).</li>
 </ul>
 <p>Add a Parameter: "Selected Metric" (Sales/Profit/Quantity) and wire it to the Regional Sales bar so the VP can toggle which metric the bars show.</p>` },
     { type: 'text', body: `<h3>Step 4 — Dashboard Assembly</h3>
@@ -1161,10 +1272,10 @@ L['tableau-w5-l5'] = {
 <p>Wire actions:</p>
 <ul>
   <li>Filter action: Regional Sales bar → all other sheets (filter by Region when a bar is clicked).</li>
-  <li>Highlight action: Category Treemap ↔ Customer Scatter (shared colour by Category).</li>
-  <li>Set Action: Customer Scatter → "Selected Customers" set → a floating KPI showing total sales for selected customers only (using FIXED LOD: <code>{FIXED [Customer Name] : SUM([Sales])}</code> filtered by the set).</li>
+  <li>Filter action: Category Treemap → Customer Scatter (click a sub-category to see which customers buy it).</li>
+  <li>Set Action: Customer Scatter → a "Selected Customers" set (Customer Name) → a small KPI sheet showing <code>SUM(IF [Selected Customers] THEN [Sales] END)</code> — the sales of the customers the VP has selected.</li>
 </ul>` },
-    { type: 'exercise', title: 'Complete the capstone and publish to Tableau Public', hint: 'Add a mobile layout, build 3 story points, publish, and share the link', solution: `Step 5 — Mobile Layout:
+    { type: 'exercise', lang: 'text', title: 'Complete the capstone and publish to Tableau Public', hint: 'Add a mobile layout, build 3 story points, publish, and share the link', solution: `Step 5 — Mobile Layout:
 1. Device Preview → Phone → Add Phone Layout.
 2. Rearrange: KPI row, then Time Series, then Regional bar, then Treemap.
 3. Remove the Customer Scatter from phone (too dense for small screens).
@@ -1172,37 +1283,44 @@ L['tableau-w5-l5'] = {
 
 Step 6 — Story:
 1. New Story. Point 1: drag the dashboard → caption "Sales are growing — but profitability varies by region".
-2. Duplicate. Click the South region bar (action filters all charts). Caption: "The South has the lowest profit ratio at 12%".
-3. Annotate the lowest-profit sub-category in the treemap → "Tables generate negative profit in the South".
-4. Duplicate. Narrative text box: "Recommendation: Discount controls on Tables in the South could recover $120k in annual profit."
+2. Duplicate. Click the region bar with the lowest profit ratio (the colour shows it — in Superstore it is Central, not the region with the lowest sales). Caption: "<Region> keeps the least of each sale as profit".
+3. Annotate the sub-category with the biggest loss in that region in the treemap → "<Sub-Category> loses money in <Region>".
+4. Duplicate. Narrative text box with a recommendation, backed by a number from your dashboard (for example the discount level on loss-making orders).
 
 Step 7 — Publish:
 1. File → Save to Tableau Public as "Sales Analytics Dashboard — Superstore".
 2. Copy the share link.
 3. Copy the embed code for a portfolio page.
-4. Verify on mobile browser that the phone layout renders correctly.` }
+4. Verify on mobile browser that the phone layout renders correctly.` },
+    { type:'mistakes', lang:`calc`, items:[{ title:`A table-calculation YoY in a single number`, wrong:`(SUM([Sales]) - LOOKUP(SUM([Sales]), -1))
+  / LOOKUP(SUM([Sales]), -1)
+// BAN with no Year in the view → blank`, right:`SUM(IF YEAR([Order Date]) = { MAX(YEAR([Order Date])) }
+    THEN [Sales] END)
+/ SUM(IF YEAR([Order Date]) = { MAX(YEAR([Order Date])) } - 1
+    THEN [Sales] END) - 1`, why:`LOOKUP needs a previous mark — a year in the view. A KPI number has only one mark. The LOD version finds the latest year itself, so it works anywhere.` }] },
+    { type:'resources', items:[{ title:`Tableau Public gallery — Viz of the Day`, url:`https://public.tableau.com/app/discover/viz-of-the-day`, kind:`Gallery`, note:`ideas for layouts` }] }
   ]
 };
 
 
 L['tableau-w1-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 1 Quiz — Getting Started with Tableau</h2><p>Test your knowledge of the Tableau interface, data connections, core chart types (bar, line, pie), filters, sorting, the Marks card, and tooltip customisation.</p>` }
+  { type:'text', body:`<h2>Module 1 Quiz — Getting Started with Tableau</h2><p>Test your knowledge of the Tableau workspace, dimensions and measures, discrete and continuous fields, joins, unions and blends, filters and context, and tooltips.</p>` }
 ]};
 
 L['tableau-w2-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 2 Quiz — Core Chart Types &amp; Visual Analytics</h2><p>Test your knowledge of time series with trend lines and forecasting, geographic maps, scatter plots with clustering, dual-axis charts, histograms, and box plots.</p>` }
+  { type:'text', body:`<h2>Module 2 Quiz — Core Chart Types &amp; Visual Analytics</h2><p>Test your knowledge of trend lines and forecasts, maps, scatter plots, dual-axis charts, histograms and box plots.</p>` }
 ]};
 
 L['tableau-w3-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 3 Quiz — Calculations &amp; LOD Expressions</h2><p>Test your knowledge of calculated fields, string/date/number functions, logical functions (IF, CASE, ZN), table calculations (running total, rank, percent of total), LOD expressions (FIXED, INCLUDE, EXCLUDE), and parameters.</p>` }
+  { type:'text', body:`<h2>Module 3 Quiz — Calculations &amp; LOD Expressions</h2><p>Test your knowledge of calculated fields, logical functions, table calculations, level of detail expressions and parameters.</p>` }
 ]};
 
 L['tableau-w4-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 4 Quiz — Dashboards &amp; Interactivity</h2><p>Test your knowledge of dashboard layout (tiled vs floating, containers), dashboard actions (filter, highlight, URL, navigate), sets and set actions, story points, and mobile device layouts.</p>` }
+  { type:'text', body:`<h2>Module 4 Quiz — Dashboards &amp; Interactivity</h2><p>Test your knowledge of dashboard layout, dashboard actions, sets and set actions, stories and device layouts.</p>` }
 ]};
 
 L['tableau-w5-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 5 Quiz — Publishing, Performance &amp; Best Practices</h2><p>Test your knowledge of data extracts vs live connections, publishing to Tableau Public and Server, performance optimisation, dashboard design principles, and the end-to-end capstone workflow.</p>` }
+  { type:'text', body:`<h2>Module 5 Quiz — Publishing, Performance &amp; Best Practices</h2><p>Test your knowledge of extracts and live connections, publishing, performance, and dashboard design principles.</p>` }
 ]};
 
 })();

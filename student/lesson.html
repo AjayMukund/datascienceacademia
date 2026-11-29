@@ -276,11 +276,11 @@ html, body { height: 100%; overflow: hidden; }
 <script src="../content/lessons/ml-content.js?v=f11d4b25"></script>
 <script src="../content/lessons/dl-content.js?v=fe06b8d9"></script>
 <script src="../content/lessons/fe-content.js?v=001b1d52"></script>
-<script src="../content/lessons/nlp-content.js?v=48e27fae"></script>
+<script src="../content/lessons/nlp-content.js?v=5f6c0237"></script>
 <script src="../content/lessons/cv-content.js?v=4d2cb836"></script>
 <script src="../content/lessons/excel-content.js?v=b0682fc5"></script>
-<script src="../content/lessons/tableau-content.js?v=52b2f7ba"></script>
-<script src="../content/lessons/powerbi-content.js?v=bcdd7c93"></script>
+<script src="../content/lessons/tableau-content.js?v=53b24b96"></script>
+<script src="../content/lessons/powerbi-content.js?v=732c4fd8"></script>
 <script src="../content/lessons/aws-content.js?v=42841f6e"></script>
 <script src="../content/lessons/azure-content.js?v=841a4e47"></script>
 <script src="../content/lessons/dataviz-content.js?v=4f3db3ab"></script>
@@ -391,7 +391,11 @@ const HL={
       re:/(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:''|[^'])*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g, ci:true},
   dax:{kw:new Set('var return in let each if then else and or not true false asc desc skip dense'.split(' ')),
       bi:new Set('calculate calculatetable filter all allexcept allselected removefilters values distinct related relatedtable sum sumx average averagex min max minx maxx count counta countrows distinctcount divide rankx topn switch selectedvalue hasonevalue isinscope isblank blank userelationship crossfilter totalytd totalmtd totalqtd datesytd datesinperiod datesbetween dateadd sameperiodlastyear previousmonth previousquarter parallelperiod calendar calendarauto addcolumns selectcolumns summarize summarizecolumns datatable format year month quarter day date eomonth today lookupvalue userprincipalname username iferror coalesce keepfilters'.split(' ')),
-      re:/(\/\/[^\n]*|--[^\n]*|\/\*[\s\S]*?\*\/)|("(?:""|[^"])*")|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_.]*)/g, ci:true}
+      re:/(\/\/[^\n]*|--[^\n]*|\/\*[\s\S]*?\*\/)|("(?:""|[^"])*")|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_.]*)/g, ci:true},
+  calc:{kw:new Set('if then elseif else end case when and or not in fixed include exclude true false null'.split(' ')),
+      bi:new Set('sum avg min max count countd attr median percentile stdev var datediff datetrunc datepart datename dateadd dateparse makedate today now year quarter month week day zn ifnull isnull iif lookup running_sum running_avg rank rank_dense index first last size total window_sum window_avg window_max window_min window_percentile str int float left right mid len contains startswith endswith find replace upper lower proper trim split round abs sqrt log ln power div username'.split(' ')),
+      re:/(\/\/[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g, ci:true},
+  text:{kw:new Set(),bi:new Set(),re:/(?!)/g}
 };
 function highlight(c, lang){
   const raw=c.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');   // callers pass escaped text

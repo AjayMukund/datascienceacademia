@@ -48,7 +48,7 @@ L['powerbi-w1-l1'] = {
   <tr><td>Sharing</td><td>Power BI Service (Pro licence)</td><td>Email / SharePoint</td><td>Tableau Server / Public</td></tr>
   <tr><td>Microsoft 365 integration</td><td>Native (Teams, SharePoint)</td><td>Native</td><td>Via connectors</td></tr>
 </table>` },
-    { type: 'exercise', title: 'Install Power BI Desktop and explore the interface', hint: 'Open the Microsoft Store, search "Power BI Desktop", install, then open and explore the three views', solution: `1. Open Microsoft Store → search "Power BI Desktop" → Get (free).
+    { type: 'exercise', lang: 'text', title: 'Install Power BI Desktop and explore the interface', hint: 'Open the Microsoft Store, search "Power BI Desktop", install, then open and explore the three views', solution: `1. Open Microsoft Store → search "Power BI Desktop" → Get (free).
 2. Launch Power BI Desktop → sign in with a Microsoft account (or skip).
 3. Close the splash screen → notice the three view icons in the left sidebar:
    - Chart icon = Report view (default)
@@ -98,7 +98,7 @@ L['powerbi-w1-l2'] = {
   <li><strong>Help</strong> — DAX reference, Community, Power BI blog.</li>
 </ul>` },
     { type: 'tip', body: `Use <strong>View → Performance Analyzer</strong> to see how long each visual takes to render and what DAX query it runs. This is the single most useful debugging tool for slow reports — open it, click "Start recording", then interact with your report to see query durations per visual.` },
-    { type: 'exercise', title: 'Navigate all three views and identify key panes', hint: 'Load dsa-retail-sales.xlsx (Sales, Products and Customers tables), then explore all three views', solution: `1. Home → Get data → Excel workbook → choose dsa-retail-sales.xlsx.
+    { type: 'exercise', lang: 'text', title: 'Navigate all three views and identify key panes', hint: 'Load dsa-retail-sales.xlsx (Sales, Products and Customers tables), then explore all three views', solution: `1. Home → Get data → Excel workbook → choose dsa-retail-sales.xlsx.
 2. In the Navigator tick the tables Sales, Products and Customers (the ones with the table icon) → Load.
 3. Click the Data view icon (table grid) → click the Sales table → scroll through OrderID, OrderDate, Amount…
 4. Click the Model view icon → Power BI has already linked Sales to Products (ProductID) and Customers (CustomerID).
@@ -140,7 +140,7 @@ L['powerbi-w1-l3'] = {
 <p>For REST APIs that return JSON, use Get data → Web with a URL that returns JSON, then use Power Query's JSON parsing functions to expand nested fields.</p>
 <h3>Managing Data Sources</h3>
 <p>After loading, go to <strong>Home → Transform data → Data source settings</strong> to see all connected sources. You can change credentials, update file paths, and remove connections here — without rebuilding your queries from scratch.</p>` },
-    { type: 'exercise', title: 'Connect to an Excel file and a CSV simultaneously', hint: 'Use Get data twice: the Sales table from dsa-retail-sales.xlsx and products.csv, then relate them on ProductID', solution: `1. New report. Home → Get data → Excel workbook → dsa-retail-sales.xlsx → Navigator → tick only the Sales table → Load.
+    { type: 'exercise', lang: 'text', title: 'Connect to an Excel file and a CSV simultaneously', hint: 'Use Get data twice: the Sales table from dsa-retail-sales.xlsx and products.csv, then relate them on ProductID', solution: `1. New report. Home → Get data → Excel workbook → dsa-retail-sales.xlsx → Navigator → tick only the Sales table → Load.
 2. Home → Get data → Text/CSV → products.csv → the preview shows 6 columns → Transform Data.
 3. Check the column types (ListPrice and UnitCost should be Whole Number) → rename the query "Products" → Close & Apply.
 4. Model view → both tables appear. If Power BI did not link them, drag Sales[ProductID] onto Products[ProductID].
@@ -190,7 +190,7 @@ L['powerbi-w1-l4'] = {
 <p>When you are done with transformations, click <strong>Home → Close & Apply</strong>. Power Query executes all steps and loads the results into the Power BI data model. This is when the data physically enters the .pbix file.</p>
 <p>If you click <strong>Close & Apply → Apply</strong> (dropdown), Power Query applies pending changes without closing the editor — useful when you want to verify the model after partial changes.</p>
 <p>If you click <strong>Discard</strong>, all unapplied changes in the editor are discarded and the model is unchanged.</p>` },
-    { type: 'exercise', title: 'Load and clean a messy CSV in Power Query', hint: 'Promote headers, fix data types, remove blank rows, and rename columns before loading', solution: `1. Get data → Text/CSV → sales-raw.csv → Transform Data (not Load).
+    { type: 'exercise', lang: 'text', title: 'Load and clean a messy CSV in Power Query', hint: 'Promote headers, fix data types, remove blank rows, and rename columns before loading', solution: `1. Get data → Text/CSV → sales-raw.csv → Transform Data (not Load).
    Problems to fix: a "Row" index column, dates as DD-MM-YYYY text, prices like "₹1,250" (text), two blank rows, a TOTAL row at the end.
 2. Headers: Power Query already promoted the first row. If you see Column1, Column2… use Home → Use First Row as Headers.
 3. Right-click the Row column → Remove.
@@ -239,7 +239,7 @@ L['powerbi-w1-l5'] = {
   <li>Resize a visual by dragging its handles. Move it by dragging from the centre.</li>
 </ul>` },
     { type: 'tip', body: `Hold <strong>Ctrl</strong> and click multiple visuals to select them all. Then use <strong>Format → Align</strong> in the ribbon to align left edges, centres, or right edges. Use <strong>Distribute → Horizontally</strong> to space them evenly. This produces a much cleaner layout than manually pixel-nudging each visual.` },
-    { type: 'exercise', title: 'Build a 3-visual sales dashboard page', hint: 'Add a card for total sales, a bar chart by category, and a slicer by year', solution: `1. In Report view, with the Sales and Products tables from dsa-retail-sales.xlsx loaded:
+    { type: 'exercise', lang: 'text', title: 'Build a 3-visual sales dashboard page', hint: 'Add a card for total sales, a bar chart by category, and a slicer by year', solution: `1. In Report view, with the Sales and Products tables from dsa-retail-sales.xlsx loaded:
 2. Click Slicer → drag Sales[OrderDate] to the Field well → in the well, click the arrow next to OrderDate and remove Quarter, Month and Day so only Year is left → place top-left.
 3. Click Card → drag Sales[Amount] to Field well → place top-centre → format: title off, callout value 28pt.
 4. Click Clustered bar chart → Y-axis: Products[Category], X-axis: Sales[Amount] → Data labels: on.
@@ -309,7 +309,7 @@ L['powerbi-w2-l1'] = {
 </ul>
 <p>The formula bar shows the M expression for the selected step. Every dialog action generates M code. Learning to read and edit M directly unlocks transformations that no dialog provides.</p>` },
     { type: 'tip', body: `Right-click any Applied Step → <strong>View Native Query</strong> (available when connected to a relational database with query folding). This shows the SQL Power Query generates for that step. Query folding means the transformation runs in the database — much faster than fetching all rows then filtering in Power BI. Steps that break folding (like custom M functions) force Power BI to download everything — watch for the folding indicator.` },
-    { type: 'exercise', title: 'Audit a query\'s Applied Steps and rename them', hint: 'Open an existing query, click each step, observe the formula bar, and rename steps to descriptive names', solution: `1. Home → Transform data to open Power Query Editor.
+    { type: 'exercise', lang: 'text', title: 'Audit a query\'s Applied Steps and rename them', hint: 'Open an existing query, click each step, observe the formula bar, and rename steps to descriptive names', solution: `1. Home → Transform data to open Power Query Editor.
 2. Click your Sales query in the Queries pane.
 3. In Applied Steps, click "Changed Type" → formula bar shows: = Table.TransformColumnTypes(...)
 4. Click "Filtered Rows" → formula bar shows: = Table.SelectRows(..., each [Column] = "value")
@@ -356,7 +356,7 @@ L['powerbi-w2-l2'] = {
 <p>To remove columns: select them (Ctrl+click multiple) → right-click → Remove Columns. Or use <strong>Home → Choose Columns</strong> to select only the columns to keep — useful when a source has 80 columns but you need 10.</p>
 <p>To reorder columns: drag column headers left or right, or right-click a header → <strong>Move</strong> → Left, Right, To Beginning or To End. Reordering does not affect query performance but makes the data preview and the Fields pane more navigable.</p>
 <p>Always remove columns you don't need — every unused column occupies RAM in the VertiPaq engine and slows model compression.</p>` },
-    { type: 'exercise', title: 'Split a full name column and clean a date column', hint: 'Use Split Column by delimiter for names, Replace Values + Change Type for dates', solution: `1. Get data → Text/CSV → employees.csv → Transform Data. Columns: Full Name, Join Date (text "DD-MM-YYYY"), Department, Email.
+    { type: 'exercise', lang: 'text', title: 'Split a full name column and clean a date column', hint: 'Use Split Column by delimiter for names, Replace Values + Change Type for dates', solution: `1. Get data → Text/CSV → employees.csv → Transform Data. Columns: Full Name, Join Date (text "DD-MM-YYYY"), Department, Email.
 2. Right-click "Full Name" → Duplicate Column (keeps the original).
 3. Select the copy → Transform → Split Column → By Delimiter → Space → Left-most delimiter.
 4. Rename the two new columns "First Name" and "Last Name".
@@ -410,7 +410,7 @@ L['powerbi-w2-l3'] = {
 <p>You can add multiple aggregations at once (click "Add aggregation"). Example: Group by [Region] → Sum of Sales, Count of Orders.</p>
 <p>Group By is useful for pre-aggregating large datasets before loading — e.g. collapsing 10M row transaction data to monthly totals if row-level granularity is not needed.</p>` },
     { type: 'tip', body: `When filtering dates in Power Query, prefer <strong>relative date filters</strong> ("in the previous 12 months") over absolute date filters ("after 01/01/2024"). Relative filters stay correct at every refresh — absolute filters become stale and require manual updates. Access them via column header dropdown → Date Filters → In the Previous…` },
-    { type: 'exercise', title: 'Filter, deduplicate, and summarise a transactions table', hint: 'Filter to completed orders, remove duplicates on order ID, then Group By region and sum sales', solution: `1. Get data → Text/CSV → transactions.csv → Transform Data. Columns: OrderID, Region, Status, Sales (269 rows, some exported twice).
+    { type: 'exercise', lang: 'text', title: 'Filter, deduplicate, and summarise a transactions table', hint: 'Filter to completed orders, remove duplicates on order ID, then Group By region and sum sales', solution: `1. Get data → Text/CSV → transactions.csv → Transform Data. Columns: OrderID, Region, Status, Sales (269 rows, some exported twice).
 2. Column header dropdown on "Status" → Text Filters → Equals → "Completed" → OK.
 3. Select the "OrderID" column → Home → Remove Rows → Remove Duplicates.
 4. Home → Group By → Group by: Region → New column: "Total Sales" → Operation: Sum → Column: Sales → OK.
@@ -474,7 +474,7 @@ L['powerbi-w2-l4'] = {
   <li><strong>Use a Power Query Merge</strong> when you need to bring a lookup value physically into a table (e.g. add a "Category" column from a product table into the fact table, so you can build a calculated column that references it). Also use Merge when you are building a single flat table for a specific purpose and do not need both tables separately.</li>
 </ul>
 <p>In general, prefer Model relationships — they are more flexible and produce better DAX performance than denormalised merged tables.</p>` },
-    { type: 'exercise', title: 'Merge a product lookup table into a sales facts table', hint: 'Left join Sales to Products on ProductID, then expand Category and UnitCost', solution: `1. Load two queries: "Sales" from dsa-retail-sales.xlsx (has ProductID) and "Products" from products.csv (ProductID, Category, UnitCost…).
+    { type: 'exercise', lang: 'text', title: 'Merge a product lookup table into a sales facts table', hint: 'Left join Sales to Products on ProductID, then expand Category and UnitCost', solution: `1. Load two queries: "Sales" from dsa-retail-sales.xlsx (has ProductID) and "Products" from products.csv (ProductID, Category, UnitCost…).
 2. Click the "Sales" query in the Queries pane.
 3. Home → Merge Queries → Right table: Products → match on ProductID (both sides) → Join Kind: Left Outer → OK.
 4. A new "Products" column appears at the right. Click its expand icon.
@@ -539,7 +539,7 @@ in
   #"Changed Type"</code></pre>
 <p>Each step references the output of the previous step by name. The final step name after <code>in</code> is what the query returns. Understanding this structure lets you write steps directly in the Advanced Editor (Home → Advanced Editor) for operations no dialog supports.</p>` },
     { type: 'tip', body: `Open the <strong>Advanced Editor</strong> (Home → Advanced Editor) to see the full M script for a query. You can edit it directly — paste M from documentation, Stack Overflow, or AI assistants. This is the escape hatch for any transformation the dialog-based UI cannot express. Always click "Done" and check for syntax errors before closing.` },
-    { type: 'exercise', title: 'Add a profit margin column and a tier label using M', hint: 'Use Custom Column for the margin calculation and Conditional Column for the tier', solution: `1. In Power Query, open the Sales query from dsa-retail-sales.xlsx (it has [Amount] and [Cost] columns).
+    { type: 'exercise', lang: 'text', title: 'Add a profit margin column and a tier label using M', hint: 'Use Custom Column for the margin calculation and Conditional Column for the tier', solution: `1. In Power Query, open the Sales query from dsa-retail-sales.xlsx (it has [Amount] and [Cost] columns).
 2. Add Column → Custom Column → Name: "Profit" → Formula: [Amount] - [Cost] → OK.
 3. Add Column → Custom Column → Name: "Profit Margin %" → Formula: ([Amount] - [Cost]) / [Amount] → OK.
 4. Set both new columns' type to Decimal Number (a custom column starts as "any" type — ABC123 icon).
@@ -609,7 +609,7 @@ The rest of the course uses this DateTable and its column names.` },
   <li>Flattening Product → Sub-Category → Category into a single Product dimension is simpler and equally performant.</li>
 </ul>
 <p>Only use a snowflake when the source data is normalised and flattening it would require complex Power Query joins that are harder to maintain.</p>` },
-    { type: 'exercise', title: 'Design a star schema from a flat CSV', hint: 'Identify fact and dimension columns, split the flat table in Power Query, create relationships in Model view', solution: `1. Get data → Text/CSV → flat-sales.csv → Transform Data. One wide table (921 rows): OrderID, Date, CustomerID, CustomerName, CustomerCity, ProductID, ProductName, Category, Quantity, UnitPrice, TotalSales.
+    { type: 'exercise', lang: 'dax', title: 'Design a star schema from a flat CSV', hint: 'Identify fact and dimension columns, split the flat table in Power Query, create relationships in Model view', solution: `1. Get data → Text/CSV → flat-sales.csv → Transform Data. One wide table (921 rows): OrderID, Date, CustomerID, CustomerName, CustomerCity, ProductID, ProductName, Category, Quantity, UnitPrice, TotalSales.
 2. In Power Query, duplicate the query twice.
 3. Query 1 (Facts): keep OrderID, Date, CustomerID, ProductID, Quantity, UnitPrice, TotalSales.
 4. Query 2 (Customers): keep CustomerID, CustomerName, CustomerCity → Remove Duplicates on CustomerID.
@@ -660,7 +660,7 @@ L['powerbi-w3-l2'] = {
     { type: 'text', body: `<h3>Role-Playing Dimensions</h3>
 <p>A "role-playing dimension" is a dimension table that serves multiple roles in a fact table. The Date table is the most common example — a sales fact might have OrderDate, ShipDate, and DeliveryDate, all referencing the same Date table.</p>
 <p>Power BI's approach: create multiple inactive relationships (one per date column), make the most common one active, and use USERELATIONSHIP in measures for the others. Alternatively, create multiple copies of the Date table (DateOrder, DateShip, DateDelivery) — more memory but simpler DAX and model diagram.</p>` },
-    { type: 'exercise', title: 'Create and validate a star schema with two date roles', hint: 'Add OrderDate and ShipDate relationships to the Date table, make one active, write a USERELATIONSHIP measure', solution: `1. Use the Sales table from dsa-retail-sales.xlsx (OrderDate, ShipDate, Amount) and the DateTable from Lesson 1.
+    { type: 'exercise', lang: 'dax', title: 'Create and validate a star schema with two date roles', hint: 'Add OrderDate and ShipDate relationships to the Date table, make one active, write a USERELATIONSHIP measure', solution: `1. Use the Sales table from dsa-retail-sales.xlsx (OrderDate, ShipDate, Amount) and the DateTable from Lesson 1.
 2. Model view → drag Sales[OrderDate] to DateTable[Date] → relationship created (active by default).
 3. Drag Sales[ShipDate] to DateTable[Date] → second relationship (inactive — shown as dashed line).
 4. Modeling → New Measure:
@@ -726,7 +726,7 @@ Profit Margin % = DIVIDE(SUM(Sales[Amount]) - SUM(Sales[Cost]), SUM(Sales[Amount
 </table>
 <h3>Measure Tables</h3>
 <p>Best practice: create a dedicated empty table (Modeling → New Table → <code>_Measures = {0}</code>) and store all your measures in it. This keeps the Fields pane organised and makes it obvious that these are calculations, not columns from a source table. Hide the "Value" column from the _Measures table.</p>` },
-    { type: 'exercise', title: 'Create a profit column and a dynamic profit measure', hint: 'Add a calculated column for per-row profit, then a measure for aggregate profit ratio', solution: `1. In Data view, click the Sales table.
+    { type: 'exercise', lang: 'dax', title: 'Create a profit column and a dynamic profit measure', hint: 'Add a calculated column for per-row profit, then a measure for aggregate profit ratio', solution: `1. In Data view, click the Sales table.
 2. Modeling → New Column:
    Profit = Sales[Amount] - Sales[Cost]
 3. Verify: Data view shows Profit column with per-row values.
@@ -804,7 +804,7 @@ Return Rate = DIVIDE(COUNTROWS(Returns), COUNTROWS(Sales), 0)</code></pre>
   <li>Set the Description (tooltip shown in the Fields pane on hover).</li>
 </ul>
 <p>Currency measures should be formatted as Currency with 2 decimal places. Ratios should be Percentage. Counts should be Whole Number. Setting formats on measures avoids the need to format every visual that uses them.</p>` },
-    { type: 'exercise', title: 'Build a KPI card row using basic aggregation measures', hint: 'Create measures for Total Sales, Order Count, Unique Customers, and Avg Order Value, then display them as cards', solution: `1. Modeling → New Table → _Measures = {0} → hide the "Value" column.
+    { type: 'exercise', lang: 'dax', title: 'Build a KPI card row using basic aggregation measures', hint: 'Create measures for Total Sales, Order Count, Unique Customers, and Avg Order Value, then display them as cards', solution: `1. Modeling → New Table → _Measures = {0} → hide the "Value" column.
 2. Click the _Measures table → New Measure:
    Total Sales = SUM(Sales[Amount])
    (Format: Currency, 2 decimal places)
@@ -887,7 +887,7 @@ CALCULATE(
   <li>Return the scalar result.</li>
 </ol>
 <p>This mental model explains all CALCULATE behaviour, no matter how complex the nesting.</p>` },
-    { type: 'exercise', title: 'Build a % of total and a category-specific measure using CALCULATE', hint: 'Use ALL for the denominator in a ratio measure, and a column filter for a category-specific total', solution: `1. In the _Measures table:
+    { type: 'exercise', lang: 'dax', title: 'Build a % of total and a category-specific measure using CALCULATE', hint: 'Use ALL for the denominator in a ratio measure, and a column filter for a category-specific total', solution: `1. In the _Measures table:
    % of Grand Total = DIVIDE(
      SUM(Sales[Amount]),
      CALCULATE(SUM(Sales[Amount]), ALL(Sales)),
@@ -971,7 +971,7 @@ A measure does not have row context. <code>SUM(Sales[Amount]) * Sales[Discount]<
 Calculated columns are computed once, at refresh, before anyone clicks anything. A slicer never changes them. If a number should change with the slicer selection, it must be a measure.</p>
 <p><strong>Mistake 3: Forgetting that CALCULATE triggers context transition.</strong><br>
 Inside an iterator (like SUMX), if you wrap an expression in CALCULATE, the current row context transitions to a filter. This is powerful but can produce unexpected results if misunderstood.</p>` },
-    { type: 'exercise', title: 'Write SUMX measures and observe context differences', hint: 'Build a Total Revenue measure, a per-row SUMX profit measure, and compare them in a matrix', solution: `1. Sales has Quantity, UnitPrice, Discount, Amount and Cost columns.
+    { type: 'exercise', lang: 'dax', title: 'Write SUMX measures and observe context differences', hint: 'Build a Total Revenue measure, a per-row SUMX profit measure, and compare them in a matrix', solution: `1. Sales has Quantity, UnitPrice, Discount, Amount and Cost columns.
 2. New Measure: Total Revenue = SUM(Sales[Amount])
 3. New Measure: Gross Sales = SUMX(Sales, Sales[Quantity] * Sales[UnitPrice])
 4. New Measure: Gross Sales Wrong = SUM(Sales[Quantity] * Sales[UnitPrice])
@@ -1057,7 +1057,7 @@ Sales MTD = TOTALMTD(SUM(Sales[Amount]), DateTable[Date])
 
 // Quarter-to-date
 Sales QTD = TOTALQTD(SUM(Sales[Amount]), DateTable[Date])</code></pre>` },
-    { type: 'exercise', title: 'Build a YTD, LY, and YoY% measure suite', hint: 'Create the three measures and display them in a line chart and matrix with date on the axis', solution: `1. Ensure DateTable is marked as Date Table.
+    { type: 'exercise', lang: 'dax', title: 'Build a YTD, LY, and YoY% measure suite', hint: 'Create the three measures and display them in a line chart and matrix with date on the axis', solution: `1. Ensure DateTable is marked as Date Table.
 2. New Measure: Sales YTD = TOTALYTD(SUM(Sales[Amount]), DateTable[Date])
 3. New Measure: Sales LY = CALCULATE(SUM(Sales[Amount]), SAMEPERIODLASTYEAR(DateTable[Date]))
 4. New Measure: YoY % = DIVIDE([Total Sales] - [Sales LY], [Sales LY], 0)
@@ -1148,7 +1148,7 @@ RETURN
   )</code></pre>
 <p>This pattern — a MetricTable with metric names, a slicer on the report, and SELECTEDVALUE in a measure — creates a dynamic metric switcher that lets users toggle between KPIs without changing visuals.</p>` },
     { type: 'tip', body: `For the dynamic metric switcher, create a disconnected table (not related to any fact/dimension) containing metric names. Use Home → Enter data, or Modeling → New table: <code>MetricTable = DATATABLE("MetricName", STRING, {{"Sales"}, {"Profit"}, {"Quantity"}})</code>. (The shorter <code>{"Sales", "Profit", "Quantity"}</code> also works, but its column is called <code>Value</code>.) Since it is disconnected, selecting a value in the slicer does not filter the model — it only sets SELECTEDVALUE, which your measure reads.` },
-    { type: 'exercise', title: 'Build a product rank measure and a dynamic metric switcher', hint: 'Use RANKX with ALL for ranking, create a disconnected MetricTable, and write a SWITCH/SELECTEDVALUE measure', solution: `1. New Measure:
+    { type: 'exercise', lang: 'dax', title: 'Build a product rank measure and a dynamic metric switcher', hint: 'Use RANKX with ALL for ranking, create a disconnected MetricTable, and write a SWITCH/SELECTEDVALUE measure', solution: `1. New Measure:
    Product Rank = RANKX(ALL(Products[ProductName]), [Total Sales], , DESC, DENSE)
 2. Add a table visual: Products[ProductName], [Total Sales], [Product Rank].
 3. Sort by [Product Rank] ascending — verify top product = rank 1.
@@ -1241,7 +1241,7 @@ RETURN CurrentSales  // temporarily return just this to check its value
 VAR isDetail = ISINSCOPE(Products[ProductName])
 RETURN
   IF(isDetail, [Total Sales], [Total Sales] * 1.1)  // add 10% uplift at totals</code></pre>` },
-    { type: 'exercise', title: 'Refactor a nested YoY measure using VAR', hint: 'Take a working but unreadable YoY measure and rewrite it with named variables', solution: `1. Start with this unreadable measure:
+    { type: 'exercise', lang: 'dax', title: 'Refactor a nested YoY measure using VAR', hint: 'Take a working but unreadable YoY measure and rewrite it with named variables', solution: `1. Start with this unreadable measure:
    YoY Ugly = DIVIDE(
      SUM(Sales[Amount]) - CALCULATE(SUM(Sales[Amount]), SAMEPERIODLASTYEAR(DateTable[Date])),
      CALCULATE(SUM(Sales[Amount]), SAMEPERIODLASTYEAR(DateTable[Date])), 0)
@@ -1347,7 +1347,7 @@ RETURN
     "C — Long Tail"
   )</code></pre>` },
     { type: 'tip', body: `For Pareto and cumulative measures, always use <code>ALL()</code> on the dimension you're ranking over — otherwise the filter context from the visual removes products not currently shown, and the cumulative % calculation breaks. The ALL() call inside CALCULATE ensures the full product list is evaluated regardless of any visual or slicer filter.` },
-    { type: 'exercise', title: 'Build a Pareto chart with cumulative % line', hint: 'Rank products, compute cumulative sales and %, create a combo bar+line chart', solution: `1. Measures (in _Measures table):
+    { type: 'exercise', lang: 'dax', title: 'Build a Pareto chart with cumulative % line', hint: 'Rank products, compute cumulative sales and %, create a combo bar+line chart', solution: `1. Measures (in _Measures table):
    Product Rank = RANKX(ALL(Products[ProductName]), [Total Sales], , DESC, DENSE)
 
    Grand Total Sales = CALCULATE([Total Sales], ALL(Products))
@@ -1435,7 +1435,7 @@ L['powerbi-w5-l1'] = {
 </ul>
 <p>Ensure geographic columns have their Data Category set: select the column in Model/Data view → Column tools tab → Data category → Country, State/Province, City, Postal Code, etc.</p>` },
     { type: 'tip', body: `For map visuals with ambiguous location names (e.g. "Springfield" exists in multiple states), add a full hierarchy: City + State + Country. Drag all three to the Location field and Power BI disambiguates using the full address. If you only pass "Springfield", the map may plot it in the wrong country.` },
-    { type: 'exercise', title: 'Build one of each core chart type from the same dataset', hint: 'With dsa-retail-sales.xlsx: bar chart by Category, line chart by Month, scatter of Discount vs Profit, map by State', solution: `1. Bar chart: X-axis = [Total Sales], Y-axis = Products[Category]. Sort descending.
+    { type: 'exercise', lang: 'text', title: 'Build one of each core chart type from the same dataset', hint: 'With dsa-retail-sales.xlsx: bar chart by Category, line chart by Month, scatter of Discount vs Profit, map by State', solution: `1. Bar chart: X-axis = [Total Sales], Y-axis = Products[Category]. Sort descending.
 2. Line chart: X-axis = DateTable[Month] (sorted by Month Number), Values = [Total Sales], [Sales LY]. Add a DateTable[Year] slicer set to 2025.
 3. Scatter: X-axis = Average of Sales[Discount], Y-axis = [Total Profit], Values (Details) = Products[SubCategory], Size = [Total Sales].
    Look for sub-categories with high discounts and low profit — Tables is the one to investigate.
@@ -1499,7 +1499,7 @@ L['powerbi-w5-l2'] = {
 <p>The KPI visual is ideal for executive dashboards where the primary question is "are we on track?" rather than "what is the breakdown?".</p>` },
     { type:'figure', src:`assets/lessons/powerbi/charts/monthly-sales-vs-target.png`, alt:`Line chart of monthly total sales and the monthly sales target from 2023 to 2025; sales swing above and below the smoother target line`, caption:`Monthly sales against the Targets table — the line your KPI visual's trend is built from. 2025 finishes just under target.` },
     { type: 'tip', body: `For a row of KPI cards at the top of a dashboard, use a <strong>single multi-row card</strong> rather than four separate cards if space is tight. But for full formatting control — individual colours, conditional formatting, custom labels, different font sizes per card — use separate Card visuals inside a horizontal container. The extra effort is worth it for polished executive dashboards.` },
-    { type: 'exercise', title: 'Build a KPI header with cards and a date slicer', hint: 'Add 3 card visuals for Sales, Profit, and Order Count, plus a relative date slicer', solution: `1. Add a Slicer → DateTable[Date] → Format → Slicer settings → Style: Relative date.
+    { type: 'exercise', lang: 'dax', title: 'Build a KPI header with cards and a date slicer', hint: 'Add 3 card visuals for Sales, Profit, and Order Count, plus a relative date slicer', solution: `1. Add a Slicer → DateTable[Date] → Format → Slicer settings → Style: Relative date.
    Set to "Last 12 months" — this slicer now auto-updates every day.
 2. Add Card → [Total Sales] → Format: callout value 32pt, category label "Total Revenue".
 3. Add Card → [Total Profit] → Conditional format: callout colour → Rules:
@@ -1558,7 +1558,7 @@ RETURN
 <p>Choose whether to show icons only (hide the numeric value) or icons alongside the value. "Icons only" creates a compact traffic light column for executive summaries.</p>
 <h3>Applying to Matrix Rows</h3>
 <p>In a matrix, conditional formatting applies to the cell at the intersection of rows and columns. You can apply different formatting to different measures — e.g. green/red on Profit Margin but data bars on Total Sales — within the same matrix visual.</p>` },
-    { type: 'exercise', title: 'Apply gradient and icon conditional formatting to a matrix', hint: 'Build a Region × Category matrix, add gradient on Sales and traffic light icons on YoY%', solution: `1. Add a matrix: Rows = Customers[Region], Columns = Products[Category], Values = [Total Sales], [YoY %].
+    { type: 'exercise', lang: 'text', title: 'Apply gradient and icon conditional formatting to a matrix', hint: 'Build a Region × Category matrix, add gradient on Sales and traffic light icons on YoY%', solution: `1. Add a matrix: Rows = Customers[Region], Columns = Products[Category], Values = [Total Sales], [YoY %].
    Add a slicer on DateTable[Year] and select 2025 (YoY % compares with 2024 — without a year selected it has nothing sensible to compare).
 2. Click [Total Sales] dropdown in Values → Conditional formatting → Background color.
    Format style: Gradient. Minimum: white. Maximum: your theme's primary colour. Apply.
@@ -1611,7 +1611,7 @@ L['powerbi-w5-l4'] = {
 <p>Setup on the <strong>target report</strong> (the detail report): add the drill-through field to the target page as usual and switch <strong>Cross-report</strong> to On in the drill-through settings.</p>
 <p>Setup on the <strong>source report</strong>: File → Options and settings → Options → Current file → Report settings → turn on <em>Allow visuals in this report to use drillthrough targets from other reports</em>. After publishing, right-click a mark → Drill through → the target page appears with the other report's name.</p>
 <p>Both reports must be published to the same workspace (or the same app), and the field names and types must match. Useful for separating a high-level executive dashboard from detailed operational reports while keeping them navigable.</p>` },
-    { type: 'exercise', title: 'Build a drill-through from a region summary to a customer detail page', hint: 'Set up drill-through field on the detail page, then right-click a region bar to test', solution: `1. Report view: rename the current page "Region Summary". Add a bar chart: Customers[Region] vs [Total Sales].
+    { type: 'exercise', lang: 'text', title: 'Build a drill-through from a region summary to a customer detail page', hint: 'Set up drill-through field on the detail page, then right-click a region bar to test', solution: `1. Report view: rename the current page "Region Summary". Add a bar chart: Customers[Region] vs [Total Sales].
 2. Add a new page → rename "Region Detail".
 3. On Region Detail: Visualizations pane → Drill through → drag Customers[Region] into "Add drill-through fields here".
    Power BI adds a Back button to the page.
@@ -1661,7 +1661,7 @@ L['powerbi-w5-l5'] = {
 <h3>Bookmark Navigator</h3>
 <p>Insert → Buttons → Navigator → Bookmark Navigator. Shows all bookmarks as buttons — useful for "chapter" navigation in a story-style report (similar to Tableau Story Points).</p>
 <p>Group bookmarks: in the Bookmarks pane, Ctrl+click several bookmarks → "…" → Group. Then select the Bookmark Navigator → Format → Bookmarks → choose which group it shows, so one page can have several navigators.</p>` },
-    { type: 'exercise', title: 'Build a tabbed navigation system using buttons and bookmarks', hint: 'Create two visual groups, one bookmark per group, two buttons — clicking each shows only that group', solution: `1. On the canvas, build two visual groups side by side:
+    { type: 'exercise', lang: 'text', title: 'Build a tabbed navigation system using buttons and bookmarks', hint: 'Create two visual groups, one bookmark per group, two buttons — clicking each shows only that group', solution: `1. On the canvas, build two visual groups side by side:
    Group A: a bar chart and a slicer.
    Group B: a table and a map.
    (Both groups occupy the same canvas space — they will be toggled.)
@@ -1718,7 +1718,7 @@ L['powerbi-w6-l1'] = {
 </ol>
 <h3>Web Authoring</h3>
 <p>In Power BI Service, open a report → Edit. A limited but capable web authoring interface opens — you can add visuals, modify DAX measures, change formatting, and add pages without going back to Desktop. Useful for quick fixes after publishing. Complex model changes (relationships, Power Query) still require Desktop.</p>` },
-    { type: 'exercise', title: 'Publish a report and create a dashboard from it', hint: 'Publish from Desktop, open in Service, pin two visuals to a new dashboard', solution: `1. In Power BI Desktop: Home → Publish → select your workspace → wait for upload.
+    { type: 'exercise', lang: 'text', title: 'Publish a report and create a dashboard from it', hint: 'Publish from Desktop, open in Service, pin two visuals to a new dashboard', solution: `1. In Power BI Desktop: Home → Publish → select your workspace → wait for upload.
 2. Click the "Open in Power BI" link → report opens in browser.
 3. Click a bar chart visual → hover → click the pin icon (top-right of visual).
 4. Pin to: New dashboard → name "Sales Overview Dashboard" → Pin.
@@ -1775,7 +1775,7 @@ L['powerbi-w6-l2'] = {
   <li>Anyone who can download the .pbix or edit the model can see all the data. Give report readers the Viewer role or App access, never edit rights.</li>
   <li>Workspace Admins, Members and Contributors are not filtered by RLS — they always see all data. RLS applies to Viewers and to people who get the report through an App or sharing.</li>
 </ul>` },
-    { type: 'exercise', title: 'Set up Dynamic RLS with a user-region mapping table', hint: 'Create the Users table, link it to Regions, define the USERPRINCIPALNAME() filter, test with View as', solution: `1. In Power BI Desktop (model from dsa-retail-sales.xlsx): Home → Enter data → create a table:
+    { type: 'exercise', lang: 'dax', title: 'Set up Dynamic RLS with a user-region mapping table', hint: 'Create the Users table, link it to Regions, define the USERPRINCIPALNAME() filter, test with View as', solution: `1. In Power BI Desktop (model from dsa-retail-sales.xlsx): Home → Enter data → create a table:
    | Email                      | Region |
    | (your sign-in email)       | West   |
    | south.manager@example.com  | South  |
@@ -1854,7 +1854,7 @@ L['powerbi-w6-l3'] = {
   <li>Filter your date column: <code>[Date] &gt;= RangeStart and [Date] &lt; RangeEnd</code> (one side inclusive, so no row is loaded twice).</li>
   <li>Back in Desktop, right-click the table in the Data pane → <strong>Incremental refresh</strong> → set how many years to keep and how many days to refresh → publish. The Service then creates and refreshes the partitions.</li>
 </ol>` },
-    { type: 'exercise', title: 'Publish a report and configure scheduled daily refresh', hint: 'Publish to Service, enter data source credentials, enable daily refresh at 6am', solution: `1. In Power BI Desktop: publish to your workspace.
+    { type: 'exercise', lang: 'text', title: 'Publish a report and configure scheduled daily refresh', hint: 'Publish to Service, enter data source credentials, enable daily refresh at 6am', solution: `1. In Power BI Desktop: publish to your workspace.
 2. Power BI Service → your workspace → click "…" next to the semantic model → Settings.
    (A model built on local files needs a gateway or the files moved to OneDrive/SharePoint first — see above.)
 3. Under "Data source credentials": click "Edit credentials" → enter your database username and password → Save.
@@ -1909,7 +1909,7 @@ L['powerbi-w6-l4'] = {
   <li><strong>Use import mode</strong> — DirectQuery fires a database query on every interaction. Import mode queries the in-memory VertiPaq engine, which is 10–100× faster for analytical queries.</li>
   <li><strong>Pre-aggregate large tables</strong> in Power Query when row-level detail is not needed — load monthly summaries instead of daily transactions if the report never shows daily data.</li>
 </ul>` },
-    { type: 'exercise', title: 'Profile and optimise a slow report using Performance Analyzer', hint: 'Start recording, interact with visuals, identify the slowest query, apply one fix, and re-measure', solution: `1. Open a report with 8+ visuals (or the capstone report from the next lesson).
+    { type: 'exercise', lang: 'dax', title: 'Profile and optimise a slow report using Performance Analyzer', hint: 'Start recording, interact with visuals, identify the slowest query, apply one fix, and re-measure', solution: `1. Open a report with 8+ visuals (or the capstone report from the next lesson).
 2. View → Performance Analyzer → Start recording.
 3. Click "Refresh visuals" to render all visuals.
 4. Click a slicer to trigger cross-filtering.
@@ -1999,7 +1999,7 @@ Dynamic KPI = SWITCH(
   <li>3 Cards: Total Sales, YoY %, Profit Margin %.</li>
   <li>Single bar chart by Region.</li>
 </ul>` },
-    { type: 'exercise', title: 'Complete the capstone — publish, set up RLS, and configure refresh', hint: 'After building all pages, publish to Service, assign Dynamic RLS, and set a daily 6am refresh schedule', solution: `Step 4 — Mobile Layout:
+    { type: 'exercise', lang: 'dax', title: 'Complete the capstone — publish, set up RLS, and configure refresh', hint: 'After building all pages, publish to Service, assign Dynamic RLS, and set a daily 6am refresh schedule', solution: `Step 4 — Mobile Layout:
 1. View → Mobile layout → arrange Page 4 visuals in a single column.
 2. Increase card font sizes to 28pt. Remove data labels from bar chart.
 
