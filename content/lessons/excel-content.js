@@ -6,10 +6,14 @@ const L = window.DSA_LESSON_CONTENT;
 /* ─── WEEK 1 — Excel Fundamentals ───────────────────────────────────────── */
 
 L['excel-w1-l1'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Workbooks, Worksheets & Navigation',
   sections: [
     { type: 'text', body: `<h2>Excel as a Data Tool</h2>
 <p>Microsoft Excel is the most widely used tool for data analysis in business. Before writing any formula, you need a firm grip on how Excel organises data and how to move around it efficiently.</p>
+<h3>Your practice workbook</h3>
+<p>Every exercise in this course uses <code>dsa-excel-practice.xlsx</code> (download it with the <strong>⬇ Practice files</strong> button at the top of any lesson). It holds a fictional retailer's 2025 orders — 1,350 rows, amounts in rupees — as an Excel table called <strong>SalesData</strong>, plus one small sheet for each exercise (Raw Data, Products, Orders, Reps, Names, Customers, Grid, Staff, Monthly). The "Check:" values in the solutions were calculated in Excel on this workbook, so you can compare your answer with ours.</p>
+<p><strong>Which Excel?</strong> Everything works in Excel 2019 or later, except the lessons marked <em>Excel 365 / 2021</em> (XLOOKUP and the dynamic-array functions FILTER, SORT, UNIQUE, SEQUENCE, TAKE). Excel for the web is free with a Microsoft account and has all of them.</p>
 <h3>Workbook vs Worksheet</h3>
 <ul>
   <li><strong>Workbook</strong> — the entire .xlsx file. One file = one workbook.</li>
@@ -40,18 +44,22 @@ L['excel-w1-l1'] = {
     { type: 'tip', body: `Use <strong>Ctrl + Page Up / Page Down</strong> to switch between worksheets. For a workbook with many sheets, right-click the navigation arrows (bottom-left) to get a full sheet list and jump directly.` },
     { type: 'text', body: `<h3>The Name Box</h3>
 <p>The Name Box (top-left, showing the current cell address) is more powerful than it looks. Click it and type a cell address or range to navigate there instantly. You can also type a name to jump to a Named Range (covered in Week 3). This is faster than scrolling for known destinations.</p>` },
-    { type: 'exercise', title: 'Build a workbook structure', hint: 'Create 3 sheets: Raw Data, Analysis, Dashboard. Rename, colour-code, and freeze headers.', solution: `1. Open a new workbook.
+    { type: 'exercise', lang: 'excel', title: 'Build a workbook structure', hint: 'Create 3 sheets: Raw Data, Analysis, Dashboard. Rename, colour-code, and freeze headers.', solution: `1. Open a new workbook.
 2. Double-click "Sheet1" tab → rename to "Raw Data".
 3. Right-click the tab → Tab Color → choose green.
 4. Click the + icon to add two more sheets, rename to "Analysis" and "Dashboard".
 5. In Raw Data, add headers in row 1: Date, Region, Product, Sales.
 6. Select row 2 (click row number 2).
 7. View → Freeze Panes → Freeze Panes.
-8. Scroll down — row 1 headers stay visible.` }
+8. Scroll down — row 1 headers stay visible.
+9. Now open dsa-excel-practice.xlsx: Ctrl+End on SalesData jumps to I1351 (1,350 orders + the header row);
+   Ctrl+Page Down walks through the other practice sheets.` },
+    { type:'resources', items:[{ title:`Keyboard shortcuts in Excel`, url:`https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel`, kind:`Reference` }] }
   ]
 };
 
 L['excel-w1-l2'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Data Types, Formatting & Input Validation',
   sections: [
     { type: 'text', body: `<h2>Excel Data Types</h2>
@@ -64,11 +72,12 @@ L['excel-w1-l2'] = {
 </ul>
 <p>Excel infers type from what you type. Prefix a number with an apostrophe (') to force text storage — useful for account codes like "0042" that must not lose leading zeros.</p>
 <h3>Dates in Excel</h3>
-<p>Excel stores dates as integers (serial numbers): 1 = 1 January 1900. Today's date is roughly 45,000. This means you can subtract dates to get the number of days between them. Time is stored as a decimal fraction of a day (0.5 = noon). Format the cell to display it as a date — the underlying value is always a number.</p>` },
+<p>Excel stores dates as integers (serial numbers): 1 = 1 January 1900. 29 November 2026 is 46,355. This means you can subtract dates to get the number of days between them. Time is stored as a decimal fraction of a day (0.5 = noon). Format the cell to display it as a date — the underlying value is always a number.</p>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/date-serial.svg`, alt:`Serial numbers 1, 45658, 46355 and 46355.5 above the dates and time they represent`, caption:`Dates are numbers: format changes how they look, not what they are.` },
     { type: 'text', body: `<h3>Number Formatting</h3>
 <p>Formatting changes how a value <em>appears</em> without changing the underlying value. Key formats:</p>
 <ul>
-  <li><strong>Currency</strong> — £1,234.56 or $1,234.56. Use Accounting format for aligned decimal points in financial tables.</li>
+  <li><strong>Currency</strong> — ₹1,234.56 or $1,234.56. Use Accounting format for aligned decimal points in financial tables. (Indian lakh/crore grouping such as ₹12,34,567 follows your Windows region setting, English (India).)</li>
   <li><strong>Percentage</strong> — multiplies by 100 and adds %. 0.25 → 25%.</li>
   <li><strong>Custom number format</strong> — e.g. <code>#,##0.0"K"</code> displays 1500 as 1,500.0K. Build formats in Format Cells → Number → Custom.</li>
   <li><strong>Date formats</strong> — <code>dd/mm/yyyy</code>, <code>mmm-yy</code> (Jan-24), <code>dddd</code> (Monday).</li>
@@ -85,15 +94,20 @@ L['excel-w1-l2'] = {
   <li><strong>Custom formula</strong> — any formula returning TRUE/FALSE. e.g. <code>=LEN(A1)=10</code> enforces exactly 10 characters.</li>
 </ul>
 <p>Add an <strong>Input Message</strong> (shown when cell is selected) and an <strong>Error Alert</strong> (shown on invalid entry) to guide users.</p>` },
-    { type: 'exercise', title: 'Create a validated data entry form', hint: 'Use List validation for Region, Whole Number for Quantity, Date validation for Order Date', solution: `1. In B2: Data → Data Validation → Allow: List → Source: North,South,East,West → OK.
+    { type: 'exercise', lang: 'excel', title: 'Create a validated data entry form', hint: 'Use List validation for Region, Whole Number for Quantity, Date validation for Order Date', solution: `1. In B2: Data → Data Validation → Allow: List → Source: North,South,East,West → OK.
 2. In C2: Data → Data Validation → Allow: Whole number → between 1 and 9999 → OK.
 3. In D2: Data → Data Validation → Allow: Date → between 01/01/2020 and 31/12/2030 → OK.
 4. For each, add an Input Message: "Enter the Region for this order."
-5. Try entering an invalid value — the Error Alert should block it.` }
+5. Try entering an invalid value — the Error Alert should block it.` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`Numbers stored as text`, wrong:`=SUM('Raw Data'!F2:F1351)
+→ 73 quantities are text and are skipped`, right:`Data → Text to Columns → Finish
+(or =VALUE(F2) in a helper column)`, why:`Text that looks like a number is left-aligned and ignored by SUM. Convert the column first — the Raw Data sheet has 73 of them.` }] },
+    { type:'resources', items:[{ title:`Apply data validation to cells`, url:`https://support.microsoft.com/en-us/excel/get-started/apply-data-validation-to-cells`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w1-l3'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Cell References — Relative, Absolute & Mixed',
   sections: [
     { type: 'text', body: `<h2>Why References Matter</h2>
@@ -108,23 +122,27 @@ L['excel-w1-l3'] = {
   <li><code>A$1</code> — row locked (1), column adjusts. Copy across → column increments; copy down → row stays 1.</li>
 </ul>
 <p><strong>Shortcut:</strong> Press <strong>F4</strong> while the cursor is on a reference to cycle through all four combinations: A1 → $A$1 → A$1 → $A1 → A1.</p>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/references.svg`, alt:`Relative, absolute and mixed references and how each changes when a formula is copied down and across`, caption:`The dollar sign pins the column, the row, or both.` },
     { type: 'text', body: `<h3>Building a Multiplication Table</h3>
 <p>Mixed references are most clearly demonstrated by a multiplication table. Put 1–10 in row 1 (B1:K1) and column A (A2:A11). In cell B2, enter:</p>
 <pre>=B$1 * $A2</pre>
 <p>Copy this formula to fill B2:K11. The row is locked for the header row, and the column is locked for the left column — so each cell correctly multiplies its row header by its column header.</p>` },
     { type: 'text', body: `<h3>3D References</h3>
 <p>Excel supports references across multiple sheets: <code>=SUM(Sheet1:Sheet3!B5)</code> sums cell B5 on Sheet1, Sheet2, and Sheet3 — a "3D reference." Useful for consolidating monthly sheets into an annual summary.</p>` },
-    { type: 'tip', body: `A common mistake: writing <code>=A1*tax_rate</code> where tax_rate is in cell B1. When you copy the formula down, B1 becomes B2, B3... and returns wrong results. Always use <code>=A1*$B$1</code> to lock the tax rate cell. The F4 shortcut makes this instant.` },
-    { type: 'exercise', title: 'Commission calculator with a locked rate', hint: 'Put sales values in A2:A11, commission rate in B1 (absolute). Formula in B2: =A2*$B$1', solution: `1. Type "Sales" in A1, "Commission Rate" in B1 header area.
-2. In B1 (or a named cell), enter 0.08 (8%).
-3. In C1 type "Commission".
-4. In C2: =A2*$B$1   (lock B1 with $).
-5. Copy C2 down to C11 — each row uses its own Sales but the same locked rate.
-6. Change B1 to 0.10 — all commissions update instantly.` }
+    { type: 'tip', body: `A common mistake: writing <code>=A1*B1</code> where B1 holds the tax rate. When you copy the formula down, B1 becomes B2, B3... and returns wrong results. Use <code>=A1*$B$1</code> to lock the tax rate cell (or name the cell <code>tax_rate</code> — a name never shifts). The F4 shortcut makes this instant.` },
+    { type: 'exercise', lang: 'excel', title: 'Commission calculator with a locked rate', hint: 'Put sales values in A2:A11, commission rate in B1 (absolute). Formula in B2: =A2*$B$1', solution: `Use the Reps sheet (A = Rep Name, B = Target, C = Actual Sales, rows 2–11).
+1. In F1 type "Commission rate", in G1 type 8% (the rate lives in its own cell).
+2. In D1 type "Commission". In D2: =C2*$G$1   (G1 locked with $ — press F4 after clicking G1).
+3. Copy D2 down to D11 — each row uses its own sales but the same locked rate.
+4. Check: =SUM(D2:D11) gives 904,560 (8% of 1,13,07,000).
+5. Change G1 to 10% — every commission updates at once; the total becomes 11,30,700.` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`Copying a formula with an unlocked rate cell`, wrong:`D2: =C2*G1   copied down → D3: =C3*G2 → 0`, right:`D2: =C2*$G$1  copied down → D3: =C3*$G$1`, why:`Relative references move when copied, so the rate cell drifts to empty cells. Lock it with F4.` }] },
+    { type:'resources', items:[{ title:`Switch between relative, absolute and mixed references`, url:`https://support.microsoft.com/en-us/excel/switch-between-relative-absolute-and-mixed-references`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w1-l4'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Essential Functions — SUM, COUNT, AVERAGE, IF & IFERROR',
   sections: [
     { type: 'text', body: `<h2>The Core Formula Set</h2>
@@ -158,17 +176,22 @@ L['excel-w1-l4'] = {
 </ul>
 <p>Use IFERROR judiciously — it can mask real errors. Only wrap formulas where errors are expected (lookups on partial data, divisions that may be zero).</p>` },
     { type: 'tip', body: `Avoid <code>=IF(A1=TRUE, ...)</code> — this is redundant. <code>=IF(A1, ...)</code> is identical since IF already evaluates the condition as true/false. Similarly, <code>=IF(A1<>"", A1, "blank")</code> can be written more cleanly as <code>=IF(A1="", "blank", A1)</code>.` },
-    { type: 'exercise', title: 'Build a sales performance report', hint: 'Use SUM, AVERAGE, IF to label reps, IFERROR for safe division', solution: `Assume: A = Rep Name, B = Target, C = Actual Sales.
+    { type: 'exercise', lang: 'excel', title: 'Build a sales performance report', hint: 'Use SUM, AVERAGE, IF to label reps, IFERROR for safe division', solution: `Use the Reps sheet: A = Rep Name, B = Target, C = Actual Sales (rows 2–11).
 D2: =IF(C2>=B2, "Met", "Missed")             — hit/miss label
-E2: =IFERROR(C2/B2, 0)                        — attainment % (handle zero target)
-Format E2 as Percentage.
+E2: =IFERROR(C2/B2, 0)                        — attainment % (row 8 has a target of 0 → #DIV/0! without IFERROR)
+Format E2 as Percentage, then copy D2:E2 down to row 11.
 F1: Total Sales   → F2: =SUM(C2:C11)
 G1: Avg Sales     → G2: =AVERAGE(C2:C11)
-H1: Reps who Met  → H2: =COUNTIF(D2:D11,"Met")` }
+H1: Reps who Met  → H2: =COUNTIF(D2:D11,"Met")
+Check: Total Sales 1,13,07,000 · Avg Sales 11,30,700 · Reps who Met 5.` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`Dividing by a cell that can be zero`, wrong:`=C8/B8   → #DIV/0!`, right:`=IFERROR(C8/B8, 0)
+(or =IF(B8=0, "no target", C8/B8))`, why:`Row 8 of the Reps sheet has a target of 0. Wrap divisions that can legitimately hit zero — but don't wrap everything, or real mistakes disappear too.` }] },
+    { type:'resources', items:[{ title:`IFS function`, url:`https://support.microsoft.com/en-us/excel/functions/ifs-function`, kind:`Reference` }] }
   ]
 };
 
 L['excel-w1-l5'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Text Functions — CONCATENATE, LEFT, RIGHT, MID, TRIM & TEXT',
   sections: [
     { type: 'text', body: `<h2>Working with Text in Excel</h2>
@@ -206,17 +229,23 @@ L['excel-w1-l5'] = {
 </ul>
 <p>Combine with & to build dynamic strings: <code>="Sales as of " & TEXT(TODAY(),"dd mmm yyyy")</code></p>` },
     { type: 'tip', body: `Use <strong>Flash Fill</strong> (Ctrl+E) for quick text transformations without formulas. Type the desired output for the first 1–2 rows, then press Ctrl+E — Excel infers the pattern and fills the rest of the column automatically. Ideal for splitting full names into first/last, reformatting phone numbers, and similar tasks.` },
-    { type: 'exercise', title: 'Clean and split a messy name column', hint: 'Use TRIM, PROPER, FIND, LEFT, MID to separate "  james bond  " into First and Last', solution: `A2 = "  james bond  " (raw imported data)
-B2: =PROPER(TRIM(A2))              → "James Bond"
-C2: =LEFT(B2, FIND(" ", B2) - 1)  → "James"   (first name)
-D2: =MID(B2, FIND(" ", B2) + 1, LEN(B2)) → "Bond"  (last name)
-E2: =C2 & "." & D2 & "@company.com"  → "James.Bond@company.com"` }
+    { type: 'exercise', lang: 'excel', title: 'Clean and split a messy name column', hint: 'Use TRIM, PROPER, FIND, LEFT, MID to separate "  james bond  " into First and Last', solution: `Use the Names sheet: column A holds 15 messy names ("  gautam nair  ", "ISHAAN  PATEL", " kavya   rao"…).
+B2: =PROPER(TRIM(A2))              → "Gautam Nair"  (TRIM also squeezes the double spaces inside)
+C2: =LEFT(B2, FIND(" ", B2) - 1)  → "Gautam"   (first name)
+D2: =MID(B2, FIND(" ", B2) + 1, LEN(B2)) → "Nair"  (last name)
+E2: =LOWER(C2 & "." & D2) & "@company.com"  → "gautam.nair@company.com"
+Copy B2:E2 down to row 16. Check: every name in column B has exactly one space and capitals only at the start of each word.` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`FIND on text that still has stray spaces`, wrong:`=LEFT(A2, FIND(" ",A2)-1)
+→ "" for "  gautam nair  "`, right:`=LEFT(TRIM(A2), FIND(" ",TRIM(A2))-1)
+→ "gautam"`, why:`The first space in the raw text is the leading one, so LEFT returns nothing. Clean with TRIM first, then split.` }] },
+    { type:'resources', items:[{ title:`TEXT function`, url:`https://support.microsoft.com/en-us/excel/functions/text-function`, kind:`Reference` }, { title:`TRIM function`, url:`https://support.microsoft.com/en-us/excel/functions/trim-function`, kind:`Reference` }] }
   ]
 };
 
 /* ─── WEEK 2 — Lookup & Data Cleaning ───────────────────────────────────── */
 
 L['excel-w2-l1'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Finding & Removing Duplicates',
   sections: [
     { type: 'text', body: `<h2>Duplicate Records in Data</h2>
@@ -243,19 +272,26 @@ L['excel-w2-l1'] = {
     { type: 'text', body: `<h3>Extracting Unique Values</h3>
 <ul>
   <li><strong>UNIQUE function (Excel 365/2021)</strong>: <code>=UNIQUE(A2:A100)</code> — spills a list of unique values into adjacent cells. Dynamic — updates when source data changes.</li>
+  <li><strong>Any version</strong>: count distinct values with <code>=SUMPRODUCT(1/COUNTIF(A2:A100,A2:A100))</code> (the range must have no blank cells).</li>
   <li><strong>Remove Duplicates on a copy</strong> — copy the column to a new location, then run Remove Duplicates.</li>
   <li><strong>Advanced Filter</strong> — Data → Advanced → Copy to another location → Unique records only.</li>
 </ul>` },
-    { type: 'tip', body: `Use <code>=UNIQUE(SORT(A2:A100))</code> to get a sorted, deduplicated list in a single formula. Combine with <code>=COUNTA(UNIQUE(A2:A100))</code> to count distinct values — the Excel 365 equivalent of SQL's <code>COUNT(DISTINCT column)</code>.` },
-    { type: 'exercise', title: 'Find and flag duplicates in a customer list', hint: 'Use COUNTIF to flag, then filter, then Remove Duplicates on a copy', solution: `1. In B2: =COUNTIF($A$2:$A$100, A2)  — count occurrences of each ID.
-2. Filter column B for values > 1 to see all duplicates.
-3. Inspect to decide which duplicate rows to keep.
-4. Copy A:A to a new sheet, then Data → Remove Duplicates.
-5. In a summary cell: =COUNTA(UNIQUE(A2:A100)) for the final distinct count.` }
+    { type: 'tip', body: `Use <code>=UNIQUE(SORT(A2:A100))</code> to get a sorted, deduplicated list in a single formula. Combine with <code>=COUNTA(UNIQUE(A2:A100))</code> to count distinct values — the Excel 365 equivalent of SQL's <code>COUNT(DISTINCT column)</code>. If the range contains blanks, UNIQUE returns one for them too — use <code>UNIQUE(FILTER(A2:A100,A2:A100&lt;&gt;""))</code>.` },
+    { type: 'exercise', lang: 'excel', title: 'Find and flag duplicates in a customer list', hint: 'Use COUNTIF to flag, then filter, then Remove Duplicates on a copy', solution: `Use the Customers sheet (45 rows: Customer ID, Name, City).
+1. In D1 type "Count", in D2: =COUNTIF($A$2:$A$46, A2) — copy down to D46.
+2. Filter column D for values > 1 → 9 rows are flagged (4 IDs appear more than once).
+3. Inspect them to decide which rows to keep.
+4. Copy the sheet, then Data → Remove Duplicates → tick Customer ID only → Excel reports 5 duplicates removed, 40 unique values remain.
+5. Distinct count without deleting anything: =SUMPRODUCT(1/COUNTIF(A2:A46,A2:A46)) → 40
+   (Excel 365: =COUNTA(UNIQUE(A2:A46)) → 40).` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`A COUNTIF range that slides as you copy`, wrong:`D2: =COUNTIF(A2:A46, A2)
+→ D3: =COUNTIF(A3:A47, A3) …`, right:`D2: =COUNTIF($A$2:$A$46, A2)`, why:`Without $ the range moves down with each row and stops counting earlier rows, so duplicates go unflagged.` }] },
+    { type:'resources', items:[{ title:`Filter for unique values or remove duplicates`, url:`https://support.microsoft.com/en-us/excel/get-started/filter-for-unique-values-or-remove-duplicate-values`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w2-l2'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'VLOOKUP & HLOOKUP',
   sections: [
     { type: 'text', body: `<h2>VLOOKUP — Vertical Lookup</h2>
@@ -271,6 +307,7 @@ L['excel-w2-l2'] = {
 <p>Product codes in A2:A100. A separate lookup table in E1:G50 has: Code | Product Name | Price. To pull the price for each row:</p>
 <code>=VLOOKUP(A2, $E$1:$G$50, 3, FALSE)</code>
 <p>Returns the value from the 3rd column (Price) where the first column (Code) matches A2.</p>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/lookups.svg`, alt:`A product table with the same price lookup written as VLOOKUP, INDEX MATCH and XLOOKUP`, caption:`One lookup, three formulas — this lesson and the next two cover each in turn.` },
     { type: 'text', body: `<h3>VLOOKUP Limitations</h3>
 <ul>
   <li><strong>Can only look right</strong> — the lookup column must be the first column. Cannot return values from a column to the left.</li>
@@ -281,20 +318,26 @@ L['excel-w2-l2'] = {
 <h3>HLOOKUP</h3>
 <p>HLOOKUP is the horizontal equivalent — searches the <em>first row</em> of a table and returns from a specified row below. Rare in practice (most tables are vertical). Syntax is identical with <code>row_index_num</code> instead of <code>col_index_num</code>.</p>` },
     { type: 'tip', body: `The single most common VLOOKUP error: forgetting <code>FALSE</code> (exact match). When omitted or set to TRUE, VLOOKUP uses approximate match on sorted data — it silently returns wrong results on unsorted data without any error. Always use <code>FALSE</code> unless you specifically need approximate match (e.g. tax bracket lookups).` },
-    { type: 'exercise', title: 'Product price lookup with VLOOKUP', hint: 'Create a product table on a separate sheet, VLOOKUP from the order sheet', solution: `Sheet1 (Orders): A=Order ID, B=Product Code, C=Quantity, D=Unit Price (formula), E=Total
-Sheet2 (Products): A=Product Code, B=Product Name, C=Unit Price
+    { type: 'exercise', lang: 'excel', title: 'Product price lookup with VLOOKUP', hint: 'Create a product table on a separate sheet, VLOOKUP from the order sheet', solution: `Use the Orders sheet (A=Order ID, B=Product Code, C=Quantity, D=Unit Price, E=Total)
+and the Products sheet (A=Code, B=Product Name, C=Category, D=Unit Price).
 
-In Sheet1 D2:
-=IFERROR(VLOOKUP(B2, Sheet2!$A$2:$C$50, 3, FALSE), 0)
+In Orders D2:
+=IFERROR(VLOOKUP(B2, Products!$A$2:$D$13, 4, FALSE), 0)
 
-In Sheet1 E2:
+In Orders E2:
 =C2 * D2
 
-Copy D2:E2 down to all order rows.` }
+Copy D2:E2 down to row 21.
+Check: D2 = 520 (P-302 Notebooks); row 9 has code P-999, which is not in Products → 0 instead of #N/A;
+=SUM(E2:E21) = 4,34,570.` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`Leaving out FALSE`, wrong:`=VLOOKUP(B2, Products!$A$2:$D$13, 4)`, right:`=VLOOKUP(B2, Products!$A$2:$D$13, 4, FALSE)`, why:`Without FALSE, VLOOKUP does an approximate match and assumes the first column is sorted. On unsorted data it returns a wrong row with no error.` }, { title:`An unlocked table range`, wrong:`=VLOOKUP(B2, Products!A2:D13, 4, FALSE)
+copied down → A3:D14, A4:D15 …`, right:`=VLOOKUP(B2, Products!$A$2:$D$13, 4, FALSE)`, why:`As the range slides down, the first products drop out of it and their lookups return #N/A.` }] },
+    { type:'resources', items:[{ title:`VLOOKUP function`, url:`https://support.microsoft.com/en-us/excel/functions/vlookup-function`, kind:`Reference` }] }
   ]
 };
 
 L['excel-w2-l3'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'INDEX & MATCH — The Power Combination',
   sections: [
     { type: 'text', body: `<h2>Why INDEX/MATCH?</h2>
@@ -324,18 +367,21 @@ L['excel-w2-l3'] = {
 <h3>Looking Left</h3>
 <p>Lookup table: B = Product Name, A = Product Code. VLOOKUP can't return Code when you know Name (Code is to the left of Name). INDEX/MATCH handles this naturally:</p>
 <code>=INDEX($A$2:$A$50, MATCH("Widget", $B$2:$B$50, 0))</code>` },
-    { type: 'tip', body: `When combining INDEX/MATCH with IFERROR, wrap the entire INDEX/MATCH: <code>=IFERROR(INDEX(...), MATCH(...), 0), "Not Found")</code>. Wrapping just INDEX or just MATCH separately won't catch all error cases properly.` },
-    { type: 'exercise', title: 'Two-way lookup: find a value by row and column', hint: 'Create a grid with months in row 1 and regions in column A, use INDEX(MATCH,MATCH)', solution: `Data: A1:empty, B1:Jan, C1:Feb, D1:Mar; A2:North, A3:South, A4:East
-Values in B2:D4.
-Lookup input: G1=Region, G2=Month.
+    { type: 'tip', body: `When combining INDEX/MATCH with IFERROR, wrap the whole expression: <code>=IFERROR(INDEX(return_range, MATCH(value, lookup_range, 0)), "Not Found")</code>. Wrapping only the MATCH inside INDEX would hand INDEX a text value and still return an error.` },
+    { type: 'exercise', lang: 'excel', title: 'Two-way lookup: find a value by row and column', hint: 'Create a grid with months in row 1 and regions in column A, use INDEX(MATCH,MATCH)', solution: `Use the Grid sheet: regions in A2:A5, months Jan–Dec in B1:M1, revenue in B2:M5.
+Lookup inputs: O1 = South, O2 = Mar.
 
-H1: =INDEX($B$2:$D$4, MATCH(G1,$A$2:$A$4,0), MATCH(G2,$B$1:$D$1,0))
+O3: =INDEX($B$2:$M$5, MATCH(O1,$A$2:$A$5,0), MATCH(O2,$B$1:$M$1,0))
 
-Change G1 or G2 — the result updates to the matching cell in the grid.` }
+Check: South × Mar = 4,63,410. Change O1 or O2 — the result updates to the matching cell in the grid.
+Tip: add Data Validation lists to O1 (=$A$2:$A$5) and O2 (=$B$1:$M$1) so the inputs can't be misspelt.` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`MATCH without the 0`, wrong:`=MATCH("Monitor", Products!B2:B13)`, right:`=MATCH("Monitor", Products!B2:B13, 0)`, why:`MATCH's default (1) is approximate and needs sorted data. 0 means exact — almost always what you want for names and codes.` }] },
+    { type:'resources', items:[{ title:`Look up values with VLOOKUP, INDEX or MATCH`, url:`https://support.microsoft.com/en-us/excel/look-up-values-with-vlookup-index-or-match`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w2-l4'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'XLOOKUP — The Modern Lookup Function',
   sections: [
     { type: 'text', body: `<h2>XLOOKUP (Excel 365 / Excel 2021+)</h2>
@@ -363,19 +409,25 @@ L['excel-w2-l4'] = {
 <code>=XLOOKUP(A2, $E$2:$E$100, $F$2:$H$100, "Not Found")</code>
 <p>This returns three columns (F, G, H) in one formula — spilling the results across adjacent cells. With VLOOKUP you'd need three separate formulas with different column indices.</p>` },
     { type: 'tip', body: `Use XLOOKUP with <code>search_mode = -1</code> (last to first) to find the <em>most recent</em> transaction for a customer in a time-ordered log. <code>=XLOOKUP(customer_id, id_column, date_column, "No record", 0, -1)</code> — something impossible with VLOOKUP without sorting or helper columns.` },
-    { type: 'exercise', title: 'Replace a VLOOKUP with XLOOKUP', hint: 'Convert =IFERROR(VLOOKUP(A2,$E$1:$H$50,3,FALSE),"N/A") to XLOOKUP', solution: `Old VLOOKUP:
-=IFERROR(VLOOKUP(A2, $E$2:$H$50, 3, FALSE), "N/A")
+    { type: 'exercise', lang: 'excel', title: 'Replace a VLOOKUP with XLOOKUP', hint: 'Convert =IFERROR(VLOOKUP(A2,$E$1:$H$50,3,FALSE),"N/A") to XLOOKUP', solution: `(Excel 365 / 2021 / Excel for the web.) On the Orders sheet:
+Old VLOOKUP in D2:
+=IFERROR(VLOOKUP(B2, Products!$A$2:$D$13, 4, FALSE), 0)
 
 Equivalent XLOOKUP:
-=XLOOKUP(A2, $E$2:$E$50, $G$2:$G$50, "N/A")
+=XLOOKUP(B2, Products!$A$2:$A$13, Products!$D$2:$D$13, 0)
 
-Note: XLOOKUP lookup_array is just the key column (E), not the whole table.
-The return_array is the specific column to return (G = column 3 of E:H).
-The "N/A" handles not-found inline — no IFERROR needed.` }
+Note: XLOOKUP's lookup_array is just the key column (A), not the whole table,
+and return_array is the column to bring back (D) — no column number to count.
+The 4th argument (0) handles not-found inline — no IFERROR needed.
+Check: the same results as the VLOOKUP version — 520 in D2, 0 for P-999 in row 9.
+Bonus: =XLOOKUP(B2, Products!$A$2:$A$13, Products!$B$2:$D$13) returns name, category and price in one spill.` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`XLOOKUP arrays of different sizes`, wrong:`=XLOOKUP(B2, Products!A2:A13, Products!D2:D12)`, right:`=XLOOKUP(B2, Products!A2:A13, Products!D2:D13)`, why:`lookup_array and return_array must line up row for row; a one-row difference returns #VALUE!.` }] },
+    { type:'resources', items:[{ title:`XLOOKUP function`, url:`https://support.microsoft.com/en-us/excel/functions/xlookup-function`, kind:`Reference` }] }
   ]
 };
 
 L['excel-w2-l5'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Data Validation & Drop-Down Lists',
   sections: [
     { type: 'text', body: `<h2>Preventing Bad Data at Entry</h2>
@@ -407,20 +459,22 @@ L['excel-w2-l5'] = {
 <h3>Circle Invalid Data</h3>
 <p>If data already exists and you add validation afterwards, go to Data → Data Validation → Circle Invalid Data. Excel draws red circles around cells that fail the validation rule — a quick audit tool.</p>` },
     { type: 'tip', body: `Always use a <strong>cell range</strong> as the drop-down source (not a typed list), stored in a dedicated "Reference" sheet. This makes maintaining the list easy — add or edit the reference sheet without touching the validation rule itself. Typed lists in the Source field are invisible and hard to update.` },
-    { type: 'exercise', title: 'Build a dependent drop-down for Region → Country', hint: 'Create named ranges per region, use INDIRECT in the second dropdown', solution: `1. Create a sheet "Lists".
+    { type: 'exercise', lang: 'excel', title: 'Build a dependent drop-down for Region → Country', hint: 'Create named ranges per region, use INDIRECT in the second dropdown', solution: `1. Create a sheet "Lists".
 2. In A1:A3: EMEA, APAC, Americas. Name this range "Regions".
 3. In B1:B4: UK, Germany, France, Spain. Name this range "EMEA".
 4. In C1:C3: India, Japan, Australia. Name this range "APAC".
 5. In D1:D3: USA, Canada, Brazil. Name this range "Americas".
 6. In your data sheet, B2: Data Validation → List → Source: =Regions
 7. In C2: Data Validation → List → Source: =INDIRECT(B2)
-8. Select EMEA in B2 → C2 dropdown shows UK, Germany, France, Spain.` }
+8. Select EMEA in B2 → C2 dropdown shows UK, Germany, France, Spain.` },
+    { type:'resources', items:[{ title:`Create a drop-down list`, url:`https://support.microsoft.com/en-us/excel/get-started/create-a-drop-down-list`, kind:`Docs` }] }
   ]
 };
 
 /* ─── WEEK 3 — Advanced Formulas ────────────────────────────────────────── */
 
 L['excel-w3-l1'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'SUMIF, SUMIFS, COUNTIF & COUNTIFS',
   sections: [
     { type: 'text', body: `<h2>Conditional Aggregation</h2>
@@ -437,6 +491,7 @@ L['excel-w3-l1'] = {
 <p>Note: sum_range comes FIRST in SUMIFS (unlike SUMIF where it's last).</p>
 <code>=SUMIFS(C2:C100, A2:A100, "North", B2:B100, "Q1")</code>
 <p>Sums column C where Region = North AND Quarter = Q1.</p>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/sumifs.svg`, alt:`Six rows checked against two conditions; the three rows meeting both are summed`, caption:`SUMIFS adds only the rows that pass every condition.` },
     { type: 'text', body: `<h3>COUNTIF & COUNTIFS</h3>
 <p>Same logic as SUMIF/SUMIFS but counts rows instead of summing:</p>
 <ul>
@@ -451,17 +506,22 @@ L['excel-w3-l1'] = {
 <code>=SUMIFS($C$2:$C$100, $A$2:$A$100, $F2, $B$2:$B$100, G$1)</code>
 <p>Mixed references lock the data ranges absolutely, the row reference for the region, and the column reference for the quarter — copy the formula across the entire table.</p>` },
     { type: 'tip', body: `To use a cell reference as a criteria with a comparison operator, concatenate: <code>=COUNTIF(B2:B100, ">"&E1)</code>. Writing <code>=COUNTIF(B2:B100, ">E1")</code> is wrong — it looks for the text ">E1", not a comparison to the value in cell E1.` },
-    { type: 'exercise', title: 'Monthly revenue summary by region', hint: 'Use SUMIFS with a helper row of months and a helper column of regions as mixed-reference criteria', solution: `Data: A=Date, B=Region, C=Revenue.
-Summary table: F1=Jan, G1=Feb... ; F2=North, F3=South...
+    { type: 'exercise', lang: 'excel', title: 'Monthly revenue summary by region', hint: 'Use SUMIFS with a helper row of months and a helper column of regions as mixed-reference criteria', solution: `On a new sheet, using the SalesData table (B = Date, C = Region, H = Revenue):
+Summary layout: A2:A5 = North, South, East, West. B1:M1 = the first day of each month as real dates
+(B1: 01-01-2025, C1: =EDATE(B1,1), copied across; format the row as mmm).
 
-In G2: =SUMIFS($C$2:$C$1000, $B$2:$B$1000, $F2,
-              $A$2:$A$1000, ">="&DATE(2024,MATCH(G$1,{"Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"},0),1),
-              $A$2:$A$1000, "<"&DATE(2024,MATCH(G$1,{"Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"},0)+1,1))
-Copy across all months and regions.` }
+In B2: =SUMIFS(SalesData!$H$2:$H$1351, SalesData!$C$2:$C$1351, $A2,
+               SalesData!$B$2:$B$1351, ">="&B$1,
+               SalesData!$B$2:$B$1351, "<"&EDATE(B$1,1))
+Copy B2 across to M2 and down to row 5 — $A2 keeps the region column, B$1 keeps the month row.
+Check: North × Jan = 5,27,580; North × Mar = 6,98,630; the whole table adds up to 1,95,27,570.` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`Comparing with a cell inside the quotes`, wrong:`=COUNTIF(SalesData[Revenue], ">E1")`, right:`=COUNTIF(SalesData[Revenue], ">"&E1)`, why:`Inside quotes, E1 is just text. Join the operator and the cell with & so the comparison uses E1's value.` }] },
+    { type:'resources', items:[{ title:`SUMIFS function`, url:`https://support.microsoft.com/en-us/excel/functions/sumifs-function`, kind:`Reference` }, { title:`COUNTIFS function`, url:`https://support.microsoft.com/en-us/excel/functions/countifs-function`, kind:`Reference` }] }
   ]
 };
 
 L['excel-w3-l2'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Logical Functions — AND, OR, NOT & Nested IF',
   sections: [
     { type: 'text', body: `<h2>Logical Functions</h2>
@@ -495,7 +555,7 @@ L['excel-w3-l2'] = {
 <p><code>=SWITCH(expression, value1, result1, value2, result2, ..., [default])</code> — cleaner than nested IF for exact equality checks:</p>
 <code>=SWITCH(A2, "N","North", "S","South", "E","East", "W","West", "Unknown")</code>` },
     { type: 'tip', body: `Avoid deeply nested IFs (4+) — they are hard to read and maintain. Use a lookup table with XLOOKUP/INDEX-MATCH instead. Put the condition values in one column and results in another; this is easier to update and self-documents the logic.` },
-    { type: 'exercise', title: 'Commission tier calculator', hint: 'Use IFS to assign commission rates: <50K=5%, 50-100K=8%, 100-200K=12%, >200K=15%', solution: `A2 = Sales amount.
+    { type: 'exercise', lang: 'excel', title: 'Commission tier calculator', hint: 'Use IFS to assign commission rates: <50K=5%, 50-100K=8%, 100-200K=12%, >200K=15%', solution: `A2 = Sales amount.
 B2 = Commission Rate:
 =IFS(A2>=200000, 15%, A2>=100000, 12%, A2>=50000, 8%, TRUE, 5%)
 
@@ -509,6 +569,7 @@ B2: =INDEX($G$1:$G$4, MATCH(A2, $F$1:$F$4, 1))  — approximate match on sorted 
 };
 
 L['excel-w3-l3'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Date & Time Functions',
   sections: [
     { type: 'text', body: `<h2>Working with Dates</h2>
@@ -517,7 +578,7 @@ L['excel-w3-l3'] = {
 <ul>
   <li><code>=YEAR(A1)</code> / <code>=MONTH(A1)</code> / <code>=DAY(A1)</code> — extract year, month, day number.</li>
   <li><code>=WEEKDAY(A1, 2)</code> — day of week (2 = Monday=1 through Sunday=7).</li>
-  <li><code>=WEEKNUM(A1, 2)</code> — ISO week number of the year.</li>
+  <li><code>=WEEKNUM(A1, 2)</code> — week number with weeks starting on Monday (week 1 is the week containing 1 January). For the <strong>ISO</strong> week use <code>=ISOWEEKNUM(A1)</code> or <code>=WEEKNUM(A1, 21)</code> — they differ around New Year: for 1 Jan 2027, WEEKNUM(…, 2) gives 1 but the ISO week is 53.</li>
   <li><code>=TEXT(A1, "mmm")</code> — abbreviated month name (Jan, Feb…).</li>
   <li><code>=TEXT(A1, "dddd")</code> — full day name (Monday, Tuesday…).</li>
 </ul>
@@ -545,17 +606,22 @@ L['excel-w3-l3'] = {
   <li>Financial year: <code>=IF(MONTH(A1)>=4, YEAR(A1), YEAR(A1)-1)</code> (April start FY).</li>
 </ul>` },
     { type: 'tip', body: `Use <code>=DATE(YEAR(A1), MONTH(A1), 1)</code> (not <code>=TEXT</code>) as the month grouping column when you want to chart or sort by date order. TEXT produces text like "Jan-24" which sorts alphabetically (Aug before Jan). A date value like 01/01/2024 sorts correctly and displays as "Jan-24" via cell formatting.` },
-    { type: 'exercise', title: 'Age and tenure calculator', hint: 'Use DATEDIF with "Y" for full years, NETWORKDAYS for working days', solution: `A2 = Date of Birth, B2 = Start Date (employment).
-C2 (Age): =DATEDIF(A2, TODAY(), "Y") & " years, " & DATEDIF(A2, TODAY(), "YM") & " months"
-D2 (Tenure years): =DATEDIF(B2, TODAY(), "Y")
-E2 (Working days employed): =NETWORKDAYS(B2, TODAY())
+    { type: 'exercise', lang: 'excel', title: 'Age and tenure calculator', hint: 'Use DATEDIF with "Y" for full years, NETWORKDAYS for working days', solution: `Use the Staff sheet: A = Name, B = Date of Birth, C = Start Date.
+D2 (Age): =DATEDIF(B2, TODAY(), "Y") & " years, " & DATEDIF(B2, TODAY(), "YM") & " months"
+E2 (Tenure years): =DATEDIF(C2, TODAY(), "Y")
+F2 (Working days employed): =NETWORKDAYS(C2, TODAY())
+Check: replace TODAY() with DATE(2026,11,29) to compare with us — Ananya Iyer (row 2) is "33 years, 5 months",
+and has 1,958 working days since 29-May-2019. (With TODAY() your numbers grow every day.)
 
 For a report, add holiday range in a named range "Holidays":
-E2: =NETWORKDAYS(B2, TODAY(), Holidays)` }
+E2: =NETWORKDAYS(B2, TODAY(), Holidays)` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`Calling WEEKNUM(…, 2) the ISO week`, wrong:`=WEEKNUM(DATE(2027,1,1), 2)   → 1`, right:`=ISOWEEKNUM(DATE(2027,1,1))   → 53`, why:`WEEKNUM puts 1 January in week 1. ISO weeks start on the Monday of the week containing the first Thursday, so early-January dates can belong to week 52 or 53 of the previous year.` }] },
+    { type:'resources', items:[{ title:`DATEDIF function`, url:`https://support.microsoft.com/en-us/excel/functions/datedif-function`, kind:`Reference` }, { title:`ISOWEEKNUM function`, url:`https://support.microsoft.com/en-us/excel/functions/isoweeknum-function`, kind:`Reference` }] }
   ]
 };
 
 L['excel-w3-l4'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Dynamic Array Functions — FILTER, SORT, UNIQUE & SEQUENCE',
   sections: [
     { type: 'text', body: `<h2>Dynamic Arrays (Excel 365 / Excel 2021+)</h2>
@@ -582,6 +648,7 @@ L['excel-w3-l4'] = {
   <li><code>=SEQUENCE(10)</code> → 1 through 10 (single column).</li>
   <li><code>=SEQUENCE(1, 12, 1, 1)</code> → 1 through 12 (single row — for month numbers).</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/spill.svg`, alt:`A SORT UNIQUE formula in F2 spilling four region names down, and the SPILL error explained`, caption:`One formula fills as many cells as the result needs.` },
     { type: 'text', body: `<h3>Combining Dynamic Functions</h3>
 <p>Dynamic functions compose powerfully:</p>
 <code>=SORT(FILTER(A2:D100, B2:B100="North"), 3, -1)</code>
@@ -591,17 +658,24 @@ L['excel-w3-l4'] = {
 <code>=FILTER(A2:D100, ISNUMBER(MATCH(A2:A100, G2:G10, 0)))</code>
 <p>Filter rows where column A matches any value in a list G2:G10 — equivalent to SQL's <code>WHERE id IN (...)</code>.</p>` },
     { type: 'tip', body: `Dynamic array formulas spill into a range determined by the data size. If adjacent cells are not empty, the formula returns a #SPILL! error. Leave the spill range clear. Reference the entire spill range using the spill operator: if the formula is in F2, then <code>F2#</code> refers to the entire spilled result.` },
-    { type: 'exercise', title: 'Build a dynamic filtered top-10 report', hint: 'Combine FILTER, SORT and SEQUENCE to show top 10 rows by sales with no manual updates', solution: `Data in A1:D1000 with headers. D = Sales.
-In F1: =SORT(FILTER(A2:D1000, D2:D1000<>""), 4, -1)   — sort all rows by D descending.
-In F1 (top 10 only): =TAKE(SORT(FILTER(A2:D1000, D2:D1000>0), 4, -1), 10)
-(TAKE is available in Excel 365 to extract the first N rows of a spill.)
-
-Add the headers manually above F1, or:
-F1: ={"Name","Region","Product","Sales"; TAKE(SORT(FILTER(A2:D1000,D2:D1000>0),4,-1),10)}` }
+    { type: 'exercise', lang: 'excel', title: 'Build a dynamic filtered top-10 report', hint: 'Combine FILTER, SORT and SEQUENCE to show top 10 rows by sales with no manual updates', solution: `(Excel 365 / Excel for the web.) On a new sheet, using the SalesData table:
+A2: =TAKE(SORT(SalesData, 8, -1), 10)            — the 10 largest orders by Revenue (column 8 of the table)
+A1: type the headers yourself, or let Excel add them:
+A1: =VSTACK(SalesData[#Headers], TAKE(SORT(SalesData, 8, -1), 10))
+    (an array constant like {"Name","Region"; TAKE(...)} is not allowed — constants can't contain formulas;
+     VSTACK stacks the header row on top of the result instead.)
+Only North:  =TAKE(SORT(FILTER(SalesData, SalesData[Region]="North"), 8, -1), 10)
+Check: the first row is ORD-10044, a Laptop order of ₹1,74,000. Thirteen orders tie at ₹1,16,000, so which three of them
+make the top 10 depends on the sort — ties are worth spotting before you publish a "top 10".` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`Something in the way of a spill`, wrong:`F2: =SORT(UNIQUE(SalesData[Region]))
+F4 already contains "x" → #SPILL!`, right:`Clear F3:F5 (or move the formula)
+→ East, North, South, West`, why:`A dynamic array needs empty cells for its whole result. Excel shows a dashed border around the range it wants.` }] },
+    { type:'resources', items:[{ title:`Dynamic array formulas and spilled array behaviour`, url:`https://support.microsoft.com/en-us/excel/dynamic-array-formulas-and-spilled-array-behavior`, kind:`Docs` }, { title:`FILTER function`, url:`https://support.microsoft.com/en-us/excel/functions/filter-function`, kind:`Reference` }] }
   ]
 };
 
 L['excel-w3-l5'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Named Ranges & Table Structured References',
   sections: [
     { type: 'text', body: `<h2>Named Ranges</h2>
@@ -616,7 +690,7 @@ L['excel-w3-l5'] = {
 <h3>Dynamic Named Ranges</h3>
 <p>A formula-based name that expands automatically. In older Excel (pre-365):</p>
 <code>=OFFSET(Sheet1!$A$2, 0, 0, COUNTA(Sheet1!$A:$A)-1, 1)</code>
-<p>In Excel 365, just use a Table — it is automatically dynamic and named.</p>` },
+<p>Easier in any version since Excel 2007: use a Table — it is automatically dynamic and named.</p>` },
     { type: 'text', body: `<h3>Excel Tables (Ctrl+T)</h3>
 <p>Converting a range to a Table (Insert → Table, or Ctrl+T) provides:</p>
 <ul>
@@ -633,14 +707,18 @@ L['excel-w3-l5'] = {
   <li><code>=[@Revenue]</code> — the Revenue value in the current row (inside a table formula).</li>
   <li><code>=SUM(SalesTable[Revenue])</code> — sum of the entire Revenue column, always up to date.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/table-refs.svg`, alt:`The SalesData table with a calculated Margin column and examples of structured references`, caption:`Structured references name the column instead of the cell range.` },
     { type: 'tip', body: `Make it a habit: always convert data ranges to Excel Tables before building analysis on top of them. A Table is the single most impactful Excel habit for data work — it eliminates almost all range-maintenance problems (extending formulas, updating VLOOKUP ranges, chart data sources going stale) automatically.` },
-    { type: 'exercise', title: 'Convert a range to a Table and use structured references', hint: 'Ctrl+T on your data, then write SUMIFS using table column names', solution: `1. Click anywhere in your data range → Ctrl+T → check "My table has headers" → OK.
-2. Name the table "SalesData" in the Table Design tab.
+    { type: 'exercise', lang: 'excel', title: 'Convert a range to a Table and use structured references', hint: 'Ctrl+T on your data, then write SUMIFS using table column names', solution: `1. In the practice workbook the SalesData sheet is already a table named SalesData. To practise, open the Raw Data sheet,
+   click anywhere in it → Ctrl+T → check "My table has headers" → OK → name it "RawSales" in the Table Design tab.
+2. Below, use the SalesData table.
 3. In a summary cell:
-   =SUMIFS(SalesData[Revenue], SalesData[Region], "North", SalesData[Month], "Jan")
+   =SUMIFS(SalesData[Revenue], SalesData[Region], "North", SalesData[Category], "Technology")
+   Check: 37,48,900 on the practice workbook.
 4. Add a new row to the bottom of the table — the formula automatically includes it.
 5. In a calculated column (e.g. SalesData[Margin]):
-   =[@Revenue]-[@Cost]   ← fills all rows automatically.` }
+   =[@Revenue]-[@Cost]   ← fills all rows automatically.` },
+    { type:'resources', items:[{ title:`Using structured references with Excel tables`, url:`https://support.microsoft.com/en-us/excel/using-structured-references-with-excel-tables`, kind:`Docs` }] }
   ]
 };
 
@@ -648,6 +726,7 @@ L['excel-w3-l5'] = {
 /* ─── WEEK 4 — Data Visualisation ───────────────────────────────────────── */
 
 L['excel-w4-l1'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Choosing the Right Chart Type',
   sections: [
     { type: 'text', body: `<h2>Chart Selection Framework</h2>
@@ -678,7 +757,7 @@ L['excel-w4-l1'] = {
   <li>Use the Chart Design tab to switch chart type, change data layout, or apply a style.</li>
   <li>Move the chart to a dedicated chart sheet (Chart Design → Move Chart → New sheet) to keep it separate from data.</li>
 </ol>` },
-    { type: 'exercise', title: 'Choose and justify chart types for 4 datasets', hint: 'Consider: monthly sales trend, regional market share, price vs volume scatter, age distribution histogram', solution: `1. Monthly sales trend → Line chart (continuous time series).
+    { type: 'exercise', lang: 'excel', title: 'Choose and justify chart types for 4 datasets', hint: 'Consider: monthly sales trend, regional market share, price vs volume scatter, age distribution histogram', solution: `1. Monthly sales trend → Line chart (continuous time series).
    Justify: time on x-axis implies continuous progression; line emphasises the trend direction.
 
 2. Regional market share → 100% Stacked Bar or Pie (if ≤5 regions).
@@ -688,11 +767,13 @@ L['excel-w4-l1'] = {
    Justify: both axes are numeric; correlation is the story.
 
 4. Age distribution → Histogram (Insert → Charts → Statistical → Histogram).
-   Justify: shows frequency across continuous buckets, not discrete categories.` }
+   Justify: shows frequency across continuous buckets, not discrete categories.` },
+    { type:'resources', items:[{ title:`Create a chart from start to finish`, url:`https://support.microsoft.com/en-us/excel/get-started/create-a-chart-from-start-to-finish`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w4-l2'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Building & Formatting Charts',
   sections: [
     { type: 'text', body: `<h2>Chart Elements</h2>
@@ -715,7 +796,8 @@ L['excel-w4-l2'] = {
 <h3>Adding a Secondary Axis</h3>
 <p>For a combo chart (e.g. bar + line) with different scales: right-click the line series → Format Data Series → Secondary Axis. The secondary axis appears on the right. Ensure axis labels are clearly distinguishable (label both axes).</p>` },
     { type: 'tip', body: `Right-click any chart element → "Add Data Labels" to label data points. For a bar chart, position labels <em>inside end</em> (right-click labels → Format Data Labels → Label Position). For a line chart, position labels <em>above</em> and reduce clutter by labelling only the first and last point, or the max point.` },
-    { type: 'exercise', title: 'Format a combo chart: Revenue bars + Margin % line', hint: 'Select data → Insert → Combo Chart → choose bar for Revenue, line for Margin%, check secondary axis for Margin', solution: `1. Select Revenue and Margin% columns (with headers and date labels).
+    { type:'figure', src:`assets/lessons/excel/renders/combo-chart.png`, alt:`Excel combo chart of 2025 monthly revenue columns with a margin percentage line on a secondary axis`, caption:`Made in Excel from the practice workbook: revenue on the left axis, margin % on the right. November is the peak month.` },
+    { type: 'exercise', lang: 'excel', title: 'Format a combo chart: Revenue bars + Margin % line', hint: 'Select data → Insert → Combo Chart → choose bar for Revenue, line for Margin%, check secondary axis for Margin', solution: `1. Select Revenue and Margin% columns (with headers and date labels).
 2. Insert → Recommended Charts → All Charts → Combo.
 3. Set Revenue series: Clustered Column.
 4. Set Margin% series: Line, check "Secondary Axis".
@@ -727,6 +809,7 @@ L['excel-w4-l2'] = {
 };
 
 L['excel-w4-l3'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Conditional Formatting for Data Insight',
   sections: [
     { type: 'text', body: `<h2>Conditional Formatting</h2>
@@ -755,20 +838,26 @@ L['excel-w4-l3'] = {
   <li><strong>Today's date</strong>: rule = <code>=$A2=TODAY()</code></li>
 </ul>` },
     { type: 'tip', body: `Conditional formatting rules stack — multiple rules apply in priority order. Manage rule priority and resolve conflicts via Home → Conditional Formatting → Manage Rules. Check "Stop If True" to prevent lower-priority rules from overriding higher-priority formatting (e.g. if a row is highlighted red for "critical", stop before applying the alternate-row grey).` },
-    { type: 'exercise', title: 'Build a traffic light KPI dashboard', hint: 'Use Colour Scale on metric columns, Icon Set (traffic light) for status column', solution: `1. Select the KPI value column (e.g. C2:C20).
+    { type:'figure', src:`assets/lessons/excel/renders/colour-scale.png`, alt:`Region by month revenue grid with a red-yellow-green colour scale; East's weak months stand out in red`, caption:`A 3-colour scale on the Grid sheet, exactly as Excel draws it — East in Jan, Feb and Jul is the weakest.` },
+    { type: 'exercise', lang: 'excel', title: 'Build a traffic light KPI dashboard', hint: 'Use Colour Scale on metric columns, Icon Set (traffic light) for status column', solution: `1. Select the KPI value column (e.g. C2:C20).
 2. Home → CF → Colour Scales → Red-Yellow-Green (3-colour scale).
    Low values = red, mid = yellow, high = green.
 
-3. Add a "Status" column with formula:
-   D2: =IF(C2>=B2*1.1, "Above", IF(C2>=B2*0.9, "On Track", "Below"))
+3. Icon sets only work on numbers, so add a numeric "Attainment" column:
+   D2: =IFERROR(C2/B2, 0)   (format as %)
 
-4. Select D2:D20 → CF → Icon Sets → 3 Traffic Lights.
-   Edit Rule → set "Above" = green, "On Track" = yellow, "Below" = red.
-   Use "Format all cells based on their values" → Type: Text, Value: Above/On Track/Below.` }
+4. Select D2:D20 → CF → Icon Sets → 3 Traffic Lights → Manage Rules → Edit Rule:
+   green when value >= 1.1 (Type: Number), yellow when >= 0.9 (Number), red otherwise.
+   Tick "Show Icon Only" if you want a pure traffic-light column.
+5. Optional text label next to it: E2: =IF(D2>=1.1,"Above",IF(D2>=0.9,"On Track","Below")).
+   On the Reps sheet: 3 reps are Above, 3 On Track, 4 Below (row 8, with no target, shows 0% → Below).` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`A row-highlighting rule without the $`, wrong:`Applies to A2:D100, rule: =C2<0`, right:`Applies to A2:D100, rule: =$C2<0`, why:`Without $ the column shifts too, so cell B2 tests B2, D2 tests D2… Lock the column so every cell in the row checks column C.` }] },
+    { type:'resources', items:[{ title:`Use conditional formatting to highlight information`, url:`https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w4-l4'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Sparklines & In-Cell Mini-Charts',
   sections: [
     { type: 'text', body: `<h2>Sparklines</h2>
@@ -800,18 +889,21 @@ L['excel-w4-l4'] = {
 </ul>
 <p>Use sparklines in summary tables where space is tight. Use full charts for standalone analysis slides or sections of a dashboard where the chart is the focal point.</p>` },
     { type: 'tip', body: `Set the sparkline axis to "Same for All Sparklines" only when comparing absolute magnitudes matters (e.g. sales volume across products). Leave it independent when each product operates at a different scale and you want to show the <em>trend shape</em> rather than volume comparison — otherwise all low-volume items appear as flat lines next to high-volume items.` },
-    { type: 'exercise', title: 'Add sparklines to a monthly performance table', hint: 'Insert Line sparklines for each row, mark high and low points, set consistent axis', solution: `1. Data: Products in A2:A10, monthly sales in B2:M10.
+    { type:'figure', src:`assets/lessons/excel/renders/sparklines.png`, alt:`Product by month revenue table with line sparklines in the last column, high points green and low points red`, caption:`Line sparklines on the Monthly sheet with the high and low points marked — each product's year at a glance.` },
+    { type: 'exercise', lang: 'excel', title: 'Add sparklines to a monthly performance table', hint: 'Insert Line sparklines for each row, mark high and low points, set consistent axis', solution: `1. Data: Products in A2:A10, monthly sales in B2:M10.
 2. Select N2:N10.
 3. Insert → Sparklines → Line.
 4. Data Range: B2:M10, Location Range: N2:N10 → OK.
 5. Sparkline tab → Show: check High Point (orange) and Low Point (red).
 6. Sparkline tab → Axis → Vertical Axis Minimum Value → Same for All Sparklines.
    This allows cross-product magnitude comparison.
-7. Add a header "Trend" above N1.` }
+7. Add a header "Trend" above N1.` },
+    { type:'resources', items:[{ title:`Use sparklines to show data trends`, url:`https://support.microsoft.com/en-us/excel/get-started/use-sparklines-to-show-data-trends`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w4-l5'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Dashboard Design Principles',
   sections: [
     { type: 'text', body: `<h2>What Makes a Good Dashboard?</h2>
@@ -826,9 +918,9 @@ L['excel-w4-l5'] = {
   <li><strong>Controls</strong> — slicers, dropdowns for filtering (Week 5).</li>
 </ol>` },
     { type: 'text', body: `<h3>KPI Summary Cards</h3>
-<p>Large-number KPI boxes (e.g. "£2.3M Total Revenue") grab attention immediately. Create them with:</p>
+<p>Large-number KPI boxes (e.g. "₹19.5M Total Revenue") grab attention immediately. Create them with:</p>
 <ul>
-  <li>A large font formula cell (36pt+): <code>=TEXT(SUM(Table[Revenue]),"£#,##0.0,,")&"M"</code></li>
+  <li>A large font formula cell (36pt+): <code>=TEXT(SUM(SalesData[Revenue]),"₹#,##0.0,,")&"M"</code> — each comma at the end divides by 1,000. For crore: <code>=TEXT(SUM(SalesData[Revenue])/10^7,"₹0.00")&" Cr"</code> → ₹1.95 Cr.</li>
   <li>A label below in smaller text.</li>
   <li>A delta vs. prior period: <code>=TEXT(B2-C2,"▲#,##0;▼#,##0")</code></li>
   <li>Colour the delta cell green/red with conditional formatting.</li>
@@ -842,10 +934,11 @@ L['excel-w4-l5'] = {
   <li><strong>Separate data from presentation</strong> — keep raw data on a hidden sheet; dashboard only shows calculated outputs.</li>
 </ul>` },
     { type: 'tip', body: `Use <strong>camera tool</strong> (not widely known): add it to the Quick Access Toolbar. Select a range → click Camera → click elsewhere on the sheet. A live linked picture of that range appears. Paste it on your dashboard sheet — it updates automatically when the source data changes. This lets you place a "snapshot" of a table or chart anywhere on the dashboard without the constraints of chart placement.` },
-    { type: 'exercise', title: 'Build a 1-screen sales dashboard skeleton', hint: 'Create KPI cards at top, one main line chart, one bar chart, add slicers (Week 5)', solution: `Structure:
+    { type: 'exercise', lang: 'excel', title: 'Build a 1-screen sales dashboard skeleton', hint: 'Create KPI cards at top, one main line chart, one bar chart, add slicers (Week 5)', solution: `Structure:
 Row 1–3: Title bar (company name, date range, "Last updated: "&TEXT(TODAY(),"dd mmm yyyy"))
 Row 4–7: 3 KPI boxes — Total Revenue, Units Sold, Avg Order Value
-  Each: =TEXT(formula,"£#,##0.0,,")&"M" in 36pt, label in 10pt below
+  Each: =TEXT(formula,"₹#,##0.0,,")&"M" in 36pt, label in 10pt below
+  Check on the practice workbook: Total Revenue ₹19.5M · Units Sold =SUM(SalesData[Quantity]) · Avg Order Value ₹14,465
 Row 8–22: Main area
   Left (cols A–H): Line chart — monthly revenue trend (link to Pivot data)
   Right (cols I–P): Bar chart — top 10 products by revenue
@@ -859,6 +952,7 @@ Colour scheme: dark navy header, white background, teal accent for charts.` }
 /* ─── WEEK 5 — Pivot Tables & Pivot Charts ───────────────────────────────── */
 
 L['excel-w5-l1'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Pivot Tables — Basics & Layout',
   sections: [
     { type: 'text', body: `<h2>What is a Pivot Table?</h2>
@@ -888,18 +982,27 @@ L['excel-w5-l1'] = {
 <h3>Refreshing Data</h3>
 <p>Pivot Tables do NOT update automatically when source data changes. Right-click the Pivot Table → Refresh (or Alt+F5). To auto-refresh on file open: PivotTable Analyze → Options → Data → check "Refresh data when opening the file".</p>
 <p>If you add rows beyond the original source range, you may need to change the data source: PivotTable Analyze → Change Data Source. This is eliminated if your source is an Excel Table — Table ranges expand automatically and Pivot Tables based on them always include new rows after a Refresh.</p>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/pivot-areas.svg`, alt:`The four PivotTable areas and the region by month table they produce`, caption:`Four boxes, one summary.` },
     { type: 'tip', body: `Always base Pivot Tables on an <strong>Excel Table</strong> (Ctrl+T on your data first). When new rows are added to the Table, a single Refresh (Alt+F5) on the Pivot Table picks them up — no need to update the data source range. This is the single biggest time-saver for recurring reporting.` },
-    { type: 'exercise', title: 'Create a regional sales summary Pivot Table', hint: 'Fields: Region to Rows, Month to Columns, Revenue to Values (Sum), Product to Filters', solution: `1. Click inside your SalesData Table → Insert → PivotTable → New Worksheet → OK.
+    { type:'figure', src:`assets/lessons/excel/renders/pivot-region-month.png`, alt:`Excel PivotTable of revenue with regions in rows and months in columns and grand totals`, caption:`The PivotTable from this lesson's exercise, built by Excel: Grand Total 1,95,27,570.` },
+    { type: 'exercise', lang: 'excel', title: 'Create a regional sales summary Pivot Table', hint: 'Fields: Region to Rows, Month to Columns, Revenue to Values (Sum), Product to Filters', solution: `1. Click inside the SalesData table (practice workbook) → Insert → PivotTable → New Worksheet → OK.
 2. Drag "Region" to Rows.
 3. Drag "Month" to Columns.
 4. Drag "Revenue" to Values (verify it shows Sum, not Count — if Count, right-click → Value Field Settings → Sum).
 5. Drag "Product" to Filters.
 6. The Filter dropdown at the top lets you show all products or one at a time.
-7. Right-click any Revenue value → Number Format → Currency with 2 decimal places.` }
+7. Right-click any Revenue value → Number Format → Currency with 2 decimal places.
+   (SalesData has no Month column: drag Date to Columns instead — Excel groups it into Months automatically,
+    or right-click a date → Group → Months.)
+Check: Grand Total 1,95,27,570; South 68,78,500 is the largest region, East 29,59,400 the smallest.` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Expecting a PivotTable to update itself`, wrong:`Add 100 rows to the data
+→ PivotTable shows the old totals`, right:`Data in an Excel table → PivotTable Analyze → Refresh (Alt+F5)`, why:`PivotTables read a snapshot (the pivot cache). Refresh after every data change; an Excel table as the source also picks up the new rows.` }] },
+    { type:'resources', items:[{ title:`Create a PivotTable to analyse worksheet data`, url:`https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w5-l2'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Grouping, Sorting & Filtering in Pivot Tables',
   sections: [
     { type: 'text', body: `<h2>Grouping in Pivot Tables</h2>
@@ -925,16 +1028,20 @@ L['excel-w5-l2'] = {
   <li><strong>Slicers</strong> — visual filter buttons (covered in Lesson 4).</li>
 </ul>` },
     { type: 'tip', body: `To show a Pivot Table ranked by revenue with the top products first, right-click any value in the revenue column → Sort → Largest to Smallest. This is more reliable than sorting the source data and gives you an "always up-to-date" ranking that updates automatically when you Refresh.` },
-    { type: 'exercise', title: 'Group dates by Quarter and filter top 5 products', hint: 'Group date field → Quarter, add Value Filter → Top 10 (set to Top 5) on the product row', solution: `1. In your Pivot Table, move "Date" to Columns.
+    { type:'figure', src:`assets/lessons/excel/renders/pivot-top5.png`, alt:`PivotTable of the top 5 products by revenue with a percentage of grand total column`, caption:`Top 5 value filter plus Show Values As → % of Grand Total. Note: after a Top 5 filter the grand total is the total of the five shown.` },
+    { type: 'exercise', lang: 'excel', title: 'Group dates by Quarter and filter top 5 products', hint: 'Group date field → Quarter, add Value Filter → Top 10 (set to Top 5) on the product row', solution: `1. In your Pivot Table, move "Date" to Columns.
 2. Right-click any date value → Group → select Quarters and Years → OK.
 3. Move "Product" to Rows.
 4. Click the Row Labels dropdown → Value Filters → Top 10.
 5. Set: Top 5 Items by Sum of Revenue → OK.
-6. The table now shows only the top 5 products, broken down by quarter.` }
+6. The table now shows only the top 5 products, broken down by quarter.
+Check: Laptop 60,32,000 · Smartphone 45,57,000 · Office Chair 20,73,500 · Monitor 15,84,000 · Standing Desk 12,09,000.` },
+    { type:'resources', items:[{ title:`Group or ungroup data in a PivotTable`, url:`https://support.microsoft.com/en-us/excel/get-started/group-or-ungroup-data-in-a-pivottable`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w5-l3'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Calculated Fields & Calculated Items',
   sections: [
     { type: 'text', body: `<h2>Extending Pivot Tables with Calculations</h2>
@@ -968,18 +1075,22 @@ L['excel-w5-l3'] = {
   <li>Rank Largest to Smallest</li>
 </ul>` },
     { type: 'tip', body: `Use "Show Values As → % Difference From" to create an instant Month-over-Month (MoM) change report. Set Base Field: Month, Base Item: (previous). Each month now shows the % change from the previous month — no formulas required outside the Pivot Table.` },
-    { type: 'exercise', title: 'Add a profit margin and YoY growth column', hint: 'Calculated Field for margin; Show Values As % Difference From for YoY growth', solution: `1. Calculated Field "Gross Margin":
+    { type: 'exercise', lang: 'excel', title: 'Add a profit margin and YoY growth column', hint: 'Calculated Field for margin; Show Values As % Difference From for YoY growth', solution: `1. Calculated Field "Gross Margin":
    PivotTable Analyze → Calculated Field → Name: Gross Margin
    Formula: = (Revenue - COGS) / Revenue → Add → OK. Format as %.
+   Check (Rows = Category): Technology 19.3% · Furniture 22.9% · Office Supplies 32.3% · Grand Total 21.2%.
 
 2. Add Revenue to Values a second time.
 3. Right-click the second Revenue → Show Values As → % Difference From.
-4. Base Field: Year, Base Item: (previous).
-5. Rename the column header to "YoY Growth" (click the field header in the Values area).` }
+4. Base Field: Date grouped by Months (or Years if your data spans several), Base Item: (previous).
+   (The practice data covers only 2025, so use months — this gives month-on-month change.)
+5. Rename the column header to "YoY Growth" (click the field header in the Values area).` },
+    { type:'resources', items:[{ title:`Calculate values in a PivotTable`, url:`https://support.microsoft.com/en-us/excel/calculate-values-in-a-pivottable`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w5-l4'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Slicers & Timeline Filters',
   sections: [
     { type: 'text', body: `<h2>Interactive Filtering with Slicers</h2>
@@ -1013,17 +1124,19 @@ L['excel-w5-l4'] = {
 <h3>Slicer Formatting</h3>
 <p>Slicer tab → Slicer Styles to match your colour scheme. Set Columns to 2 or 3 to arrange buttons in a grid rather than a long list. Resize buttons (Slicer tab → Buttons → Height/Width) for a compact, professional layout.</p>` },
     { type: 'tip', body: `Format slicers to match your dashboard colour scheme and remove their title bar if the context is clear (right-click slicer → Slicer Settings → uncheck "Display header"). A clean, label-free slicer with coloured buttons looks far more professional than the default grey Excel slicer.` },
-    { type: 'exercise', title: 'Connect slicers to two Pivot Tables on a dashboard', hint: 'Create two PTs, insert a Region slicer, right-click → Report Connections → check both PTs', solution: `1. Create Pivot Table 1 on the Dashboard sheet (monthly revenue by region).
+    { type: 'exercise', lang: 'excel', title: 'Connect slicers to two Pivot Tables on a dashboard', hint: 'Create two PTs, insert a Region slicer, right-click → Report Connections → check both PTs', solution: `1. Create Pivot Table 1 on the Dashboard sheet (monthly revenue by region).
 2. Create Pivot Table 2 on the same sheet (top products by region).
 3. Click anywhere in Pivot Table 1 → Insert Slicer → Region → OK.
 4. Position the slicer between the two tables.
 5. Right-click the slicer → Report Connections → check both Pivot Table 1 and 2 → OK.
 6. Click "North" in the slicer — both tables filter to North data simultaneously.
-7. Slicer tab → set Columns: 2 to display in a 2-column grid.` }
+7. Slicer tab → set Columns: 2 to display in a 2-column grid.` },
+    { type:'resources', items:[{ title:`Use slicers to filter data`, url:`https://support.microsoft.com/en-us/excel/get-started/use-slicers-to-filter-data`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w5-l5'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Pivot Charts',
   sections: [
     { type: 'text', body: `<h2>Pivot Charts</h2>
@@ -1051,21 +1164,24 @@ L['excel-w5-l5'] = {
 <p>Link the chart title to a cell that reads the current slicer filter state. Use a formula in a cell:
 <code>="Revenue by Region: "&IF(ISBLANK(A1),"All",A1)</code>
 Then link the chart title to that cell (click title → formula bar → =CellRef).</p>` },
-    { type: 'tip', body: `To create a Pivot Chart on a separate "Chart" sheet for a clean presentation: right-click the Pivot Chart → Move Chart → New Sheet. This makes the chart fullscreen. You can then paste a picture link (<strong>Alt+E+S+P</strong>) of this chart onto the dashboard sheet — it stays live but doesn't interfere with dashboard layout.` },
-    { type: 'exercise', title: 'Build a connected dashboard: Pivot Table + Pivot Chart + Slicer', hint: 'One slicer controlling both the table and chart, timeline for date range, hidden field buttons', solution: `1. Create a Pivot Table: Rows=Product, Values=Sum of Revenue.
+    { type: 'tip', body: `To create a Pivot Chart on a separate "Chart" sheet for a clean presentation: right-click the Pivot Chart → Move Chart → New Sheet. This makes the chart fullscreen. To show a live copy of a range (for example a PivotTable) elsewhere, copy it and use <strong>Home → Paste → Linked Picture</strong> — the picture updates when the source changes.` },
+    { type:'figure', src:`assets/lessons/excel/renders/pivot-chart.png`, alt:`Excel PivotChart of 2025 revenue by region, sorted from South to East`, caption:`A PivotChart is just a chart of a PivotTable — sort the PivotTable and the bars follow.` },
+    { type: 'exercise', lang: 'excel', title: 'Build a connected dashboard: Pivot Table + Pivot Chart + Slicer', hint: 'One slicer controlling both the table and chart, timeline for date range, hidden field buttons', solution: `1. Create a Pivot Table: Rows=Product, Values=Sum of Revenue.
 2. PivotTable Analyze → PivotChart → Column chart → OK.
 3. Position chart to the right of the Pivot Table.
 4. Insert Slicer for Region (connected to the Pivot Table).
 5. Insert Timeline for Date.
 6. PivotChart Analyze → Field Buttons → Hide All.
 7. Format chart: remove border, set colours, add data labels.
-8. Click "South" in the slicer → table and chart both filter to South products.` }
+8. Click "South" in the slicer → table and chart both filter to South products.` },
+    { type:'resources', items:[{ title:`Create a PivotChart`, url:`https://support.microsoft.com/en-us/excel/get-started/create-a-pivotchart`, kind:`Docs` }] }
   ]
 };
 
 /* ─── WEEK 6 — Automation & Capstone ────────────────────────────────────── */
 
 L['excel-w6-l1'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Excel Tables — Structured Data Management',
   sections: [
     { type: 'text', body: `<h2>Excel Tables as a Data Foundation</h2>
@@ -1091,20 +1207,24 @@ L['excel-w6-l1'] = {
 <h3>Tables and Pivot Tables</h3>
 <p>A Pivot Table sourced from an Excel Table picks up new rows with a single Refresh (Alt+F5). This is the key to low-maintenance recurring reporting — update your data table, refresh the Pivot Table, done.</p>` },
     { type: 'tip', body: `Use <code>Ctrl+T</code> on every dataset as your first action, before writing any formulas or creating any charts. The 2-second investment eliminates hours of "fix the range" maintenance work later. Treat this as a non-negotiable habit.` },
-    { type: 'exercise', title: 'Convert a range to a table and build structured formulas', hint: 'Ctrl+T → name it → create calculated columns with @ references → use table name in SUMIFS', solution: `1. Select A1:E1000 → Ctrl+T → My table has headers → OK.
-2. Table Design → Table Name: SalesData.
-3. Click the header of column F → type "Margin".
-4. In F2: =[@Revenue]-[@Cost]   (auto-fills all rows).
-5. Click the header of column G → type "Margin %".
-6. In G2: =[@Margin]/[@Revenue]  → format as %.
-7. Toggle Total Row (Ctrl+Shift+T):
-   Revenue column → Sum; Margin% column → Average.
-8. In a cell outside the table:
-   =SUMIFS(SalesData[Revenue], SalesData[Region], "North")` }
+    { type: 'exercise', lang: 'excel', title: 'Convert a range to a table and build structured formulas', hint: 'Ctrl+T → name it → create calculated columns with @ references → use table name in SUMIFS', solution: `Use the SalesData table in the practice workbook (it is already a table; with your own data, select it → Ctrl+T first).
+1. Click J1 (the first empty column next to the table) → type "Margin" → Enter. The table grows to include it.
+2. In J2: =[@Revenue]-[@COGS]   (auto-fills all 1,350 rows).
+3. In K1 type "Margin %". In K2: =[@Margin]/[@Revenue]  → format as %.
+4. Toggle Total Row (Ctrl+Shift+T):
+   Revenue column → Sum; Margin column → Sum.
+   (Don't average Margin % — the average of row percentages is not the overall margin; use Sum of Margin ÷ Sum of Revenue.)
+5. In a cell outside the table:
+   =SUMIFS(SalesData[Revenue], SalesData[Region], "North")
+Check: Revenue total 1,95,27,570 · Margin total 41,49,010 · overall margin 21.2% · North 52,94,070.` },
+    { type:'mistakes', lang:`excel`, items:[{ title:`Averaging percentages in the total row`, wrong:`Total row on Margin %: Average
+→ every order weighted equally`, right:`=SUM(SalesData[Margin]) / SUM(SalesData[Revenue])
+→ 21.2%`, why:`A ₹450 order's margin would count as much as a ₹1,74,000 order's. The overall margin is total margin ÷ total revenue.` }] }
   ]
 };
 
 L['excel-w6-l2'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Recording & Running Macros',
   sections: [
     { type: 'text', body: `<h2>What is a Macro?</h2>
@@ -1130,7 +1250,7 @@ L['excel-w6-l2'] = {
 <h3>Macro Security</h3>
 <p>Developer → Macro Security → Disable all macros with notification (recommended). Only enable macros in trusted files. Never enable macros in files from unknown sources.</p>` },
     { type: 'tip', body: `Assign macros to <strong>buttons on the sheet</strong> for non-technical users. Insert → Shapes → draw a rectangle → right-click → Assign Macro → select your macro. Format the button to look like a button (text, colour, no fill border). Users click the button without needing to open the Developer tab.` },
-    { type: 'exercise', title: 'Record a "Format Report" macro', hint: 'Record: select header row, bold, blue fill, autofit columns, freeze panes', solution: `1. Developer → Use Relative References: OFF (absolute recording).
+    { type: 'exercise', lang: 'excel', title: 'Record a "Format Report" macro', hint: 'Record: select header row, bold, blue fill, autofit columns, freeze panes', solution: `1. Developer → Use Relative References: OFF (absolute recording).
 2. Developer → Record Macro → Name: FormatReport → Shortcut: Ctrl+Shift+R → OK.
 3. Click cell A1.
 4. Ctrl+Shift+End to select to last used cell.
@@ -1139,11 +1259,15 @@ L['excel-w6-l2'] = {
 7. Select all used columns → Format → AutoFit Column Width.
 8. Click A2 → View → Freeze Panes → Freeze Panes.
 9. Developer → Stop Recording.
-10. Test: open a new report sheet, run Ctrl+Shift+R — formatting applies instantly.` }
+10. Test: open a new report sheet, run Ctrl+Shift+R — formatting applies instantly.` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Saving a macro in a .xlsx file`, wrong:`File → Save As → Excel Workbook (*.xlsx)
+→ "VB project cannot be saved" — macros deleted`, right:`File → Save As → Excel Macro-Enabled Workbook (*.xlsm)`, why:`The .xlsx format cannot hold VBA. Keep macros in .xlsm (or in your Personal Macro Workbook).` }] },
+    { type:'resources', items:[{ title:`Automate tasks with the Macro Recorder`, url:`https://support.microsoft.com/en-us/excel/automate-tasks-with-the-macro-recorder`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w6-l3'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'VBA Basics for Data Tasks',
   sections: [
     { type: 'text', body: `<h2>Visual Basic for Applications (VBA)</h2>
@@ -1163,6 +1287,7 @@ L['excel-w6-l3'] = {
   <li><strong>With / End With</strong> — apply multiple properties to one object without repeating it.</li>
   <li><strong>MsgBox / InputBox</strong> — show a message or get user input.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/vba-model.svg`, alt:`The VBA object hierarchy from Application to Range with a code example`, caption:`Every line of VBA walks down this hierarchy.` },
     { type: 'code', lang: 'vba', src: `' Example 1: Basic operations
 Sub HelloData()
     ' Write a value
@@ -1228,11 +1353,15 @@ Sub ExportFiltered()
 
     MsgBox "Export sheet created with North filter.", vbInformation
 End Sub` },
-    { type: 'tip', body: `Always add <code>Application.ScreenUpdating = False</code> at the start of a macro and <code>Application.ScreenUpdating = True</code> at the end. This stops Excel from redrawing the screen during execution, making macros run 5–10× faster and without the flickering that confuses users.` }
+    { type: 'tip', body: `Add <code>Application.ScreenUpdating = False</code> at the start of a macro and <code>Application.ScreenUpdating = True</code> at the end. Excel stops redrawing the screen while the macro runs — long macros run noticeably faster and without flicker. If the macro can stop with an error, switch it back on in an error handler too.` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Unqualified Range in a macro`, wrong:`Range("A1").Value = "Report"
+' writes to whichever sheet is active`, right:`ThisWorkbook.Sheets("Dashboard").Range("A1").Value = "Report"`, why:`A bare Range refers to the active sheet, so the macro edits different sheets depending on what the user last clicked. Name the sheet.` }] },
+    { type:'resources', items:[{ title:`Excel VBA reference`, url:`https://learn.microsoft.com/en-us/office/vba/api/overview/excel`, kind:`Reference` }] }
   ]
 };
 
 L['excel-w6-l4'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Excel with Python — openpyxl & xlsxwriter',
   sections: [
     { type: 'text', body: `<h2>Why Python + Excel?</h2>
@@ -1254,9 +1383,9 @@ wb = openpyxl.load_workbook('sales_report.xlsx')
 ws = wb['Monthly Data']
 
 # Read values
-for row in ws.iter_rows(min_row=2, max_col=5, values_only=True):
+for row in ws.iter_rows(min_row=2, max_row=6, max_col=5, values_only=True):   # first 5 data rows
     date, region, product, qty, revenue = row
-    print(f'{region}: £{revenue:,.0f}')
+    print(f'{region}: ₹{revenue:,.0f}')
 
 # --- Write and format cells ---
 ws['G1'] = 'Total Revenue'
@@ -1271,7 +1400,12 @@ for col in ws.columns:
     ws.column_dimensions[get_column_letter(col[0].column)].width = max_len + 4
 
 wb.save('sales_report_updated.xlsx')
-print('Saved.')` },
+print('Saved.')`, out: `South: ₹21,000
+North: ₹1,040
+North: ₹9,500
+South: ₹14,500
+West: ₹1,450
+Saved.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 
 # --- pandas: read multiple sheets ---
@@ -1293,11 +1427,12 @@ with pd.ExcelWriter('annual_report.xlsx', engine='xlsxwriter') as writer:
     fmt = wb.add_format({'bold': True, 'bg_color': '#0070C0',
                           'font_color': 'white', 'border': 1})
     ws.set_row(0, 20, fmt)           # format header row
-    ws.set_column('B:B', 15, wb.add_format({'num_format': '£#,##0'}))
+    ws.set_column('B:B', 15, wb.add_format({'num_format': '₹#,##0'}))
 
-print('Report written.')` },
+print('Report written.')`, out: `['Q1', 'Q2', 'Q3', 'Q4']
+Report written.` },
     { type: 'tip', body: `For scheduled report generation (e.g. daily sales email), use <code>pandas</code> to query your database → transform → write to Excel with xlsxwriter → send via <code>smtplib</code> or the Microsoft Graph API. Schedule with Windows Task Scheduler or cron. This replaces a manual "export, format, email" workflow with a zero-touch pipeline.` },
-    { type: 'exercise', title: 'Generate a formatted summary report from a CSV', hint: 'Read CSV with pandas, group by region, write to Excel with header formatting and currency format', solution: `import pandas as pd
+    { type: 'exercise', lang: 'excel', title: 'Generate a formatted summary report from a CSV', hint: 'Read CSV with pandas, group by region, write to Excel with header formatting and currency format', solution: `import pandas as pd
 
 df = pd.read_csv('sales.csv', parse_dates=['Date'])
 summary = df.groupby('Region').agg(
@@ -1313,7 +1448,7 @@ with pd.ExcelWriter('summary.xlsx', engine='xlsxwriter') as writer:
 
     header_fmt = wb.add_format({'bold':True,'bg_color':'#0070C0',
                                  'font_color':'white','align':'center'})
-    currency_fmt = wb.add_format({'num_format':'£#,##0.00'})
+    currency_fmt = wb.add_format({'num_format':'₹#,##0.00'})
     int_fmt = wb.add_format({'num_format':'#,##0'})
 
     for col_num in range(len(summary.columns)):
@@ -1321,11 +1456,15 @@ with pd.ExcelWriter('summary.xlsx', engine='xlsxwriter') as writer:
     ws.set_column('B:C', 16, currency_fmt)
     ws.set_column('D:D', 10, int_fmt)
     ws.set_column('A:A', 14)
-print('Done')` }
+print('Done')
+# Check (sales.csv from the practice files): South 68,78,500 · North 52,94,070 · West 43,95,600 · East 29,59,400;
+# 1,350 orders in total.` },
+    { type:'resources', items:[{ title:`openpyxl documentation`, url:`https://openpyxl.readthedocs.io/en/stable/`, kind:`Docs` }, { title:`XlsxWriter documentation`, url:`https://xlsxwriter.readthedocs.io/`, kind:`Docs` }] }
   ]
 };
 
 L['excel-w6-l5'] = {
+  practice: 'assets/data/excel/dsa-excel-practice.zip',
   title: 'Capstone — Sales Analysis Dashboard',
   sections: [
     { type: 'text', body: `<h2>Capstone Project: End-to-End Sales Dashboard</h2>
@@ -1392,52 +1531,50 @@ Sub RefreshDashboard()
     MsgBox "Dashboard refreshed at " & Format(Now(), "dd/mm/yyyy hh:mm"), vbInformation
 End Sub` },
     { type: 'text', body: `<h3>KPI Card Formulas</h3>
-<pre>Total Revenue:   =TEXT(SUM(SalesData[Revenue]),"£#,##0,,")&"M"
+<pre>Total Revenue:   =TEXT(SUM(SalesData[Revenue]),"₹#,##0.0,,")&"M"
 Total Orders:    =TEXT(COUNTA(SalesData[OrderID]),"#,##0")
-Avg Order Value: =TEXT(AVERAGE(SalesData[Revenue]),"£#,##0")
+Avg Order Value: =TEXT(AVERAGE(SalesData[Revenue]),"₹#,##0")
 Margin %:        =TEXT(SUM(SalesData[Margin])/SUM(SalesData[Revenue]),"0.0%")</pre>
+<p>Check on the practice workbook (after adding Margin = [@Revenue]-[@COGS]): ₹19.5M · 1,350 · ₹14,465 · 21.2%.</p>
 <p>Place each formula in a large-font cell (28–36pt). Add a smaller label below. Use conditional formatting on the Margin % cell: red if below target (from Reference sheet), green if above.</p>
 <p>Name the "Last Refreshed" cell (Formulas → Define Name → "LastRefreshed") so the VBA macro can reference it by name across sheet changes.</p>` },
     { type: 'tip', body: `When presenting the finished dashboard, hide the Raw Data and Analysis sheets (right-click tab → Hide). Protect the workbook structure (Review → Protect Workbook → password) so users cannot unhide or reorder sheets. The dashboard remains fully interactive — slicers and timelines still work on protected sheets as long as you checked "Use PivotTable & PivotChart" in the Protect Sheet dialog.` },
-    { type: 'exercise', title: 'Add a dynamic chart title that reflects slicer selection', hint: 'Link chart title to a GETPIVOTDATA formula that reads the current filter state', solution: `1. In a cell on the Analysis sheet (e.g. B1), type a formula:
-   =IF(ISBLANK(Dashboard!A1), "All Regions",
-       "Region: "&Dashboard!A1)
-   (Assumes the slicer selection is reflected in a helper cell via a GETPIVOTDATA or the slicer value.)
-
-   Simpler approach: In Dashboard cell D1:
-   ="Revenue — "&IF(COUNTIF(SalesData[Region],B1)>0,B1,"All Regions")
-   Where B1 reads from the active slicer via a helper GETPIVOTDATA:
-   =IFERROR(GETPIVOTDATA("Region",Analysis!$A$3),"All")
-
-2. Click the chart title box → Formula bar → type = → click D1 → Enter.
-3. The chart title now reads "Revenue — North" when North is selected,
-   or "Revenue — All Regions" when no filter is active.` }
+    { type: 'exercise', lang: 'excel', title: 'Add a dynamic chart title that reflects slicer selection', hint: 'Link chart title to a GETPIVOTDATA formula that reads the current filter state', solution: `A slicer's selection cannot be read by a normal formula, so let a tiny helper PivotTable show it:
+1. On the Analysis sheet, insert a small PivotTable from SalesData at H3 with only Region in Rows
+   (no Values). PivotTable Design → Grand Totals → Off for Rows and Columns.
+2. Right-click the Region slicer → Report Connections → also tick this helper PivotTable.
+   Its rows now list exactly the regions selected in the slicer (H4:H7).
+3. In Dashboard D1:
+   ="Revenue — "&IF(COUNTA(Analysis!H4:H7)=4, "All Regions", TEXTJOIN(", ", TRUE, Analysis!H4:H7))
+4. Click the chart title box → Formula bar → type = → click D1 → Enter.
+5. The title reads "Revenue — South" when South is selected, "Revenue — North, South" for two,
+   and "Revenue — All Regions" when the slicer is cleared.` }
   ]
 };
 
 
 L['excel-w1-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Week 1 Quiz — Excel Fundamentals</h2><p>Test your knowledge of Excel data types, cell referencing (relative, absolute, mixed), the core formula set (SUM, COUNT, AVERAGE, MIN, MAX, IF), and text functions (LEFT, RIGHT, MID, CONCATENATE, TRIM).</p>` }
+  { type:'text', body:`<h2>Week 1 Quiz — Excel Fundamentals</h2><p>Test your knowledge of workbooks and data types, cell references, the core functions (SUM, COUNT, AVERAGE, IF, IFERROR, IFS) and text functions.</p>` }
 ]};
 
 L['excel-w2-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Week 2 Quiz — Lookup &amp; Data Cleaning</h2><p>Test your knowledge of VLOOKUP, HLOOKUP, XLOOKUP, INDEX/MATCH, removing duplicates, data validation, Flash Fill, and text-to-columns for data cleaning workflows.</p>` }
+  { type:'text', body:`<h2>Week 2 Quiz — Lookup &amp; Data Cleaning</h2><p>Test your knowledge of finding and removing duplicates, VLOOKUP, INDEX/MATCH, XLOOKUP and drop-down lists.</p>` }
 ]};
 
 L['excel-w3-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Week 3 Quiz — Advanced Formulas</h2><p>Test your knowledge of nested IF, AND/OR logic, SUMIF/SUMIFS, COUNTIF/COUNTIFS, AVERAGEIF, array formulas, named ranges, and dynamic array functions (FILTER, SORT, UNIQUE).</p>` }
+  { type:'text', body:`<h2>Week 3 Quiz — Advanced Formulas</h2><p>Test your knowledge of SUMIFS and COUNTIFS, logical functions, dates, dynamic arrays and Excel tables.</p>` }
 ]};
 
 L['excel-w4-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Week 4 Quiz — Data Visualisation</h2><p>Test your knowledge of chart types and when to use each (bar, line, scatter, pie, combo), sparklines, conditional formatting rules, and building interactive dashboard layouts in Excel.</p>` }
+  { type:'text', body:`<h2>Week 4 Quiz — Data Visualisation</h2><p>Test your knowledge of choosing and formatting charts, conditional formatting, sparklines and dashboard design.</p>` }
 ]};
 
 L['excel-w5-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Week 5 Quiz — Pivot Tables &amp; Pivot Charts</h2><p>Test your knowledge of creating and configuring PivotTables, calculated fields and items, PivotCharts, slicers, timelines, and grouping data by date or custom criteria.</p>` }
+  { type:'text', body:`<h2>Week 5 Quiz — Pivot Tables &amp; Pivot Charts</h2><p>Test your knowledge of PivotTables, grouping and filtering, calculated fields, slicers, timelines and PivotCharts.</p>` }
 ]};
 
 L['excel-w6-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Week 6 Quiz — Automation &amp; Capstone</h2><p>Test your knowledge of Power Query for data import and transformation, recording and editing basic macros, VBA fundamentals, and the end-to-end business reporting capstone workflow.</p>` }
+  { type:'text', body:`<h2>Week 6 Quiz — Automation &amp; Capstone</h2><p>Test your knowledge of Excel tables, recording macros, VBA basics, Python with Excel and the capstone dashboard.</p>` }
 ]};
 
 })();

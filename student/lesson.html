@@ -278,7 +278,7 @@ html, body { height: 100%; overflow: hidden; }
 <script src="../content/lessons/fe-content.js?v=001b1d52"></script>
 <script src="../content/lessons/nlp-content.js?v=130c4108"></script>
 <script src="../content/lessons/cv-content.js?v=4d2cb836"></script>
-<script src="../content/lessons/excel-content.js?v=b0682fc5"></script>
+<script src="../content/lessons/excel-content.js?v=89e06d6d"></script>
 <script src="../content/lessons/tableau-content.js?v=fc7fb3b6"></script>
 <script src="../content/lessons/powerbi-content.js?v=a4dac647"></script>
 <script src="../content/lessons/aws-content.js?v=be41a786"></script>
@@ -395,7 +395,10 @@ const HL={
   calc:{kw:new Set('if then elseif else end case when and or not in fixed include exclude true false null'.split(' ')),
       bi:new Set('sum avg min max count countd attr median percentile stdev var datediff datetrunc datepart datename dateadd dateparse makedate today now year quarter month week day zn ifnull isnull iif lookup running_sum running_avg rank rank_dense index first last size total window_sum window_avg window_max window_min window_percentile str int float left right mid len contains startswith endswith find replace upper lower proper trim split round abs sqrt log ln power div username'.split(' ')),
       re:/(\/\/[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g, ci:true},
-  text:{kw:new Set(),bi:new Set(),re:/(?!)/g}
+  text:{kw:new Set(),bi:new Set(),re:/(?!)/g},
+  excel:{kw:new Set('true false'.split(' ')),
+      bi:new Set('sum sumif sumifs count counta countblank countif countifs average averageif averageifs median min max if ifs iferror ifna and or not switch vlookup hlookup xlookup index match xmatch filter sort sortby unique sequence take vstack hstack let textjoin concat concatenate left right mid len find search trim clean upper lower proper substitute replace text value date year month day weekday weeknum isoweeknum today now datedif edate eomonth networkdays workday round roundup rounddown sumproduct offset indirect isblank isnumber istext iserror getpivotdata'.split(' ')),
+      re:/(\$?[A-Z]{1,3}\$?\d+(?=\b))|("(?:""|[^"])*")|(\b\d+(?:\.\d+)?%?)|([A-Za-z_][A-Za-z0-9_.]*)/g, ci:true}
 };
 function highlight(c, lang){
   const raw=c.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');   // callers pass escaped text
