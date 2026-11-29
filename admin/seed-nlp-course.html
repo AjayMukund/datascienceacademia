@@ -84,14 +84,16 @@
 <script src="../assets/js/portal.js"></script>
 <script src="../assets/js/script.js"></script>
 <script>
+  // NOTE: lesson titles and quizzes for this course come from docs/private/sql/nlp-course.sql (80 questions with explanations).
+  // Re-seeding from this page would restore the old 5-question quizzes — run that SQL again afterwards.
 const MODULES = [
   {
     title: 'Week 1 — Text Preprocessing & Linguistics Foundations',
     lessons: [
       ['nlp-w1-l1',   'NLP Landscape — Use Cases, Pipeline & Tools Overview',         45, 'text'],
-      ['nlp-w1-l2',   'Text Cleaning — Lowercasing, Punctuation, HTML & Unicode',      40, 'text'],
-      ['nlp-w1-l3',   'Tokenisation — Word, Sentence & Subword Strategies',            45, 'text'],
-      ['nlp-w1-l4',   'Stopwords, Stemming & Lemmatisation',                           40, 'text'],
+      ['nlp-w1-l2',   'Tokenisation — Word, Sentence & Subword',      40, 'text'],
+      ['nlp-w1-l3',   'Stopwords & Text Normalisation',            45, 'text'],
+      ['nlp-w1-l4',   'Stemming & Lemmatisation',                           40, 'text'],
       ['nlp-w1-l5',   'Regular Expressions for NLP',                                   45, 'text'],
       ['nlp-w1-quiz', 'Week 1 Quiz — Text Preprocessing & Linguistics',                15, 'quiz'],
     ]
@@ -99,22 +101,22 @@ const MODULES = [
   {
     title: 'Week 2 — Text Representation: BoW & TF-IDF',
     lessons: [
-      ['nlp-w2-l1',   'Bag-of-Words — CountVectorizer & the Document-Term Matrix',     45, 'text'],
-      ['nlp-w2-l2',   'TF-IDF — Term Frequency-Inverse Document Frequency',            45, 'text'],
-      ['nlp-w2-l3',   'N-grams & Vocabulary Management',                               40, 'text'],
-      ['nlp-w2-l4',   'Text Feature Engineering — Lexical & Statistical Features',     40, 'text'],
-      ['nlp-w2-l5',   'Text Classification with BoW — Naive Bayes & Logistic Regression', 50, 'text'],
+      ['nlp-w2-l1',   'Bag-of-Words, the Document-Term Matrix & Document Similarity',     45, 'text'],
+      ['nlp-w2-l2',   'TF-IDF & Keyword Extraction',            45, 'text'],
+      ['nlp-w2-l3',   'N-grams — Word & Character',                               40, 'text'],
+      ['nlp-w2-l4',   'Text Classification — Naive Bayes, Logistic Regression & Multi-label',     40, 'text'],
+      ['nlp-w2-l5',   'Evaluating Text Classifiers', 50, 'text'],
       ['nlp-w2-quiz', 'Week 2 Quiz — BoW & TF-IDF',                                   15, 'quiz'],
     ]
   },
   {
     title: 'Week 3 — Word Embeddings',
     lessons: [
-      ['nlp-w3-l1',   'From One-Hot to Dense Vectors — The Embedding Idea',            45, 'text'],
-      ['nlp-w3-l2',   'Word2Vec — CBOW & Skip-gram Architecture',                      50, 'text'],
-      ['nlp-w3-l3',   'GloVe & FastText — Global Vectors & Subword Embeddings',        45, 'text'],
-      ['nlp-w3-l4',   'Using Pretrained Embeddings in sklearn & Keras Pipelines',      45, 'text'],
-      ['nlp-w3-l5',   'Visualising & Evaluating Word Embeddings',                      40, 'text'],
+      ['nlp-w3-l1',   'Word2Vec — CBOW & Skip-gram',            45, 'text'],
+      ['nlp-w3-l2',   'GloVe — Global Vectors',                      50, 'text'],
+      ['nlp-w3-l3',   'FastText — Subword Embeddings',        45, 'text'],
+      ['nlp-w3-l4',   'Using Pretrained Embeddings in Practice',      45, 'text'],
+      ['nlp-w3-l5',   'Sentence Embeddings',                      40, 'text'],
       ['nlp-w3-quiz', 'Week 3 Quiz — Word Embeddings',                                 15, 'quiz'],
     ]
   },
@@ -122,10 +124,10 @@ const MODULES = [
     title: 'Week 4 — NLP with spaCy & NLTK',
     lessons: [
       ['nlp-w4-l1',   'spaCy Architecture — Doc, Token, Span & the Pipeline',         45, 'text'],
-      ['nlp-w4-l2',   'Part-of-Speech Tagging & Dependency Parsing',                   45, 'text'],
-      ['nlp-w4-l3',   'Named Entity Recognition (NER) with spaCy',                    50, 'text'],
-      ['nlp-w4-l4',   'Rule-Based Matching & Custom spaCy Pipelines',                  45, 'text'],
-      ['nlp-w4-l5',   'NLTK Deep Dive — Corpora, Chunking & Semantic Similarity',     40, 'text'],
+      ['nlp-w4-l2',   'Named Entity Recognition (NER) & Coreference',                   45, 'text'],
+      ['nlp-w4-l3',   'POS Tagging, Dependency Parsing & Relation Extraction',                    50, 'text'],
+      ['nlp-w4-l4',   'NLTK for Text Analysis — Corpora, Chunking & WordNet',                  45, 'text'],
+      ['nlp-w4-l5',   'Custom spaCy Pipelines & Rule-Based Matching',     40, 'text'],
       ['nlp-w4-quiz', 'Week 4 Quiz — spaCy & NLTK',                                   15, 'quiz'],
     ]
   },
@@ -133,7 +135,7 @@ const MODULES = [
     title: 'Week 5 — Sequence Models — RNNs & LSTMs',
     lessons: [
       ['nlp-w5-l1',   'Recurrent Neural Networks — Motivation & Architecture',         50, 'text'],
-      ['nlp-w5-l2',   'Vanishing Gradients & the LSTM Solution',                       50, 'text'],
+      ['nlp-w5-l2',   'Vanishing Gradients, LSTMs & GRUs',                       50, 'text'],
       ['nlp-w5-l3',   'Text Classification with LSTM (Keras)',                         55, 'text'],
       ['nlp-w5-l4',   'Sequence-to-Sequence Models & Encoder-Decoder',                 50, 'text'],
       ['nlp-w5-l5',   'Attention Mechanism — The Bridge to Transformers',              50, 'text'],
@@ -147,18 +149,18 @@ const MODULES = [
       ['nlp-w6-l2',   'BERT — Pre-training Tasks, Tokenisation & the [CLS] Token',    50, 'text'],
       ['nlp-w6-l3',   'Fine-Tuning BERT for Text Classification with HuggingFace',    55, 'text'],
       ['nlp-w6-l4',   'BERT Variants — RoBERTa, DistilBERT & ALBERT',                 45, 'text'],
-      ['nlp-w6-l5',   'Zero-Shot & Few-Shot Classification with Transformers',         45, 'text'],
+      ['nlp-w6-l5',   'Sentence Transformers & Semantic Search',         45, 'text'],
       ['nlp-w6-quiz', 'Week 6 Quiz — Transformers & BERT',                             15, 'quiz'],
     ]
   },
   {
     title: 'Week 7 — Advanced NLP Applications',
     lessons: [
-      ['nlp-w7-l1',   'Sentiment Analysis — Lexicon-Based & Model-Based Approaches',  50, 'text'],
-      ['nlp-w7-l2',   'Text Summarisation — Extractive & Abstractive Methods',        50, 'text'],
+      ['nlp-w7-l1',   'Text Summarisation — Extractive & Abstractive',  50, 'text'],
+      ['nlp-w7-l2',   'Machine Translation',        50, 'text'],
       ['nlp-w7-l3',   'Question Answering with Transformers',                          45, 'text'],
-      ['nlp-w7-l4',   'Topic Modelling — LDA & NMF',                                  45, 'text'],
-      ['nlp-w7-l5',   'Building a Semantic Search Engine with Sentence Embeddings',   50, 'text'],
+      ['nlp-w7-l4',   'Sentiment Analysis at Scale',                                  45, 'text'],
+      ['nlp-w7-l5',   'Topic Modelling — LDA, NMF & BERTopic',   50, 'text'],
       ['nlp-w7-quiz', 'Week 7 Quiz — Advanced NLP Applications',                      15, 'quiz'],
     ]
   },
@@ -166,9 +168,9 @@ const MODULES = [
     title: 'Week 8 — Production NLP & Capstone',
     lessons: [
       ['nlp-w8-l1',   'NLP Pipelines for Production — Speed, Batching & Caching',     50, 'text'],
-      ['nlp-w8-l2',   'Evaluation Metrics — BLEU, ROUGE, F1 & BERTScore',             45, 'text'],
-      ['nlp-w8-l3',   'Multilingual NLP & Cross-Lingual Transformers (XLM-RoBERTa)',  45, 'text'],
-      ['nlp-w8-l4',   'Ethics & Bias in NLP Models',                                  40, 'text'],
+      ['nlp-w8-l2',   'Serving NLP Models with FastAPI',             45, 'text'],
+      ['nlp-w8-l3',   'Model Optimisation — Quantisation & Distillation',  45, 'text'],
+      ['nlp-w8-l4',   'Monitoring NLP Systems',                                  40, 'text'],
       ['nlp-w8-l5',   'Capstone — End-to-End Sentiment & Review Intelligence System', 90, 'text'],
       ['nlp-w8-quiz', 'Week 8 Quiz — Production NLP & Capstone',                      15, 'quiz'],
     ]

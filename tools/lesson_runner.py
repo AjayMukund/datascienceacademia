@@ -72,6 +72,9 @@ def run_file(name: str, charts: Path | None, skip: set[str]) -> dict:
     os.chdir(tempfile.mkdtemp(prefix="lessonrun_"))
     builtins.input = lambda prompt="": (print(prompt, end=""), "42")[1]
     plt.show = lambda *a, **k: None
+    prelude = Path(os.environ["LESSON_PRELUDE"]).read_text(encoding="utf-8") if os.environ.get("LESSON_PRELUDE") else ""
+    if prelude:   # e.g. cap Trainer at a few steps for a smoke test on a CPU (set via --prelude)
+        exec(compile(prelude, "prelude", "exec"), {"__name__": "prelude"})
     res, ns, cur = {}, {}, None
     for key, n, src, _, _, _ in blocks(text):
         if key != cur:   # a fresh __main__ per lesson, so classes defined in a lesson can be pickled
@@ -117,6 +120,8 @@ def main() -> None:
     ap.add_argument("--charts-dir")
     ap.add_argument("--skip", default="")
     ap.add_argument("--add-out", action="store_true")
+    ap.add_argument("--once", action="store_true", help="one run only — quick error report; never use with --fix")
+    ap.add_argument("--prelude", help="Python file run once before the lessons (e.g. monkeypatches for a smoke test)")
     ap.add_argument("--_child", action="store_true")
     a = ap.parse_args()
     skip = set(filter(None, a.skip.split(",")))
@@ -125,8 +130,11 @@ def main() -> None:
         print(json.dumps(run_file(a.file, charts, skip)))
         return
     runs = []
-    for seed in ("1", "2"):                        # two runs with different hash seeds expose order-dependent output
+    assert not (a.once and a.fix), "--once is for error reports only"
+    for seed in (("1",) if a.once else ("1", "2")):   # two runs with different hash seeds expose order-dependent output
         env = dict(os.environ, PYTHONHASHSEED=seed, PYTHONIOENCODING="utf-8", MPLBACKEND="Agg")
+        if a.prelude:
+            env["LESSON_PRELUDE"] = str(Path(a.prelude).resolve())
         cmd = [sys.executable, __file__, a.file, "--_child", "--skip", a.skip]
         if a.charts_dir and seed == "1":
             cmd += ["--charts-dir", a.charts_dir]
@@ -134,7 +142,7 @@ def main() -> None:
         if p.returncode:
             sys.exit(p.stderr[-3000:])
         runs.append(json.loads(p.stdout.strip().splitlines()[-1]))
-    r1, r2 = runs
+    r1, r2 = runs if len(runs) == 2 else (runs[0], runs[0])
     path = LESSONS / a.file
     text = path.read_text(encoding="utf-8")
     edits, report = [], []
