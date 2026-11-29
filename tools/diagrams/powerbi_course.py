@@ -348,7 +348,107 @@ def charts():
     fig.tight_layout()
     fig.savefig(CHARTS / "monthly-sales-vs-target.png")
     plt.close(fig)
-    return ["pareto.png", "monthly-sales-vs-target.png"]
+    import numpy as np
+    from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+    c = pd.read_excel(x, "Customers")
+    m = s.merge(p, on="ProductID").merge(c[["CustomerID", "State", "Region"]].rename(columns={"Region": "CRegion"}), on="CustomerID")
+    m["Year"] = m.OrderDate.dt.year
+    m["Profit"] = m.Amount - m.Cost
+    CATC = {"Technology": NAVY, "Furniture": GOLD, "Office Supplies": TEAL}
+    out = ["pareto.png", "monthly-sales-vs-target.png"]
+
+    def save(fig, name):
+        fig.tight_layout()
+        fig.savefig(CHARTS / name)
+        plt.close(fig)
+        out.append(name)
+
+    # Week 1, Lesson 5 — first report: sales by category (all years) with the card value
+    cs = m.groupby("Category").Amount.sum().sort_values()
+    fig, ax = plt.subplots(figsize=(9, 3.6), dpi=110)
+    ax.barh(cs.index, cs.values, color=[CATC[k] for k in cs.index])
+    for i, v in enumerate(cs.values):
+        ax.text(v + 1e6, i, f"{v / 1e6:.2f}M", va="center", fontsize=10, color=INK)
+    ax.xaxis.set_major_formatter(mfmt)
+    ax.set_title(f"Sales by Category (all years) — the card shows {cs.sum() / 1e6:.2f}M; select 2025 in the slicer → 46.22M", loc="left")
+    save(fig, "first-report.png")
+
+    # Week 4, Lesson 2 — 2025 by month: Total Sales vs Sales LY, and Sales YTD
+    mo = m.groupby(["Year", m.OrderDate.dt.month]).Amount.sum().unstack(0)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4), dpi=110)
+    xs = np.arange(1, 13)
+    a1.bar(xs - 0.2, mo[2025], 0.4, color=TEAL, label="Total Sales (2025)")
+    a1.bar(xs + 0.2, mo[2024], 0.4, color="#B9CFCC", label="Sales LY (2024)")
+    a1.set_xticks(xs, list("JFMAMJJASOND"))
+    a1.yaxis.set_major_formatter(mfmt)
+    a1.legend(frameon=False, fontsize=9)
+    a1.set_title("Total Sales vs Sales LY, by month", loc="left", fontsize=11)
+    a2.plot(xs, mo[2025].cumsum(), color=TEAL, lw=2.2, marker="o", ms=3, label="Sales YTD 2025")
+    a2.plot(xs, mo[2024].cumsum(), color=GOLD, lw=1.6, ls="--", label="Sales YTD 2024")
+    a2.set_xticks(xs, list("JFMAMJJASOND"))
+    a2.yaxis.set_major_formatter(mfmt)
+    a2.legend(frameon=False, fontsize=9)
+    a2.set_title(f"Sales YTD — December = the year total (YoY {(mo[2025].sum() / mo[2024].sum() - 1):+.1%})", loc="left", fontsize=11)
+    save(fig, "time-intelligence.png")
+
+    # Week 4, Lesson 3 — product rank (top 12)
+    pr = m.groupby("ProductName").Amount.sum().nlargest(12)[::-1]
+    fig, ax = plt.subplots(figsize=(9, 4.6), dpi=110)
+    ax.barh(pr.index, pr.values, color=TEAL)
+    for i, (n, v) in enumerate(pr.items()):
+        ax.text(v + 2e5, i, f"#{12 - i}  {v / 1e6:.1f}M", va="center", fontsize=9, color=INK)
+    ax.xaxis.set_major_formatter(mfmt)
+    ax.set_xlim(0, pr.max() * 1.18)
+    ax.set_title("Product Rank = RANKX(ALL(Products[ProductName]), [Total Sales]) — top 12, all years", loc="left")
+    save(fig, "product-rank.png")
+
+    # Week 5, Lesson 1 — scatter: average discount vs total profit by sub-category
+    sc = m.groupby(["SubCategory", "Category"]).agg(Discount=("Discount", "mean"), Profit=("Profit", "sum"), Sales=("Amount", "sum")).reset_index()
+    fig, ax = plt.subplots(figsize=(9, 5), dpi=110)
+    for _, r in sc.iterrows():
+        ax.scatter(r.Discount, r.Profit, s=r.Sales / 2.5e5, color=CATC[r.Category], alpha=0.75, edgecolor="white")
+        ax.annotate(r.SubCategory, (r.Discount, r.Profit), fontsize=8, xytext=(6, 2), textcoords="offset points", color=INK)
+    for k, v in CATC.items():
+        ax.scatter([], [], color=v, label=k)
+    ax.legend(frameon=False, loc="upper right", fontsize=9)
+    ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=1))
+    ax.yaxis.set_major_formatter(mfmt)
+    ax.set_xlabel("Average of Discount")
+    ax.set_ylabel("Total Profit")
+    ax.set_title("Discount vs profit by sub-category (bubble size = Total Sales)", loc="left")
+    save(fig, "scatter-discount-profit.png")
+
+    # Week 5, Lesson 3 — matrix Region × Category: sales gradient + YoY % for 2025
+    def piv(y):
+        return m[m.Year == y].pivot_table("Amount", "CRegion", "Category", "sum")
+    s25, s24 = piv(2025), piv(2024)
+    yoy = s25 / s24 - 1
+    fig, ax = plt.subplots(figsize=(9.5, 3.8), dpi=110)
+    cm = LinearSegmentedColormap.from_list("w", ["#FFFFFF", TEAL])
+    ax.imshow(s25.values, cmap=cm, aspect="auto")
+    for (i, j), v in np.ndenumerate(s25.values):
+        y = yoy.values[i, j]
+        arrow, col = ("▲", "#2E7A72") if y >= 0.05 else (("▼", RED) if y < -0.05 else ("◆", GOLD))
+        ax.text(j, i - 0.12, f"{v / 1e6:.2f}M", ha="center", va="center", fontsize=10.5, color="white" if v > s25.values.max() * 0.6 else INK, fontweight="bold")
+        ax.text(j, i + 0.22, f"{arrow} {y:+.1%}", ha="center", va="center", fontsize=9.5, color=col if v <= s25.values.max() * 0.6 else "white")
+    ax.set_xticks(range(3), s25.columns)
+    ax.set_yticks(range(len(s25)), s25.index)
+    ax.set_title("2025 matrix: Total Sales (gradient) and YoY % (icons: ▲ ≥ +5%, ◆ within ±5%, ▼ ≤ −5%)", loc="left")
+    save(fig, "matrix-formatting.png")
+
+    # Week 3, Lesson 5 — % of grand total by category, all regions vs South only
+    tot = m.groupby("Category").Amount.sum()
+    so = m[m.CRegion == "South"].groupby("Category").Amount.sum()
+    fig, ax = plt.subplots(figsize=(9, 3.6), dpi=110)
+    yy = np.arange(3)
+    ax.barh(yy + 0.2, tot / tot.sum(), 0.4, color=TEAL, label="All regions: % of Grand Total (sums to 100%)")
+    ax.barh(yy - 0.2, so / tot.sum(), 0.4, color=GOLD, label=f"South selected, ALL(Sales) denominator (sums to {so.sum() / tot.sum():.1%})")
+    ax.set_yticks(yy, tot.index)
+    ax.xaxis.set_major_formatter(PercentFormatter(1.0))
+    ax.legend(frameon=False, fontsize=9, loc="lower right")
+    ax.set_title("% of Grand Total by category — what the Region slicer does to ALL(Sales)", loc="left")
+    save(fig, "pct-of-total.png")
+    return out
 
 
 if __name__ == "__main__":

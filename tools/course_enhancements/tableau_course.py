@@ -47,6 +47,29 @@ FIGURES = {
                       "Extracts trade freshness for speed — the refresh schedule decides how fresh.", 0),
 }
 
+
+# Expected-result charts (tools/diagrams/tableau_charts.py, from Tableau's own Superstore file) — placed before the exercise
+C = "assets/lessons/tableau/charts/"
+YEARS = " Newer Tableau versions move Superstore's dates to later years; the values are the same."
+CHARTS = {
+    "tableau-w1-l3": (C + "subcategory-profit.png", "Horizontal bars of sales for 17 sub-categories, coloured from orange (loss) to blue (profit); Tables is orange",
+                      "What your finished exercise should look like: Phones and Chairs sell most, Tables loses money."),
+    "tableau-w1-l4": (C + "top10-context.png", "Two bar charts of South's sales: the overall top 10 and South's own top 10, differing in four sub-categories",
+                      "Left: Region as a normal filter. Right: Region in context. Furnishings and Paper replace Bookcases and Copiers."),
+    "tableau-w2-l1": (C + "monthly-trend.png", "Monthly sales line with a dashed linear trend line, R squared 0.25",
+                      "The trend line rises, but R² is only 0.25 — most of the month-to-month movement is seasonality." + YEARS),
+    "tableau-w2-l3": (C + "discount-profit.png", "Scatter of average discount against profit for every order, coloured by category, with a downward trend line",
+                      "One mark per order. Above about 20% discount, most orders sit below zero profit."),
+    "tableau-w2-l4": (C + "dual-axis.png", "Monthly sales as bars on the left axis and profit ratio as a line on the right axis",
+                      "Two units, two axes — and the axes are deliberately not synchronised." + YEARS),
+    "tableau-w2-l5": (C + "distribution.png", "Histogram of sales per order line with a long right tail, and box plots of sales by category on a log scale",
+                      "Most order lines are under $200; Technology and Furniture lines are typically larger than Office Supplies."),
+    "tableau-w3-l3": (C + "ytd-total.png", "Four lines of year-to-date sales by month, one per year, each restarting in January",
+                      "YTD Total restarts every January; each year finishes higher than the last."),
+    "tableau-w3-l4": (C + "cohort-retention.png", "Heatmap of the share of each quarterly customer cohort that ordered again in each later quarter",
+                      "Cohorts by first-order quarter (a FIXED LOD). Most of Superstore's customers first ordered in the first year."),
+}
+
 M = lambda title, wrong, right, why: {"title": title, "wrong": wrong, "right": right, "why": why}
 MISTAKES = {  # key: (lang, items)
     "tableau-w1-l2": ("calc", [M("Dividing by a blended field without aggregating it",
@@ -334,6 +357,10 @@ def apply_content() -> list[str]:
         if not lf.has(key, src):
             lf.insert_after(key, pos[0] if pos else 0, {"type": "figure", "src": src, "alt": alt, "caption": cap})
             log.append(f"figure   {key} ← {Path(src).stem}")
+    for key, (src, alt, cap) in CHARTS.items():
+        if not lf.has(key, src):
+            lf.insert_before_exercise(key, {"type": "figure", "src": src, "alt": alt, "caption": cap})
+            log.append(f"chart    {key} ← {Path(src).stem}")
     for key, (lang, items) in MISTAKES.items():
         if not (lf.has(key, "type:`mistakes`") or lf.has(key, "type:'mistakes'")):
             lf.insert_after(key, -1, {"type": "mistakes", "lang": lang, "items": items})

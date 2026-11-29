@@ -148,6 +148,7 @@ L['tableau-w1-l3'] = {
   <li><strong>Size</strong> — drag a measure here to encode magnitude as mark size (bubble chart when combined with a scatter plot).</li>
   <li><strong>Label</strong> — drag a field or measure here to display text labels on marks. Click Label → check "Show mark labels" to label all marks.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/tableau/charts/subcategory-profit.png`, alt:`Horizontal bars of sales for 17 sub-categories, coloured from orange (loss) to blue (profit); Tables is orange`, caption:`What your finished exercise should look like: Phones and Chairs sell most, Tables loses money.` },
     { type: 'exercise', lang: 'text', title: 'Build a sorted bar chart with profit colour encoding', hint: 'Sub-Category on Rows, Sales on Columns, Profit on Colour, sort descending by Sales', solution: `1. Drag [Sub-Category] to Rows.
 2. Drag [Sales] to Columns → horizontal bar chart.
 3. Drag [Profit] to the Colour shelf on the Marks card.
@@ -195,6 +196,7 @@ L['tableau-w1-l4'] = {
 <h3>Context Filters</h3>
 <p>When a Top N filter doesn't behave as expected (showing Top 10 of all data instead of Top 10 of the filtered subset), add the restricting filter to context: right-click the filter pill → "Add to Context". The context filter runs first, and the Top N operates on that reduced set.</p>` },
     { type: 'tip', body: `Use <strong>"Show Filter"</strong> on dimension filters and <strong>"Show Highlighter"</strong> (right-click → Show Highlighter) for a non-filtering search. Highlighters keep all marks visible but fade out non-matching ones — great for dashboards where viewers want to emphasise without losing context.` },
+    { type:'figure', src:`assets/lessons/tableau/charts/top10-context.png`, alt:`Two bar charts of South's sales: the overall top 10 and South's own top 10, differing in four sub-categories`, caption:`Left: Region as a normal filter. Right: Region in context. Furnishings and Paper replace Bookcases and Copiers.` },
     { type: 'exercise', lang: 'text', title: 'Add interactive filters and a Top N context filter', hint: 'Add Region filter (shown), then a Top 10 Sub-Category by Sales filter as a context filter', solution: `1. In your Sub-Category bar chart, drag [Region] to Filters → select all → OK → right-click pill → Show Filter.
 2. Set filter display type to Single Value (List).
 3. Drag [Sub-Category] to Filters → Top tab → By field → Top 10 → By SUM(Sales) → OK.
@@ -295,6 +297,7 @@ L['tableau-w2-l1'] = {
 <p>Drag "Forecast" from the Analytics pane onto the view — Tableau's exponential smoothing model extends the trend into future periods. Tableau automatically determines the seasonality model (additive vs multiplicative). Right-click the forecast → Describe Forecast to see model details and prediction intervals.</p>
 <p>Requirements: a date (or a whole number) on the view and enough history — Tableau refuses to forecast very short series, and needs several full cycles to detect seasonality (for monthly data, ideally two or more years).</p>` },
     { type: 'tip', body: `Always check the <strong>R-squared and p-value</strong> before presenting a trend line. An R-squared near 0 means the trend line explains almost none of the variance — the trend is meaningless. A p-value above 0.05 means the trend is not statistically significant. Hover over the trend line to see these values in the tooltip.` },
+    { type:'figure', src:`assets/lessons/tableau/charts/monthly-trend.png`, alt:`Monthly sales line with a dashed linear trend line, R squared 0.25`, caption:`The trend line rises, but R² is only 0.25 — most of the month-to-month movement is seasonality. Newer Tableau versions move Superstore's dates to later years; the values are the same.` },
     { type: 'exercise', lang: 'text', title: 'Build a monthly sales trend with forecast and target reference line', hint: 'Date on Columns (Month, continuous), Sales on Rows, add Trend Line + Forecast + Reference Line at target value', solution: `1. [Order Date] (continuous Month) on Columns, [Sales] on Rows → line chart.
 2. Analytics pane → drag Trend Line onto the view → Linear.
 3. Hover over trend line: note R² and p-value.
@@ -369,6 +372,7 @@ L['tableau-w2-l3'] = {
 </ul>
 <p>Or use a calculated field: <code>IF [Profit] &lt; { FIXED : PERCENTILE([Profit], 0.05) } THEN "Outlier" ELSE "Normal" END</code> — then colour by this field. (The <code>{ FIXED : … }</code> wrapper computes the percentile over the whole table once; without it Tableau stops with "cannot mix aggregate and non-aggregate arguments". LOD expressions are covered in Week 3.)</p>` },
     { type: 'tip', body: `When you first create a scatter plot with two measures and no dimension on Detail, Tableau shows a <em>single mark</em> — the aggregate of the entire dataset. This is almost never what you want. Always drag a dimension to the <strong>Detail</strong> shelf to disaggregate into individual marks before drawing any conclusions from a scatter plot.` },
+    { type:'figure', src:`assets/lessons/tableau/charts/discount-profit.png`, alt:`Scatter of average discount against profit for every order, coloured by category, with a downward trend line`, caption:`One mark per order. Above about 20% discount, most orders sit below zero profit.` },
     { type: 'exercise', lang: 'text', title: 'Profit vs Discount scatter with clustering', hint: 'Discount on X, Profit on Y, Order ID on Detail, Category on Colour, add k-means clusters', solution: `1. [Discount] on Columns → right-click the pill → Measure → Average (an order's discounts must be averaged, not added up). [Profit] on Rows.
 2. Drag [Order ID] to Detail → one mark per order (about 5,000 marks appear).
 3. Drag [Category] to Colour — three-colour scatter by category.
@@ -417,6 +421,7 @@ L['tableau-w2-l4'] = {
 <h3>Shared Axis (Multiple Measures)</h3>
 <p>If both measures have the same unit, use a <strong>shared axis</strong> instead of dual axis: drag the second measure onto the existing axis (not the right edge) — when you see a green bar indicator, drop it. Both measures share one axis and are distinguished by colour in the Marks card.</p>` },
     { type: 'tip', body: `Always label both axes on a dual-axis chart and use contrasting colours for the two series. A common mistake is having the line and bar series in similar colours — viewers can't tell which axis belongs to which series. Add the axis title (right-click axis → Edit Axis → Axis Titles) and match the axis label colour to its series colour.` },
+    { type:'figure', src:`assets/lessons/tableau/charts/dual-axis.png`, alt:`Monthly sales as bars on the left axis and profit ratio as a line on the right axis`, caption:`Two units, two axes — and the axes are deliberately not synchronised. Newer Tableau versions move Superstore's dates to later years; the values are the same.` },
     { type: 'exercise', lang: 'calc', title: 'Monthly Revenue bars with Profit Margin % line', hint: 'Sales on Columns (bar), Profit Ratio as a calculated field on dual axis (line), synchronise off', solution: `1. [Order Date] (Month, continuous) on Columns.
 2. [Sales] on Rows → bar chart (Marks card → Bar).
 3. Create calculated field "Profit Ratio": SUM([Profit]) / SUM([Sales])
@@ -466,6 +471,7 @@ L['tableau-w2-l5'] = {
   <li><code>WINDOW_PERCENTILE(SUM([Sales]), 0.9)</code> — percentile across the window.</li>
 </ul>` },
     { type: 'tip', body: `When creating a histogram for customer order values, start with a bin size that gives 10–20 bins. Too many bins (bin size too small) creates a noisy, jagged histogram; too few (bin size too large) hides the distribution shape. A <strong>parameter</strong> controlling bin size lets dashboard users explore the distribution at different granularities interactively.` },
+    { type:'figure', src:`assets/lessons/tableau/charts/distribution.png`, alt:`Histogram of sales per order line with a long right tail, and box plots of sales by category on a log scale`, caption:`Most order lines are under $200; Technology and Furniture lines are typically larger than Office Supplies.` },
     { type: 'exercise', lang: 'text', title: 'Distribution analysis: histogram + box plot', hint: 'Build a histogram of Sales, then a box plot of Sales by Category side by side in a dashboard', solution: `Sheet 1 — Histogram:
 1. Right-click [Sales] → Create → Bins → size 500 → name "Sales (bin)".
 2. Drag [Sales (bin)] to Columns → Drag [Sales] to Rows → change to COUNT.
@@ -654,6 +660,7 @@ L['tableau-w3-l3'] = {
 <p>The fastest way to add common calculations: right-click a measure pill → Quick Table Calculation → select type. The calculation is applied immediately with default addressing settings.</p>` },
     { type:'figure', src:`assets/lessons/tableau/diagrams/table-calc.svg`, alt:`Monthly sales for 2023 and 2024 with a running total that moves across the months and restarts in 2024`, caption:`Addressing is the direction the calculation moves; partitioning is where it starts again.` },
     { type: 'tip', body: `When a table calculation produces unexpected results, edit the calculation and check the <strong>"Compute Using" setting</strong>. The orange highlighted cells in the preview show which marks are being calculated together. If the orange grouping doesn't match your intent, change the partitioning fields.` },
+    { type:'figure', src:`assets/lessons/tableau/charts/ytd-total.png`, alt:`Four lines of year-to-date sales by month, one per year, each restarting in January`, caption:`YTD Total restarts every January; each year finishes higher than the last.` },
     { type: 'exercise', lang: 'text', title: 'Year-to-date running total and MoM % change', hint: 'Running Total (SUM) across Month for YTD, Percent Difference for MoM change, both as quick table calcs', solution: `1. Drag [Order Date] to Columns (YEAR, discrete), then drag [Order Date] again to Columns and choose MONTH (discrete).
    Drag [Sales] to Rows → a line per year.
 2. Duplicate [Sales] (Ctrl+drag the pill) onto Rows → two panels.
@@ -701,6 +708,7 @@ L['tableau-w3-l4'] = {
 <p>FIXED LOD expressions are computed <em>before</em> dimension filters but <em>after</em> context filters. If you want a FIXED LOD to respect a filter, add that filter to context (right-click filter → Add to Context).</p>` },
     { type:'figure', src:`assets/lessons/tableau/diagrams/lod-levels.svg`, alt:`FIXED Region is coarser than a Region by Category view, INCLUDE Customer ID is finer, and EXCLUDE removes one dimension`, caption:`An LOD expression changes the level at which the aggregation is done.` },
     { type: 'tip', body: `The most common LOD use case is the <strong>"percent of total at a coarser grain"</strong> pattern: <code>SUM([Sales]) / MIN({ FIXED [Region] : SUM([Sales]) })</code>. This gives each sub-category's share of its region's total, regardless of how many sub-categories are in the view — a clean alternative to table calculations that can be unreliable when filtering.` },
+    { type:'figure', src:`assets/lessons/tableau/charts/cohort-retention.png`, alt:`Heatmap of the share of each quarterly customer cohort that ordered again in each later quarter`, caption:`Cohorts by first-order quarter (a FIXED LOD). Most of Superstore's customers first ordered in the first year.` },
     { type: 'exercise', lang: 'calc', title: 'Customer cohort analysis with FIXED LOD', hint: 'First order date per customer (FIXED), then DATETRUNC to cohort month, show cohort size and retention', solution: `1. [First Order Date]: { FIXED [Customer ID] : MIN([Order Date]) }
 2. [Cohort Month]: DATETRUNC('month', [First Order Date])
 3. [Months Since First Order]: DATEDIFF('month', [First Order Date], [Order Date])

@@ -239,6 +239,7 @@ L['powerbi-w1-l5'] = {
   <li>Resize a visual by dragging its handles. Move it by dragging from the centre.</li>
 </ul>` },
     { type: 'tip', body: `Hold <strong>Ctrl</strong> and click multiple visuals to select them all. Then use <strong>Format → Align</strong> in the ribbon to align left edges, centres, or right edges. Use <strong>Distribute → Horizontally</strong> to space them evenly. This produces a much cleaner layout than manually pixel-nudging each visual.` },
+    { type:'figure', src:`assets/lessons/powerbi/charts/first-report.png`, alt:`Horizontal bars of total sales by category: Technology 86.84M, Furniture 25.57M, Office Supplies 13.43M`, caption:`What your first report should show: Technology is by far the largest category. The card reads 125.85M for all years.` },
     { type: 'exercise', lang: 'text', title: 'Build a 3-visual sales dashboard page', hint: 'Add a card for total sales, a bar chart by category, and a slicer by year', solution: `1. In Report view, with the Sales and Products tables from dsa-retail-sales.xlsx loaded:
 2. Click Slicer → drag Sales[OrderDate] to the Field well → in the well, click the arrow next to OrderDate and remove Quarter, Month and Day so only Year is left → place top-left.
 3. Click Card → drag Sales[Amount] to Field well → place top-centre → format: title off, callout value 28pt.
@@ -887,6 +888,7 @@ CALCULATE(
   <li>Return the scalar result.</li>
 </ol>
 <p>This mental model explains all CALCULATE behaviour, no matter how complex the nesting.</p>` },
+    { type:'figure', src:`assets/lessons/powerbi/charts/pct-of-total.png`, alt:`Bars of each category's share of the grand total for all regions and for South only; South's bars add up to 43.8%`, caption:`With ALL(Sales) in the denominator, picking South in a slicer shrinks every share — together they add up to South's 43.8%.` },
     { type: 'exercise', lang: 'dax', title: 'Build a % of total and a category-specific measure using CALCULATE', hint: 'Use ALL for the denominator in a ratio measure, and a column filter for a category-specific total', solution: `1. In the _Measures table:
    % of Grand Total = DIVIDE(
      SUM(Sales[Amount]),
@@ -1057,6 +1059,7 @@ Sales MTD = TOTALMTD(SUM(Sales[Amount]), DateTable[Date])
 
 // Quarter-to-date
 Sales QTD = TOTALQTD(SUM(Sales[Amount]), DateTable[Date])</code></pre>` },
+    { type:'figure', src:`assets/lessons/powerbi/charts/time-intelligence.png`, alt:`Monthly 2025 sales against 2024, and 2025 year-to-date against 2024 year-to-date`, caption:`Sales LY sits next to Total Sales for each month; Sales YTD climbs to the year total by December.` },
     { type: 'exercise', lang: 'dax', title: 'Build a YTD, LY, and YoY% measure suite', hint: 'Create the three measures and display them in a line chart and matrix with date on the axis', solution: `1. Ensure DateTable is marked as Date Table.
 2. New Measure: Sales YTD = TOTALYTD(SUM(Sales[Amount]), DateTable[Date])
 3. New Measure: Sales LY = CALCULATE(SUM(Sales[Amount]), SAMEPERIODLASTYEAR(DateTable[Date]))
@@ -1148,6 +1151,7 @@ RETURN
   )</code></pre>
 <p>This pattern — a MetricTable with metric names, a slicer on the report, and SELECTEDVALUE in a measure — creates a dynamic metric switcher that lets users toggle between KPIs without changing visuals.</p>` },
     { type: 'tip', body: `For the dynamic metric switcher, create a disconnected table (not related to any fact/dimension) containing metric names. Use Home → Enter data, or Modeling → New table: <code>MetricTable = DATATABLE("MetricName", STRING, {{"Sales"}, {"Profit"}, {"Quantity"}})</code>. (The shorter <code>{"Sales", "Profit", "Quantity"}</code> also works, but its column is called <code>Value</code>.) Since it is disconnected, selecting a value in the slicer does not filter the model — it only sets SELECTEDVALUE, which your measure reads.` },
+    { type:'figure', src:`assets/lessons/powerbi/charts/product-rank.png`, alt:`Top 12 products by total sales with their rank; Laptop 14 inch Core i5 is rank 1`, caption:`Your table visual sorted by Product Rank should start like this.` },
     { type: 'exercise', lang: 'dax', title: 'Build a product rank measure and a dynamic metric switcher', hint: 'Use RANKX with ALL for ranking, create a disconnected MetricTable, and write a SWITCH/SELECTEDVALUE measure', solution: `1. New Measure:
    Product Rank = RANKX(ALL(Products[ProductName]), [Total Sales], , DESC, DENSE)
 2. Add a table visual: Products[ProductName], [Total Sales], [Product Rank].
@@ -1435,6 +1439,7 @@ L['powerbi-w5-l1'] = {
 </ul>
 <p>Ensure geographic columns have their Data Category set: select the column in Model/Data view → Column tools tab → Data category → Country, State/Province, City, Postal Code, etc.</p>` },
     { type: 'tip', body: `For map visuals with ambiguous location names (e.g. "Springfield" exists in multiple states), add a full hierarchy: City + State + Country. Drag all three to the Location field and Power BI disambiguates using the full address. If you only pass "Springfield", the map may plot it in the wrong country.` },
+    { type:'figure', src:`assets/lessons/powerbi/charts/scatter-discount-profit.png`, alt:`Bubble chart of average discount against total profit for each sub-category, sized by total sales`, caption:`Laptops dominate profit; Tables combine one of the highest average discounts with low profit — the one to investigate.` },
     { type: 'exercise', lang: 'text', title: 'Build one of each core chart type from the same dataset', hint: 'With dsa-retail-sales.xlsx: bar chart by Category, line chart by Month, scatter of Discount vs Profit, map by State', solution: `1. Bar chart: X-axis = [Total Sales], Y-axis = Products[Category]. Sort descending.
 2. Line chart: X-axis = DateTable[Month] (sorted by Month Number), Values = [Total Sales], [Sales LY]. Add a DateTable[Year] slicer set to 2025.
 3. Scatter: X-axis = Average of Sales[Discount], Y-axis = [Total Profit], Values (Details) = Products[SubCategory], Size = [Total Sales].
@@ -1558,6 +1563,7 @@ RETURN
 <p>Choose whether to show icons only (hide the numeric value) or icons alongside the value. "Icons only" creates a compact traffic light column for executive summaries.</p>
 <h3>Applying to Matrix Rows</h3>
 <p>In a matrix, conditional formatting applies to the cell at the intersection of rows and columns. You can apply different formatting to different measures — e.g. green/red on Profit Margin but data bars on Total Sales — within the same matrix visual.</p>` },
+    { type:'figure', src:`assets/lessons/powerbi/charts/matrix-formatting.png`, alt:`Region by category matrix for 2025 with a sales colour gradient and YoY arrows`, caption:`The finished matrix: gradient on Total Sales, icons on YoY % — South Technology grew 36.6%, West Furniture 90%.` },
     { type: 'exercise', lang: 'text', title: 'Apply gradient and icon conditional formatting to a matrix', hint: 'Build a Region × Category matrix, add gradient on Sales and traffic light icons on YoY%', solution: `1. Add a matrix: Rows = Customers[Region], Columns = Products[Category], Values = [Total Sales], [YoY %].
    Add a slicer on DateTable[Year] and select 2025 (YoY % compares with 2024 — without a year selected it has nothing sensible to compare).
 2. Click [Total Sales] dropdown in Values → Conditional formatting → Background color.

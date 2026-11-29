@@ -48,6 +48,29 @@ FIGURES = {
                   "The pieces of Weeks 4–6 joined into one loop.", 0),
 }
 
+
+# More figures (Nov 2026 second pass): diagrams after the first section, measured charts before the exercise
+CH = "assets/lessons/aws/charts/"
+MORE_FIGURES = [
+    ("aws-w1-l3", D + "interfaces.svg", "Console, CLI and boto3 each send the same signed API request that creates an S3 bucket", "Three interfaces, one API — every call is checked by IAM and logged in CloudTrail.", 0),
+    ("aws-w1-l4", D + "ec2-launch.svg", "An EC2 instance built from an AMI, an instance type, an EBS volume, a security group and a key pair", "The five choices on the Launch instance page.", 0),
+    ("aws-w1-l5", D + "s3-keys.svg", "An S3 URI split into bucket name, prefix and object name", "S3 is flat: \"folders\" are just the part of the key before the last slash.", 0),
+    ("aws-w2-l2", D + "rds-ha.svg", "Multi-AZ with a synchronous standby compared with asynchronous read replicas", "Multi-AZ is for staying up; read replicas are for reading more.", 0),
+    ("aws-w2-l3", D + "dynamo-keys.svg", "Two DynamoDB partitions keyed by model name with versions sorted by the sort key", "Design keys around the queries you will run.", 0),
+    ("aws-w2-l4", D + "redshift.svg", "A Redshift leader node planning work for three compute nodes that load from S3 in parallel", "Leader plans, compute nodes work in parallel, COPY loads from S3 into all of them.", 0),
+    ("aws-w3-l1", D + "glue-flow.svg", "A Glue crawler writing table definitions to the Data Catalog and a Glue job writing Parquet to the processed zone", "Crawlers describe data; jobs change it; the Catalog connects both to Athena, EMR and Spectrum.", 0),
+    ("aws-w3-l2", CH + "athena-scan.png", "Bar chart of bytes read for the same query: CSV 150 KB, gzipped CSV 17.7 KB, Parquet 33 KB, Parquet sales column 3.9 KB, partitioned Parquet 1.5 KB",
+     "Measured on the practice sales.csv. Gzip shrinks the file, but Athena must still decompress and read every column; partitioned Parquet reads one month of one column — 1% of the CSV.", "ex"),
+    ("aws-w3-l3", D + "emr-nodes.svg", "An EMR cluster with a primary node, two core nodes and three task nodes", "Put Spot on task nodes; keep data in S3 so clusters can be temporary.", 0),
+    ("aws-w3-l4", D + "lambda-s3.svg", "An object created in raw triggers a Lambda function that writes a Parquet file to processed", "Event-driven ETL — and why the trigger must not match the output.", 0),
+    ("aws-w3-l5", CH + "region-cleaning.png", "Before and after counts of region values: 14 distinct spellings before cleaning, 4 after trimming and capitalising",
+     "Measured on the practice sales.csv: the profile shows 14 spellings of four regions — exactly what the recipe's first step fixes.", "ex"),
+    ("aws-w4-l4", D + "deploy-options.svg", "Real-time, serverless, asynchronous and batch transform options compared by latency, use and cost", "Pick by latency need and traffic pattern.", 0),
+    ("aws-w4-l5", D + "feature-store.svg", "A feature group with an online store for endpoints and an offline store in S3 for training", "One definition of each feature, served two ways.", 0),
+    ("aws-w5-l2", D + "step-functions.svg", "A state machine running Glue, training and evaluation, then deploying or notifying", "The pipeline from this lesson's JSON, drawn as states.", 0),
+    ("aws-w6-l2", D + "model-monitor.svg", "Baseline statistics and captured endpoint traffic feeding an hourly monitoring job that reports to CloudWatch", "How data-quality monitoring fits together.", 0),
+]
+
 M = lambda title, wrong, right, why: {"title": title, "wrong": wrong, "right": right, "why": why}
 MISTAKES = {
     "aws-w1-l2": ("text", [M("Giving a service role AdministratorAccess",
@@ -374,6 +397,11 @@ def apply_content() -> list[str]:
         if not lf.has(key, src):
             lf.insert_after(key, pos[0] if pos else 0, {"type": "figure", "src": src, "alt": alt, "caption": cap})
             log.append(f"figure   {key} ← {Path(src).stem}")
+    for key, src, alt, cap, pos in MORE_FIGURES:
+        if not lf.has(key, src):
+            obj = {"type": "figure", "src": src, "alt": alt, "caption": cap}
+            lf.insert_before_exercise(key, obj) if pos == "ex" else lf.insert_after(key, pos, obj)
+            log.append(f"figure+  {key} ← {Path(src).stem}")
     for key, (lang, items) in MISTAKES.items():
         if not (lf.has(key, "type:`mistakes`") or lf.has(key, "type:'mistakes'")):
             lf.insert_after(key, -1, {"type": "mistakes", "lang": lang, "items": items})

@@ -180,11 +180,300 @@ def mlops_loop():
     return svg(W, H, b, "A loop from SageMaker Pipelines to the Model Registry, approval, the endpoint, Model Monitor, EventBridge and back to retraining")
 
 
+# ── 9. three interfaces, one API ───────────────────────────────────────────────────────────────────────
+def interfaces():
+    W, H = 780, 280
+    b = heading(W, "Console, CLI and SDK all make the same API calls", "Learn one service's API and you can drive it from any of the three")
+    for i, (name, sub, ex) in enumerate([("Console", "click in a browser", "S3 → Create bucket"),
+                                          ("AWS CLI", "type in a terminal", "aws s3 mb s3://my-bucket"),
+                                          ("SDK (boto3)", "call from Python", "s3.create_bucket(Bucket=…)")]):
+        y = 76 + i * 62
+        b += card(30, y, 170, 50, name, sub, NAVY_BG if i else TEAL_BG, NAVY if i else TEAL, 12.5)
+        b += t(214, y + 30, ex, 11.5, INK, anchor="start", mono=True)
+        b += line(448, y + 25, 520, 150, GRID, 1.4)
+    b += card(524, 116, 110, 68, "AWS API", "HTTPS request,\nsigned with keys", GOLD_BG, GOLD, 13)
+    b += line(636, 150, 668, 150)
+    b += card(672, 116, 90, 68, "S3", "bucket created", "#fff", NAVY, 13)
+    b += t(W / 2, 266, "Every call is checked by IAM and recorded in CloudTrail — whichever interface made it.", 12, NAVY, 600)
+    return svg(W, H, b, "The console, the AWS CLI and boto3 all send the same signed API request that creates an S3 bucket")
+
+
+# ── 10. EC2 launch choices ─────────────────────────────────────────────────────────────────────────────
+def ec2_launch():
+    W, H = 780, 300
+    b = heading(W, "What you choose when you launch an EC2 instance", "An instance = an image + a size + storage + a firewall + a way to log in")
+    b += box(290, 92, 200, 120, TEAL_BG, TEAL, 12) + t(390, 140, "EC2 instance", 15, NAVY, 800) + t(390, 162, "a virtual machine", 11.5, INK)
+    parts = [("AMI", "OS + software\n(e.g. Amazon Linux 2023)", 30, 70), ("Instance type", "CPU / RAM / GPU\n(t3.micro, g4dn.xlarge)", 30, 160),
+             ("EBS volume", "the disk — root volume\ndeleted on terminate", 560, 70), ("Security group", "firewall: SSH 22\nfrom My IP only", 560, 160)]
+    for name, sub, x, y in parts:
+        b += card(x, y, 190, 66, name, sub, "#fff", NAVY, 12.5)
+        b += line(x + 192 if x < 290 else x - 2, y + 33, 288 if x < 290 else 492, 152, NAVY, 1.4)
+    b += card(290, 228, 200, 50, "Key pair (.pem)", "download once — SSH login", GOLD_BG, GOLD, 12)
+    b += line(390, 226, 390, 214, GOLD, 1.6, gold=True)
+    return svg(W, H, b, "An EC2 instance is built from an AMI, an instance type, an EBS volume, a security group and a key pair")
+
+
+# ── 11. bucket / key / prefix ──────────────────────────────────────────────────────────────────────────
+def s3_keys():
+    W, H = 780, 270
+    b = heading(W, "S3 has buckets and keys — the \"folders\" are just part of the key", "s3://dsa-datalake-yourname/raw/sales/sales.csv")
+    parts = [("s3://", "#fff", GRID), ("dsa-datalake-yourname", GOLD_BG, GOLD), ("/", "#fff", GRID), ("raw/sales/", TEAL_BG, TEAL), ("sales.csv", NAVY_BG, NAVY)]
+    x = 60
+    for txt, bg, c in parts:
+        w = len(txt) * 10.5 + 20
+        b += box(x, 92, w, 40, bg, c, 6) + t(x + w / 2, 118, txt, 14, NAVY, 700, mono=True)
+        x += w + 4
+    b += t(165 + 60, 156, "bucket — globally unique name, one Region", 12, GOLD, 700)
+    b += t(470, 182, "prefix (looks like folders)", 12, TEAL, 700)
+    b += t(620, 156, "object name", 12, NAVY, 700)
+    b += box(60, 200, 660, 46, "#fff", GRID, 8)
+    b += t(390, 220, "Key = \"raw/sales/sales.csv\" — one flat string. Listing with a prefix and a \"/\" delimiter", 12, INK)
+    b += t(390, 238, "is what makes the console show folders; partitions like year=2024/ are prefixes too.", 12, INK)
+    return svg(W, H, b, "An S3 URI split into bucket name, prefix and object name, showing that folders are part of the key")
+
+
+# ── 12. Multi-AZ vs read replicas ──────────────────────────────────────────────────────────────────────
+def rds_ha():
+    W, H = 780, 300
+    b = heading(W, "RDS: Multi-AZ keeps you running; read replicas let you read more", "They solve different problems and are often used together")
+    b += box(30, 80, 340, 190, "#fff", NAVY, 10) + t(200, 102, "Multi-AZ (availability)", 13.5, NAVY, 800)
+    b += card(50, 120, 130, 60, "Primary", "AZ a — reads+writes", TEAL_BG, TEAL, 12)
+    b += card(220, 120, 130, 60, "Standby", "AZ b — no traffic", "#fff", GRID, 12)
+    b += line(182, 150, 218, 150, TEAL, 2) + t(200, 196, "synchronous copy", 11, TEAL, 700)
+    b += t(200, 226, "primary fails → standby takes over", 11.5, INK) + t(200, 244, "automatically, same endpoint", 11.5, INK)
+    b += box(410, 80, 340, 190, "#fff", GOLD, 10) + t(580, 102, "Read replicas (scale reads)", 13.5, NAVY, 800)
+    b += card(430, 130, 110, 60, "Primary", "writes", TEAL_BG, TEAL, 12)
+    for i in range(3):
+        b += card(600, 116 + i * 46, 120, 38, f"Replica {i + 1}", "", GOLD_BG, GOLD, 11.5)
+        b += line(542, 160, 598, 135 + i * 46, GOLD, 1.4, gold=True)
+    b += t(580, 258, "asynchronous · own endpoints · up to 15", 11, MUTED, italic=True)
+    return svg(W, H, b, "Multi-AZ keeps a synchronous standby in another AZ for failover; read replicas are asynchronous copies that serve extra reads")
+
+
+# ── 13. DynamoDB keys ──────────────────────────────────────────────────────────────────────────────────
+def dynamo_keys():
+    W, H = 780, 300
+    b = heading(W, "DynamoDB: the partition key picks the partition, the sort key orders items inside it",
+                "Query = one partition key value (+ an optional sort-key range) — fast at any size")
+    for i, (pk, rows) in enumerate([("churn-predictor", ["v1.0  staging", "v2.0  archived", "v2.1  production"]),
+                                    ("fraud-model", ["v1.0  production", "v1.1  staging"])]):
+        x = 40 + i * 370
+        b += box(x, 82, 330, 150, NAVY_BG if i == 0 else "#fff", NAVY, 10)
+        b += t(x + 14, 104, f"partition: model_name = \"{pk}\"", 12, NAVY, 800, anchor="start", mono=True)
+        for j, r in enumerate(rows):
+            b += box(x + 14, 116 + j * 36, 300, 30, "#fff", TEAL, 5) + t(x + 26, 136 + j * 36, "version " + r, 11.5, INK, anchor="start", mono=True)
+    b += t(W / 2, 256, "table.query(KeyConditionExpression='model_name = :m') reads only one box", 11.5, TEAL, 700)
+    b += t(W / 2, 282, "Need \"all production models\"? That is a different key — add a GSI on status rather than scanning the table.", 12, NAVY, 600)
+    return svg(W, H, b, "Two DynamoDB partitions keyed by model name, each holding versions sorted by the sort key")
+
+
+# ── 14. Redshift ───────────────────────────────────────────────────────────────────────────────────────
+def redshift():
+    W, H = 780, 340
+    b = heading(W, "Redshift: a leader plans the query, compute nodes run it in parallel", "COPY loads files from S3 into every node at once")
+    b += card(40, 80, 140, 56, "SQL client", "JDBC / ODBC", "#fff", NAVY, 12.5)
+    b += line(182, 108, 266, 108)
+    b += card(270, 80, 170, 56, "Leader node", "parses, plans, merges", GOLD_BG, GOLD, 12.5)
+    for i in range(3):
+        x = 160 + i * 150
+        b += card(x, 168, 130, 56, f"Compute {i + 1}", "columns + slices", TEAL_BG, TEAL, 12)
+        b += line(355, 138, x + 65, 166, NAVY, 1.4)
+        b += line(x + 65, 268, x + 65, 228, GOLD, 1.6, gold=True)
+    b += box(160, 268, 430, 40, NAVY_BG, NAVY, 8) + t(375, 293, "S3: sales/*.parquet — COPY reads the files in parallel", 12, NAVY, 700)
+    b += t(690, 180, "Distribution key:", 11.5, NAVY, 700) + t(690, 196, "which node a row", 11.5, INK) + t(690, 212, "lives on", 11.5, INK)
+    b += t(690, 240, "Sort key: skip", 11.5, NAVY, 700) + t(690, 256, "blocks not needed", 11.5, INK)
+    return svg(W, H, b, "A Redshift leader node plans queries for three compute nodes, which load data from S3 in parallel with COPY")
+
+
+# ── 15. Glue: crawler, catalog, job ────────────────────────────────────────────────────────────────────
+def glue_flow():
+    W, H = 780, 290
+    b = heading(W, "Glue: a crawler describes the data, a job transforms it", "Both read and write the Data Catalog — the shared table definitions")
+    b += card(30, 110, 130, 70, "S3 raw/", "sales.csv", NAVY_BG, NAVY, 12.5)
+    b += line(162, 128, 214, 98)
+    b += card(218, 70, 140, 56, "Crawler", "samples, infers schema", "#fff", TEAL, 12.5)
+    b += line(360, 98, 412, 134, TEAL, 1.6)
+    b += card(416, 110, 160, 70, "Data Catalog", "database · table ·\ncolumns · partitions", GOLD_BG, GOLD, 12.5)
+    b += line(162, 162, 214, 196)
+    b += card(218, 172, 140, 56, "ETL job (PySpark)", "filter, dedupe, type", "#fff", TEAL, 12)
+    b += path("M360 200 C 400 200, 430 190, 440 182", TEAL, 1.4)
+    b += line(360, 214, 612, 214, NAVY, 1.6)
+    b += card(616, 176, 140, 70, "S3 processed/", "Parquet,\nyear=/month=/", TEAL_BG, TEAL, 12.5)
+    b += line(578, 145, 612, 120, GOLD, 1.4, gold=True) + t(690, 100, "Athena, EMR,", 11.5, MUTED) + t(690, 116, "Spectrum query it", 11.5, MUTED)
+    b += t(W / 2, 274, "Job bookmarks remember which files were processed, so the next run handles only new ones.", 12, NAVY, 600)
+    return svg(W, H, b, "A Glue crawler reads raw files in S3 and writes a table to the Data Catalog; a Glue job transforms the data into Parquet in the processed zone")
+
+
+# ── 16. EMR nodes ──────────────────────────────────────────────────────────────────────────────────────
+def emr_nodes():
+    W, H = 780, 280
+    b = heading(W, "EMR cluster roles: primary coordinates, core stores and computes, task only computes",
+                "Keep the data in S3 and the cluster can be thrown away after each job")
+    b += card(310, 76, 160, 56, "Primary node", "YARN, Spark driver", GOLD_BG, GOLD, 12.5)
+    for i in range(2):
+        b += card(120 + i * 150, 170, 130, 56, f"Core {i + 1}", "HDFS + compute", TEAL_BG, TEAL, 12)
+        b += line(390, 134, 185 + i * 150, 168, NAVY, 1.3)
+    for i in range(3):
+        b += card(440 + i * 110, 170, 100, 56, f"Task {i + 1}", "Spot OK", "#fff", NAVY, 12)
+        b += line(390, 134, 490 + i * 110, 168, NAVY, 1.3)
+    b += t(W / 2, 252, "Losing a task node only reschedules work; losing a core node can lose HDFS blocks — so Spot belongs on task nodes.", 12, NAVY, 600)
+    return svg(W, H, b, "An EMR cluster with one primary node, two core nodes that store HDFS data and three task nodes that can run on Spot")
+
+
+# ── 17. S3-triggered Lambda ────────────────────────────────────────────────────────────────────────────
+def lambda_s3():
+    W, H = 780, 270
+    b = heading(W, "Event-driven ETL: a file lands, Lambda runs, a clean file appears", "Nothing runs — or bills — until an object is created")
+    b += card(30, 96, 150, 66, "S3 raw/", "sales.csv uploaded", NAVY_BG, NAVY, 12.5)
+    b += line(182, 129, 236, 129) + t(209, 118, "event", 11, MUTED)
+    b += card(240, 86, 200, 86, "Lambda function", "decode key (unquote_plus)\nvalidate · clean · to Parquet", TEAL_BG, TEAL, 12.5)
+    b += line(442, 129, 496, 129)
+    b += card(500, 96, 150, 66, "S3 processed/", "sales.parquet", TEAL_BG, TEAL, 12.5)
+    b += line(340, 174, 340, 206, GRID, 1.2) + card(270, 208, 140, 40, "CloudWatch Logs", "", "#fff", GRID, 11.5)
+    b += t(715, 120, "trigger only on", 11, RED, 700) + t(715, 136, "raw/ — output in", 11, RED, 700) + t(715, 152, "raw/ would loop", 11, RED, 700)
+    return svg(W, H, b, "An object created in the raw prefix triggers a Lambda function that writes a cleaned Parquet file to the processed prefix")
+
+
+# ── 18. deployment options ─────────────────────────────────────────────────────────────────────────────
+def deploy_options():
+    W, H = 780, 300
+    b = heading(W, "Four ways to serve a SageMaker model", "Choose by how quickly answers are needed and how steady the traffic is")
+    opts = [("Real-time endpoint", "milliseconds", "steady traffic, user-facing", "always on — billed per hour", TEAL_BG, TEAL),
+            ("Serverless Inference", "ms + cold starts", "spiky / low traffic", "scales to zero", GOLD_BG, GOLD),
+            ("Asynchronous", "seconds – minutes", "big payloads (up to 1 GB)", "queue, results to S3", NAVY_BG, NAVY),
+            ("Batch Transform", "minutes – hours", "whole datasets in S3", "runs, then stops", "#fff", NAVY)]
+    for i, (n, lat, use, cost, bg, c) in enumerate(opts):
+        x = 24 + i * 186
+        b += box(x, 80, 172, 170, bg, c, 10) + t(x + 86, 106, n, 13, NAVY, 800)
+        for j, (k, v) in enumerate((("latency", lat), ("best for", use), ("cost", cost))):
+            b += t(x + 12, 136 + j * 36, k, 10.5, MUTED, anchor="start") + t(x + 12, 152 + j * 36, v, 11.5, INK, 600, anchor="start")
+    b += t(W / 2, 282, "Test endpoints: deploy → predict → delete_endpoint() in the same notebook.", 12, NAVY, 600)
+    return svg(W, H, b, "Real-time, serverless, asynchronous and batch transform deployment options compared by latency, use and cost")
+
+
+# ── 19. feature store ──────────────────────────────────────────────────────────────────────────────────
+def feature_store():
+    W, H = 780, 290
+    b = heading(W, "Feature Store: one set of features, two stores", "Online for the model at request time · offline for building training data")
+    b += card(30, 110, 150, 66, "Feature pipeline", "Glue / Processing job", "#fff", NAVY, 12.5)
+    b += line(182, 143, 236, 143)
+    b += card(240, 104, 150, 78, "Feature group", "customer-features\nid + event_time", GOLD_BG, GOLD, 12.5)
+    b += line(392, 130, 470, 98) + line(392, 156, 470, 194)
+    b += card(474, 70, 140, 56, "Online store", "latest value per id", TEAL_BG, TEAL, 12.5)
+    b += card(474, 170, 140, 56, "Offline store", "full history, S3", NAVY_BG, NAVY, 12.5)
+    b += line(616, 98, 652, 98) + card(656, 70, 104, 56, "Endpoint", "get_record()", "#fff", TEAL, 12)
+    b += line(616, 198, 652, 198) + card(656, 170, 104, 56, "Training", "Athena query", "#fff", NAVY, 12)
+    b += t(W / 2, 266, "event_time lets you rebuild the features as they were at any past moment — no leakage from the future.", 12, NAVY, 600)
+    return svg(W, H, b, "A feature pipeline writes to a feature group with an online store for endpoints and an offline store in S3 for training")
+
+
+# ── 20. Step Functions pipeline ────────────────────────────────────────────────────────────────────────
+def step_functions():
+    W, H = 780, 300
+    b = heading(W, "A Step Functions ML pipeline", "Each box is a state; .sync tasks wait for the job to finish before moving on")
+    states = [("Glue ETL", "startJobRun.sync", 30), ("Train", "createTrainingJob.sync", 196), ("Evaluate", "lambda:invoke", 362)]
+    for n, sub, x in states:
+        b += card(x, 90, 150, 56, n, sub, TEAL_BG, TEAL, 12.5)
+    b += line(182, 118, 194, 118) + line(348, 118, 360, 118)
+    b += f'<polygon points="590,90 650,118 590,146 530,118" fill="{GOLD_BG}" stroke="{GOLD}" stroke-width="1.8"/>' + t(590, 116, "val_auc", 11.5, NAVY, 700) + t(590, 131, "> 0.85?", 11.5, NAVY, 700)
+    b += line(514, 118, 528, 118)
+    b += card(610, 190, 150, 52, "Deploy", "createEndpoint", NAVY_BG, NAVY, 12.5)
+    b += card(410, 190, 150, 52, "Notify", "sns:publish", "#fff", RED, 12.5)
+    b += path("M630 140 L 685 186", NAVY, 1.6) + t(672, 158, "yes", 11.5, NAVY, 700)
+    b += path("M560 136 L 500 186", RED, 1.6) + t(512, 158, "no", 11.5, RED, 700)
+    b += t(437, 168, "$.Payload.val_auc", 11, MUTED, mono=True)
+    b += t(W / 2, 276, "Retry and Catch on each task turn a fragile script into a pipeline that recovers or alerts.", 12, NAVY, 600)
+    return svg(W, H, b, "A state machine runs a Glue job, a training job and an evaluation Lambda, then deploys or sends a notification depending on the score")
+
+
+# ── 21. Model Monitor ──────────────────────────────────────────────────────────────────────────────────
+def model_monitor():
+    W, H = 780, 300
+    b = heading(W, "Model Monitor: compare live inputs with the training baseline, every hour", "Violations become CloudWatch metrics you can alarm on")
+    b += card(30, 84, 150, 60, "Training data", "val.csv", NAVY_BG, NAVY, 12.5)
+    b += line(182, 114, 228, 114)
+    b += card(232, 80, 170, 68, "Baseline job", "statistics.json\nconstraints.json", GOLD_BG, GOLD, 12)
+    b += card(30, 186, 150, 60, "Endpoint", "data capture on", TEAL_BG, TEAL, 12.5)
+    b += line(182, 216, 228, 216)
+    b += card(232, 186, 170, 60, "S3 captured", "requests + responses", "#fff", TEAL, 12)
+    b += line(404, 114, 458, 150) + line(404, 216, 458, 180)
+    b += card(462, 130, 150, 70, "Monitoring job", "hourly schedule", TEAL_BG, TEAL, 12.5)
+    b += line(614, 150, 650, 120) + line(614, 180, 650, 210)
+    b += card(654, 90, 110, 56, "Report", "violations", "#fff", NAVY, 12)
+    b += card(654, 184, 110, 56, "CloudWatch", "→ alarm → SNS", "#fff", RED, 12)
+    b += t(W / 2, 280, "The baseline must use the same columns the endpoint receives — no label column.", 12, NAVY, 600)
+    return svg(W, H, b, "A baseline from training data and captured endpoint traffic feed an hourly monitoring job that reports violations to CloudWatch")
+
+
 DIAGRAMS = {"global-infra": global_infra, "iam": iam, "storage-classes": storage_classes, "data-lake": data_lake,
             "athena-partitions": athena_pruning, "sagemaker-flow": sagemaker_flow, "kinesis": kinesis, "mlops-loop": mlops_loop}
+
+DIAGRAMS.update({"interfaces": interfaces, "ec2-launch": ec2_launch, "s3-keys": s3_keys, "rds-ha": rds_ha, "dynamo-keys": dynamo_keys,
+                 "redshift": redshift, "glue-flow": glue_flow, "emr-nodes": emr_nodes, "lambda-s3": lambda_s3,
+                 "deploy-options": deploy_options, "feature-store": feature_store, "step-functions": step_functions,
+                 "model-monitor": model_monitor})
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for name, fn in DIAGRAMS.items():
         (OUT / f"{name}.svg").write_text(fn(), encoding="utf-8")
         print("wrote", name)
+
+
+# ── charts measured on the practice data (assets/data/aws/sales.csv) ───────────────────────────────────
+def charts():
+    import gzip
+    import io
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import pandas as pd
+    out = OUT.parent / "charts"
+    out.mkdir(parents=True, exist_ok=True)
+    src = OUT.parents[2] / "data" / "aws" / "sales.csv"
+    raw = src.read_bytes()
+    df = pd.read_csv(src)
+    df["order_date"] = pd.to_datetime(df["order_date"])
+    df["year"], df["month"] = df.order_date.dt.year, df.order_date.dt.month
+    plt.rcParams.update({"font.family": ["Segoe UI", "DejaVu Sans"], "font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#C9CED4", "axes.titleweight": "bold", "axes.titlecolor": NAVY})
+
+    def pq(frame):
+        b = io.BytesIO()
+        frame.to_parquet(b, index=False, compression="snappy")
+        return len(b.getvalue())
+    month = df[(df.year == 2024) & (df.month == 3)]
+    sizes = [("CSV, whole table", len(raw)), ("gzipped CSV", len(gzip.compress(raw))),
+             ("Parquet, whole table", pq(df.drop(columns=["year", "month"]))), ("Parquet, sales column only", pq(df[["sales"]])),
+             ("Partitioned Parquet:\nMarch 2024, sales column", pq(month[["sales"]]))]
+    fig, ax = plt.subplots(figsize=(9.5, 4), dpi=110)
+    labels, vals = zip(*sizes)
+    ax.barh(labels[::-1], [v / 1024 for v in vals[::-1]], color=[TEAL, TEAL, NAVY, GOLD, "#8A9BA8"][::-1])
+    for i, v in enumerate(vals[::-1]):
+        ax.text(v / 1024 + 1.5, i, f"{v / 1024:,.1f} KB  ({v / vals[0]:.1%})", va="center", fontsize=9.5)
+    ax.set_xlabel("bytes Athena would read (KB)")
+    ax.set_xlim(0, vals[0] / 1024 * 1.25)
+    ax.set_title(f"SUM(sales) for March 2024 on sales.csv ({len(df):,} rows): what each layout makes Athena scan", loc="left", fontsize=11.5)
+    fig.tight_layout()
+    fig.savefig(out / "athena-scan.png")
+    plt.close(fig)
+
+    vc = df.region.map(repr).value_counts()
+    clean = df.region.str.strip().str.title().value_counts()
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), dpi=110, gridspec_kw={"width_ratios": [1.6, 1]})
+    a1.barh(vc.index[::-1], vc.values[::-1], color=["#B3261E" if v.strip("'") not in clean.index else TEAL for v in vc.index[::-1]])
+    a1.set_title(f"region as loaded: {len(vc)} distinct values", loc="left", fontsize=11)
+    a1.tick_params(axis="y", labelsize=8.5)
+    a2.barh(clean.index[::-1], clean.values[::-1], color=TEAL)
+    for i, v in enumerate(clean.values[::-1]):
+        a2.text(v + 5, i, str(v), va="center", fontsize=9.5)
+    a2.set_title("after trim + capital case: 4", loc="left", fontsize=11)
+    fig.suptitle("DataBrew profile of sales.csv — why the region column needs cleaning (red = variants)", x=0.01, ha="left", color=NAVY, fontweight="bold")
+    fig.tight_layout()
+    fig.savefig(out / "region-cleaning.png")
+    plt.close(fig)
+    print("charts:", sizes)
+
+
+if __name__ == "__main__" and "--charts" in __import__("sys").argv:
+    charts()

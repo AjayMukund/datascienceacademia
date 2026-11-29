@@ -58,6 +58,23 @@ FIGURES = {
                       "If the Service cannot reach a source, it cannot refresh it."),
 }
 
+
+# Expected-result charts from the practice workbook (tools/diagrams/powerbi_course.py) — placed before the exercise
+CHARTS = {
+    "powerbi-w1-l5": (C + "first-report.png", "Horizontal bars of total sales by category: Technology 86.84M, Furniture 25.57M, Office Supplies 13.43M",
+                      "What your first report should show: Technology is by far the largest category. The card reads 125.85M for all years."),
+    "powerbi-w3-l5": (C + "pct-of-total.png", "Bars of each category's share of the grand total for all regions and for South only; South's bars add up to 43.8%",
+                      "With ALL(Sales) in the denominator, picking South in a slicer shrinks every share — together they add up to South's 43.8%."),
+    "powerbi-w4-l2": (C + "time-intelligence.png", "Monthly 2025 sales against 2024, and 2025 year-to-date against 2024 year-to-date",
+                      "Sales LY sits next to Total Sales for each month; Sales YTD climbs to the year total by December."),
+    "powerbi-w4-l3": (C + "product-rank.png", "Top 12 products by total sales with their rank; Laptop 14 inch Core i5 is rank 1",
+                      "Your table visual sorted by Product Rank should start like this."),
+    "powerbi-w5-l1": (C + "scatter-discount-profit.png", "Bubble chart of average discount against total profit for each sub-category, sized by total sales",
+                      "Laptops dominate profit; Tables combine one of the highest average discounts with low profit — the one to investigate."),
+    "powerbi-w5-l3": (C + "matrix-formatting.png", "Region by category matrix for 2025 with a sales colour gradient and YoY arrows",
+                      "The finished matrix: gradient on Total Sales, icons on YoY % — South Technology grew 36.6%, West Furniture 90%."),
+}
+
 # ── Common mistakes ─────────────────────────────────────────────────────────────────────────────────────────
 M = lambda title, wrong, right, why: {"title": title, "wrong": wrong, "right": right, "why": why}
 MISTAKES = {  # key: (lang, items)
@@ -465,6 +482,10 @@ def apply_content() -> list[str]:
         if not lf.has(key, src):
             lf.insert_after(key, pos[0] if pos else 0, {"type": "figure", "src": src, "alt": alt, "caption": cap})
             log.append(f"figure   {key} ← {Path(src).stem}")
+    for key, (src, alt, cap) in CHARTS.items():
+        if not lf.has(key, src):
+            lf.insert_before_exercise(key, {"type": "figure", "src": src, "alt": alt, "caption": cap})
+            log.append(f"chart    {key} ← {Path(src).stem}")
     for key, (lang, items) in MISTAKES.items():
         if not (lf.has(key, "type:`mistakes`") or lf.has(key, "type:'mistakes'")):
             lf.insert_after(key, -1, {"type": "mistakes", "lang": lang, "items": items})

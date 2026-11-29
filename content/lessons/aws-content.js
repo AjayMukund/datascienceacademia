@@ -137,6 +137,7 @@ L['aws-w1-l3'] = {
   <li><strong>AWS CLI</strong> — command-line tool. Scriptable, automatable, fast. Run in a terminal (Linux, macOS, Windows). Perfect for batch operations, CI/CD pipelines, and automating repetitive tasks.</li>
   <li><strong>AWS SDK</strong> — language-specific libraries (Python boto3, JavaScript aws-sdk, Java, Go, etc.). Embed AWS calls directly in your application or notebook code. The most common interface for data science workflows.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/interfaces.svg`, alt:`Console, CLI and boto3 each send the same signed API request that creates an S3 bucket`, caption:`Three interfaces, one API — every call is checked by IAM and logged in CloudTrail.` },
     { type: 'text', body: `<h3>Installing and Configuring the AWS CLI</h3>
 <pre><code># Install (Linux x86_64)
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
@@ -250,6 +251,7 @@ L['aws-w1-l4'] = {
   <li><strong>Inference optimised</strong> (inf1, inf2) — AWS Inferentia chips. Cost-effective inference for transformer models.</li>
 </ul>
 <p>For most data science learning, use <strong>t3.medium or t3.large</strong> (2–4 vCPU, 4–8 GB RAM). For GPU training, start with <strong>g4dn.xlarge</strong> (1 T4 GPU, roughly US$0.5–0.7 an hour depending on Region) or use SageMaker Training Jobs which are cheaper than a persistent GPU instance.</p>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/ec2-launch.svg`, alt:`An EC2 instance built from an AMI, an instance type, an EBS volume, a security group and a key pair`, caption:`The five choices on the Launch instance page.` },
     { type: 'text', body: `<h3>Launching an EC2 Instance</h3>
 <ol>
   <li>EC2 Console → Launch Instance.</li>
@@ -321,6 +323,7 @@ L['aws-w1-l5'] = {
   <li><strong>Key prefix</strong> — the portion of the key before the filename. Keys look like file paths (<code>data/raw/</code>) but S3 is flat — there are no real directories, only prefixes. The console displays them as folders for convenience.</li>
   <li><strong>URL format</strong>: <code>s3://bucket-name/key</code> (SDK/CLI) or <code>https://bucket-name.s3.amazonaws.com/key</code> (HTTPS).</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/s3-keys.svg`, alt:`An S3 URI split into bucket name, prefix and object name`, caption:`S3 is flat: "folders" are just the part of the key before the last slash.` },
     { type: 'text', body: `<h3>S3 Durability and Availability</h3>
 <p>S3 Standard provides <strong>11 nines of durability</strong> (99.999999999%) — data is automatically replicated across at least 3 Availability Zones. The probability of losing an object stored in S3 Standard is vanishingly small. S3 Standard is designed for 99.99% availability (the SLA commits to 99.9%).</p>
 <h3>Bucket Creation and Basic Operations</h3>
@@ -481,6 +484,7 @@ L['aws-w2-l2'] = {
   <li><strong>Automated patching</strong> — OS and database engine patches applied during a maintenance window you define.</li>
   <li><strong>Encryption</strong> — at-rest encryption using KMS keys. In-transit encryption via SSL/TLS.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/rds-ha.svg`, alt:`Multi-AZ with a synchronous standby compared with asynchronous read replicas`, caption:`Multi-AZ is for staying up; read replicas are for reading more.` },
     { type: 'text', body: `<h3>RDS for Data Science Use Cases</h3>
 <ul>
   <li>Storing cleaned, structured training data in a PostgreSQL or MySQL database for reproducible ML pipelines.</li>
@@ -571,6 +575,7 @@ L['aws-w2-l3'] = {
     </ul>
   </li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/dynamo-keys.svg`, alt:`Two DynamoDB partitions keyed by model name with versions sorted by the sort key`, caption:`Design keys around the queries you will run.` },
     { type: 'text', body: `<h3>DynamoDB for Data Science Use Cases</h3>
 <ul>
   <li><strong>Feature store (online)</strong> — real-time feature lookup for ML inference. Fetch a user's features (age, purchase history, segment) in &lt;10ms for a recommendation API.</li>
@@ -669,6 +674,7 @@ L['aws-w2-l4'] = {
 </ul>
 <h3>Why Columnar Storage?</h3>
 <p>Analytical queries typically read a few columns across millions of rows. Columnar storage keeps each column's values contiguous on disk — so a <code>SUM(sales)</code> query reads only the sales column, not the entire row. This dramatically reduces I/O and enables high compression ratios (columns of the same data type compress well).</p>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/redshift.svg`, alt:`A Redshift leader node planning work for three compute nodes that load from S3 in parallel`, caption:`Leader plans, compute nodes work in parallel, COPY loads from S3 into all of them.` },
     { type: 'text', body: `<h3>Loading Data into Redshift</h3>
 <p>The recommended approach for large loads is the <strong>COPY command</strong> — reads data directly from S3 in parallel across all compute nodes:</p>
 <pre><code>-- Load CSV from S3
@@ -856,6 +862,7 @@ L['aws-w3-l1'] = {
   <li><strong>Table</strong> — metadata definition of a dataset (column names, types, S3 location, format). Pointing to a Parquet file in S3 as a table makes it queryable via SQL without moving data.</li>
   <li><strong>Partition</strong> — a subset of table data defined by a column value (e.g. year=2024/month=05). Enables partition pruning — Athena only reads the partitions matching your WHERE clause.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/glue-flow.svg`, alt:`A Glue crawler writing table definitions to the Data Catalog and a Glue job writing Parquet to the processed zone`, caption:`Crawlers describe data; jobs change it; the Catalog connects both to Athena, EMR and Spectrum.` },
     { type: 'text', body: `<h3>Glue Crawlers</h3>
 <p>A Crawler connects to a data source, samples files, infers the schema, and populates the Data Catalog automatically. Supports: S3, JDBC (RDS, Redshift), DynamoDB, Kafka, and more.</p>
 <pre><code># Create and run a crawler via CLI
@@ -1045,6 +1052,7 @@ USING EXTERNAL FUNCTION predict_churn(age INTEGER, spend DOUBLE)
     SAGEMAKER 'churn-endpoint-v2'
 SELECT customer_id, age, spend, predict_churn(age, spend) AS churn_score
 FROM datalake_db.customers;</code></pre>` },
+    { type:'figure', src:`assets/lessons/aws/charts/athena-scan.png`, alt:`Bar chart of bytes read for the same query: CSV 150 KB, gzipped CSV 17.7 KB, Parquet 33 KB, Parquet sales column 3.9 KB, partitioned Parquet 1.5 KB`, caption:`Measured on the practice sales.csv. Gzip shrinks the file, but Athena must still decompress and read every column; partitioned Parquet reads one month of one column — 1% of the CSV.` },
     { type: 'exercise', lang: 'python', title: 'Run partitioned Athena queries and measure cost savings', hint: 'Create a partitioned Parquet table, run a query with and without partition filter, compare data scanned', solution: `-- 1. Create partitioned table
 CREATE EXTERNAL TABLE datalake_db.sales_partitioned (
   order_id STRING, region STRING, category STRING,
@@ -1097,6 +1105,7 @@ L['aws-w3-l3'] = {
   <li><strong>HDFS</strong> — on-cluster distributed filesystem. Fast for iterative algorithms (data stays in cluster memory/disk). Lost when cluster terminates.</li>
   <li><strong>EMRFS (S3)</strong> — use S3 as the data layer instead of HDFS. Persistent beyond cluster lifetime. The recommended approach: store input and output in S3, terminate the cluster when done. S3 + transient cluster = lowest cost.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/emr-nodes.svg`, alt:`An EMR cluster with a primary node, two core nodes and three task nodes`, caption:`Put Spot on task nodes; keep data in S3 so clusters can be temporary.` },
     { type: 'text', body: `<h3>Submitting a Spark Job to EMR</h3>
 <pre><code># Launch a transient cluster, run a Spark step, and auto-terminate
 aws emr create-cluster \\
@@ -1205,6 +1214,7 @@ L['aws-w3-l4'] = {
   <li>Transform Kinesis stream records before loading to a destination.</li>
   <li>Scheduled data quality checks (EventBridge cron → Lambda → alert).</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/lambda-s3.svg`, alt:`An object created in raw triggers a Lambda function that writes a Parquet file to processed`, caption:`Event-driven ETL — and why the trigger must not match the output.` },
     { type: 'text', body: `<h3>S3-Triggered Lambda</h3>
 <pre><code>import json, boto3, pandas as pd
 from urllib.parse import unquote_plus
@@ -1353,6 +1363,7 @@ L['aws-w3-l5'] = {
   <tr><td>Multi-terabyte data at scale</td><td>— Has limits</td><td>✓ MPP Spark</td></tr>
 </table>
 <p>In practice: use DataBrew for the initial data quality assessment and simple cleaning; graduate to Glue ETL jobs when the transformation logic exceeds what the DataBrew UI can express.</p>` },
+    { type:'figure', src:`assets/lessons/aws/charts/region-cleaning.png`, alt:`Before and after counts of region values: 14 distinct spellings before cleaning, 4 after trimming and capitalising`, caption:`Measured on the practice sales.csv: the profile shows 14 spellings of four regions — exactly what the recipe's first step fixes.` },
     { type: 'exercise', lang: 'text', title: 'Profile a dataset and build a DataBrew cleaning recipe', hint: 'Create a DataBrew dataset from S3, run a profile job, build a recipe to handle nulls and standardise a numeric column, run the recipe job', solution: `1. DataBrew Console → Datasets → Create dataset
    Name: "raw-sales" → Source: Amazon S3 → select s3://my-lake/raw/sales/sales.csv → Create.
 
@@ -1697,6 +1708,7 @@ L['aws-w4-l4'] = {
   <li><strong>Serverless Inference</strong> — endpoint that scales to zero when idle, cold-starts in seconds. Best for: infrequent traffic where idle cost matters.</li>
   <li><strong>Asynchronous Inference</strong> — submit large payloads (up to 1 GB) asynchronously; results written to S3 when complete. Best for: video analysis, document processing, long-running inference.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/deploy-options.svg`, alt:`Real-time, serverless, asynchronous and batch transform options compared by latency, use and cost`, caption:`Pick by latency need and traffic pattern.` },
     { type: 'text', body: `<h3>Deploying a Real-Time Endpoint</h3>
 <pre><code># Deploy immediately after training
 from sagemaker.serializers import CSVSerializer
@@ -1809,6 +1821,7 @@ L['aws-w4-l5'] = {
   <li><strong>Offline Store</strong> — a full historical feature record stored as Parquet in S3. Used for training data generation, point-in-time correct joins, and batch inference. Queryable via Athena.</li>
   <li><strong>Record</strong> — one row: entity_id + timestamp + feature values. Feature Store uses the timestamp for point-in-time correct queries — so training data reflects the feature values that would have been available at inference time, preventing data leakage.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/feature-store.svg`, alt:`A feature group with an online store for endpoints and an offline store in S3 for training`, caption:`One definition of each feature, served two ways.` },
     { type: 'text', body: `<h3>Creating and Ingesting a Feature Group</h3>
 <pre><code>import sagemaker, boto3, pandas as pd, time
 from sagemaker.feature_store.feature_group import FeatureGroup
@@ -2025,6 +2038,7 @@ L['aws-w5-l2'] = {
   <li><strong>Execution</strong> — one run of the state machine with specific input data. Step Functions maintains execution history, input/output at each state, and error details.</li>
   <li><strong>Task State</strong> — invokes a service: Lambda, SageMaker, Glue, EMR, ECS, SNS, DynamoDB, and 200+ others via SDK integrations. Supports retry (with exponential backoff), catch (error handling), and timeout.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/step-functions.svg`, alt:`A state machine running Glue, training and evaluation, then deploying or notifying`, caption:`The pipeline from this lesson's JSON, drawn as states.` },
     { type: 'text', body: `<h3>ML Pipeline with Step Functions</h3>
 <pre><code>{
   "Comment": "Churn prediction ML pipeline",
@@ -2633,6 +2647,7 @@ L['aws-w6-l2'] = {
   <li><strong>Feature Attribution Drift Monitor</strong> — uses SHAP values to compare feature importance distributions over time. Detects when important features become unimportant (upstream data change).</li>
   <li><strong>Model Bias Monitor</strong> — detects changes in fairness metrics (disparate impact, statistical parity) across demographic groups as the serving population shifts.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/model-monitor.svg`, alt:`Baseline statistics and captured endpoint traffic feeding an hourly monitoring job that reports to CloudWatch`, caption:`How data-quality monitoring fits together.` },
     { type: 'text', body: `<h3>Setting Up Data Quality Monitoring</h3>
 <pre><code>import sagemaker
 from sagemaker.model_monitor import DefaultModelMonitor, DatasetFormat

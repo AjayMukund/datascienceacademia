@@ -73,6 +73,19 @@ class LessonFile:
             pos = starts[idx + 1]
             self.text = self.text[:pos] + section(obj) + ",\n    " + self.text[pos:]
 
+    def insert_before_exercise(self, key: str, obj: dict) -> None:
+        """Insert a section just before the lesson's first exercise (or at the end if it has none)."""
+        starts = self.section_starts(key)
+        for i, st in enumerate(starts):
+            head = self.text[st:st + 30].replace(" ", "")
+            if head.startswith("{type:'exercise'") or head.startswith("{type:`exercise`"):
+                if i > 0:
+                    self.insert_after(key, i - 1, obj)
+                else:
+                    self.text = self.text[:st] + section(obj) + ",\n    " + self.text[st:]
+                return
+        self.insert_after(key, -1, obj)
+
     def insert_before_heading(self, key: str, heading_text: str, obj: dict) -> bool:
         """Insert before the section whose body contains heading_text (e.g. an <h3>); fallback: after first section."""
         s, e = self.span(key)
