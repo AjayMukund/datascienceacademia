@@ -355,7 +355,7 @@ function renderTLSection(s){
     return `<figure class="tl-fig${s.wide?' tl-fig-wide':''}"><img src="../${s.src}" alt="${escHtml(s.alt||'')}" loading="lazy" decoding="async">${s.caption?`<figcaption>${s.caption}</figcaption>`:''}</figure>`;
   }
   if(s.type==='mistakes'){ // common beginner mistakes: items = [{wrong, right, why}]
-    return `<div class="tl-mistakes"><div class="tl-mistakes-label">Common mistakes</div>${(s.items||[]).map(m=>`<div class="tl-mistake">${m.title?`<div class="tl-mistake-title">${m.title}</div>`:''}<div class="tl-mistake-pair"><div class="tl-mk-bad"><span class="tl-mk-sign">✗</span><pre><code>${highlight(escHtml(m.wrong),s.lang||'python')}</code></pre></div><div class="tl-mk-good"><span class="tl-mk-sign">✓</span><pre><code>${highlight(escHtml(m.right),s.lang||'python')}</code></pre></div></div><p>${m.why}</p></div>`).join('')}</div>`;
+    return `<div class="tl-mistakes"><div class="tl-mistakes-label">Common mistakes</div>${(s.items||[]).map(m=>`<div class="tl-mistake">${m.title?`<div class="tl-mistake-title">${m.title}</div>`:''}<div class="tl-mistake-pair${Math.max(...(m.wrong+'\n'+m.right).split('\n').map(l=>l.length))>34?' tl-mistake-stack':''}"><div class="tl-mk-bad"><span class="tl-mk-sign">✗</span><pre><code>${highlight(escHtml(m.wrong),s.lang||'python')}</code></pre></div><div class="tl-mk-good"><span class="tl-mk-sign">✓</span><pre><code>${highlight(escHtml(m.right),s.lang||'python')}</code></pre></div></div><p>${m.why}</p></div>`).join('')}</div>`;
   }
   if(s.type==='resources'){ // "Go deeper": items = [{title, url, kind}]
     return `<div class="tl-resources"><div class="tl-resources-label">Go deeper</div><ul>${(s.items||[]).map(r=>`<li><a href="${r.url}" target="_blank" rel="noopener">${r.title}</a>${r.kind?`<span class="tl-res-kind">${r.kind}</span>`:''}${r.note?`<div class="tl-res-note">${r.note}</div>`:''}</li>`).join('')}</ul></div>`;
@@ -365,7 +365,7 @@ function renderTLSection(s){
   if(s.type==='code'){
     const id='c'+Math.random().toString(36).slice(2,7);
     const lang=s.lang||'python';
-    const out=s.out?`<div class="tl-output"><div class="tl-output-label">Output</div>${escHtml(s.out)}</div>`:'';
+    const out=s.out?`<div class="tl-output"><div class="tl-output-label">Output</div><pre class="tl-output-text">${escHtml(s.out.replace(/^\n+|\s+$/g,''))}</pre></div>`:'';
     return `<div class="tl-code"><div class="tl-code-header"><span class="tl-code-lang">${lang}</span><button class="tl-code-copy" onclick="copyCode('${id}')">Copy</button></div><pre id="${id}"><code>${highlight(escHtml(s.src),lang)}</code></pre></div>${out}`;
   }
   if(s.type==='exercise'){

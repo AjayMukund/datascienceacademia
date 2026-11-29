@@ -84,6 +84,8 @@
 <script src="../assets/js/portal.js"></script>
 <script src="../assets/js/script.js"></script>
 <script>
+  // NOTE: quizzes for this course were replaced by docs/private/sql/fe-course.sql (60 questions with explanations).
+  // Re-seeding from this page would restore the old 5-question quizzes — run that SQL again afterwards.
 const MODULES = [
   {
     title: 'Week 1 — Missing Data & Data Quality',
@@ -123,9 +125,9 @@ const MODULES = [
     lessons: [
       ['fe-w4-l1',   'Interaction Features — Products, Ratios & Polynomial Expansion', 45, 'text'],
       ['fe-w4-l2',   'Aggregation Features — Group Statistics & Rolling Windows',    45, 'text'],
-      ['fe-w4-l3',   'Feature-engine — Automated Transformers & Custom Transformers', 40, 'text'],
+      ['fe-w4-l3',   'Feature-engine — Pipeline-Ready Transformers & Feature Creation', 40, 'text'],
       ['fe-w4-l4',   'Leakage-Free Engineering — Building Safe sklearn Pipelines',   45, 'text'],
-      ['fe-w4-l5',   'Domain Knowledge Features — Text Counts, Geospatial & Temporal Signals', 40, 'text'],
+      ['fe-w4-l5',   'Domain Knowledge Features — Housing Case Study & Patterns Across Domains', 40, 'text'],
       ['fe-w4-quiz', 'Week 4 Quiz — Feature Creation & Domain Engineering',          10, 'quiz'],
     ]
   },
@@ -146,7 +148,7 @@ const MODULES = [
       ['fe-w6-l1',   'Model Selection Strategies — Baselines, Benchmarks & Fair Comparison', 40, 'text'],
       ['fe-w6-l2',   'Grid Search & Random Search — Exhaustive vs Probabilistic Tuning', 40, 'text'],
       ['fe-w6-l3',   'Optuna — Bayesian Optimisation & Efficient Hyperparameter Search', 50, 'text'],
-      ['fe-w6-l4',   'AutoML — TPOT, AutoSklearn & H2O AutoML',                     40, 'text'],
+      ['fe-w6-l4',   'AutoML — FLAML, PyCaret & When to Trust AutoML',                     40, 'text'],
       ['fe-w6-l5',   'Capstone — End-to-End Feature Engineering & Model Selection Pipeline', 90, 'text'],
       ['fe-w6-quiz', 'Week 6 Quiz — Hyperparameter Optimisation & Model Selection', 10, 'quiz'],
     ]

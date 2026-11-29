@@ -4,6 +4,7 @@
     python tools/lesson_runner.py lesson-content.js --fix      rewrite those outputs (only when two runs agree) and
                                                                add the charts the code draws as figure sections
     options: --charts-dir assets/lessons/python/charts   --skip python-w6-l4,python-w6-l5 (lessons with deliberate errors)
+             --add-out   with --fix, also add the real output to blocks that show none (only when both runs agree)
 
 Blocks run in order inside one namespace per lesson (later blocks may use earlier variables), in a temp folder,
 with input() answering "42" and plt.show() disabled. Matplotlib figures left open after a block are saved as WebP.
@@ -109,6 +110,7 @@ def main() -> None:
     ap.add_argument("--fix", action="store_true")
     ap.add_argument("--charts-dir")
     ap.add_argument("--skip", default="")
+    ap.add_argument("--add-out", action="store_true")
     ap.add_argument("--_child", action="store_true")
     a = ap.parse_args()
     skip = set(filter(None, a.skip.split(",")))
@@ -141,6 +143,14 @@ def main() -> None:
             report.append(f"{key}#{n} {'FIXED' if stable else 'VARIES (left as is)'}  shown {norm(shown)[:1]} → real {norm(b1['got'])[:1]}")
             if a.fix and stable:
                 edits.append((ospan[0], ospan[1], tojs(b1["got"].rstrip("\n"))))
+        elif shown is None and a.add_out and b1["got"].strip():
+            if stable:                             # insert  , out: `...`  just before the section's closing brace
+                at = len(text[:close].rstrip())
+                edits.append((at, at, ", out: `" + tojs(b1["got"].rstrip("\n")) + "`"))
+                report.append(f"{key}#{n} + output ({len(norm(b1['got']))} lines)")
+            else:
+                report.append(f"{key}#{n} output VARIES between runs (not added)")
+        b1["figs"] = [f for f in b1["figs"] if f"src:'{f['src']}'" not in text]   # already added on an earlier run
         if a.fix and b1["figs"]:
             fig_js = "".join(
                 f",\n    {{ type:'figure', src:'{f['src']}', alt:'{tojs(('Chart: ' + ' / '.join(f['titles'])) if f['titles'] else 'Chart produced by the code above').replace(chr(39), chr(8217))}', "
