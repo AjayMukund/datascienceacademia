@@ -570,12 +570,27 @@ def build_llms_txt() -> None:
     print("llms.txt")
 
 
+def stamp_portal_assets() -> None:
+    """Portal pages are hand-written (not templates): give their lesson-content script tags a ?v=hash so students
+    get an updated course the first time they open it, not one visit later (the service worker serves JS
+    stale-while-revalidate)."""
+    for page in ("student/lesson.html",):
+        p = ROOT / page
+        html = p.read_text(encoding="utf-8")
+        new = re.sub(r'src="\.\./(content/lessons/[\w-]+\.js)(?:\?v=\w+)?"',
+                     lambda m: f'src="../{m.group(1)}?v={file_hash(m.group(1))}"', html)
+        if new != html:
+            p.write_text(new, encoding="utf-8", newline="")
+            print("stamped", page)
+
+
 def main() -> None:
     build_pages()
     build_details()
     build_redirects()
     build_sitemap_robots()
     build_llms_txt()
+    stamp_portal_assets()
     print("Build complete.")
 
 

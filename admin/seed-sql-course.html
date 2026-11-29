@@ -86,6 +86,8 @@
 <script src="../assets/js/portal.js"></script>
 <script src="../assets/js/script.js"></script>
 <script>
+  // NOTE: quizzes for this course were replaced by docs/private/sql/sql-course.sql (50 questions with explanations).
+  // Re-seeding from this page would restore the old 5-question quizzes — run that SQL again afterwards.
 /* ── Lesson plan ────────────────────────────────────────────────────────────
    [slug, title, duration_mins, type]
    type = 'text' (renders from sql-content.js) or 'quiz' (renders from quiz_questions table)
@@ -98,7 +100,7 @@ const SQL_MODULES = [
       ['sql-w1-l2',   'SELECT, FROM & Column Aliases',                 14, 'text'],
       ['sql-w1-l3',   'Filtering Rows with WHERE',                     16, 'text'],
       ['sql-w1-l4',   'Sorting & Paging — ORDER BY, LIMIT, OFFSET',   14, 'text'],
-      ['sql-w1-l5',   'NULL Values, COALESCE & NULLIF',                14, 'text'],
+      ['sql-w1-l5',   'CASE WHEN & NULL Handling — COALESCE & NULLIF',                14, 'text'],
       ['sql-w1-quiz', 'Week 1 Quiz — SQL Foundations',                 10, 'quiz'],
     ]
   },

@@ -12,6 +12,8 @@ const L = window.DSA_LESSON_CONTENT;
    before running any lesson queries.
 ──────────────────────────────────────────────────────────────────────────── */
 const SQL_SETUP = `-- ══ DSA E-commerce Database ══════════════════════════════
+-- Safe to run again at any time: it drops the six tables and rebuilds them with fresh sample data.
+DROP TABLE IF EXISTS order_items, orders, products, customers, employees, departments CASCADE;
 
 CREATE TABLE departments (
   id     SERIAL PRIMARY KEY,
@@ -127,13 +129,22 @@ INSERT INTO order_items VALUES
   (19,13,1,1,75000),(20,13,5,1,8999),
   (21,13,4,2,18500),(22,14,8,1,2499),
   (23,15,7,1,12000),(24,3,5,1,8999),
-  (25,9,5,1,8999);`;
+  (25,9,5,1,8999);
+
+-- ── Move each id counter past the sample rows, so new INSERTs get the next free id ──
+SELECT setval(pg_get_serial_sequence('departments', 'id'), (SELECT MAX(id) FROM departments));
+SELECT setval(pg_get_serial_sequence('employees',   'id'), (SELECT MAX(id) FROM employees));
+SELECT setval(pg_get_serial_sequence('customers',   'id'), (SELECT MAX(id) FROM customers));
+SELECT setval(pg_get_serial_sequence('products',    'id'), (SELECT MAX(id) FROM products));
+SELECT setval(pg_get_serial_sequence('orders',      'id'), (SELECT MAX(id) FROM orders));
+SELECT setval(pg_get_serial_sequence('order_items', 'id'), (SELECT MAX(id) FROM order_items));`;
 
 /* ══════════════════════════════════════════════════════════════════════════
    WEEK 1 — DATABASE FUNDAMENTALS & BASIC QUERIES
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['sql-w1-l1'] = {
+  colab: 'assets/notebooks/sql/week-1.ipynb',
   duration_mins: 15,
   sections: [
     { type:'text', body:`
@@ -168,6 +179,7 @@ L['sql-w1-l1'] = {
 <h3>The database we'll use in this course</h3>
 <p>Throughout all 5 weeks, we'll use a single e-commerce database with 6 tables. This mirrors what you'd find at a real company — customers, products, orders, order items, employees, and departments.</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/er-diagram.svg`, alt:`Six tables — customers, orders, order_items, products, departments, employees — with primary keys and the foreign keys linking them`, caption:`Keep this map handy: every JOIN in the course follows one of these arrows.` },
     { type:'code', lang:'text', src:`┌─────────────┐       ┌──────────────┐       ┌────────────┐
 │  customers  │──────<│    orders    │>──────│  products  │
 │  id  (PK)   │       │  id  (PK)    │       │  id  (PK)  │
@@ -189,10 +201,26 @@ L['sql-w1-l1'] = {
 <p>You have two options:</p>
 <p><strong>Option A — Online (start in 30 seconds):</strong> Go to <em>dbfiddle.uk</em>, choose <strong>PostgreSQL 15</strong>, paste the setup script (see the pinned resource), and run. No installation needed.</p>
 <p><strong>Option B — Local PostgreSQL:</strong> Download from <em>postgresql.org</em>, install, and connect via <strong>DBeaver</strong> (free database IDE). Create a new database called <code>dsa_ecommerce</code>, open a query window, paste and run the setup script.</p>
-<p>Paste this at the top of the lesson setup panel to create all tables and load all sample data:</p>
+<p>Copy the script below (use the <strong>Copy</strong> button) and run it once — it creates all six tables and loads the sample data. You can also <a href="../assets/data/sql/dsa-ecommerce-setup.sql" download>download it as a .sql file</a>, or skip setup entirely: every week's <strong>Practise in Google Colab</strong> notebook installs PostgreSQL and loads this database for you.</p>
 `},
-    { type:'code', lang:'sql', src:`-- Run this ONCE to create the course database
--- (Full script is in the course resources)
+    { type:'code', lang:'sql', src:`-- Run this once to create the course database (and again any time you want a fresh copy)
+-- Safe to run again at any time: it drops the six tables and rebuilds them with fresh sample data.
+DROP TABLE IF EXISTS order_items, orders, products, customers, employees, departments CASCADE;
+
+CREATE TABLE departments (
+  id     SERIAL PRIMARY KEY,
+  name   VARCHAR(60) NOT NULL,
+  budget NUMERIC(12,2)
+);
+
+CREATE TABLE employees (
+  id            SERIAL PRIMARY KEY,
+  name          VARCHAR(100) NOT NULL,
+  department_id INTEGER REFERENCES departments(id),
+  salary        NUMERIC(10,2),
+  manager_id    INTEGER REFERENCES employees(id),
+  hire_date     DATE
+);
 
 CREATE TABLE customers (
   id        SERIAL PRIMARY KEY,
@@ -202,8 +230,106 @@ CREATE TABLE customers (
   join_date DATE DEFAULT CURRENT_DATE
 );
 
--- ... (remaining tables: products, orders, order_items, employees, departments)
--- Full 60-line setup script available in the lesson resources.
+CREATE TABLE products (
+  id       SERIAL PRIMARY KEY,
+  name     VARCHAR(100) NOT NULL,
+  category VARCHAR(50),
+  price    NUMERIC(10,2),
+  stock    INTEGER DEFAULT 0
+);
+
+CREATE TABLE orders (
+  id          SERIAL PRIMARY KEY,
+  customer_id INTEGER REFERENCES customers(id),
+  order_date  DATE,
+  status      VARCHAR(20) CHECK (status IN ('pending','shipped','delivered','cancelled')),
+  total       NUMERIC(10,2)
+);
+
+CREATE TABLE order_items (
+  id         SERIAL PRIMARY KEY,
+  order_id   INTEGER REFERENCES orders(id),
+  product_id INTEGER REFERENCES products(id),
+  quantity   INTEGER,
+  unit_price NUMERIC(10,2)
+);
+
+-- ── Data ──────────────────────────────────────────────────
+INSERT INTO departments VALUES
+  (1,'Engineering',1200000),(2,'Sales',800000),
+  (3,'Marketing',600000),(4,'Operations',500000);
+
+INSERT INTO employees VALUES
+  (1,'Arjun Sharma',   1,95000,NULL,  '2020-03-15'),
+  (2,'Priya Reddy',    2,72000,1,     '2021-06-01'),
+  (3,'Rajan Kumar',    1,88000,1,     '2021-09-10'),
+  (4,'Ananya Nair',    3,65000,1,     '2022-01-20'),
+  (5,'Bala Subramanian',2,70000,2,   '2022-04-05'),
+  (6,'Chitra Iyer',   4,60000,1,     '2022-07-18'),
+  (7,'Dev Mehta',      1,92000,1,     '2023-02-01'),
+  (8,'Esha Patel',    3,68000,4,     '2023-05-12');
+
+INSERT INTO customers VALUES
+  (1,'Arun Verma',   'arun@gmail.com',  'Mumbai',  '2023-01-10'),
+  (2,'Bina Sharma',  'bina@yahoo.com',  'Delhi',   '2023-02-14'),
+  (3,'Chetan Rao',   'chetan@gmail.com','Bengaluru','2023-03-05'),
+  (4,'Diya Joshi',   'diya@gmail.com',  'Chennai', '2023-04-22'),
+  (5,'Elan Kumar',   'elan@hotmail.com','Hyderabad','2023-05-11'),
+  (6,'Farah Khan',   'farah@gmail.com', 'Pune',    '2023-06-30'),
+  (7,'Gopal Iyer',   'gopal@gmail.com', 'Mumbai',  '2023-07-08'),
+  (8,'Hema Pillai',  'hema@yahoo.com',  'Kochi',   '2023-08-19'),
+  (9,'Ishaan Das',   NULL,              'Kolkata', '2023-09-01'),
+  (10,'Jaya Menon',  'jaya@gmail.com',  'Bengaluru','2023-10-15');
+
+INSERT INTO products VALUES
+  (1,'Laptop Pro 15',      'Electronics', 75000, 12),
+  (2,'Wireless Mouse',     'Electronics',  1299, 85),
+  (3,'Python Handbook',    'Books',         599, 200),
+  (4,'Standing Desk',      'Furniture',   18500, 8),
+  (5,'Noise-Cancel Headphones','Electronics',8999,30),
+  (6,'SQL Mastery Book',   'Books',         799, 150),
+  (7,'Ergonomic Chair',    'Furniture',   12000, 15),
+  (8,'USB-C Hub',          'Electronics',  2499, 60);
+
+INSERT INTO orders VALUES
+  (1, 1,'2024-01-05','delivered',76299),
+  (2, 2,'2024-01-12','delivered', 1898),
+  (3, 3,'2024-01-20','shipped',  83999),
+  (4, 4,'2024-02-01','delivered', 8999),
+  (5, 5,'2024-02-14','delivered',  599),
+  (6, 1,'2024-02-20','cancelled', 2499),
+  (7, 6,'2024-03-05','delivered',13299),
+  (8, 7,'2024-03-10','shipped',  18500),
+  (9, 2,'2024-03-18','delivered', 3798),
+  (10,3,'2024-04-02','delivered',20999),
+  (11,8,'2024-04-15','pending',   1299),
+  (12,9,'2024-04-22','delivered',  799),
+  (13,4,'2024-05-01','shipped',  87999),
+  (14,10,'2024-05-08','delivered',2498),
+  (15,5,'2024-05-20','delivered',12000);
+
+INSERT INTO order_items VALUES
+  (1, 1,1,1,75000),(2, 1,2,1,1299),
+  (3, 2,3,2,599),  (4, 2,6,1,799),
+  (5, 3,1,1,75000),(6, 3,5,1,8999),
+  (7, 4,5,1,8999), (8, 5,3,1,599),
+  (9, 6,8,1,2499), (10,7,7,1,12000),
+  (11,7,2,1,1299), (12,8,4,1,18500),
+  (13,9,3,2,599),  (14,9,8,2,2499),
+  (15,10,4,1,18500),(16,10,2,2,1299),
+  (17,11,2,1,1299),(18,12,6,1,799),
+  (19,13,1,1,75000),(20,13,5,1,8999),
+  (21,13,4,2,18500),(22,14,8,1,2499),
+  (23,15,7,1,12000),(24,3,5,1,8999),
+  (25,9,5,1,8999);
+
+-- ── Move each id counter past the sample rows, so new INSERTs get the next free id ──
+SELECT setval(pg_get_serial_sequence('departments', 'id'), (SELECT MAX(id) FROM departments));
+SELECT setval(pg_get_serial_sequence('employees',   'id'), (SELECT MAX(id) FROM employees));
+SELECT setval(pg_get_serial_sequence('customers',   'id'), (SELECT MAX(id) FROM customers));
+SELECT setval(pg_get_serial_sequence('products',    'id'), (SELECT MAX(id) FROM products));
+SELECT setval(pg_get_serial_sequence('orders',      'id'), (SELECT MAX(id) FROM orders));
+SELECT setval(pg_get_serial_sequence('order_items', 'id'), (SELECT MAX(id) FROM order_items));
 
 -- Verify your setup:
 SELECT table_name
@@ -247,11 +373,13 @@ WHERE  table_name = 'orders'
 ORDER  BY ordinal_position;
 
 -- 3. Distinct cities
-SELECT DISTINCT city FROM customers ORDER BY city;` }
+SELECT DISTINCT city FROM customers ORDER BY city;` },
+    { type:'resources', items:[{ title:`Course database setup script (.sql)`, url:`https://datascienceacademia.in/assets/data/sql/dsa-ecommerce-setup.sql`, kind:`Download`, note:`run it in pgAdmin, DBeaver or DB Fiddle` }, { title:`DB Fiddle — PostgreSQL in the browser`, url:`https://www.db-fiddle.com/`, kind:`Tool` }, { title:`PostgreSQL tutorial: getting started`, url:`https://www.postgresql.org/docs/current/tutorial-start.html`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w1-l2'] = {
+  colab: 'assets/notebooks/sql/week-1.ipynb',
   duration_mins: 15,
   sections: [
     { type:'text', body:`
@@ -301,10 +429,10 @@ FROM   customers;`,
 <p>SQL can calculate new values inline. The result appears as a new column:</p>`},
     { type:'code', lang:'sql', src:`SELECT name,
        price,
-       price * 1.18          AS price_with_gst,
+       price * 1.18          AS price_with_tax,   -- 18% tax
        ROUND(price * 0.90, 2) AS discounted_price
 FROM   products;`,
-      out:` name                    │  price  │ price_with_gst │ discounted_price
+      out:` name                    │  price  │ price_with_tax │ discounted_price
 ─────────────────────────┼─────────┼────────────────┼──────────────────
  Laptop Pro 15           │ 75000   │     88500.00   │         67500.00
  Wireless Mouse          │  1299   │      1532.82   │          1169.10
@@ -319,7 +447,7 @@ FROM   products;`,
       body:`<p>Write three queries:</p>
 <ol>
 <li>Select only the <code>name</code> and <code>price</code> from <code>products</code>, with an alias <code>price_inr</code> for the price column.</li>
-<li>Select <code>id</code>, <code>order_date</code>, <code>status</code>, and <code>total</code> from <code>orders</code>. Add a computed column <code>total_with_gst</code> = total × 1.18, rounded to 2 decimal places.</li>
+<li>Select <code>id</code>, <code>order_date</code>, <code>status</code>, and <code>total</code> from <code>orders</code>. Add a computed column <code>total_with_tax</code> = total × 1.18, rounded to 2 decimal places.</li>
 <li>Select <code>name</code>, <code>salary</code>, and a computed column <code>annual_salary</code> (= salary × 12) from <code>employees</code>.</li>
 </ol>`,
       hint:`For ROUND: <code>ROUND(expression, decimal_places)</code>. Column aliases go directly after the expression: <code>expression AS alias_name</code>. You can chain computed columns anywhere in the SELECT list.`,
@@ -327,23 +455,27 @@ FROM   products;`,
 SELECT name, price AS price_inr
 FROM   products;
 
--- 2. Orders with GST
+-- 2. Orders with 18% tax
 SELECT id,
        order_date,
        status,
        total,
-       ROUND(total * 1.18, 2) AS total_with_gst
+       ROUND(total * 1.18, 2) AS total_with_tax
 FROM   orders;
 
 -- 3. Employee annual salary
 SELECT name,
        salary,
        salary * 12 AS annual_salary
-FROM   employees;` }
+FROM   employees;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`SELECT * in real queries`, wrong:`SELECT * FROM orders;`, right:`SELECT id, order_date, status, total
+FROM   orders;`, why:`Name the columns you need: the query is faster, clearer, and does not break when someone adds a column.` }] },
+    { type:'resources', items:[{ title:`The SELECT list`, url:`https://www.postgresql.org/docs/current/queries-select-lists.html`, kind:`Docs` }, { title:`SQLBolt — interactive lessons`, url:`https://sqlbolt.com/`, kind:`Practice` }] }
   ]
 };
 
 L['sql-w1-l3'] = {
+  colab: 'assets/notebooks/sql/week-1.ipynb',
   duration_mins: 18,
   sections: [
     { type:'text', body:`
@@ -351,6 +483,7 @@ L['sql-w1-l3'] = {
 <p>Without filtering, every query returns the entire table. <code>WHERE</code> adds a condition — the database evaluates it for each row and only returns rows where the condition is <code>TRUE</code>.</p>
 <h3>Comparison operators</h3>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/execution-order.svg`, alt:`Seven numbered steps: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT; aliases from SELECT work in ORDER BY but not in WHERE`, caption:`SQL is written in one order and run in another — this explains a whole family of errors.` },
     { type:'code', lang:'sql', src:`-- Products priced above ₹5,000
 SELECT name, price
 FROM   products
@@ -423,25 +556,27 @@ WHERE  city IN ('Mumbai', 'Delhi', 'Bengaluru');`,
 SELECT name, email
 FROM   customers
 WHERE  email LIKE '%gmail.com';   -- ends with gmail.com`,
-      out:` name        │ email
-─────────────┼─────────────────────
- Arun Verma  │ arun@gmail.com
- Chetan Rao  │ chetan@gmail.com
- Diya Joshi  │ diya@gmail.com
- Elan Kumar  │ (no match — hotmail)
- Farah Khan  │ farah@gmail.com
- Gopal Iyer  │ gopal@gmail.com
- Jaya Menon  │ jaya@gmail.com` },
+      out:` name       │ email
+────────────┼──────────────────
+ Arun Verma │ arun@gmail.com
+ Chetan Rao │ chetan@gmail.com
+ Diya Joshi │ diya@gmail.com
+ Farah Khan │ farah@gmail.com
+ Gopal Iyer │ gopal@gmail.com
+ Jaya Menon │ jaya@gmail.com
+(6 rows)` },
     { type:'tip', body:`<code>ILIKE</code> is the case-insensitive version of <code>LIKE</code> (PostgreSQL only). <code>WHERE email ILIKE '%GMAIL%'</code> matches regardless of capitalisation.` },
     { type:'code', lang:'sql', src:`-- NOT: negate any condition
 SELECT name, category, price
 FROM   products
 WHERE  category NOT IN ('Books')
 AND    price NOT BETWEEN 10000 AND 80000;`,
-      out:` name           │ category    │  price
-────────────────┼─────────────┼────────
- Wireless Mouse │ Electronics │   1299
- USB-C Hub      │ Electronics │   2499` },
+      out:` name                    │ category    │ price
+─────────────────────────┼─────────────┼─────────
+ Wireless Mouse          │ Electronics │ 1299.00
+ Noise-Cancel Headphones │ Electronics │ 8999.00
+ USB-C Hub               │ Electronics │ 2499.00
+(3 rows)` },
     { type:'exercise', title:'Filter the orders table',
       body:`<p>Write queries to find:</p>
 <ol>
@@ -471,11 +606,18 @@ WHERE  name LIKE 'A%' OR name LIKE 'E%' OR name LIKE 'I%';
 SELECT id, status, total
 FROM   orders
 WHERE  status <> 'delivered'
-AND    total > 5000;` }
+AND    total > 5000;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Filtering on a SELECT alias`, wrong:`SELECT price * 1.18 AS price_with_tax
+FROM   products
+WHERE  price_with_tax > 10000;   -- column does not exist`, right:`SELECT price * 1.18 AS price_with_tax
+FROM   products
+WHERE  price * 1.18 > 10000;`, why:`WHERE runs before SELECT, so the alias does not exist yet. Repeat the expression (or use a subquery/CTE).` }, { title:`Mixing AND and OR without brackets`, wrong:`WHERE category = 'Books' OR category = 'Electronics' AND price > 5000`, right:`WHERE (category = 'Books' OR category = 'Electronics') AND price > 5000`, why:`AND binds tighter than OR, so the first version returns <em>every</em> book plus expensive electronics.` }] },
+    { type:'resources', items:[{ title:`Comparison operators`, url:`https://www.postgresql.org/docs/current/functions-comparison.html`, kind:`Docs` }, { title:`Pattern matching with LIKE`, url:`https://www.postgresql.org/docs/current/functions-matching.html`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w1-l4'] = {
+  colab: 'assets/notebooks/sql/week-1.ipynb',
   duration_mins: 12,
   sections: [
     { type:'text', body:`
@@ -487,16 +629,17 @@ L['sql-w1-l4'] = {
 SELECT name, category, price
 FROM   products
 ORDER  BY price DESC;`,
-      out:` name                    │ category    │  price
-─────────────────────────┼─────────────┼────────
- Laptop Pro 15           │ Electronics │ 75000
- Standing Desk           │ Furniture   │ 18500
- Ergonomic Chair         │ Furniture   │ 12000
- Noise-Cancel Headphones │ Electronics │  8999
- USB-C Hub               │ Electronics │  2499
- SQL Mastery Book        │ Books       │   799
- Python Handbook         │ Books       │   599
- Wireless Mouse          │ Electronics │  1299` },
+      out:` name                    │ category    │ price
+─────────────────────────┼─────────────┼──────────
+ Laptop Pro 15           │ Electronics │ 75000.00
+ Standing Desk           │ Furniture   │ 18500.00
+ Ergonomic Chair         │ Furniture   │ 12000.00
+ Noise-Cancel Headphones │ Electronics │  8999.00
+ USB-C Hub               │ Electronics │  2499.00
+ Wireless Mouse          │ Electronics │  1299.00
+ SQL Mastery Book        │ Books       │   799.00
+ Python Handbook         │ Books       │   599.00
+(8 rows)` },
     { type:'code', lang:'sql', src:`-- Multi-column sort: category A→Z, then price high→low within each category
 SELECT name, category, price
 FROM   products
@@ -580,11 +723,16 @@ LIMIT  3 OFFSET 3;
 -- 4. Orders by date then total
 SELECT id, order_date, status, total
 FROM   orders
-ORDER  BY order_date ASC, total DESC;` }
+ORDER  BY order_date ASC, total DESC;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`LIMIT without ORDER BY`, wrong:`SELECT name, price FROM products LIMIT 3;`, right:`SELECT name, price FROM products
+ORDER  BY price DESC
+LIMIT  3;`, why:`Without ORDER BY the database may return any three rows, and not always the same three.` }] },
+    { type:'resources', items:[{ title:`Sorting rows (ORDER BY)`, url:`https://www.postgresql.org/docs/current/queries-order.html`, kind:`Docs` }, { title:`LIMIT and OFFSET`, url:`https://www.postgresql.org/docs/current/queries-limit.html`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w1-l5'] = {
+  colab: 'assets/notebooks/sql/week-1.ipynb',
   duration_mins: 25,
   sections: [
     { type:'text', body:`
@@ -624,7 +772,8 @@ SELECT
 FROM   orders;`,
       out:` delivered │ shipped │ pending │ cancelled │ total
 ───────────┼─────────┼─────────┼───────────┼───────
-        10 │       3 │       2 │         2 │    17` },
+        10 │       3 │       1 │         1 │    15
+(1 row)` },
     { type:'text', body:`<h3>CASE in GROUP BY — salary band analysis</h3>
 <p>CASE WHEN inside a GROUP BY lets you group rows into custom buckets. This pattern appears in virtually every analyst's toolkit:</p>`},
     { type:'code', lang:'sql', src:`-- Salary band distribution with headcount and budget impact
@@ -643,9 +792,9 @@ GROUP  BY salary_band
 ORDER  BY MIN(salary);`,
       out:` salary_band │ headcount │ avg_salary │ annual_cost
 ─────────────┼───────────┼────────────┼─────────────
- 60k–80k     │         3 │      74333 │     2676000
- 80k–100k    │         3 │      89333 │     3216000
- 100k+       │         2 │     107500 │     2580000` },
+ 60k–80k     │         5 │      67000 │  4020000.00
+ 80k–100k    │         3 │      91667 │  3300000.00
+(2 rows)` },
     { type:'tip', body:`The <code>FILTER (WHERE condition)</code> clause (PostgreSQL 9.4+) is a cleaner alternative to <code>SUM(CASE WHEN ... THEN 1 ELSE 0 END)</code> for conditional counting. Both produce identical results but FILTER reads more naturally.` },
     { type:'text', body:`
 <h2>NULL Values — The Absent Data Problem</h2>
@@ -655,6 +804,7 @@ ORDER  BY MIN(salary);`,
 <h3>IS NULL and IS NOT NULL</h3>
 <p><code>WHERE email = NULL</code> <strong>never works</strong> — comparing anything to NULL with <code>=</code> always returns NULL (not TRUE or FALSE). You must use <code>IS NULL</code>:</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/null-logic.svg`, alt:`Comparing with NULL gives unknown; IS NULL gives true; COALESCE replaces NULL; COUNT of a column skips NULLs`, caption:`NULL is not a value — it means 'unknown', so ordinary comparisons with it are unknown too.` },
     { type:'code', lang:'sql', src:`-- Customers without an email address:
 SELECT id, name, city
 FROM   customers
@@ -721,16 +871,17 @@ SELECT product_id,
 FROM   order_items
 GROUP  BY product_id
 ORDER  BY product_id;`,
-      out:` product_id │ total_sold │   revenue  │ avg_unit_price
-────────────┼────────────┼────────────┼────────────────
-          1 │          3 │ 225000.00  │       75000.00
-          2 │          5 │    6495.00 │        1299.00
-          3 │          4 │    2396.00 │         599.00
-          4 │          4 │   74000.00 │       18500.00
-          5 │          5 │   44995.00 │        8999.00
-          6 │          2 │    1598.00 │         799.00
-          7 │          2 │   24000.00 │       12000.00
-          8 │          3 │    7497.00 │        2499.00` },
+      out:` product_id │ total_sold │ revenue   │ avg_unit_price
+────────────┼────────────┼───────────┼────────────────────────
+          1 │          3 │ 225000.00 │     75000.000000000000
+          2 │          5 │   6495.00 │  1299.0000000000000000
+          3 │          5 │   2995.00 │   599.0000000000000000
+          4 │          4 │  74000.00 │     18500.000000000000
+          5 │          5 │  44995.00 │  8999.0000000000000000
+          6 │          2 │   1598.00 │   799.0000000000000000
+          7 │          2 │  24000.00 │ 12000.0000000000000000
+          8 │          4 │   9996.00 │  2499.0000000000000000
+(8 rows)` },
     { type:'tip', body:`NULL propagates through arithmetic: <code>NULL + 5 = NULL</code>, <code>NULL * 100 = NULL</code>. If any input to a calculation is NULL, the output is NULL. Always account for this in aggregate queries.` },
     { type:'exercise', title:'CASE WHEN + NULL Analysis',
       body:`<p>Write four queries combining CASE WHEN and NULL handling:</p>
@@ -777,7 +928,9 @@ SELECT
     SUM(CASE WHEN p.category = 'Furniture'   THEN oi.quantity*oi.unit_price ELSE 0 END) AS furniture_revenue,
     SUM(CASE WHEN p.category = 'Books'       THEN oi.quantity*oi.unit_price ELSE 0 END) AS books_revenue
 FROM   order_items oi
-JOIN   products p ON oi.product_id = p.id;` }
+JOIN   products p ON oi.product_id = p.id;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Comparing with = NULL`, wrong:`SELECT name FROM customers WHERE email = NULL;   -- 0 rows`, right:`SELECT name FROM customers WHERE email IS NULL;`, why:`Anything compared with NULL is unknown, never true. Use IS NULL / IS NOT NULL.` }] },
+    { type:'resources', items:[{ title:`Conditional expressions: CASE, COALESCE, NULLIF`, url:`https://www.postgresql.org/docs/current/functions-conditional.html`, kind:`Docs` }, { title:`NULL in comparisons`, url:`https://www.postgresql.org/docs/current/functions-comparison.html`, kind:`Docs` }] }
   ]
 };
 
@@ -786,6 +939,7 @@ JOIN   products p ON oi.product_id = p.id;` }
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['sql-w2-l1'] = {
+  colab: 'assets/notebooks/sql/week-2.ipynb',
   duration_mins: 18,
   sections: [
     { type:'text', body:`
@@ -824,8 +978,9 @@ SELECT SUM(total)            AS total_revenue,
 FROM   orders
 WHERE  status = 'delivered';`,
       out:` total_revenue │ avg_order_value
-───────────────┼─────────────────
-    140889.00  │       14088.90` },
+───────────────┼────────────────────
+     141188.00 │ 14118.800000000000
+(1 row)` },
     { type:'code', lang:'sql', src:`-- AVG, MIN, MAX in one query:
 SELECT ROUND(AVG(price), 2) AS avg_price,
        MIN(price)            AS cheapest,
@@ -833,8 +988,9 @@ SELECT ROUND(AVG(price), 2) AS avg_price,
        SUM(stock)            AS total_stock_units
 FROM   products;`,
       out:` avg_price │ cheapest │ most_expensive │ total_stock_units
-───────────┼──────────┼────────────────┼──────────────────
-  12449.38 │      599 │          75000 │              560` },
+───────────┼──────────┼────────────────┼───────────────────
+  14961.88 │   599.00 │       75000.00 │               560
+(1 row)` },
     { type:'tip', body:`<code>AVG</code> ignores NULLs. So <code>AVG(salary)</code> averages only the non-NULL salaries. This is usually what you want, but be aware: if 3 out of 10 rows are NULL, the average is over 7 rows, not 10.` },
     { type:'text', body:`<h3>Combining aggregates in one query</h3>
 <p>You can compute multiple aggregates in a single SELECT — the database scans the table once and computes all of them:</p>`},
@@ -851,7 +1007,8 @@ SELECT COUNT(*)                              AS total_orders,
 FROM   orders;`,
       out:` total_orders │ delivered │ shipped │ pending │ cancelled │ total_value │ avg_value │ largest_order │ smallest_order
 ──────────────┼───────────┼─────────┼─────────┼───────────┼─────────────┼───────────┼───────────────┼────────────────
-           15 │        10 │         3 │       1 │         1 │   336885.00 │  22459.00 │      87999.00 │        599.00` },
+           15 │        10 │       3 │       1 │         1 │   335484.00 │  22365.60 │      87999.00 │         599.00
+(1 row)` },
     { type:'exercise', title:'Aggregate the inventory',
       body:`<p>Write queries to find:</p>
 <ol>
@@ -879,11 +1036,14 @@ FROM   order_items;
 
 -- 4. Distinct products ordered
 SELECT COUNT(DISTINCT product_id) AS products_ordered
-FROM   order_items;` }
+FROM   order_items;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`COUNT(column) when you meant COUNT(*)`, wrong:`SELECT COUNT(email) AS customers FROM customers;   -- 9, not 10`, right:`SELECT COUNT(*) AS customers FROM customers;`, why:`COUNT(column) skips NULLs. Use COUNT(*) to count rows, COUNT(column) to count filled-in values.` }] },
+    { type:'resources', items:[{ title:`Aggregate functions`, url:`https://www.postgresql.org/docs/current/functions-aggregate.html`, kind:`Docs` }, { title:`Aggregate FILTER clause`, url:`https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-AGGREGATES`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w2-l2'] = {
+  colab: 'assets/notebooks/sql/week-2.ipynb',
   duration_mins: 18,
   sections: [
     { type:'text', body:`
@@ -891,6 +1051,7 @@ L['sql-w2-l2'] = {
 <p><code>GROUP BY</code> splits the rows into groups and then applies aggregate functions <em>to each group separately</em>. The result has one row per group — this is the most important thing to understand about GROUP BY.</p>
 <h3>Basic GROUP BY</h3>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/group-by.svg`, alt:`Six order rows split by city into Delhi, Mumbai and Pune groups, each summed into one result row`, caption:`Split, aggregate, combine — one output row per group.` },
     { type:'code', lang:'sql', src:`-- Total revenue and order count per status:
 SELECT status,
        COUNT(*)       AS order_count,
@@ -899,12 +1060,13 @@ SELECT status,
 FROM   orders
 GROUP  BY status
 ORDER  BY revenue DESC;`,
-      out:` status    │ order_count │   revenue  │ avg_order_value
-───────────┼─────────────┼────────────┼─────────────────
- delivered │          10 │ 140889.00  │       14088.90
- shipped   │           3 │ 109498.00  │       36499.33
- cancelled │           1 │   2499.00  │        2499.00
- pending   │           1 │   1299.00  │        1299.00` },
+      out:` status    │ order_count │ revenue   │ avg_order_value
+───────────┼─────────────┼───────────┼───────────────────────
+ shipped   │           3 │ 190498.00 │    63499.333333333333
+ delivered │          10 │ 141188.00 │    14118.800000000000
+ cancelled │           1 │   2499.00 │ 2499.0000000000000000
+ pending   │           1 │   1299.00 │ 1299.0000000000000000
+(4 rows)` },
     { type:'text', body:`<h3>The GROUP BY rule</h3>
 <p>Every column in <code>SELECT</code> must either be (a) in the <code>GROUP BY</code> clause, or (b) inside an aggregate function. This is not optional — the database enforces it:</p>`},
     { type:'code', lang:'sql', src:`-- ✓ CORRECT: city is in GROUP BY; COUNT is an aggregate
@@ -914,14 +1076,15 @@ GROUP  BY city
 ORDER  BY customers DESC;`,
       out:` city      │ customers
 ───────────┼───────────
- Mumbai    │         2
  Bengaluru │         2
- Delhi     │         1
+ Mumbai    │         2
  Chennai   │         1
  Hyderabad │         1
  Pune      │         1
  Kochi     │         1
- Kolkata   │         1` },
+ Kolkata   │         1
+ Delhi     │         1
+(8 rows)` },
     { type:'code', lang:'sql', src:`-- ✗ ERROR: name is neither in GROUP BY nor in an aggregate
 -- SELECT name, city, COUNT(*) FROM customers GROUP BY city;
 -- ERROR: column "name" must appear in GROUP BY or aggregate function
@@ -941,11 +1104,12 @@ FROM     order_items oi
 JOIN     products p ON oi.product_id = p.id
 GROUP BY p.category
 ORDER BY revenue DESC;`,
-      out:` category    │ orders_containing │ units_sold │   revenue
-─────────────┼───────────────────┼────────────┼──────────────
- Electronics │                12 │         18 │  292482.00
- Furniture   │                 6 │          6 │  111000.00
- Books       │                 5 │          6 │    3994.00` },
+      out:` category    │ orders_containing │ units_sold │ revenue
+─────────────┼───────────────────┼────────────┼───────────
+ Electronics │                10 │         17 │ 286486.00
+ Furniture   │                 5 │          6 │  98000.00
+ Books       │                 4 │          7 │   4593.00
+(3 rows)` },
     { type:'tip', body:`You can use column aliases in <code>ORDER BY</code> but <strong>not</strong> in <code>WHERE</code> or <code>GROUP BY</code>. The SQL execution order is: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. Aliases are only resolved at the SELECT stage.` },
     { type:'exercise', title:'Aggregate by group',
       body:`<p>Write GROUP BY queries to find:</p>
@@ -981,11 +1145,18 @@ GROUP  BY c.name ORDER BY orders DESC;
 SELECT EXTRACT(MONTH FROM order_date) AS month,
        SUM(total) AS revenue, COUNT(*) AS orders
 FROM   orders
-GROUP  BY month ORDER BY month;` }
+GROUP  BY month ORDER BY month;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`A column that is neither grouped nor aggregated`, wrong:`SELECT city, name, COUNT(*)
+FROM   customers
+GROUP  BY city;   -- ERROR`, right:`SELECT city, COUNT(*) AS customers
+FROM   customers
+GROUP  BY city;`, why:`Each output row is a whole group, so every column must either be in GROUP BY or be summarised (COUNT, SUM, STRING_AGG…).` }] },
+    { type:'resources', items:[{ title:`GROUP BY and HAVING`, url:`https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP`, kind:`Docs` }, { title:`PostgreSQL Exercises — aggregation`, url:`https://pgexercises.com/questions/aggregates/`, kind:`Practice` }] }
   ]
 };
 
 L['sql-w2-l3'] = {
+  colab: 'assets/notebooks/sql/week-2.ipynb',
   duration_mins: 15,
   sections: [
     { type:'text', body:`
@@ -1006,8 +1177,9 @@ HAVING COUNT(*) > 1
 ORDER  BY customer_count DESC;`,
       out:` city      │ customer_count
 ───────────┼────────────────
+ Bengaluru │              2
  Mumbai    │              2
- Bengaluru │              2` },
+(2 rows)` },
     { type:'code', lang:'sql', src:`-- Products with total revenue over ₹20,000:
 SELECT p.name,
        SUM(oi.quantity)                    AS units_sold,
@@ -1073,11 +1245,18 @@ ORDER  BY spent DESC;
 SELECT category, SUM(stock) AS total_stock
 FROM   products
 GROUP  BY category
-HAVING SUM(stock) < 100;` }
+HAVING SUM(stock) < 100;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Aggregates in WHERE`, wrong:`SELECT city, COUNT(*) FROM customers
+WHERE  COUNT(*) > 1
+GROUP  BY city;   -- ERROR`, right:`SELECT city, COUNT(*) FROM customers
+GROUP  BY city
+HAVING COUNT(*) > 1;`, why:`WHERE filters rows before groups exist; HAVING filters the groups afterwards.` }] },
+    { type:'resources', items:[{ title:`GROUP BY and HAVING`, url:`https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP`, kind:`Docs` }, { title:`SQLBolt — queries with aggregates`, url:`https://sqlbolt.com/lesson/select_queries_with_aggregates`, kind:`Practice` }] }
   ]
 };
 
 L['sql-w2-l4'] = {
+  colab: 'assets/notebooks/sql/week-2.ipynb',
   duration_mins: 12,
   sections: [
     { type:'text', body:`
@@ -1108,13 +1287,14 @@ JOIN   products p    ON oi.product_id = p.id
 ORDER  BY p.category, o.status;`,
       out:` category    │ status
 ─────────────┼───────────
- Books       │ cancelled
  Books       │ delivered
+ Electronics │ cancelled
  Electronics │ delivered
  Electronics │ pending
  Electronics │ shipped
  Furniture   │ delivered
- Furniture   │ shipped` },
+ Furniture   │ shipped
+(7 rows)` },
     { type:'text', body:`<h3>Rounding and math functions</h3>`},
     { type:'code', lang:'sql', src:`SELECT name,
        price,
@@ -1124,16 +1304,17 @@ ORDER  BY p.category, o.status;`,
        ABS(price - 5000)     AS distance_from_5k
 FROM   products
 ORDER  BY price;`,
-      out:` name              │  price │ rounded_to_100 │ price_in_k_up │ price_in_k_down │ distance_from_5k
-───────────────────┼────────┼────────────────┼───────────────┼─────────────────┼──────────────────
- Python Handbook   │    599 │            600 │             1 │               0 │             4401
- Wireless Mouse    │   1299 │           1300 │             2 │               1 │             3701
- SQL Mastery Book  │    799 │            800 │             1 │               0 │             4201
- USB-C Hub         │   2499 │           2500 │             3 │               2 │             2501
- Noise-Cancel...   │   8999 │           9000 │             9 │               8 │             3999
- Ergonomic Chair   │  12000 │          12000 │            12 │              12 │             7000
- Standing Desk     │  18500 │          18500 │            19 │              18 │            13500
- Laptop Pro 15     │  75000 │          75000 │            75 │              75 │            70000` },
+      out:` name                    │ price    │ rounded_to_100 │ price_in_k_up │ price_in_k_down │ distance_from_5k
+─────────────────────────┼──────────┼────────────────┼───────────────┼─────────────────┼──────────────────
+ Python Handbook         │   599.00 │            600 │             1 │               0 │          4401.00
+ SQL Mastery Book        │   799.00 │            800 │             1 │               0 │          4201.00
+ Wireless Mouse          │  1299.00 │           1300 │             2 │               1 │          3701.00
+ USB-C Hub               │  2499.00 │           2500 │             3 │               2 │          2501.00
+ Noise-Cancel Headphones │  8999.00 │           9000 │             9 │               8 │          3999.00
+ Ergonomic Chair         │ 12000.00 │          12000 │            12 │              12 │          7000.00
+ Standing Desk           │ 18500.00 │          18500 │            19 │              18 │         13500.00
+ Laptop Pro 15           │ 75000.00 │          75000 │            75 │              75 │         70000.00
+(8 rows)` },
     { type:'text', body:`<h3>CAST — converting data types</h3>
 <p>Sometimes data is stored in the wrong type. <code>CAST(expression AS type)</code> converts it. PostgreSQL also supports the shorthand <code>expression::type</code>:</p>`},
     { type:'code', lang:'sql', src:`-- order_date is a DATE — extract parts by casting or using functions:
@@ -1168,12 +1349,13 @@ SELECT name,
 FROM   customers
 WHERE  email IS NOT NULL
 LIMIT  4;`,
-      out:` name        │ name_upper  │ char_count │ first_name │ email_domain
-─────────────┼─────────────┼────────────┼────────────┼──────────────
- Arun Verma  │ ARUN VERMA  │         10 │ Arun       │ gmail.com
- Bina Sharma │ BINA SHARMA │         11 │ Bina       │ yahoo.com
- Chetan Rao  │ CHETAN RAO  │         10 │ Chetan     │ gmail.com
- Diya Joshi  │ DIYA JOSHI  │         10 │ Diya       │ gmail.com` },
+      out:` name        │ name_upper  │ char_count │ trimmed     │ name_slug   │ first_name │ email_domain
+─────────────┼─────────────┼────────────┼─────────────┼─────────────┼────────────┼──────────────
+ Arun Verma  │ ARUN VERMA  │         10 │ Arun Verma  │ Arun_Verma  │ Arun       │ gmail.com
+ Bina Sharma │ BINA SHARMA │         11 │ Bina Sharma │ Bina_Sharma │ Bina       │ yahoo.com
+ Chetan Rao  │ CHETAN RAO  │         10 │ Chetan Rao  │ Chetan_Rao  │ Chetan     │ gmail.com
+ Diya Joshi  │ DIYA JOSHI  │         10 │ Diya Joshi  │ Diya_Joshi  │ Diya       │ gmail.com
+(4 rows)` },
     { type:'code', lang:'sql', src:`-- LIKE / ILIKE pattern matching (% = any chars, _ = one char)
 SELECT name, email, city
 FROM   customers
@@ -1184,12 +1366,19 @@ SELECT name || ' (' || city || ')' AS customer_label,
        TO_CHAR(join_date, 'Mon YYYY') AS joined
 FROM   customers
 ORDER  BY join_date;`,
-      out:` customer_label           │ joined
-──────────────────────────┼──────────
- Arun Verma (Mumbai)      │ Jan 2023
- Bina Sharma (Delhi)      │ Feb 2023
- Chetan Rao (Bengaluru)   │ Mar 2023
- Diya Joshi (Chennai)     │ Apr 2023` },
+      out:` customer_label         │ joined
+────────────────────────┼──────────
+ Arun Verma (Mumbai)    │ Jan 2023
+ Bina Sharma (Delhi)    │ Feb 2023
+ Chetan Rao (Bengaluru) │ Mar 2023
+ Diya Joshi (Chennai)   │ Apr 2023
+ Elan Kumar (Hyderabad) │ May 2023
+ Farah Khan (Pune)      │ Jun 2023
+ Gopal Iyer (Mumbai)    │ Jul 2023
+ Hema Pillai (Kochi)    │ Aug 2023
+ Ishaan Das (Kolkata)   │ Sep 2023
+ Jaya Menon (Bengaluru) │ Oct 2023
+(10 rows)` },
     { type:'tip', body:`Always use <code>ILIKE</code> over <code>LIKE</code> when searching user-entered text — data entry is never case-consistent. For very large tables, LIKE with a leading wildcard (<code>'%term'</code>) cannot use B-tree indexes; consider PostgreSQL full-text search (<code>tsvector</code>) for those cases.` },
     { type:'exercise', title:'Data cleaning & string transformations',
       body:`<p>Write four queries using string functions, type casting, and date formatting:</p>
@@ -1223,11 +1412,15 @@ FROM   orders ORDER BY order_date;
 SELECT SPLIT_PART(name, ' ', 1)        AS first_name,
        department_id,
        ROUND(salary / 5000.0) * 5000   AS salary_rounded
-FROM   employees ORDER BY salary DESC;` }
+FROM   employees ORDER BY salary DESC;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Integer division`, wrong:`SELECT 7 / 2;   -- 3`, right:`SELECT 7 / 2.0;          -- 3.5000000000000000
+SELECT 7::numeric / 2;   -- same`, why:`Two integers give an integer in PostgreSQL. Make one side numeric before dividing — a classic cause of 0% conversion rates.` }, { title:`ROUND on a float`, wrong:`SELECT ROUND(PERCENT_RANK() OVER (ORDER BY total), 2) FROM orders;   -- ERROR`, right:`SELECT ROUND((PERCENT_RANK() OVER (ORDER BY total))::numeric, 2) FROM orders;`, why:`ROUND(x, places) exists only for numeric. Functions like PERCENT_RANK and AVG of floats return double precision — cast first.` }] },
+    { type:'resources', items:[{ title:`Type casts`, url:`https://www.postgresql.org/docs/current/sql-expressions.html#SQL-SYNTAX-TYPE-CASTS`, kind:`Docs` }, { title:`Mathematical functions`, url:`https://www.postgresql.org/docs/current/functions-math.html`, kind:`Docs` }, { title:`String functions`, url:`https://www.postgresql.org/docs/current/functions-string.html`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w2-l5'] = {
+  colab: 'assets/notebooks/sql/week-2.ipynb',
   duration_mins: 15,
   sections: [
     { type:'text', body:`
@@ -1248,12 +1441,13 @@ GROUP  BY TO_CHAR(order_date, 'Mon-YYYY'),
 ORDER  BY EXTRACT(YEAR FROM order_date),
           EXTRACT(MONTH FROM order_date);`,
       out:` month    │ total_orders │ delivered │ confirmed_revenue │ avg_order_value
-──────────┼──────────────┼───────────┼───────────────────┼────────────────
- Jan-2024 │            3 │         2 │          78197.00 │       54065.33
- Feb-2024 │            3 │         2 │           9598.00 │        3699.00
- Mar-2024 │            3 │         1 │          13299.00 │       11865.67
- Apr-2024 │            3 │         2 │          21798.00 │        7699.00
- May-2024 │            3 │         2 │          14498.00 │       34165.67` },
+──────────┼──────────────┼───────────┼───────────────────┼─────────────────
+ Jan-2024 │            3 │         2 │          78197.00 │        54065.33
+ Feb-2024 │            3 │         2 │           9598.00 │         4032.33
+ Mar-2024 │            3 │         2 │          17097.00 │        11865.67
+ Apr-2024 │            3 │         2 │          21798.00 │         7699.00
+ May-2024 │            3 │         2 │          14498.00 │        34165.67
+(5 rows)` },
     { type:'code', lang:'sql', src:`-- Product performance report: rank by revenue, show stock health
 SELECT p.name,
        p.category,
@@ -1270,36 +1464,44 @@ FROM   products p
 LEFT   JOIN order_items oi ON p.id = oi.product_id
 GROUP  BY p.id, p.name, p.category, p.stock
 ORDER  BY total_revenue DESC NULLS LAST;`,
-      out:` name                    │ category    │ stock │ times_ordered │ units_sold │   revenue  │ stock_status
-─────────────────────────┼─────────────┼───────┼───────────────┼────────────┼────────────┼──────────────
- Laptop Pro 15           │ Electronics │    12 │             3 │          3 │ 225000.00  │ In Stock
- Standing Desk           │ Furniture   │     8 │             3 │          4 │  74000.00  │ Low Stock
- Noise-Cancel Headphones │ Electronics │    30 │             5 │          5 │  44995.00  │ In Stock
- Ergonomic Chair         │ Furniture   │    15 │             2 │          2 │  24000.00  │ In Stock
- USB-C Hub               │ Electronics │    60 │             3 │          3 │   7497.00  │ In Stock
- SQL Mastery Book        │ Books       │   150 │             2 │          2 │   1598.00  │ In Stock
- Python Handbook         │ Books       │   200 │             3 │          4 │   2396.00  │ In Stock
- Wireless Mouse          │ Electronics │    85 │             4 │          5 │   6495.00  │ In Stock` },
-    { type:'code', lang:'sql', src:`-- Customer value segments:
+      out:` name                    │ category    │ stock_remaining │ times_ordered │ units_sold │ total_revenue │ stock_status
+─────────────────────────┼─────────────┼─────────────────┼───────────────┼────────────┼───────────────┼──────────────
+ Laptop Pro 15           │ Electronics │              12 │             3 │          3 │     225000.00 │ In Stock
+ Standing Desk           │ Furniture   │               8 │             3 │          4 │      74000.00 │ Low Stock
+ Noise-Cancel Headphones │ Electronics │              30 │             4 │          5 │      44995.00 │ In Stock
+ Ergonomic Chair         │ Furniture   │              15 │             2 │          2 │      24000.00 │ In Stock
+ USB-C Hub               │ Electronics │              60 │             3 │          4 │       9996.00 │ In Stock
+ Wireless Mouse          │ Electronics │              85 │             4 │          5 │       6495.00 │ In Stock
+ Python Handbook         │ Books       │             200 │             3 │          5 │       2995.00 │ In Stock
+ SQL Mastery Book        │ Books       │             150 │             2 │          2 │       1598.00 │ In Stock
+(8 rows)` },
+    { type:'code', lang:'sql', src:`-- Customer value segments.
+-- A CASE on SUM() can't be grouped in the same query (GROUP BY runs before SUM exists),
+-- so first total each customer in a subquery, then bucket those totals. (Week 4 covers subqueries in depth.)
 SELECT
   CASE
-    WHEN SUM(o.total) >= 50000 THEN 'High Value'
-    WHEN SUM(o.total) >= 10000 THEN 'Mid Value'
+    WHEN revenue >= 50000 THEN 'High Value'
+    WHEN revenue >= 10000 THEN 'Mid Value'
     ELSE 'Entry Level'
-  END                      AS segment,
-  COUNT(DISTINCT c.id)     AS customers,
-  SUM(o.total)             AS segment_revenue,
-  ROUND(AVG(o.total), 2)  AS avg_order
-FROM   customers c
-JOIN   orders o ON c.id = o.customer_id
-WHERE  o.status = 'delivered'
-GROUP  BY segment
+  END                                  AS segment,
+  COUNT(*)                             AS customers,
+  SUM(revenue)                         AS segment_revenue,
+  ROUND(SUM(revenue) / SUM(orders), 2) AS avg_order
+FROM (
+  SELECT c.id, SUM(o.total) AS revenue, COUNT(*) AS orders
+  FROM   customers c
+  JOIN   orders o ON c.id = o.customer_id
+  WHERE  o.status = 'delivered'
+  GROUP  BY c.id
+) AS per_customer
+GROUP  BY 1
 ORDER  BY segment_revenue DESC;`,
       out:` segment     │ customers │ segment_revenue │ avg_order
 ─────────────┼───────────┼─────────────────┼───────────
- High Value  │         1 │       76299.00  │  76299.00
- Mid Value   │         4 │       59595.00  │  11919.00
- Entry Level │         5 │        4995.00  │    999.00` },
+ High Value  │         1 │        76299.00 │  76299.00
+ Mid Value   │         3 │        46897.00 │  11724.25
+ Entry Level │         4 │        17992.00 │   3598.40
+(3 rows)` },
     { type:'exercise', title:'Executive KPI dashboard',
       body:`<p>Write three queries to produce an executive analytics summary:</p>
 <ol>
@@ -1344,7 +1546,14 @@ SELECT c.city,
 FROM   customers c
 JOIN   orders o ON c.id = o.customer_id
 GROUP  BY c.city
-ORDER  BY city_revenue DESC;` }
+ORDER  BY city_revenue DESC;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`CASE on an aggregate inside the same GROUP BY`, wrong:`SELECT CASE WHEN SUM(total) >= 50000 THEN 'High' ELSE 'Low' END AS segment, COUNT(*)
+FROM   orders
+GROUP  BY segment;   -- ERROR`, right:`SELECT CASE WHEN revenue >= 50000 THEN 'High' ELSE 'Low' END AS segment, COUNT(*)
+FROM  (SELECT customer_id, SUM(total) AS revenue
+       FROM orders GROUP BY customer_id) AS per_customer
+GROUP  BY 1;`, why:`You can't group by something that only exists after grouping. Aggregate per customer first, then bucket.` }] },
+    { type:'resources', items:[{ title:`Date/time functions (DATE_TRUNC, EXTRACT)`, url:`https://www.postgresql.org/docs/current/functions-datetime.html`, kind:`Docs` }, { title:`Formatting functions (TO_CHAR)`, url:`https://www.postgresql.org/docs/current/functions-formatting.html`, kind:`Docs` }] }
   ]
 };
 
@@ -1353,6 +1562,7 @@ ORDER  BY city_revenue DESC;` }
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['sql-w3-l1'] = {
+  colab: 'assets/notebooks/sql/week-3.ipynb',
   duration_mins: 15,
   sections: [
     { type:'text', body:`
@@ -1397,7 +1607,8 @@ VALUES (999, '2024-06-01', 'pending', 5000);
 -- ERROR: insert or update on table "orders" violates foreign key constraint
 -- DETAIL: Key (customer_id)=(999) is not present in table "customers".
 
--- This is referential integrity at work — the database protects your data.` },
+-- This is referential integrity at work — the database protects your data.`, out:`ERROR:  insert or update on table "orders" violates foreign key constraint "orders_customer_id_fkey"
+DETAIL:  Key (customer_id)=(999) is not present in table "customers".` },
     { type:'exercise', title:'Explore the relationships',
       body:`<p>Without running a JOIN yet — just using SELECT and WHERE:</p>
 <ol>
@@ -1422,11 +1633,16 @@ SELECT * FROM order_items WHERE order_id = 1;
 
 -- 4. Product names
 SELECT name, price FROM products WHERE id IN (1, 2);
--- Laptop Pro 15 (₹75,000) and Wireless Mouse (₹1,299)` }
+-- Laptop Pro 15 (₹75,000) and Wireless Mouse (₹1,299)` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Inserting rows that point nowhere`, wrong:`INSERT INTO orders (customer_id, order_date, status, total)
+VALUES (999, '2024-06-01', 'pending', 5000);   -- ERROR: violates foreign key`, right:`INSERT INTO orders (customer_id, order_date, status, total)
+VALUES (3, '2024-06-01', 'pending', 5000);   -- customer 3 exists`, why:`The foreign key protects you: an order must belong to a real customer.` }] },
+    { type:'resources', items:[{ title:`Constraints: primary and foreign keys`, url:`https://www.postgresql.org/docs/current/ddl-constraints.html`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w3-l2'] = {
+  colab: 'assets/notebooks/sql/week-3.ipynb',
   duration_mins: 18,
   sections: [
     { type:'text', body:`
@@ -1468,13 +1684,14 @@ JOIN   customers c    ON o.customer_id  = c.id
 JOIN   order_items oi ON o.id           = oi.order_id
 JOIN   products p     ON oi.product_id  = p.id
 ORDER  BY o.id, p.name;`,
-      out:` customer    │ order_id │ order_date │ product                    │ qty │ unit_price │ line_total
-─────────────┼──────────┼────────────┼────────────────────────────┼─────┼────────────┼───────────
- Arun Verma  │        1 │ 2024-01-05 │ Laptop Pro 15              │   1 │   75000.00 │  75000.00
- Arun Verma  │        1 │ 2024-01-05 │ Wireless Mouse             │   1 │    1299.00 │   1299.00
- Bina Sharma │        2 │ 2024-01-12 │ Python Handbook            │   2 │     599.00 │   1198.00
- Bina Sharma │        2 │ 2024-01-12 │ SQL Mastery Book           │   1 │     799.00 │    799.00
- ...         │      ... │ ...        │ ...                        │ ... │ ...        │ ...` },
+      out:` customer    │ order_id │ order_date │ product          │ quantity │ unit_price │ line_total
+─────────────┼──────────┼────────────┼──────────────────┼──────────┼────────────┼────────────
+ Arun Verma  │        1 │ 2024-01-05 │ Laptop Pro 15    │        1 │   75000.00 │   75000.00
+ Arun Verma  │        1 │ 2024-01-05 │ Wireless Mouse   │        1 │    1299.00 │    1299.00
+ Bina Sharma │        2 │ 2024-01-12 │ Python Handbook  │        2 │     599.00 │    1198.00
+ Bina Sharma │        2 │ 2024-01-12 │ SQL Mastery Book │        1 │     799.00 │     799.00
+ ...
+(25 rows)` },
     { type:'text', body:`<h3>JOIN with filtering and aggregation</h3>
 <p>JOINs compose naturally with WHERE, GROUP BY, and HAVING:</p>`},
     { type:'code', lang:'sql', src:`-- Revenue per city from delivered orders:
@@ -1486,15 +1703,16 @@ JOIN   customers c ON o.customer_id = c.id
 WHERE  o.status = 'delivered'
 GROUP  BY c.city
 ORDER  BY revenue DESC;`,
-      out:` city      │ orders │   revenue
+      out:` city      │ orders │ revenue
 ───────────┼────────┼──────────
  Mumbai    │      1 │ 76299.00
- Bengaluru │      1 │ 20999.00
+ Bengaluru │      2 │ 23497.00
  Pune      │      1 │ 13299.00
  Hyderabad │      2 │ 12599.00
  Chennai   │      1 │  8999.00
- Kolkata   │      1 │    799.00
- Delhi     │      2 │  5696.00` },
+ Delhi     │      2 │  5696.00
+ Kolkata   │      1 │   799.00
+(7 rows)` },
     { type:'exercise', title:'Join the tables',
       body:`<p>Write JOIN queries to:</p>
 <ol>
@@ -1525,11 +1743,17 @@ WHERE  p.category = 'Electronics';
 -- 4. Payroll by department
 SELECT d.name, COUNT(e.id) headcount, SUM(e.salary) total_payroll
 FROM   employees e JOIN departments d ON e.department_id = d.id
-GROUP  BY d.name ORDER BY total_payroll DESC;` }
+GROUP  BY d.name ORDER BY total_payroll DESC;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Forgetting the join condition`, wrong:`SELECT c.name, o.total
+FROM   customers c, orders o;   -- 10 × 15 = 150 rows`, right:`SELECT c.name, o.total
+FROM   customers c
+JOIN   orders o ON o.customer_id = c.id;`, why:`Without ON, every customer is paired with every order — a cross join that silently multiplies your totals.` }] },
+    { type:'resources', items:[{ title:`Joined tables`, url:`https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN`, kind:`Docs` }, { title:`PostgreSQL Exercises — joins`, url:`https://pgexercises.com/questions/joins/`, kind:`Practice` }] }
   ]
 };
 
 L['sql-w3-l3'] = {
+  colab: 'assets/notebooks/sql/week-3.ipynb',
   duration_mins: 18,
   sections: [
     { type:'text', body:`
@@ -1538,6 +1762,7 @@ L['sql-w3-l3'] = {
 <h3>LEFT JOIN — keep all rows from the left table</h3>
 <p>A LEFT JOIN returns every row from the left table (the one before <code>LEFT JOIN</code>). If there's no matching row in the right table, the right table's columns are NULL:</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/joins.svg`, alt:`Customers 1 to 3 and orders for customers 1, 1, 2 and 9 combined with inner, left, right and full joins; unmatched sides show NULL`, caption:`The same two tables, four joins: what each keeps when a row has no match.` },
     { type:'code', lang:'sql', src:`-- Every customer, with their orders (or NULL if they've never ordered):
 SELECT c.id,
        c.name,
@@ -1622,11 +1847,20 @@ GROUP  BY d.name;
 SELECT e.name, e.salary
 FROM   employees e
 LEFT   JOIN employees sub ON e.id = sub.manager_id
-WHERE  sub.id IS NULL;` }
+WHERE  sub.id IS NULL;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Filtering the right table in WHERE after a LEFT JOIN`, wrong:`SELECT c.name, o.id
+FROM   customers c
+LEFT   JOIN orders o ON o.customer_id = c.id
+WHERE  o.status = 'delivered';   -- customers with no orders vanish`, right:`SELECT c.name, o.id
+FROM   customers c
+LEFT   JOIN orders o ON o.customer_id = c.id
+                   AND o.status = 'delivered';`, why:`WHERE throws away the NULL rows the LEFT JOIN added, turning it back into an inner join. Put conditions on the right table inside ON.` }] },
+    { type:'resources', items:[{ title:`Joined tables (outer joins)`, url:`https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN`, kind:`Docs` }, { title:`SQLBolt — outer joins`, url:`https://sqlbolt.com/lesson/select_queries_with_outer_joins`, kind:`Practice` }] }
   ]
 };
 
 L['sql-w3-l4'] = {
+  colab: 'assets/notebooks/sql/week-3.ipynb',
   duration_mins: 12,
   sections: [
     { type:'text', body:`
@@ -1643,16 +1877,17 @@ FROM   employees e
 LEFT   JOIN employees m    ON e.manager_id = m.id   -- self join
 JOIN   departments d       ON e.department_id = d.id
 ORDER  BY d.name, e.name;`,
-      out:` employee           │ salary   │ manager        │ department
-────────────────────┼──────────┼────────────────┼─────────────
- Dev Mehta          │  92000   │ Arjun Sharma   │ Engineering
- Rajan Kumar        │  88000   │ Arjun Sharma   │ Engineering
- Arjun Sharma       │  95000   │ ∅ (top)        │ Engineering
- Ananya Nair        │  65000   │ Arjun Sharma   │ Marketing
- Esha Patel         │  68000   │ Ananya Nair    │ Marketing
- Bala Subramanian   │  70000   │ Priya Reddy    │ Sales
- Priya Reddy        │  72000   │ Arjun Sharma   │ Sales
- Chitra Iyer        │  60000   │ Arjun Sharma   │ Operations` },
+      out:` employee         │ salary   │ manager      │ department
+──────────────────┼──────────┼──────────────┼─────────────
+ Arjun Sharma     │ 95000.00 │ NULL         │ Engineering
+ Dev Mehta        │ 92000.00 │ Arjun Sharma │ Engineering
+ Rajan Kumar      │ 88000.00 │ Arjun Sharma │ Engineering
+ Ananya Nair      │ 65000.00 │ Arjun Sharma │ Marketing
+ Esha Patel       │ 68000.00 │ Ananya Nair  │ Marketing
+ Chitra Iyer      │ 60000.00 │ Arjun Sharma │ Operations
+ Bala Subramanian │ 70000.00 │ Priya Reddy  │ Sales
+ Priya Reddy      │ 72000.00 │ Arjun Sharma │ Sales
+(8 rows)` },
     { type:'code', lang:'sql', src:`-- Which employees earn more than their direct manager?
 SELECT e.name    AS employee,
        e.salary  AS emp_salary,
@@ -1662,10 +1897,10 @@ SELECT e.name    AS employee,
 FROM   employees e
 JOIN   employees m ON e.manager_id = m.id
 WHERE  e.salary > m.salary;`,
-      out:` employee     │ emp_salary │ manager      │ mgr_salary │ difference
-──────────────┼────────────┼──────────────┼────────────┼───────────
- Dev Mehta    │   92000.00 │ Arjun Sharma │   95000.00 │  (no match)
- Rajan Kumar  │   88000.00 │ Arjun Sharma │   95000.00 │  (no match)
+      out:` employee   │ emp_salary │ manager     │ mgr_salary │ difference
+────────────┼────────────┼─────────────┼────────────┼────────────
+ Esha Patel │   68000.00 │ Ananya Nair │   65000.00 │    3000.00
+(1 row)
 (0 rows — nobody earns more than their manager in our dataset)` },
     { type:'text', body:`<h3>CROSS JOIN — the Cartesian product</h3>
 <p>A CROSS JOIN produces every possible combination of rows from two tables. If table A has 5 rows and table B has 3 rows, the result has 5 × 3 = 15 rows. Use it when you genuinely need all combinations — it can explode in size if used carelessly:</p>`},
@@ -1713,11 +1948,17 @@ JOIN   orders o      ON c.id = o.customer_id
 JOIN   order_items oi ON o.id = oi.order_id
 JOIN   products p    ON oi.product_id = p.id
 GROUP  BY c.name
-HAVING COUNT(DISTINCT p.category) = 3;` }
+HAVING COUNT(DISTINCT p.category) = 3;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Self join that pairs a row with itself`, wrong:`SELECT a.name, b.name
+FROM   employees a JOIN employees b ON a.department_id = b.department_id;`, right:`SELECT a.name, b.name
+FROM   employees a JOIN employees b ON a.department_id = b.department_id
+                                AND a.id < b.id;`, why:`Without a.id &lt; b.id you get every person paired with themselves and every pair twice.` }] },
+    { type:'resources', items:[{ title:`PostgreSQL Exercises — self joins and more`, url:`https://pgexercises.com/questions/joins/self.html`, kind:`Practice` }] }
   ]
 };
 
 L['sql-w3-l5'] = {
+  colab: 'assets/notebooks/sql/week-3.ipynb',
   duration_mins: 18,
   sections: [
     { type:'text', body:`
@@ -1743,10 +1984,12 @@ JOIN   order_items oi ON o.id           = oi.order_id
 JOIN   products p     ON oi.product_id  = p.id
 WHERE  o.id = 3
 ORDER  BY p.category, p.name;`,
-      out:` order_id │ order_date │ status  │ customer   │ city      │ product                    │ category    │ qty │ unit_price │ line_total │ order_total
-──────────┼────────────┼─────────┼────────────┼───────────┼────────────────────────────┼─────────────┼─────┼────────────┼────────────┼────────────
-        3 │ 2024-01-20 │ shipped │ Chetan Rao │ Bengaluru │ Laptop Pro 15              │ Electronics │   1 │   75000.00 │  75000.00  │   83999.00
-        3 │ 2024-01-20 │ shipped │ Chetan Rao │ Bengaluru │ Noise-Cancel Headphones    │ Electronics │   1 │    8999.00 │   8999.00  │   83999.00` },
+      out:` order_id │ order_date │ status  │ customer   │ city      │ product                 │ category    │ quantity │ unit_price │ line_total │ order_total
+──────────┼────────────┼─────────┼────────────┼───────────┼─────────────────────────┼─────────────┼──────────┼────────────┼────────────┼─────────────
+        3 │ 2024-01-20 │ shipped │ Chetan Rao │ Bengaluru │ Laptop Pro 15           │ Electronics │        1 │   75000.00 │   75000.00 │    83999.00
+        3 │ 2024-01-20 │ shipped │ Chetan Rao │ Bengaluru │ Noise-Cancel Headphones │ Electronics │        1 │    8999.00 │    8999.00 │    83999.00
+        3 │ 2024-01-20 │ shipped │ Chetan Rao │ Bengaluru │ Noise-Cancel Headphones │ Electronics │        1 │    8999.00 │    8999.00 │    83999.00
+(3 rows)` },
     { type:'text', body:`<h3>Pattern 2: The summary report with multiple aggregations</h3>`},
     { type:'code', lang:'sql', src:`-- Customer lifetime value report:
 SELECT c.id,
@@ -1759,17 +2002,18 @@ SELECT c.id,
        COALESCE(SUM(CASE WHEN o.status='delivered'
                     THEN o.total END), 0)              AS lifetime_value,
        COALESCE(MAX(o.order_date), c.join_date)        AS last_activity,
-       CURRENT_DATE - c.join_date                      AS days_as_customer
+       DATE '2024-06-01' - c.join_date                 AS days_as_customer   -- 'today' for our 2024 data; live: CURRENT_DATE
 FROM   customers c
 LEFT   JOIN orders o ON c.id = o.customer_id
 GROUP  BY c.id, c.name, c.city, c.join_date
 ORDER  BY lifetime_value DESC;`,
-      out:` id │ name         │ city      │ join_date  │ total_orders │ delivered │ lifetime_value │ last_activity │ days_as_customer
-────┼──────────────┼───────────┼────────────┼──────────────┼───────────┼────────────────┼───────────────┼──────────────────
-  1 │ Arun Verma   │ Mumbai    │ 2023-01-10 │            2 │         1 │       76299.00 │ 2024-02-20    │              492
-  3 │ Chetan Rao   │ Bengaluru │ 2023-03-05 │            2 │         1 │       20999.00 │ 2024-04-02    │              438
-  6 │ Farah Khan   │ Pune      │ 2023-06-30 │            1 │         1 │       13299.00 │ 2024-03-05    │              321
-...` },
+      out:` id │ name       │ city      │ join_date  │ total_orders │ delivered_orders │ lifetime_value │ last_activity │ days_as_customer
+────┼────────────┼───────────┼────────────┼──────────────┼──────────────────┼────────────────┼───────────────┼──────────────────
+  1 │ Arun Verma │ Mumbai    │ 2023-01-10 │            2 │                1 │       76299.00 │ 2024-02-20    │              508
+  3 │ Chetan Rao │ Bengaluru │ 2023-03-05 │            2 │                1 │       20999.00 │ 2024-04-02    │              454
+  6 │ Farah Khan │ Pune      │ 2023-06-30 │            1 │                1 │       13299.00 │ 2024-03-05    │              337
+ ...
+(10 rows)` },
     { type:'text', body:`<h3>Pattern 3: Conditional aggregation with CASE WHEN in GROUP BY queries</h3>`},
     { type:'code', lang:'sql', src:`-- Sales pivot: revenue per category broken down by order status
 SELECT p.category,
@@ -1785,11 +2029,12 @@ JOIN   orders o   ON oi.order_id   = o.id
 JOIN   products p ON oi.product_id = p.id
 GROUP  BY p.category
 ORDER  BY total_gmv DESC;`,
-      out:` category    │ delivered_rev │ shipped_rev │ cancelled_rev │  total_gmv
-─────────────┼───────────────┼─────────────┼───────────────┼──────────────
- Electronics │    161487.00  │   83999.00  │      2499.00  │   247985.00
- Furniture   │     37500.00  │   56000.00  │         0.00  │    93500.00
- Books       │      3994.00  │       0.00  │         0.00  │     3994.00` },
+      out:` category    │ delivered_rev │ shipped_rev │ cancelled_rev │ total_gmv
+─────────────┼───────────────┼─────────────┼───────────────┼───────────
+ Electronics │     105691.00 │   176997.00 │       2499.00 │ 286486.00
+ Furniture   │      42500.00 │    55500.00 │             0 │  98000.00
+ Books       │       4593.00 │           0 │             0 │   4593.00
+(3 rows)` },
     { type:'exercise', title:'Build the analyst report',
       body:`<p>Write a single query that produces a <em>product sales report</em> joining all relevant tables. For each product, show: name, category, current stock, units sold (from order_items), revenue generated, number of distinct customers who bought it, and a <code>popularity</code> label — <code>'Best Seller'</code> if units sold ≥ 4, <code>'Moving'</code> if 2–3, <code>'Slow'</code> if 0–1.</p>
 <p>Include products with zero sales. Sort by revenue descending.</p>`,
@@ -1810,7 +2055,17 @@ LEFT   JOIN order_items oi ON p.id = oi.product_id
 LEFT   JOIN orders o       ON oi.order_id = o.id
 LEFT   JOIN customers c    ON o.customer_id = c.id
 GROUP  BY p.name, p.category, p.stock
-ORDER  BY revenue DESC;` }
+ORDER  BY revenue DESC;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Summing order totals after joining order_items`, wrong:`SELECT c.name, SUM(o.total)
+FROM   customers c
+JOIN   orders o       ON o.customer_id = c.id
+JOIN   order_items oi ON oi.order_id = o.id
+GROUP  BY c.name;   -- inflated`, right:`SELECT c.name, SUM(oi.quantity * oi.unit_price)
+FROM   customers c
+JOIN   orders o       ON o.customer_id = c.id
+JOIN   order_items oi ON oi.order_id = o.id
+GROUP  BY c.name;`, why:`An order with three items appears three times after the join, so its total is counted three times. Sum at the grain of the table you joined to.` }] },
+    { type:'resources', items:[{ title:`Joins between tables (tutorial)`, url:`https://www.postgresql.org/docs/current/tutorial-join.html`, kind:`Docs` }] }
   ]
 };
 
@@ -1819,6 +2074,7 @@ ORDER  BY revenue DESC;` }
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['sql-w4-l1'] = {
+  colab: 'assets/notebooks/sql/week-4.ipynb',
   duration_mins: 18,
   sections: [
     { type:'text', body:`
@@ -1832,12 +2088,11 @@ SELECT name, price
 FROM   products
 WHERE  price > (SELECT AVG(price) FROM products)
 ORDER  BY price DESC;`,
-      out:` name                    │  price
-─────────────────────────┼────────
- Laptop Pro 15           │ 75000
- Standing Desk           │ 18500
- Ergonomic Chair         │ 12000
- Noise-Cancel Headphones │  8999
+      out:` name          │ price
+───────────────┼──────────
+ Laptop Pro 15 │ 75000.00
+ Standing Desk │ 18500.00
+(2 rows)
 -- Average is ₹12,449 so only 4 products qualify` },
     { type:'code', lang:'sql', src:`-- Use a scalar subquery as a computed column:
 SELECT name,
@@ -1846,16 +2101,17 @@ SELECT name,
        price - (SELECT AVG(price) FROM products) AS vs_average
 FROM   products
 ORDER  BY vs_average DESC;`,
-      out:` name                    │  price  │ avg_price │ vs_average
-─────────────────────────┼─────────┼───────────┼───────────
- Laptop Pro 15           │ 75000   │  12449.38 │  62550.63
- Standing Desk           │ 18500   │  12449.38 │   6050.63
- Ergonomic Chair         │ 12000   │  12449.38 │   -449.38
- Noise-Cancel Headphones │  8999   │  12449.38 │  -3450.38
- USB-C Hub               │  2499   │  12449.38 │  -9950.38
- SQL Mastery Book        │   799   │  12449.38 │ -11650.38
- Wireless Mouse          │  1299   │  12449.38 │ -11150.38
- Python Handbook         │   599   │  12449.38 │ -11850.38` },
+      out:` name                    │ price    │ avg_price          │ vs_average
+─────────────────────────┼──────────┼────────────────────┼─────────────────────
+ Laptop Pro 15           │ 75000.00 │ 14961.875000000000 │  60038.125000000000
+ Standing Desk           │ 18500.00 │ 14961.875000000000 │   3538.125000000000
+ Ergonomic Chair         │ 12000.00 │ 14961.875000000000 │  -2961.875000000000
+ Noise-Cancel Headphones │  8999.00 │ 14961.875000000000 │  -5962.875000000000
+ USB-C Hub               │  2499.00 │ 14961.875000000000 │ -12462.875000000000
+ Wireless Mouse          │  1299.00 │ 14961.875000000000 │ -13662.875000000000
+ SQL Mastery Book        │   799.00 │ 14961.875000000000 │ -14162.875000000000
+ Python Handbook         │   599.00 │ 14961.875000000000 │ -14362.875000000000
+(8 rows)` },
     { type:'text', body:`<h3>IN subquery — returns a list</h3>
 <p>When the subquery returns multiple rows (one column), use it with <code>IN</code> or <code>NOT IN</code>:</p>`},
     { type:'code', lang:'sql', src:`-- Customers who have placed at least one 'shipped' order:
@@ -1895,16 +2151,17 @@ SELECT name,
                 WHERE  p2.category = p1.category) AS vs_category_avg
 FROM   products p1
 ORDER  BY category, vs_category_avg DESC;`,
-      out:` name                    │ category    │  price │ category_avg │ vs_category_avg
-─────────────────────────┼─────────────┼────────┼──────────────┼─────────────────
- SQL Mastery Book        │ Books       │    799 │       699.00 │          100.00
- Python Handbook         │ Books       │    599 │       699.00 │         -100.00
- Laptop Pro 15           │ Electronics │  75000 │    22199.25  │        52800.75
- Noise-Cancel Headphones │ Electronics │   8999 │    22199.25  │       -13200.25
- USB-C Hub               │ Electronics │   2499 │    22199.25  │       -19700.25
- Wireless Mouse          │ Electronics │   1299 │    22199.25  │       -20900.25
- Standing Desk           │ Furniture   │  18500 │    15250.00  │         3250.00
- Ergonomic Chair         │ Furniture   │  12000 │    15250.00  │        -3250.00` },
+      out:` name                    │ category    │ price    │ category_avg │ vs_category_avg
+─────────────────────────┼─────────────┼──────────┼──────────────┼─────────────────
+ SQL Mastery Book        │ Books       │   799.00 │       699.00 │          100.00
+ Python Handbook         │ Books       │   599.00 │       699.00 │         -100.00
+ Laptop Pro 15           │ Electronics │ 75000.00 │     21949.25 │        53050.75
+ Noise-Cancel Headphones │ Electronics │  8999.00 │     21949.25 │       -12950.25
+ USB-C Hub               │ Electronics │  2499.00 │     21949.25 │       -19450.25
+ Wireless Mouse          │ Electronics │  1299.00 │     21949.25 │       -20650.25
+ Standing Desk           │ Furniture   │ 18500.00 │     15250.00 │         3250.00
+ Ergonomic Chair         │ Furniture   │ 12000.00 │     15250.00 │        -3250.00
+(8 rows)` },
     { type:'exercise', title:'Subquery practice',
       body:`<p>Write queries using subqueries (not JOINs) to find:</p>
 <ol>
@@ -1932,11 +2189,16 @@ WHERE  o.total = (SELECT MAX(total) FROM orders);
 
 -- 4. Departments with high earners
 SELECT name FROM departments
-WHERE  id IN (SELECT department_id FROM employees WHERE salary > 90000);` }
+WHERE  id IN (SELECT department_id FROM employees WHERE salary > 90000);` },
+    { type:'mistakes', lang:'sql', items:[{ title:`NOT IN with a NULL in the list`, wrong:`SELECT name FROM customers
+WHERE  id NOT IN (SELECT customer_id FROM orders);   -- 0 rows if any customer_id is NULL`, right:`SELECT c.name FROM customers c
+WHERE  NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);`, why:`If the subquery returns a NULL, NOT IN can never be true. NOT EXISTS behaves the way you expect.` }] },
+    { type:'resources', items:[{ title:`Subquery expressions: EXISTS, IN, ANY`, url:`https://www.postgresql.org/docs/current/functions-subquery.html`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w4-l2'] = {
+  colab: 'assets/notebooks/sql/week-4.ipynb',
   duration_mins: 20,
   sections: [
     { type:'text', body:`
@@ -1945,6 +2207,7 @@ L['sql-w4-l2'] = {
 <p>CTEs don't improve performance (the database evaluates them inline), but they dramatically improve <em>readability</em> — the most important property of SQL written by professionals.</p>
 <h3>Basic CTE</h3>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/cte-pipeline.svg`, alt:`Four boxes: raw orders, a monthly CTE, a with_growth CTE using LAG, and the final SELECT`, caption:`Name each step with WITH — the final query reads top to bottom like a recipe.` },
     { type:'code', lang:'sql', src:`-- Without CTE: hard to follow
 SELECT name, total_spent
 FROM (
@@ -2004,16 +2267,17 @@ SELECT pr.name,
 FROM   product_revenue pr
 JOIN   category_totals ct ON pr.category = ct.category
 ORDER  BY pr.category, pr.revenue DESC;`,
-      out:` name                    │ category    │   revenue  │ cat_revenue │ pct_of_category
-─────────────────────────┼─────────────┼────────────┼─────────────┼─────────────────
- SQL Mastery Book        │ Books       │   1598.00  │    3994.00  │            40.0
- Python Handbook         │ Books       │   2396.00  │    3994.00  │            60.0
- Laptop Pro 15           │ Electronics │ 225000.00  │  292482.00  │            76.9
- Noise-Cancel Headphones │ Electronics │  44995.00  │  292482.00  │            15.4
- USB-C Hub               │ Electronics │   7497.00  │  292482.00  │             2.6
- Wireless Mouse          │ Electronics │   6495.00  │  292482.00  │             2.2
- Standing Desk           │ Furniture   │  74000.00  │  111000.00  │            66.7
- Ergonomic Chair         │ Furniture   │  24000.00  │  111000.00  │            21.6` },
+      out:` name                    │ category    │ revenue   │ category_revenue │ pct_of_category
+─────────────────────────┼─────────────┼───────────┼──────────────────┼─────────────────
+ Python Handbook         │ Books       │   2995.00 │          4593.00 │            65.2
+ SQL Mastery Book        │ Books       │   1598.00 │          4593.00 │            34.8
+ Laptop Pro 15           │ Electronics │ 225000.00 │        286486.00 │            78.5
+ Noise-Cancel Headphones │ Electronics │  44995.00 │        286486.00 │            15.7
+ USB-C Hub               │ Electronics │   9996.00 │        286486.00 │             3.5
+ Wireless Mouse          │ Electronics │   6495.00 │        286486.00 │             2.3
+ Standing Desk           │ Furniture   │  74000.00 │         98000.00 │            75.5
+ Ergonomic Chair         │ Furniture   │  24000.00 │         98000.00 │            24.5
+(8 rows)` },
     { type:'text', body:`<h3>Recursive CTE — walking a hierarchy</h3>
 <p>A recursive CTE references itself. It has two parts separated by <code>UNION ALL</code>: the <em>anchor</em> (base case) and the <em>recursive member</em> (each iteration). Use it for tree structures like organisational hierarchies:</p>`},
     { type:'code', lang:'sql', src:`WITH RECURSIVE org_chart AS (
@@ -2037,16 +2301,17 @@ SELECT REPEAT('  ', depth) || name AS hierarchy,
        path
 FROM   org_chart
 ORDER  BY path;`,
-      out:` hierarchy                  │  salary  │ path
-────────────────────────────┼──────────┼──────────────────────────────────────
- Arjun Sharma               │ 95000.00 │ Arjun Sharma
-   Ananya Nair              │ 65000.00 │ Arjun Sharma → Ananya Nair
-     Esha Patel             │ 68000.00 │ Arjun Sharma → Ananya Nair → Esha Patel
-   Bala Subramanian         │ 70000.00 │ Arjun Sharma → ... → Bala
-   Chitra Iyer              │ 60000.00 │ Arjun Sharma → Chitra Iyer
-   Dev Mehta                │ 92000.00 │ Arjun Sharma → Dev Mehta
-   Priya Reddy              │ 72000.00 │ Arjun Sharma → Priya Reddy
-   Rajan Kumar              │ 88000.00 │ Arjun Sharma → Rajan Kumar` },
+      out:` hierarchy            │ salary   │ path
+──────────────────────┼──────────┼───────────────────────────────────────────────
+ Arjun Sharma         │ 95000.00 │ Arjun Sharma
+   Ananya Nair        │ 65000.00 │ Arjun Sharma → Ananya Nair
+     Esha Patel       │ 68000.00 │ Arjun Sharma → Ananya Nair → Esha Patel
+   Chitra Iyer        │ 60000.00 │ Arjun Sharma → Chitra Iyer
+   Dev Mehta          │ 92000.00 │ Arjun Sharma → Dev Mehta
+   Priya Reddy        │ 72000.00 │ Arjun Sharma → Priya Reddy
+     Bala Subramanian │ 70000.00 │ Arjun Sharma → Priya Reddy → Bala Subramanian
+   Rajan Kumar        │ 88000.00 │ Arjun Sharma → Rajan Kumar
+(8 rows)` },
     { type:'exercise', title:'Refactor with CTEs',
       body:`<p>Take the following multi-join query and rewrite it using at least two CTEs to make it more readable. Then extend it to show each customer's orders as a percentage of total company revenue:</p>
 <pre style="background:var(--fog);padding:.75rem 1rem;border-radius:.4rem;font-family:monospace;font-size:.82rem;">SELECT c.name, SUM(o.total) AS spent
@@ -2074,11 +2339,18 @@ SELECT cs.name,
        ROUND(cs.total_spent * 100.0 / ct.grand_total, 1) AS pct_of_revenue
 FROM   customer_spending cs
 CROSS  JOIN company_total ct
-ORDER  BY cs.total_spent DESC;` }
+ORDER  BY cs.total_spent DESC;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Using a CTE after the statement ends`, wrong:`WITH monthly AS (SELECT …)
+SELECT * FROM monthly;
+SELECT * FROM monthly;   -- ERROR: relation "monthly" does not exist`, right:`WITH monthly AS (SELECT …)
+SELECT * FROM monthly;
+-- need it again? repeat the WITH, or CREATE VIEW monthly AS …`, why:`A CTE lives only inside the one statement it belongs to.` }] },
+    { type:'resources', items:[{ title:`WITH queries (CTEs)`, url:`https://www.postgresql.org/docs/current/queries-with.html`, kind:`Docs`, note:`including recursive CTEs` }] }
   ]
 };
 
 L['sql-w4-l3'] = {
+  colab: 'assets/notebooks/sql/week-4.ipynb',
   duration_mins: 20,
   sections: [
     { type:'text', body:`
@@ -2091,6 +2363,7 @@ L['sql-w4-l3'] = {
 </ul>
 <h3>ROW_NUMBER — unique sequential number per partition</h3>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/window-partition.svg`, alt:`Employees ranked by salary inside Engineering, Sales and Marketing partitions; every row is kept`, caption:`PARTITION BY restarts the ranking for each department without collapsing rows.` },
     { type:'code', lang:'sql', src:`-- Rank each order per customer by date (most recent = 1):
 SELECT c.name,
        o.id           AS order_id,
@@ -2127,13 +2400,14 @@ SELECT customer_name, id AS latest_order_id, order_date, status, total
 FROM   ranked_orders
 WHERE  rn = 1
 ORDER  BY order_date DESC;`,
-      out:` customer_name │ latest_order_id │ order_date │ status    │    total
+      out:` customer_name │ latest_order_id │ order_date │ status    │ total
 ───────────────┼─────────────────┼────────────┼───────────┼──────────
  Elan Kumar    │              15 │ 2024-05-20 │ delivered │ 12000.00
  Jaya Menon    │              14 │ 2024-05-08 │ delivered │  2498.00
  Diya Joshi    │              13 │ 2024-05-01 │ shipped   │ 87999.00
- Hema Pillai   │              11 │ 2024-04-15 │ pending   │  1299.00
- ...` },
+ Ishaan Das    │              12 │ 2024-04-22 │ delivered │   799.00
+ ...
+(10 rows)` },
     { type:'text', body:`<h3>RANK and DENSE_RANK</h3>
 <p>When multiple rows share the same value, <code>ROW_NUMBER</code> assigns arbitrary unique numbers. <code>RANK</code> gives tied rows the same number (but skips ahead). <code>DENSE_RANK</code> gives tied rows the same number and doesn't skip:</p>`},
     { type:'code', lang:'sql', src:`SELECT name, salary,
@@ -2187,12 +2461,20 @@ WITH pct AS (
            PERCENT_RANK() OVER (ORDER BY total) AS pct_rank
     FROM   orders
 )
-SELECT id, total, ROUND(pct_rank*100,1) AS percentile
-FROM   pct WHERE pct_rank >= 0.75 ORDER BY total DESC;` }
+SELECT id, total, ROUND((pct_rank * 100)::numeric, 1) AS percentile   -- ROUND(x, 1) needs a numeric, not a float
+FROM   pct WHERE pct_rank >= 0.75 ORDER BY total DESC;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Filtering on a window function in WHERE`, wrong:`SELECT name, ROW_NUMBER() OVER (ORDER BY salary DESC) AS rn
+FROM   employees
+WHERE  rn <= 3;   -- ERROR`, right:`SELECT * FROM (
+  SELECT name, ROW_NUMBER() OVER (ORDER BY salary DESC) AS rn
+  FROM   employees) ranked
+WHERE  rn <= 3;`, why:`Window functions are computed after WHERE. Wrap the query and filter outside.` }, { title:`ROW_NUMBER when ties matter`, wrong:`ROW_NUMBER() OVER (ORDER BY salary DESC)   -- equal salaries get 1 and 2`, right:`RANK() OVER (ORDER BY salary DESC)         -- equal salaries share 1`, why:`ROW_NUMBER always breaks ties arbitrarily. Use RANK or DENSE_RANK when equal values should share a position.` }] },
+    { type:'resources', items:[{ title:`Window functions tutorial`, url:`https://www.postgresql.org/docs/current/tutorial-window.html`, kind:`Docs` }, { title:`Window function reference`, url:`https://www.postgresql.org/docs/current/functions-window.html`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w4-l4'] = {
+  colab: 'assets/notebooks/sql/week-4.ipynb',
   duration_mins: 18,
   sections: [
     { type:'text', body:`
@@ -2201,6 +2483,7 @@ L['sql-w4-l4'] = {
 <h3>LAG and LEAD — accessing neighbouring rows</h3>
 <p><code>LAG(col, n)</code> looks at the value <code>n</code> rows <em>before</em> the current row. <code>LEAD(col, n)</code> looks at <code>n</code> rows <em>ahead</em>. Both default to <code>n=1</code>:</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/lag-running.svg`, alt:`Monthly revenue with a LAG column showing the previous month and a running total column, January to April 2024`, caption:`Real numbers from the course database: LAG looks one row back, SUM() OVER accumulates.` },
     { type:'code', lang:'sql', src:`-- Month-over-month revenue change:
 WITH monthly AS (
     SELECT TO_CHAR(order_date, 'YYYY-MM')        AS month,
@@ -2220,13 +2503,14 @@ SELECT month,
            1
        )                                           AS pct_change
 FROM   monthly;`,
-      out:` month   │   revenue  │ prev_month_rev │    change  │ pct_change
-─────────┼────────────┼────────────────┼────────────┼───────────
- 2024-01 │ 162196.00  │           NULL │       NULL │      NULL
- 2024-02 │  11097.00  │      162196.00 │ -151099.00 │     -93.2
- 2024-03 │  35597.00  │       11097.00 │   24500.00 │     220.8
- 2024-04 │  23097.00  │       35597.00 │  -12500.00 │     -35.1
- 2024-05 │ 104898.00  │       23097.00 │   81801.00 │     354.1` },
+      out:` month   │ revenue   │ prev_month_rev │ change     │ pct_change
+─────────┼───────────┼────────────────┼────────────┼────────────
+ 2024-01 │ 162196.00 │           NULL │       NULL │       NULL
+ 2024-02 │  12097.00 │      162196.00 │ -150099.00 │      -92.5
+ 2024-03 │  35597.00 │       12097.00 │   23500.00 │      194.3
+ 2024-04 │  23097.00 │       35597.00 │  -12500.00 │      -35.1
+ 2024-05 │ 102497.00 │       23097.00 │   79400.00 │      343.8
+(5 rows)` },
     { type:'code', lang:'sql', src:`-- LEAD: for each order, what was the customer's NEXT order total?
 SELECT c.name,
        o.id            AS order_id,
@@ -2264,15 +2548,16 @@ SELECT order_date,
        )                AS rolling_3_avg
 FROM   orders
 ORDER  BY order_date, id;`,
-      out:` order_date │ order_id │    total │ running_total │ running_count │ rolling_3_avg
-────────────┼──────────┼──────────┼───────────────┼───────────────┼───────────────
- 2024-01-05 │        1 │ 76299.00 │      76299.00 │             1 │      76299.00
- 2024-01-12 │        2 │  1898.00 │      78197.00 │             2 │      39098.50
- 2024-01-20 │        3 │ 83999.00 │     162196.00 │             3 │      54065.33
- 2024-02-01 │        4 │  8999.00 │     171195.00 │             4 │      31632.00
- 2024-02-14 │        5 │   599.00 │     171794.00 │             5 │      31199.00
- 2024-02-20 │        6 │  2499.00 │     174293.00 │             6 │       4032.33
- ...` },
+      out:` order_date │ order_id │ total    │ running_total │ running_order_count │ rolling_3_avg
+────────────┼──────────┼──────────┼───────────────┼─────────────────────┼───────────────────────
+ 2024-01-05 │        1 │ 76299.00 │      76299.00 │                   1 │    76299.000000000000
+ 2024-01-12 │        2 │  1898.00 │      78197.00 │                   2 │    39098.500000000000
+ 2024-01-20 │        3 │ 83999.00 │     162196.00 │                   3 │    54065.333333333333
+ 2024-02-01 │        4 │  8999.00 │     171195.00 │                   4 │    31632.000000000000
+ 2024-02-14 │        5 │   599.00 │     171794.00 │                   5 │    31199.000000000000
+ 2024-02-20 │        6 │  2499.00 │     174293.00 │                   6 │ 4032.3333333333333333
+ ...
+(15 rows)` },
     { type:'text', body:`<h3>FIRST_VALUE and LAST_VALUE</h3>`},
     { type:'code', lang:'sql', src:`-- Each product compared to the cheapest and most expensive in its category:
 SELECT name, category, price,
@@ -2323,13 +2608,14 @@ SELECT ds.month,
 FROM   date_spine ds
 LEFT   JOIN monthly m USING (month)
 ORDER  BY ds.month;`,
-      out:` month      │ period    │ orders │   revenue
-────────────┼───────────┼────────┼──────────
- 2024-01-01 │ Jan 2024  │      3 │ 162196.00
- 2024-02-01 │ Feb 2024  │      3 │  11097.00
- 2024-03-01 │ Mar 2024  │      4 │  35597.00
- 2024-04-01 │ Apr 2024  │      3 │  23097.00
- 2024-05-01 │ May 2024  │      3 │ 104898.00` },
+      out:` month      │ period   │ orders │ revenue
+────────────┼──────────┼────────┼───────────
+ 2024-01-01 │ Jan 2024 │      3 │ 162196.00
+ 2024-02-01 │ Feb 2024 │      2 │   9598.00
+ 2024-03-01 │ Mar 2024 │      3 │  35597.00
+ 2024-04-01 │ Apr 2024 │      2 │  21798.00
+ 2024-05-01 │ May 2024 │      3 │ 102497.00
+(5 rows)` },
     { type:'tip', body:`The <code>date_spine</code> CTE pattern is the foundation of all time-series reporting in SQL. Always build the spine first (all possible periods), then LEFT JOIN your actual data onto it. This ensures zero-revenue months appear in your chart, preventing misleading gaps.` },
     { type:'exercise', title:'Time-series, gaps & running aggregates',
       body:`<p>Write window function and time-series queries:</p>
@@ -2376,11 +2662,14 @@ SELECT name,
        ROUND((salary - AVG(salary) OVER (PARTITION BY department_id))
              * 100.0
              / AVG(salary) OVER (PARTITION BY department_id), 1)   AS pct_vs_dept_avg
-FROM   employees ORDER BY department_id, salary DESC;` }
+FROM   employees ORDER BY department_id, salary DESC;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`LAG without ORDER BY`, wrong:`SELECT month, revenue, LAG(revenue) OVER () AS prev FROM monthly;`, right:`SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev FROM monthly;`, why:`'Previous' only means something once you define the order. Without it the result is unpredictable.` }] },
+    { type:'resources', items:[{ title:`Window function calls (frames)`, url:`https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS`, kind:`Docs` }, { title:`Window function reference (LAG, LEAD)`, url:`https://www.postgresql.org/docs/current/functions-window.html`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w4-l5'] = {
+  colab: 'assets/notebooks/sql/week-4.ipynb',
   duration_mins: 15,
   sections: [
     { type:'text', body:`
@@ -2405,14 +2694,15 @@ SELECT category, name, revenue, rank_in_category
 FROM   product_revenue
 WHERE  rank_in_category <= 2
 ORDER  BY category, rank_in_category;`,
-      out:` category    │ name                    │   revenue  │ rank_in_category
-─────────────┼─────────────────────────┼────────────┼──────────────────
- Books       │ Python Handbook         │   2396.00  │                1
- Books       │ SQL Mastery Book        │   1598.00  │                2
- Electronics │ Laptop Pro 15           │ 225000.00  │                1
- Electronics │ Noise-Cancel Headphones │  44995.00  │                2
- Furniture   │ Standing Desk           │  74000.00  │                1
- Furniture   │ Ergonomic Chair         │  24000.00  │                2` },
+      out:` category    │ name                    │ revenue   │ rank_in_category
+─────────────┼─────────────────────────┼───────────┼──────────────────
+ Books       │ Python Handbook         │   2995.00 │                1
+ Books       │ SQL Mastery Book        │   1598.00 │                2
+ Electronics │ Laptop Pro 15           │ 225000.00 │                1
+ Electronics │ Noise-Cancel Headphones │  44995.00 │                2
+ Furniture   │ Standing Desk           │  74000.00 │                1
+ Furniture   │ Ergonomic Chair         │  24000.00 │                2
+(6 rows)` },
     { type:'text', body:`<h3>Challenge 2: Month-over-month growth with gaps</h3>`},
     { type:'code', lang:'sql', src:`WITH monthly_revenue AS (
     SELECT DATE_TRUNC('month', order_date)::DATE  AS month,
@@ -2436,13 +2726,14 @@ SELECT month,
        END                                          AS pct_growth
 FROM   with_lag
 ORDER  BY month;`,
-      out:` month      │   revenue  │  prev_rev  │ abs_change │ pct_growth
-────────────┼────────────┼────────────┼────────────┼───────────
- 2024-01-01 │ 162196.00  │       NULL │       NULL │      NULL
- 2024-02-01 │  11097.00  │  162196.00 │-151099.00  │     -93.2
- 2024-03-01 │  35597.00  │   11097.00 │  24500.00  │     220.8
- 2024-04-01 │  23097.00  │   35597.00 │ -12500.00  │     -35.1
- 2024-05-01 │ 104898.00  │   23097.00 │  81801.00  │     354.1` },
+      out:` month      │ revenue   │ prev_rev  │ absolute_change │ pct_growth
+────────────┼───────────┼───────────┼─────────────────┼────────────
+ 2024-01-01 │ 162196.00 │      NULL │            NULL │       NULL
+ 2024-02-01 │   9598.00 │ 162196.00 │      -152598.00 │      -94.1
+ 2024-03-01 │  35597.00 │   9598.00 │        25999.00 │      270.9
+ 2024-04-01 │  21798.00 │  35597.00 │       -13799.00 │      -38.8
+ 2024-05-01 │ 102497.00 │  21798.00 │        80699.00 │      370.2
+(5 rows)` },
     { type:'text', body:`<h3>Challenge 3: Running total with a target</h3>`},
     { type:'code', lang:'sql', src:`-- Which orders, in date order, do we need to reach ₹200,000 in revenue?
 WITH running AS (
@@ -2458,7 +2749,7 @@ SELECT id, order_date, status, total, running_total
 FROM   running
 WHERE  running_total <= 200000
 ORDER  BY order_date, id;`,
-      out:` id │ order_date │ status    │    total │ running_total
+      out:` id │ order_date │ status    │ total    │ running_total
 ────┼────────────┼───────────┼──────────┼───────────────
   1 │ 2024-01-05 │ delivered │ 76299.00 │      76299.00
   2 │ 2024-01-12 │ delivered │  1898.00 │      78197.00
@@ -2466,7 +2757,7 @@ ORDER  BY order_date, id;`,
   4 │ 2024-02-01 │ delivered │  8999.00 │     171195.00
   5 │ 2024-02-14 │ delivered │   599.00 │     171794.00
   7 │ 2024-03-05 │ delivered │ 13299.00 │     185093.00
-  8 │ 2024-03-10 │ shipped   │ 18500.00 │     203593.00 ← crossed ₹200k` },
+(6 rows)` },
     { type:'exercise', title:'Analytics challenges',
       body:`<p>Solve these three analytics problems using what you've learned this week:</p>
 <ol>
@@ -2502,7 +2793,10 @@ WITH quartiles AS (
 )
 SELECT quartile, COUNT(*) AS employees,
        MIN(salary) AS min_sal, MAX(salary) AS max_sal, ROUND(AVG(salary),2) AS avg_sal
-FROM   quartiles GROUP BY quartile ORDER BY quartile;` }
+FROM   quartiles GROUP BY quartile ORDER BY quartile;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Month-over-month growth with missing months`, wrong:`LAG(revenue) OVER (ORDER BY month)   -- April compared with February when March had no orders`, right:`-- build a full month list first, then LEFT JOIN revenue onto it
+GENERATE_SERIES('2024-01-01'::date, '2024-05-01', '1 month')`, why:`LAG looks at the previous <em>row</em>, not the previous month. Fill the calendar gaps before comparing.` }] },
+    { type:'resources', items:[{ title:`Set-returning functions (GENERATE_SERIES)`, url:`https://www.postgresql.org/docs/current/functions-srf.html`, kind:`Docs` }, { title:`PostgreSQL Exercises — window functions`, url:`https://pgexercises.com/questions/aggregates/`, kind:`Practice` }] }
   ]
 };
 
@@ -2511,6 +2805,7 @@ FROM   quartiles GROUP BY quartile ORDER BY quartile;` }
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['sql-w5-l1'] = {
+  colab: 'assets/notebooks/sql/week-5.ipynb',
   duration_mins: 18,
   sections: [
     { type:'text', body:`
@@ -2522,6 +2817,7 @@ L['sql-w5-l1'] = {
 <h3>The default: sequential scan</h3>
 <p>Without an index, PostgreSQL reads every row in the table — a <em>sequential scan</em>. For small tables this is fine. For large tables it's deadly:</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/btree.svg`, alt:`A three-level B-tree: root range 1 to 10, child range 4 to 7, leaf 7 highlighted`, caption:`Three hops to the right row instead of scanning the whole table.` },
     { type:'code', lang:'sql', src:`-- See what PostgreSQL does for a simple filter (no index yet):
 EXPLAIN SELECT * FROM orders WHERE customer_id = 3;`,
       out:`QUERY PLAN
@@ -2545,12 +2841,13 @@ CREATE INDEX idx_orders_status_date ON orders(status, order_date);
 SELECT indexname, indexdef
 FROM   pg_indexes
 WHERE  tablename = 'orders';`,
-      out:` indexname                  │ indexdef
-────────────────────────────┼──────────────────────────────────────────────────────
- orders_pkey                │ CREATE UNIQUE INDEX orders_pkey ON orders USING btree (id)
- idx_orders_customer_id     │ CREATE INDEX idx_orders_customer_id ON orders USING btree (customer_id)
- idx_orders_date            │ CREATE INDEX idx_orders_date ON orders USING btree (order_date)
- idx_orders_status_date     │ CREATE INDEX idx_orders_status_date ON orders USING btree (status, order_date)` },
+      out:` indexname              │ indexdef
+────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────
+ orders_pkey            │ CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)
+ idx_orders_customer_id │ CREATE INDEX idx_orders_customer_id ON public.orders USING btree (customer_id)
+ idx_orders_date        │ CREATE INDEX idx_orders_date ON public.orders USING btree (order_date)
+ idx_orders_status_date │ CREATE INDEX idx_orders_status_date ON public.orders USING btree (status, order_date)
+(4 rows)` },
     { type:'code', lang:'sql', src:`-- Now see the difference:
 EXPLAIN SELECT * FROM orders WHERE customer_id = 3;`,
       out:`QUERY PLAN
@@ -2591,11 +2888,15 @@ CREATE INDEX idx_emp_dept_salary ON employees(department_id, salary);
 -- PostgreSQL may decide a sequential scan is faster than an index
 -- scan + random I/O for 25% of a large table.
 -- order_date has thousands of unique values; index pays off well
--- for narrow date-range queries.` }
+-- for narrow date-range queries.` },
+    { type:'mistakes', lang:'sql', items:[{ title:`A function on an indexed column`, wrong:`WHERE LOWER(email) = 'arun@gmail.com'   -- index on email not used`, right:`CREATE INDEX ON customers (LOWER(email));
+-- now WHERE LOWER(email) = … can use it`, why:`An index on email stores the raw values. Wrapping the column in a function needs an expression index on that function.` }] },
+    { type:'resources', items:[{ title:`Indexes`, url:`https://www.postgresql.org/docs/current/indexes.html`, kind:`Docs` }, { title:`Use The Index, Luke!`, url:`https://use-the-index-luke.com/`, kind:`Book`, note:`free, the clearest guide to indexing` }] }
   ]
 };
 
 L['sql-w5-l2'] = {
+  colab: 'assets/notebooks/sql/week-5.ipynb',
   duration_mins: 15,
   sections: [
     { type:'text', body:`
@@ -2691,11 +2992,14 @@ JOIN   customers c    ON o.customer_id = c.id
 JOIN   order_items oi ON o.id = oi.order_id
 JOIN   products p     ON oi.product_id = p.id
 ORDER  BY o.id;
--- Compare the two plans — the index scan should appear.` }
+-- Compare the two plans — the index scan should appear.` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Trusting EXPLAIN alone`, wrong:`EXPLAIN SELECT …;   -- estimated costs only`, right:`EXPLAIN ANALYZE SELECT …;   -- actually runs it: real times and row counts`, why:`Plain EXPLAIN shows the planner's guesses. ANALYZE runs the query, so you see where time really goes (careful with UPDATE/DELETE).` }] },
+    { type:'resources', items:[{ title:`Using EXPLAIN`, url:`https://www.postgresql.org/docs/current/using-explain.html`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w5-l3'] = {
+  colab: 'assets/notebooks/sql/week-5.ipynb',
   duration_mins: 12,
   sections: [
     { type:'text', body:`
@@ -2722,13 +3026,15 @@ SELECT name, lifetime_value, total_orders
 FROM   customer_order_summary
 WHERE  lifetime_value > 10000
 ORDER  BY lifetime_value DESC;`,
-      out:` name        │ lifetime_value │ total_orders
-─────────────┼────────────────┼──────────────
- Arun Verma  │      78798.00  │            2
- Chetan Rao  │     104998.00  │            2
- Diya Joshi  │      96998.00  │            2
- Elan Kumar  │      12599.00  │            2
- Farah Khan  │      13299.00  │            1` },
+      out:` name       │ lifetime_value │ total_orders
+────────────┼────────────────┼──────────────
+ Chetan Rao │      104998.00 │            2
+ Diya Joshi │       96998.00 │            2
+ Arun Verma │       78798.00 │            2
+ Gopal Iyer │       18500.00 │            1
+ Farah Khan │       13299.00 │            1
+ Elan Kumar │       12599.00 │            2
+(6 rows)` },
     { type:'code', lang:'sql', src:`-- Views compose with other queries naturally:
 SELECT city, COUNT(*) AS vip_customers
 FROM   customer_order_summary
@@ -2759,18 +3065,21 @@ SELECT name, revenue FROM product_sales_summary ORDER BY revenue DESC;
 -- Refresh when underlying data changes:
 REFRESH MATERIALIZED VIEW product_sales_summary;
 
--- Refresh without locking reads (PostgreSQL 9.4+):
+-- Refresh without locking reads (PostgreSQL 9.4+).
+-- CONCURRENTLY needs a unique index on the view, so create one first:
+CREATE UNIQUE INDEX ON product_sales_summary (id);
 REFRESH MATERIALIZED VIEW CONCURRENTLY product_sales_summary;`,
-      out:` name                    │   revenue
-─────────────────────────┼──────────────
- Laptop Pro 15           │  225000.00
- Standing Desk           │   74000.00
- Noise-Cancel Headphones │   44995.00
- Ergonomic Chair         │   24000.00
- USB-C Hub               │    7497.00
- Wireless Mouse          │    6495.00
- Python Handbook         │    2396.00
- SQL Mastery Book        │    1598.00` },
+      out:` name                    │ revenue
+─────────────────────────┼───────────
+ Laptop Pro 15           │ 225000.00
+ Standing Desk           │  74000.00
+ Noise-Cancel Headphones │  44995.00
+ Ergonomic Chair         │  24000.00
+ USB-C Hub               │   9996.00
+ Wireless Mouse          │   6495.00
+ Python Handbook         │   2995.00
+ SQL Mastery Book        │   1598.00
+(8 rows)` },
     { type:'tip', body:`Use regular views for maintainability and reuse. Use materialised views for expensive aggregation queries that power dashboards — and add a scheduled job (cron or pg_cron) to refresh them regularly.` },
     { type:'text', body:`
 <h3>Data quality queries — find problems before they find you</h3>
@@ -2814,12 +3123,13 @@ WHERE  ABS(total - (SELECT AVG(total) FROM orders))
 -- ③ (0 rows — no orphans)
 
 -- ④
- status    │ cnt │  pct
+ status    │ cnt │ pct
 ───────────┼─────┼──────
- delivered │  10 │ 58.8
- shipped   │   3 │ 17.6
- pending   │   2 │ 11.8
- cancelled │   2 │ 11.8
+ delivered │  10 │ 66.7
+ shipped   │   3 │ 20.0
+ cancelled │   1 │  6.7
+ pending   │   1 │  6.7
+(4 rows)
 
 -- ⑤ (varies — flags unusually large orders)` },
     { type:'warn', body:`Always run data quality checks before analysis, not after. A subtle duplicate or outlier found <em>after</em> you've built a report means redoing the report. Build a reusable data quality view that you can refresh whenever new data arrives.` },
@@ -2857,11 +3167,15 @@ SELECT * FROM department_summary_view;
 
 CREATE MATERIALIZED VIEW dept_summary_mat AS
 SELECT * FROM department_summary_view;
-REFRESH MATERIALIZED VIEW dept_summary_mat;` }
+REFRESH MATERIALIZED VIEW dept_summary_mat;` },
+    { type:'mistakes', lang:'sql', items:[{ title:`Expecting a materialised view to update itself`, wrong:`CREATE MATERIALIZED VIEW sales_summary AS …;
+-- new orders arrive… the view still shows old numbers`, right:`REFRESH MATERIALIZED VIEW sales_summary;   -- schedule it (e.g. nightly)`, why:`A materialised view is a stored snapshot. It changes only when you refresh it.` }] },
+    { type:'resources', items:[{ title:`Views`, url:`https://www.postgresql.org/docs/current/sql-createview.html`, kind:`Docs` }, { title:`Materialised views`, url:`https://www.postgresql.org/docs/current/rules-materializedviews.html`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w5-l4'] = {
+  colab: 'assets/notebooks/sql/week-5.ipynb',
   duration_mins: 18,
   sections: [
     { type:'text', body:`
@@ -3040,11 +3354,14 @@ df = pd.read_sql("""
     GROUP  BY p.name, p.category
 """, engine)
 print("\\nAvg revenue per product by category:")
-print(df.groupby('category')['revenue'].mean().sort_values(ascending=False))` }
+print(df.groupby('category')['revenue'].mean().sort_values(ascending=False))` },
+    { type:'mistakes', lang:'python', items:[{ title:`Building SQL with f-strings`, wrong:`cur.execute(f"SELECT * FROM customers WHERE city = '{city}'")`, right:`cur.execute("SELECT * FROM customers WHERE city = %s", (city,))`, why:`Pasting user input into SQL invites SQL injection and breaks on names like O'Brien. Pass values as parameters.` }] },
+    { type:'resources', items:[{ title:`psycopg2 — passing parameters to queries`, url:`https://www.psycopg.org/docs/usage.html#passing-parameters-to-sql-queries`, kind:`Docs` }, { title:`pandas.read_sql`, url:`https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html`, kind:`Docs` }] }
   ]
 };
 
 L['sql-w5-l5'] = {
+  colab: 'assets/notebooks/sql/week-5.ipynb',
   duration_mins: 25,
   sections: [
     { type:'text', body:`
@@ -3063,9 +3380,10 @@ SELECT COUNT(*)                                              AS total_orders,
        MAX(total)                                           AS largest_order,
        MIN(CASE WHEN total > 0 THEN total END)              AS smallest_order
 FROM   orders;`,
-      out:` total_orders │ gross_revenue │ net_revenue │ cancel_rate_pct │ avg_order_value │ largest_order │ smallest_order
-──────────────┼───────────────┼─────────────┼─────────────────┼─────────────────┼───────────────┼────────────────
-           15 │    336885.00  │  140889.00  │             6.7 │        22459.00 │      87999.00 │         599.00` },
+      out:` total_orders │ gross_revenue │ net_revenue │ cancellation_rate_pct  │ avg_order_value │ largest_order │ smallest_order
+──────────────┼───────────────┼─────────────┼────────────────────────┼─────────────────┼───────────────┼────────────────
+           15 │     335484.00 │   141188.00 │ 6.66666666666666666700 │        22365.60 │      87999.00 │         599.00
+(1 row)` },
     { type:'text', body:`<h3>Section 2 — Product Performance (Weeks 2–3)</h3>`},
     { type:'code', lang:'sql', src:`SELECT p.name,
        p.category,
@@ -3084,16 +3402,17 @@ FROM   products p
 LEFT   JOIN order_items oi ON p.id = oi.product_id
 GROUP  BY p.id, p.name, p.category, p.stock
 ORDER  BY revenue DESC NULLS LAST;`,
-      out:` name                    │ category    │ stock │ orders │ units │   revenue  │ avg_price │ label
-─────────────────────────┼─────────────┼───────┼────────┼───────┼────────────┼───────────┼─────────────
- Laptop Pro 15           │ Electronics │    12 │      3 │     3 │ 225000.00  │  75000.00 │ Moving
- Standing Desk           │ Furniture   │     8 │      3 │     4 │  74000.00  │  18500.00 │ Best Seller
- Noise-Cancel Headphones │ Electronics │    30 │      5 │     5 │  44995.00  │   8999.00 │ Best Seller
- Ergonomic Chair         │ Furniture   │    15 │      2 │     2 │  24000.00  │  12000.00 │ Moving
- USB-C Hub               │ Electronics │    60 │      3 │     3 │   7497.00  │   2499.00 │ Moving
- Wireless Mouse          │ Electronics │    85 │      4 │     5 │   6495.00  │   1299.00 │ Best Seller
- Python Handbook         │ Books       │   200 │      3 │     4 │   2396.00  │    599.00 │ Best Seller
- SQL Mastery Book        │ Books       │   150 │      2 │     2 │   1598.00  │    799.00 │ Moving` },
+      out:` name                    │ category    │ remaining_stock │ orders_containing │ units_sold │ revenue   │ avg_selling_price │ label
+─────────────────────────┼─────────────┼─────────────────┼───────────────────┼────────────┼───────────┼───────────────────┼─────────────
+ Laptop Pro 15           │ Electronics │              12 │                 3 │          3 │ 225000.00 │          75000.00 │ Moving
+ Standing Desk           │ Furniture   │               8 │                 3 │          4 │  74000.00 │          18500.00 │ Best Seller
+ Noise-Cancel Headphones │ Electronics │              30 │                 4 │          5 │  44995.00 │           8999.00 │ Best Seller
+ Ergonomic Chair         │ Furniture   │              15 │                 2 │          2 │  24000.00 │          12000.00 │ Moving
+ USB-C Hub               │ Electronics │              60 │                 3 │          4 │   9996.00 │           2499.00 │ Best Seller
+ Wireless Mouse          │ Electronics │              85 │                 4 │          5 │   6495.00 │           1299.00 │ Best Seller
+ Python Handbook         │ Books       │             200 │                 3 │          5 │   2995.00 │            599.00 │ Best Seller
+ SQL Mastery Book        │ Books       │             150 │                 2 │          2 │   1598.00 │            799.00 │ Moving
+(8 rows)` },
     { type:'text', body:`<h3>Section 3 — Customer Lifetime Value (Weeks 3–4)</h3>`},
     { type:'code', lang:'sql', src:`WITH customer_stats AS (
     SELECT c.id, c.name, c.city, c.join_date,
@@ -3120,15 +3439,16 @@ SELECT name, city,
        CASE tier WHEN 1 THEN 'Premium' WHEN 2 THEN 'Standard' ELSE 'Basic' END AS tier
 FROM   ranked
 ORDER  BY value_rank;`,
-      out:` name         │ city      │ orders │ lifetime_value │ confirmed_value │ rank │ tier
-──────────────┼───────────┼────────┼────────────────┼─────────────────┼──────┼─────────
- Chetan Rao   │ Bengaluru │      2 │      104998.00 │        20999.00 │    1 │ Premium
- Diya Joshi   │ Chennai   │      2 │       96998.00 │         8999.00 │    2 │ Premium
- Arun Verma   │ Mumbai    │      2 │       78798.00 │        76299.00 │    3 │ Premium
- Gopal Iyer   │ Mumbai    │      1 │       18500.00 │            0.00 │    4 │ Standard
- Farah Khan   │ Pune      │      1 │       13299.00 │        13299.00 │    5 │ Standard
- Elan Kumar   │ Hyderabad │      2 │       12599.00 │        12599.00 │    6 │ Standard
- ...` },
+      out:` name       │ city      │ total_orders │ lifetime_value │ confirmed_value │ value_rank │ tier
+────────────┼───────────┼──────────────┼────────────────┼─────────────────┼────────────┼──────────
+ Chetan Rao │ Bengaluru │            2 │      104998.00 │        20999.00 │          1 │ Premium
+ Diya Joshi │ Chennai   │            2 │       96998.00 │         8999.00 │          2 │ Premium
+ Arun Verma │ Mumbai    │            2 │       78798.00 │        76299.00 │          3 │ Premium
+ Gopal Iyer │ Mumbai    │            1 │       18500.00 │               0 │          4 │ Premium
+ Farah Khan │ Pune      │            1 │       13299.00 │        13299.00 │          5 │ Standard
+ Elan Kumar │ Hyderabad │            2 │       12599.00 │        12599.00 │          6 │ Standard
+ ...
+(10 rows)` },
     { type:'text', body:`<h3>Section 4 — Monthly Trends with Window Functions (Week 4)</h3>`},
     { type:'code', lang:'sql', src:`WITH monthly AS (
     SELECT DATE_TRUNC('month', order_date)::DATE AS month,
@@ -3150,13 +3470,14 @@ SELECT TO_CHAR(month, 'Mon YYYY')                               AS period,
              / NULLIF(LAG(revenue) OVER (ORDER BY month), 0), 1) AS mom_growth
 FROM   monthly
 ORDER  BY month;`,
-      out:` period   │   revenue  │ orders │ customers │ cumulative │ pct_total │ mom_growth
-──────────┼────────────┼────────┼───────────┼────────────┼───────────┼───────────
- Jan 2024 │ 162196.00  │      3 │         3 │ 162196.00  │      48.1 │      NULL
- Feb 2024 │  11097.00  │      3 │         3 │ 173293.00  │       3.3 │     -93.2
- Mar 2024 │  35597.00  │      3 │         3 │ 208890.00  │      10.6 │     220.8
- Apr 2024 │  23097.00  │      3 │         3 │ 231987.00  │       6.9 │     -35.1
- May 2024 │ 104898.00  │      3 │         3 │ 336885.00  │      31.1 │     354.1` },
+      out:` period   │ revenue   │ orders │ active_customers │ cumulative_revenue │ pct_of_total │ mom_growth
+──────────┼───────────┼────────┼──────────────────┼────────────────────┼──────────────┼────────────
+ Jan 2024 │ 162196.00 │      3 │                3 │          162196.00 │         48.3 │       NULL
+ Feb 2024 │  12097.00 │      3 │                3 │          174293.00 │          3.6 │      -92.5
+ Mar 2024 │  35597.00 │      3 │                3 │          209890.00 │         10.6 │      194.3
+ Apr 2024 │  23097.00 │      3 │                3 │          232987.00 │          6.9 │      -35.1
+ May 2024 │ 102497.00 │      3 │                3 │          335484.00 │         30.6 │      343.8
+(5 rows)` },
     { type:'tip', body:`<code>SUM(revenue) OVER ()</code> with an empty OVER clause sums across all rows — giving total revenue in every row, so you can compute each month's percentage in one query.` },
     { type:'text', body:`<h3>Section 5 — Export-ready views (Week 5)</h3>`},
     { type:'code', lang:'sql', src:`-- Create a materialised summary view for the BI dashboard:
@@ -3172,155 +3493,7 @@ customer_ltv AS (
     GROUP  BY customer_id
 )
 SELECT
-    -- Reven
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    ue metrics
+    -- Revenue metrics
     (SELECT SUM(total)  FROM orders WHERE status='delivered') AS confirmed_revenue,
     (SELECT COUNT(*)    FROM orders WHERE status='delivered') AS delivered_orders,
     (SELECT COUNT(*)    FROM customers)                        AS total_customers,
@@ -3480,8 +3653,9 @@ SELECT
 
 SELECT * FROM bi_dashboard;`,
       out:` confirmed_revenue │ delivered_orders │ total_customers │ avg_customer_ltv │ top_product   │ inventory_value │ refreshed_at
-───────────────────┼──────────────────┼─────────────────┼──────────────────┼───────────────┼─────────────────┼──────────────────────
-        140889.00  │               10 │              10 │         34786.22 │ Laptop Pro 15 │    1,249,865.00 │ 2024-06-01 10:23:41` },
+───────────────────┼──────────────────┼─────────────────┼──────────────────┼───────────────┼─────────────────┼───────────────────────────────
+         141188.00 │               10 │              10 │         17648.50 │ Laptop Pro 15 │      1997975.00 │ 2026-11-29 06:30:00.241167+00
+(1 row)` },
     { type:'exercise', title:'Full analyst capstone',
       body:`<p>You are a data analyst for DSA's e-commerce platform. Write SQL to answer the following questions — each representing a real business ask:</p>
 <ol>
@@ -3535,13 +3709,13 @@ WITH customer_signals AS (
 )
 SELECT name,
        last_order,
-       CURRENT_DATE - last_order   AS days_since_order,
+       DATE '2024-06-01' - last_order   AS days_since_order,   -- 'today' for our 2024 data; live: CURRENT_DATE
        total_orders,
        ltv,
        CASE
          WHEN last_order IS NULL              THEN 'Churned'
-         WHEN CURRENT_DATE - last_order <= 30 THEN 'Active'
-         WHEN CURRENT_DATE - last_order <= 90 THEN 'At Risk'
+         WHEN DATE '2024-06-01' - last_order <= 30 THEN 'Active'
+         WHEN DATE '2024-06-01' - last_order <= 90 THEN 'At Risk'
          ELSE 'Churned'
        END AS churn_risk
 FROM   customer_signals ORDER BY days_since_order DESC NULLS FIRST;
@@ -3567,7 +3741,8 @@ SELECT month, TO_CHAR(month,'Mon YYYY') AS period, orders, revenue,
             WHEN revenue > prev_rev             THEN 'Growth'
             ELSE                                     'Decline'
        END AS trend
-FROM   combined ORDER BY month;` }
+FROM   combined ORDER BY month;` },
+    { type:'resources', items:[{ title:`Mode SQL tutorial — advanced`, url:`https://mode.com/sql-tutorial/`, kind:`Tutorial` }, { title:`PostgreSQL Exercises`, url:`https://pgexercises.com/`, kind:`Practice` }] }
   ]
 };
 
