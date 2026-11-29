@@ -14,9 +14,10 @@ L['aws-w1-l1'] = {
 <ul>
   <li><strong>Regions</strong> — a geographic area (e.g. us-east-1 N. Virginia, ap-south-1 Mumbai, eu-west-1 Ireland) containing multiple isolated data centres. Each Region is completely independent — a failure in one does not affect others. Choose a Region close to your users for low latency, and aligned with your data residency requirements (GDPR, data sovereignty).</li>
   <li><strong>Availability Zones (AZs)</strong> — physically separate data centres within a Region, connected by low-latency private fibre. Each Region has at least 3 AZs. Deploying across multiple AZs provides fault tolerance — if one AZ loses power, your application keeps running in the others.</li>
-  <li><strong>Edge Locations</strong> — 400+ points of presence worldwide used by CloudFront (CDN) and Route 53 (DNS). Not full Regions — they cache and serve content closer to end users.</li>
+  <li><strong>Edge Locations</strong> — 600+ points of presence worldwide used by CloudFront (CDN) and Route 53 (DNS). Not full Regions — they cache and serve content closer to end users.</li>
   <li><strong>Local Zones</strong> — AWS infrastructure placed in specific metropolitan areas (e.g. Los Angeles, Delhi) for ultra-low latency applications. A subset of Region services extended to a city.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/global-infra.svg`, alt:`Two AWS Regions, each with three Availability Zones, and edge locations below`, caption:`Regions are independent; Availability Zones inside a Region are separate data centres linked by fast private networks.` },
     { type: 'text', body: `<h3>Core AWS Service Categories</h3>
 <ul>
   <li><strong>Compute</strong>: EC2 (virtual machines), Lambda (serverless), ECS/EKS (containers), SageMaker (ML).</li>
@@ -24,12 +25,12 @@ L['aws-w1-l1'] = {
   <li><strong>Database</strong>: RDS (relational), DynamoDB (NoSQL), Redshift (warehouse), ElastiCache (in-memory).</li>
   <li><strong>Networking</strong>: VPC (virtual private cloud), Route 53 (DNS), CloudFront (CDN), Direct Connect.</li>
   <li><strong>Analytics</strong>: Glue (ETL), Athena (serverless SQL), EMR (Spark/Hadoop), Kinesis (streaming), QuickSight (BI).</li>
-  <li><strong>ML/AI</strong>: SageMaker (full ML lifecycle), Rekognition (vision), Comprehend (NLP), Translate, Forecast, Personalize.</li>
+  <li><strong>ML/AI</strong>: SageMaker (full ML lifecycle), Bedrock (generative AI foundation models), Rekognition (vision), Comprehend (NLP), Translate, Personalize.</li>
   <li><strong>Management</strong>: CloudWatch (monitoring), CloudTrail (audit log), CloudFormation (IaC), Config (compliance).</li>
 </ul>
 <h3>The AWS Management Console</h3>
 <p>The web interface at console.aws.amazon.com. Log in with your root account or an IAM user. The console provides a GUI for every service. For data science work you will spend most time in: S3, SageMaker, Glue, Athena, EC2, and IAM.</p>` },
-    { type: 'tip', body: `Always work in the <strong>AWS Free Tier</strong> when learning. The free tier gives 750 hours/month of t2.micro EC2, 5 GB of S3 storage, 25 GB of DynamoDB, and limited SageMaker Studio time — enough to complete all exercises in this course without charges. Set a <strong>billing alarm</strong> on day 1: CloudWatch → Alarms → Create Alarm → Billing → set $5 threshold. AWS will email you before you incur significant costs.` },
+    { type: 'tip', body: `Learn inside the <strong>AWS Free Tier</strong>, and check its current terms at aws.amazon.com/free — they changed on 15 July 2025. New accounts now get up to US$200 of credits (US$100 at sign-up, up to US$100 more for trying services) on a Free plan that lasts six months; accounts opened earlier keep the older 12-month offers such as 750 hours a month of a micro EC2 instance. Some services in this course (SageMaker training, endpoints, Redshift, EMR, MWAA) can use credits quickly. On day 1, create a <strong>budget alert</strong> (Billing and Cost Management → Budgets → Zero spend or monthly cost budget) so AWS emails you before you spend real money — and delete resources when you finish each exercise.` },
     { type: 'text', body: `<h3>AWS Pricing Model</h3>
 <p>AWS uses a pay-as-you-go model — you pay only for what you use, with no upfront commitment for most services. Key pricing dimensions:</p>
 <ul>
@@ -39,14 +40,16 @@ L['aws-w1-l1'] = {
   <li><strong>Managed services</strong>: per DPU-hour (Glue), per query per TB scanned (Athena), per shard-hour (Kinesis).</li>
 </ul>
 <p>Cost optimisation strategies: Spot Instances (up to 90% off EC2 for fault-tolerant workloads), Reserved Instances (1–3 year commitment, up to 72% off), Savings Plans (flexible commitment), and S3 Lifecycle policies (auto-tier cold data to Glacier).</p>` },
-    { type: 'exercise', title: 'Set up your AWS account and billing alarm', hint: 'Create an IAM admin user, enable MFA on root, and set a $5 billing alarm in CloudWatch', solution: `1. Sign up at aws.amazon.com → verify email → add payment method.
-2. Console → IAM → Users → Create user → "admin" → AdministratorAccess policy → create.
-3. Log out of root → log in as the admin IAM user from now on (never use root for daily work).
-4. Root account: enable MFA (IAM → My Security Credentials → MFA → Assign MFA device).
-5. Console → CloudWatch → Alarms → Create Alarm → Select metric → Billing → Total Estimated Charge.
-6. Conditions: Greater than $5 → next → Create new SNS topic → enter your email → Create alarm.
-7. Confirm the SNS subscription email → alarm is now active.
-8. Console → EC2 → check you are in your desired Region (top-right dropdown).` }
+    { type: 'exercise', lang: 'text', title: 'Set up your AWS account and billing alarm', hint: 'Create an IAM admin user, enable MFA on root, and set a $5 billing alarm in CloudWatch', solution: `1. Sign up at aws.amazon.com → verify email → add payment method → choose the Free plan.
+2. Still signed in as root: account menu (top right) → Security credentials → Assign MFA device (an authenticator app).
+3. Console → IAM → Users → Create user → "admin" → tick "Provide user access to the AWS Management Console"
+   → Attach policies directly → AdministratorAccess → Create. (Organisations usually use IAM Identity Center for
+   people instead of IAM users; for a personal learning account an IAM admin user is fine.)
+4. Sign out of root → sign in as "admin" from now on (root only for billing and account settings). Add MFA to "admin" too.
+5. Billing and Cost Management → Budgets → Create budget → Use a template → Zero spend budget (or Monthly cost budget, US$5)
+   → enter your email → Create budget.
+6. Top-right Region selector → choose Asia Pacific (Mumbai) ap-south-1 (or the Region nearest you) and stay in it for the course.` },
+    { type:'resources', items:[{ title:`Regions and Availability Zones`, url:`https://aws.amazon.com/about-aws/global-infrastructure/regions_az/`, kind:`Official` }, { title:`AWS Free Tier — current terms`, url:`https://aws.amazon.com/free/`, kind:`Official` }] }
   ]
 };
 
@@ -89,6 +92,7 @@ L['aws-w1-l2'] = {
   <li><strong>Condition</strong>: optional — restrict by IP address, MFA, time of day, tag values, etc.</li>
 </ul>
 <p>Types of policies: <strong>AWS Managed</strong> (pre-built by AWS, e.g. AmazonS3ReadOnlyAccess), <strong>Customer Managed</strong> (you create and own), <strong>Inline</strong> (embedded directly in a user/role, avoid for reusability).</p>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/iam.svg`, alt:`Users and groups receive permissions from JSON policies; a SageMaker job assumes a role to get temporary permissions`, caption:`People get policies through groups; services get them through roles they assume.` },
     { type: 'tip', body: `Follow the <strong>principle of least privilege</strong>: grant only the permissions actually needed, nothing more. Start with AWS managed policies for common use cases (AmazonSageMakerFullAccess, AmazonS3ReadOnlyAccess), then refine to customer-managed policies as you understand exactly what your workloads need. Never use AdministratorAccess for production workloads or service roles.` },
     { type: 'text', body: `<h3>Service Roles</h3>
 <p>When an AWS service (EC2, Lambda, SageMaker, Glue) needs to access other AWS services on your behalf, it uses an <strong>IAM Role with a trust policy</strong>. The trust policy defines which service can assume the role.</p>
@@ -105,15 +109,21 @@ L['aws-w1-l2'] = {
   <li>Use IAM Access Analyzer to identify unintended public or cross-account access.</li>
   <li>Tag all IAM users and roles with owner, team, and purpose for auditability.</li>
 </ul>` },
-    { type: 'exercise', title: 'Create a data science IAM user and role', hint: 'Create a DataScientist group with S3 and SageMaker policies, add a user to it, and create a SageMaker execution role', solution: `1. IAM → Groups → Create group → "DataScientists".
+    { type: 'exercise', lang: 'text', title: 'Create a data science IAM user and role', hint: 'Create a DataScientist group with S3 and SageMaker policies, add a user to it, and create a SageMaker execution role', solution: `1. IAM → Groups → Create group → "DataScientists".
 2. Attach policies: AmazonS3FullAccess, AmazonSageMakerFullAccess, AmazonAthenaFullAccess.
-3. IAM → Users → Create user → "ds-student-1" → Programmatic + Console access.
-4. Add to "DataScientists" group → create → download credentials CSV.
+3. IAM → Users → Create user → "ds-student-1" → tick console access → Next.
+4. Add to "DataScientists" group → Create user → download the sign-in details.
+   For the CLI: open the user → Security credentials → Create access key → Command Line Interface → download the .csv once (it cannot be shown again).
 5. IAM → Roles → Create role → AWS Service → SageMaker.
 6. Attach policies: AmazonSageMakerFullAccess, AmazonS3FullAccess.
 7. Name role "SageMakerExecutionRole" → create.
 8. Note the Role ARN — you will use this when creating SageMaker training jobs.
-9. Enable MFA for the new user: IAM → Users → ds-student-1 → Security credentials → Assign MFA.` }
+9. Enable MFA for the new user: IAM → Users → ds-student-1 → Security credentials → Assign MFA.` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Giving a service role AdministratorAccess`, wrong:`SageMakerExecutionRole
+  + AdministratorAccess`, right:`SageMakerExecutionRole
+  + AmazonSageMakerFullAccess
+  + read/write on your one bucket`, why:`If the job, a notebook or a library it loads is compromised, an admin role can do anything in the account. Give each role only what its job needs.` }] },
+    { type:'resources', items:[{ title:`Security best practices in IAM`, url:`https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html`, kind:`Docs` }, { title:`Policy evaluation logic`, url:`https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html`, kind:`Docs` }] }
   ]
 };
 
@@ -128,11 +138,12 @@ L['aws-w1-l3'] = {
   <li><strong>AWS SDK</strong> — language-specific libraries (Python boto3, JavaScript aws-sdk, Java, Go, etc.). Embed AWS calls directly in your application or notebook code. The most common interface for data science workflows.</li>
 </ul>` },
     { type: 'text', body: `<h3>Installing and Configuring the AWS CLI</h3>
-<pre><code># Install (macOS/Linux)
+<pre><code># Install (Linux x86_64)
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
 unzip awscliv2.zip && sudo ./aws/install
 
-# Windows: download the MSI installer from aws.amazon.com/cli
+# macOS: the AWSCLIV2.pkg installer from aws.amazon.com/cli (or: brew install awscli)
+# Windows: the MSI installer from aws.amazon.com/cli
 
 # Verify
 aws --version</code></pre>
@@ -187,8 +198,9 @@ sess = sagemaker.Session()
 role = sagemaker.get_execution_role()  # inside SageMaker Studio/notebook
 print(f"SageMaker role: {role}")
 print(f"Default bucket: {sess.default_bucket()}")</code></pre>` },
+    { type: 'tip', body: `The SageMaker examples in this course use the <strong>SageMaker Python SDK v2</strong>. Version 3 (2025) reorganised the library (ModelTrainer, ModelBuilder) and the v2 classes such as <code>Estimator</code> are not where v2 code expects them, so pin v2 in every notebook: <code>%pip install -q "sagemaker&gt;=2.200,&lt;3"</code>, then restart the kernel.` },
     { type: 'tip', body: `In SageMaker Studio notebooks, <strong>never hardcode AWS access keys</strong>. The notebook runs on a managed instance that already has the SageMaker execution role attached — call <code>sagemaker.get_execution_role()</code> and boto3 picks up credentials automatically from the instance metadata service. Hardcoded keys in notebooks are a security risk and will be rejected by automated secret scanning in CI/CD.` },
-    { type: 'exercise', title: 'Use boto3 to create an S3 bucket and upload a file', hint: 'Install boto3, configure credentials, create a bucket with a unique name, upload a CSV', solution: `import boto3
+    { type: 'exercise', lang: 'python', title: 'Use boto3 to create an S3 bucket and upload a file', hint: 'Install boto3, configure credentials, create a bucket with a unique name, upload a CSV', solution: `import boto3
 import pandas as pd
 from io import StringIO
 
@@ -213,7 +225,13 @@ print("File uploaded.")
 # Read back
 obj = s3.get_object(Bucket=bucket_name, Key='data/students.csv')
 df_back = pd.read_csv(obj['Body'])
-print(df_back)` }
+print(df_back)` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Access keys in code`, wrong:`s3 = boto3.client('s3',
+    aws_access_key_id='AKIA…',
+    aws_secret_access_key='…')`, right:`s3 = boto3.client('s3')
+# keys from \`aws configure\` locally,
+# from the attached role on AWS`, why:`Keys in a notebook end up in Git, screenshots and shared drives. boto3 finds credentials by itself — from your profile on a laptop and from the role on EC2, Lambda or SageMaker.` }] },
+    { type:'resources', items:[{ title:`Install the AWS CLI`, url:`https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html`, kind:`Docs` }, { title:`boto3 quickstart`, url:`https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html`, kind:`Docs` }] }
   ]
 };
 
@@ -231,7 +249,7 @@ L['aws-w1-l4'] = {
   <li><strong>GPU instances</strong> (p3, p4d, g4dn, g5) — NVIDIA GPUs. Deep learning training and inference. p3.2xlarge has 1 V100 GPU; p4d.24xlarge has 8 A100s.</li>
   <li><strong>Inference optimised</strong> (inf1, inf2) — AWS Inferentia chips. Cost-effective inference for transformer models.</li>
 </ul>
-<p>For most data science learning, use <strong>t3.medium or t3.large</strong> (2–4 vCPU, 4–8 GB RAM). For GPU training, start with <strong>g4dn.xlarge</strong> (1 T4 GPU, ~$0.53/hr) or use SageMaker Training Jobs which are cheaper than a persistent GPU instance.</p>` },
+<p>For most data science learning, use <strong>t3.medium or t3.large</strong> (2–4 vCPU, 4–8 GB RAM). For GPU training, start with <strong>g4dn.xlarge</strong> (1 T4 GPU, roughly US$0.5–0.7 an hour depending on Region) or use SageMaker Training Jobs which are cheaper than a persistent GPU instance.</p>` },
     { type: 'text', body: `<h3>Launching an EC2 Instance</h3>
 <ol>
   <li>EC2 Console → Launch Instance.</li>
@@ -240,7 +258,7 @@ L['aws-w1-l4'] = {
   <li><strong>Instance type</strong>: t3.medium for CPU, g4dn.xlarge for GPU.</li>
   <li><strong>Key pair</strong>: create a .pem key for SSH access. Download and store it — you cannot re-download it.</li>
   <li><strong>Security group</strong>: firewall rules. Allow SSH (port 22) from your IP only. If running Jupyter, also allow port 8888 from your IP.</li>
-  <li><strong>Storage</strong>: add an EBS root volume (30 GB minimum for Deep Learning AMI).</li>
+  <li><strong>Storage</strong>: the root EBS volume — keep at least the size the AMI asks for (Deep Learning AMIs need far more than the 8 GB default of plain Linux AMIs).</li>
   <li>Launch → wait ~60 seconds for the instance to start.</li>
 </ol>
 <pre><code># SSH into the instance
@@ -260,11 +278,11 @@ ssh -i my-key.pem ec2-user@ec2-XX-XX-XX-XX.compute.amazonaws.com
 <p>Spot Instances are not suitable for: persistent Jupyter notebooks, inference endpoints serving live traffic, or any job that cannot tolerate interruption without checkpointing.</p>
 <h3>Key EC2 Concepts</h3>
 <ul>
-  <li><strong>EBS</strong> (Elastic Block Store) — persistent block storage attached to EC2. Survives instance stop/start. Delete on termination: off (default) means your data persists even after terminate.</li>
+  <li><strong>EBS</strong> (Elastic Block Store) — persistent block storage attached to EC2. Survives instance stop/start. The root volume is deleted when you terminate the instance (Delete on termination is on by default for it); volumes you attach later are kept unless you change that setting.</li>
   <li><strong>Elastic IP</strong> — a static public IP address that stays fixed across stop/start. Useful if you are running a server with a fixed URL.</li>
   <li><strong>User Data</strong> — a startup script that runs on first launch. Automate Jupyter installation, package installs, and environment setup.</li>
 </ul>` },
-    { type: 'exercise', title: 'Launch a t3.micro instance and run a Python script', hint: 'Launch from Amazon Linux 2, SSH in, install pandas, run a data analysis script', solution: `1. EC2 Console → Launch Instance → name "test-ds" → Amazon Linux 2023 AMI → t3.micro → create new key pair "ds-key" → download.
+    { type: 'exercise', lang: 'python', title: 'Launch a t3.micro instance and run a Python script', hint: 'Launch from Amazon Linux 2, SSH in, install pandas, run a data analysis script', solution: `1. EC2 Console → Launch Instance → name "test-ds" → Amazon Linux 2023 AMI → t3.micro → create new key pair "ds-key" → download.
 2. Security group: Allow SSH from My IP.
 3. Launch → wait for "running" status.
 4. In terminal:
@@ -274,33 +292,37 @@ ssh -i my-key.pem ec2-user@ec2-XX-XX-XX-XX.compute.amazonaws.com
    sudo yum update -y
    sudo yum install python3-pip -y
    pip3 install pandas boto3
-6. Create a script:
-   cat > analyze.py << 'EOF'
-   import pandas as pd
-   data = {'month': ['Jan','Feb','Mar'], 'sales': [120000, 135000, 148000]}
-   df = pd.DataFrame(data)
-   print(df)
-   print(f"Total: {df['sales'].sum():,}")
-   EOF
-   python3 analyze.py
-7. EC2 Console → Stop Instance (not terminate) to avoid charges.` }
+6. Create a script — paste these lines exactly, starting at the left edge
+   (indented lines would become a Python IndentationError, and an indented EOF would never end the heredoc):
+
+cat > analyze.py << 'EOF'
+import pandas as pd
+data = {'month': ['Jan', 'Feb', 'Mar'], 'sales': [120000, 135000, 148000]}
+df = pd.DataFrame(data)
+print(df)
+print(f"Total: {df['sales'].sum():,}")
+EOF
+python3 analyze.py
+7. EC2 Console → Stop Instance (not terminate) to avoid charges.` },
+    { type:'resources', items:[{ title:`Amazon EC2 instance types`, url:`https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html`, kind:`Docs` }, { title:`Spot Instances`, url:`https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html`, kind:`Docs` }] }
   ]
 };
 
 L['aws-w1-l5'] = {
+  practice: 'assets/data/aws/sales.csv',
   title: 'Amazon S3 Introduction — Object Storage Fundamentals',
   sections: [
     { type: 'text', body: `<h2>What is Amazon S3?</h2>
 <p>Amazon S3 (Simple Storage Service) is AWS's object storage service. It stores any file — CSVs, Parquet files, model artifacts, images, notebooks, compressed archives — as objects in containers called buckets. S3 is the backbone of data lakes and ML pipelines on AWS: virtually every other AWS data service reads from and writes to S3.</p>
 <h3>Core Concepts</h3>
 <ul>
-  <li><strong>Bucket</strong> — the top-level container. Bucket names must be globally unique across all AWS accounts. A bucket belongs to a single Region. You can have up to 100 buckets per account (soft limit, can be raised).</li>
+  <li><strong>Bucket</strong> — the top-level container. Bucket names must be globally unique across all AWS accounts. A bucket belongs to a single Region. The default quota is 10,000 general purpose buckets per account (it can be raised).</li>
   <li><strong>Object</strong> — a file stored in a bucket. Each object has: a Key (the full "path", e.g. <code>raw/2024/sales.csv</code>), a Value (the data bytes, up to 5 TB), and Metadata (content type, custom key-value tags).</li>
   <li><strong>Key prefix</strong> — the portion of the key before the filename. Keys look like file paths (<code>data/raw/</code>) but S3 is flat — there are no real directories, only prefixes. The console displays them as folders for convenience.</li>
   <li><strong>URL format</strong>: <code>s3://bucket-name/key</code> (SDK/CLI) or <code>https://bucket-name.s3.amazonaws.com/key</code> (HTTPS).</li>
 </ul>` },
     { type: 'text', body: `<h3>S3 Durability and Availability</h3>
-<p>S3 Standard provides <strong>11 nines of durability</strong> (99.999999999%) — data is automatically replicated across at least 3 Availability Zones. The probability of losing an object stored in S3 Standard is vanishingly small. S3 is also highly available: 99.99% uptime SLA.</p>
+<p>S3 Standard provides <strong>11 nines of durability</strong> (99.999999999%) — data is automatically replicated across at least 3 Availability Zones. The probability of losing an object stored in S3 Standard is vanishingly small. S3 Standard is designed for 99.99% availability (the SLA commits to 99.9%).</p>
 <h3>Bucket Creation and Basic Operations</h3>
 <pre><code># AWS CLI
 aws s3 mb s3://my-ds-bucket-2024 --region ap-south-1
@@ -340,7 +362,7 @@ url = s3.generate_presigned_url(
 )
 print(url)  # share this URL — expires in 1 hour</code></pre>` },
     { type: 'tip', body: `Organise your S3 bucket with a consistent <strong>data lake zone structure</strong>: <code>raw/</code> (original data, never modified), <code>processed/</code> (cleaned and transformed), <code>curated/</code> (aggregated, model-ready features), <code>models/</code> (trained model artifacts), <code>results/</code> (predictions, reports). This makes permissions, lifecycle policies, and cross-team collaboration much simpler to manage.` },
-    { type: 'exercise', title: 'Create a data lake bucket structure and upload sample data', hint: 'Create a bucket, create zone prefixes, upload a CSV to raw/, and list with CLI', solution: `# 1. Create the bucket
+    { type: 'exercise', lang: 'python', title: 'Create a data lake bucket structure and upload sample data', hint: 'Create a bucket, create zone prefixes, upload a CSV to raw/, and list with CLI', solution: `# 1. Create the bucket
 aws s3 mb s3://dsa-datalake-yourname --region ap-south-1
 
 # 2. Create placeholder files to simulate zone structure
@@ -349,16 +371,22 @@ echo "placeholder" | aws s3 cp - s3://dsa-datalake-yourname/processed/.keep
 echo "placeholder" | aws s3 cp - s3://dsa-datalake-yourname/curated/.keep
 echo "placeholder" | aws s3 cp - s3://dsa-datalake-yourname/models/.keep
 
-# 3. Upload sample data to raw zone
-aws s3 cp sales_2024.csv s3://dsa-datalake-yourname/raw/sales/year=2024/sales.csv
+# 3. Upload sample data to raw zone (sales.csv: Practice files button at the top of this lesson)
+aws s3 cp sales.csv s3://dsa-datalake-yourname/raw/sales/sales.csv
 
 # 4. List the bucket structure
 aws s3 ls s3://dsa-datalake-yourname/ --recursive
 
-# 5. In Python — read directly from S3 into pandas
+# 5. In Python — read directly from S3 into pandas (pip install s3fs)
 import pandas as pd
-df = pd.read_csv('s3://dsa-datalake-yourname/raw/sales/year=2024/sales.csv')
-print(df.head())` }
+df = pd.read_csv('s3://dsa-datalake-yourname/raw/sales/sales.csv')
+print(df.head())` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Creating a bucket outside us-east-1 without a location`, wrong:`s3 = boto3.client('s3', region_name='ap-south-1')
+s3.create_bucket(Bucket='dsa-demo-bucket')
+# IllegalLocationConstraintException`, right:`s3.create_bucket(Bucket='dsa-demo-bucket',
+    CreateBucketConfiguration={
+        'LocationConstraint': 'ap-south-1'})`, why:`Outside us-east-1 the API needs the Region in CreateBucketConfiguration as well as on the client.` }] },
+    { type:'resources', items:[{ title:`What is Amazon S3?`, url:`https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html`, kind:`Docs` }, { title:`Blocking public access to S3`, url:`https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html`, kind:`Docs` }] }
   ]
 };
 
@@ -396,6 +424,7 @@ aws s3api copy-object \\
   <li><strong>S3 Glacier Flexible Retrieval</strong> — retrieval in minutes to hours. Long-term archives.</li>
   <li><strong>S3 Glacier Deep Archive</strong> — 12-hour retrieval. Lowest cost. 7–10 year compliance archives.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/storage-classes.svg`, alt:`Six S3 storage classes from Standard to Glacier Deep Archive, each cheaper to store but slower or costlier to read`, caption:`Lifecycle rules move objects down this ladder automatically as they age.` },
     { type: 'text', body: `<h3>S3 Encryption</h3>
 <p>All S3 objects should be encrypted at rest. Options:</p>
 <ul>
@@ -407,7 +436,7 @@ aws s3api copy-object \\
 <h3>S3 Replication</h3>
 <p>Cross-Region Replication (CRR): automatically copies objects to a bucket in a different Region. Use for disaster recovery, legal compliance (data residency in multiple regions), or reducing latency for global users. Same-Region Replication (SRR): copies within the same Region — for log aggregation or sharing data between accounts.</p>` },
     { type: 'tip', body: `Enable <strong>S3 Intelligent-Tiering</strong> for any bucket storing data science artifacts (datasets, model checkpoints, experiment outputs) where access patterns are unpredictable. It automatically moves objects to the most cost-effective tier with no retrieval fees for the frequent-access tier. For training data accessed daily during active projects, it stays in Standard; after project completion, it moves to infrequent access automatically.` },
-    { type: 'exercise', title: 'Set up a lifecycle policy to archive old model artifacts', hint: 'Enable versioning, create a lifecycle rule to transition objects after 30 days to Glacier, delete expired versions after 90 days', solution: `# Via CLI
+    { type: 'exercise', lang: 'text', title: 'Set up a lifecycle policy to archive old model artifacts', hint: 'Enable versioning, create a lifecycle rule to transition objects after 30 days to Glacier, delete expired versions after 90 days', solution: `# Via CLI
 aws s3api put-bucket-lifecycle-configuration \\
   --bucket my-ds-bucket \\
   --lifecycle-configuration '{
@@ -428,11 +457,18 @@ aws s3api put-bucket-lifecycle-configuration \\
   }'
 
 # Verify
-aws s3api get-bucket-lifecycle-configuration --bucket my-ds-bucket` }
+aws s3api get-bucket-lifecycle-configuration --bucket my-ds-bucket` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Expiring objects but not their old versions`, wrong:`Versioning: Enabled
+Lifecycle: Expiration after 90 days
+→ old versions stay, and stay billed`, right:`Versioning: Enabled
+Lifecycle: Expiration after 90 days
+         + NoncurrentVersionExpiration 30 days`, why:`With versioning on, an expiration only adds a delete marker; the previous versions remain. Add a noncurrent-version rule to actually delete them.` }] },
+    { type:'resources', items:[{ title:`S3 storage classes`, url:`https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html`, kind:`Docs` }, { title:`Managing the lifecycle of objects`, url:`https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html`, kind:`Docs` }] }
   ]
 };
 
 L['aws-w2-l2'] = {
+  practice: 'assets/data/aws/sales.csv',
   title: 'Amazon RDS — Managed Relational Databases on AWS',
   sections: [
     { type: 'text', body: `<h2>What is Amazon RDS?</h2>
@@ -441,7 +477,7 @@ L['aws-w2-l2'] = {
 <ul>
   <li><strong>Automated backups</strong> — daily snapshots retained for 1–35 days. Point-in-time recovery to any second within the retention window.</li>
   <li><strong>Multi-AZ deployment</strong> — a standby replica in a second AZ. Automatic failover in 60–120 seconds if the primary fails. Zero data loss (synchronous replication). Recommended for production.</li>
-  <li><strong>Read Replicas</strong> — asynchronous copies of the primary DB for read scaling. Up to 5 replicas per instance. Can be promoted to standalone DB for DR. Useful for offloading analytics queries from the production OLTP database.</li>
+  <li><strong>Read Replicas</strong> — asynchronous copies of the primary DB for read scaling. Up to 15 replicas per instance for MySQL, MariaDB and PostgreSQL. Can be promoted to standalone DB for DR. Useful for offloading analytics queries from the production OLTP database.</li>
   <li><strong>Automated patching</strong> — OS and database engine patches applied during a maintenance window you define.</li>
   <li><strong>Encryption</strong> — at-rest encryption using KMS keys. In-transit encryption via SSL/TLS.</li>
 </ul>` },
@@ -471,28 +507,30 @@ print(df.head())</code></pre>
 <pre><code>import boto3, json
 client = boto3.client('secretsmanager', region_name='ap-south-1')
 secret = json.loads(client.get_secret_value(SecretId='prod/rds/credentials')['SecretString'])
-conn = psycopg2.connect(host=secret['host'], user=secret['username'], password=secret['password'], ...)</code></pre>` },
+conn = psycopg2.connect(host=secret['host'], user=secret['username'], password=secret['password'],
+                        dbname=secret.get('dbname', 'postgres'), port=5432)</code></pre>` },
     { type: 'tip', body: `Always place RDS instances inside a <strong>private VPC subnet</strong> — never expose them to the public internet. Connect from EC2 instances, Lambda functions, or SageMaker instances in the same VPC. Use a <strong>Security Group</strong> on the RDS instance that only allows inbound on port 5432/3306 from the security group of your application servers — not from 0.0.0.0/0.` },
     { type: 'text', body: `<h3>Amazon Aurora</h3>
-<p>Aurora is AWS's proprietary cloud-native relational database — MySQL and PostgreSQL compatible but 5× faster than standard MySQL and 3× faster than standard PostgreSQL, at 1/10th the cost of commercial databases (Oracle, SQL Server).</p>
+<p>Aurora is AWS's cloud-native relational database — MySQL- and PostgreSQL-compatible, with storage that is replicated six ways across three AZs. AWS quotes up to 5× the throughput of standard MySQL and 3× that of standard PostgreSQL; measure with your own workload before relying on that.</p>
 <p>Aurora key advantages for data science:</p>
 <ul>
-  <li><strong>Aurora Serverless v2</strong> — auto-scales capacity up and down based on load. Ideal for variable ML workloads: scales to 0 when idle (near-zero cost), scales up instantly during training data queries.</li>
-  <li><strong>Aurora Global Database</strong> — replicates to 5 other Regions with &lt;1s lag. For global ML applications.</li>
+  <li><strong>Aurora Serverless v2</strong> — scales capacity up and down with load, and can pause at 0 capacity when idle (supported since late 2024). Good for variable workloads.</li>
+  <li><strong>Aurora Global Database</strong> — replicates to other Regions with typically under a second of lag. For global applications and disaster recovery.</li>
   <li><strong>Parallel Query</strong> — pushes analytical query processing to the distributed Aurora storage layer, accelerating large analytical queries without affecting OLTP performance.</li>
 </ul>` },
-    { type: 'exercise', title: 'Create an RDS PostgreSQL instance and load a dataset', hint: 'Launch a free-tier RDS PostgreSQL instance in a VPC, connect via psycopg2, create a table, and load a CSV', solution: `1. RDS Console → Create database → Standard create → PostgreSQL → Free tier template.
-2. Settings: DB identifier "ds-postgres", Master username "admin", auto-generate password.
-3. Instance: db.t3.micro (free tier). Storage: 20 GB gp2.
-4. Connectivity: VPC default, public access: No (or Yes for initial testing only). Create.
-5. Wait ~5 minutes for "Available" status. Note endpoint.
+    { type: 'exercise', lang: 'python', title: 'Create an RDS PostgreSQL instance and load a dataset', hint: 'Launch a free-tier RDS PostgreSQL instance in a VPC, connect via psycopg2, create a table, and load a CSV', solution: `1. RDS Console → Create database → Standard create → PostgreSQL → Free tier template.
+2. Settings: DB identifier "ds-postgres", Master username "postgres", auto-generate password (copy it when shown).
+3. Instance: db.t3.micro or db.t4g.micro (free-tier eligible). Storage: 20 GB gp3.
+4. Connectivity: default VPC. Public access: Yes — for this exercise only, so your laptop can connect;
+   then edit the instance's security group → inbound rule → PostgreSQL (5432) from My IP. Create.
+5. Wait ~5 minutes for "Available" status. Note the endpoint. Delete the instance when you finish.
 
 import psycopg2, pandas as pd
 
 # Connect (use public access temporarily for testing)
 conn = psycopg2.connect(
     host='ds-postgres.xxxx.ap-south-1.rds.amazonaws.com',
-    database='postgres', user='admin', password='your-password', port=5432)
+    database='postgres', user='postgres', password='your-password', port=5432)
 
 cur = conn.cursor()
 cur.execute("""
@@ -501,13 +539,18 @@ cur.execute("""
     product VARCHAR(100), sales NUMERIC(12,2))""")
 conn.commit()
 
-# Load CSV into the table
-df = pd.read_csv('sales.csv')
-for _, row in df.iterrows():
-    cur.execute("INSERT INTO sales VALUES (%s,%s,%s,%s,%s)", tuple(row))
+# Load sales.csv (Practice files) — keep the five columns the table has
+from psycopg2.extras import execute_values
+df = pd.read_csv('sales.csv')[['order_id', 'order_date', 'region', 'product', 'sales']]
+execute_values(cur, "INSERT INTO sales VALUES %s", df.itertuples(index=False, name=None))
 conn.commit()
 print(f"Loaded {len(df)} rows")
-cur.close(); conn.close()` }
+cur.close(); conn.close()` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Opening the database to the whole internet`, wrong:`Security group inbound:
+  PostgreSQL 5432 from 0.0.0.0/0`, right:`Security group inbound:
+  PostgreSQL 5432 from My IP (for a lab)
+  or from the app's security group`, why:`0.0.0.0/0 lets every scanner on the internet try your password. Allow only the addresses or security groups that need the database — and switch public access off for anything real.` }] },
+    { type:'resources', items:[{ title:`What is Amazon RDS?`, url:`https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html`, kind:`Docs` }, { title:`Working with read replicas`, url:`https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html`, kind:`Docs` }] }
   ]
 };
 
@@ -571,7 +614,7 @@ for item in response['Items']:
 </ul>
 <h3>Global Secondary Indexes (GSI)</h3>
 <p>A GSI lets you query on an attribute other than the primary key — essentially a separate view of the table with a different key. Example: a "ModelRegistry" table keyed on (model_name, version) might have a GSI on (status, training_date) so you can query "all production models trained in 2024" efficiently.</p>` },
-    { type: 'exercise', title: 'Build a real-time feature store table in DynamoDB', hint: 'Create a table with customer_id as partition key, write feature items, and query them for inference', solution: `import boto3
+    { type: 'exercise', lang: 'text', title: 'Build a real-time feature store table in DynamoDB', hint: 'Create a table with customer_id as partition key, write feature items, and query them for inference', solution: `import boto3
 
 dynamodb = boto3.resource('dynamodb', region_name='ap-south-1')
 
@@ -602,11 +645,18 @@ def get_features_for_inference(customer_id):
     resp = table.get_item(Key={'customer_id': customer_id})
     return resp.get('Item', {})
 
-print(get_features_for_inference('C001'))` }
+print(get_features_for_inference('C001'))` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Writing Python floats to DynamoDB`, wrong:`table.put_item(Item={'model_name': 'churn',
+    'version': 'v3', 'accuracy': 0.923})
+# TypeError: Float types are not supported`, right:`from decimal import Decimal
+table.put_item(Item={'model_name': 'churn',
+    'version': 'v3', 'accuracy': Decimal('0.923')})`, why:`boto3's DynamoDB resource stores numbers as Decimal to avoid rounding errors and rejects float. Convert with Decimal(str(x)) — or store the number as a string, as the lesson does.` }] },
+    { type:'resources', items:[{ title:`DynamoDB core components`, url:`https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html`, kind:`Docs` }, { title:`NoSQL design for DynamoDB`, url:`https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html`, kind:`Guide` }] }
   ]
 };
 
 L['aws-w2-l4'] = {
+  practice: 'assets/data/aws/sales.csv',
   title: 'Amazon Redshift — Cloud Data Warehouse',
   sections: [
     { type: 'text', body: `<h2>What is Amazon Redshift?</h2>
@@ -646,7 +696,7 @@ SELECT r.region, s.product, SUM(s.sales)
 FROM data_lake.raw_sales s
 JOIN redshift_schema.regions r ON s.region_code = r.code
 GROUP BY 1, 2;</code></pre>` },
-    { type: 'tip', body: `Use <strong>Parquet format</strong> for all data going into Redshift Spectrum and Redshift COPY. Parquet is columnar, compressed, and schema-embedded — COPY runs 10–20× faster than CSV, uses less S3 storage, and supports predicate pushdown (Redshift reads only the row groups that match your WHERE clause). Convert CSVs to Parquet in AWS Glue before loading.` },
+    { type: 'tip', body: `Use <strong>Parquet format</strong> for all data going into Redshift Spectrum and Redshift COPY. Parquet is columnar, compressed, and schema-embedded — COPY loads it much faster than CSV, it uses less S3 storage, and Spectrum can skip data it does not need (predicate pushdown) (Redshift reads only the row groups that match your WHERE clause). Convert CSVs to Parquet in AWS Glue before loading.` },
     { type: 'text', body: `<h3>Connecting to Redshift from Python</h3>
 <pre><code>import redshift_connector  # pip install redshift-connector
 import pandas as pd
@@ -675,9 +725,12 @@ print(df)</code></pre>
   <li><strong>Use VACUUM and ANALYZE</strong> — reclaim space from deleted rows and update table statistics for the query planner.</li>
   <li><strong>Result caching</strong> — Redshift caches query results. Identical queries return instantly without compute cost.</li>
 </ul>` },
-    { type: 'exercise', title: 'Load a Parquet dataset into Redshift and run analytics queries', hint: 'Convert a CSV to Parquet with pandas, upload to S3, create a Redshift table, COPY the data, and run aggregation queries', solution: `# Step 1: Convert CSV to Parquet
+    { type: 'exercise', lang: 'python', title: 'Load a Parquet dataset into Redshift and run analytics queries', hint: 'Convert a CSV to Parquet with pandas, upload to S3, create a Redshift table, COPY the data, and run aggregation queries', solution: `# Step 1: Convert CSV to Parquet with exactly the table's columns, in the table's order
+# (COPY … FORMAT AS PARQUET matches columns by position)
 import pandas as pd
-df = pd.read_csv('sales.csv', parse_dates=['order_date'])
+df = pd.read_csv('sales.csv')
+df['order_date'] = pd.to_datetime(df['order_date']).dt.date      # a DATE, not a timestamp
+df = df[['order_id', 'order_date', 'region', 'category', 'sales', 'profit']]
 df.to_parquet('sales.parquet', index=False)
 
 import boto3
@@ -709,11 +762,18 @@ FORMAT AS PARQUET;
 SELECT category, SUM(sales) as revenue, AVG(profit/sales) as margin
 FROM sales_fact WHERE EXTRACT(YEAR FROM order_date) = 2024
 GROUP BY category ORDER BY revenue DESC;
-"""` }
+"""` },
+    { type:'mistakes', lang:`python`, items:[{ title:`A Parquet file whose columns don't match the table`, wrong:`df.to_parquet('sales.parquet')   # 8 columns
+# COPY sales_fact … FORMAT AS PARQUET
+# → error: 6 columns in the table`, right:`cols = ['order_id', 'order_date', 'region',
+        'category', 'sales', 'profit']
+df[cols].to_parquet('sales.parquet', index=False)`, why:`COPY from Parquet maps columns by position, so the file must have the table's columns in the table's order.` }] },
+    { type:'resources', items:[{ title:`Loading data into Redshift — best practices`, url:`https://docs.aws.amazon.com/redshift/latest/dg/c_loading-data-best-practices.html`, kind:`Guide` }, { title:`COPY command`, url:`https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html`, kind:`Reference` }] }
   ]
 };
 
 L['aws-w2-l5'] = {
+  practice: 'assets/data/aws/sales.csv',
   title: 'Data Lake Architecture on AWS',
   sections: [
     { type: 'text', body: `<h2>What is a Data Lake?</h2>
@@ -734,6 +794,7 @@ Ingestion → Storage → Processing → Consumption
   <li><strong>Processed zone</strong> (silver) — cleaned, validated, and standardised. Standardised formats (Parquet), correct data types, deduplication, null handling, schema enforcement. Built by Glue ETL or EMR jobs from the raw zone.</li>
   <li><strong>Curated zone</strong> (gold) — business-ready, domain-specific datasets. Aggregations, joins across sources, feature-engineered datasets for ML. What data scientists and BI analysts primarily query.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/data-lake.svg`, alt:`Sources flow into raw, processed and curated zones in S3, queried by Athena, SageMaker and QuickSight through the Glue Data Catalog`, caption:`Land raw data once, never edit it, and rebuild the other zones from it whenever the logic changes.` },
     { type: 'text', body: `<h3>AWS Lake Formation</h3>
 <p>AWS Lake Formation is a managed service that simplifies building and securing a data lake on top of S3 and Glue. Key features:</p>
 <ul>
@@ -752,7 +813,7 @@ Ingestion → Storage → Processing → Consumption
   <tr><td>Best for</td><td>ML training data, raw storage, exploration</td><td>BI dashboards, regular reports</td></tr>
 </table>` },
     { type: 'tip', body: `Use the <strong>lakehouse pattern</strong>: store everything in S3 (cheap, flexible), run ML workloads directly on S3 via Athena and SageMaker, and load only the most-queried, well-defined business datasets into Redshift. This gives you the flexibility of a data lake for ML and the performance of a data warehouse for BI — without paying to store all raw data in Redshift.` },
-    { type: 'exercise', title: 'Design a data lake zone structure with Glue catalog tables', hint: 'Create S3 zone prefixes, run a Glue crawler on the processed zone, and query with Athena', solution: `# Zone structure in S3
+    { type: 'exercise', lang: 'python', title: 'Design a data lake zone structure with Glue catalog tables', hint: 'Create S3 zone prefixes, run a Glue crawler on the processed zone, and query with Athena', solution: `# Zone structure in S3
 zones = ['raw', 'processed', 'curated']
 import boto3
 s3 = boto3.client('s3')
@@ -775,13 +836,15 @@ s3.upload_file('/tmp/sales.parquet', 'my-datalake', 'processed/sales/sales.parqu
 # aws glue start-crawler --name "processed-sales-crawler"
 
 # After crawler completes, query in Athena:
-# SELECT region, SUM(sales) as total FROM datalake_db.sales GROUP BY region;` }
+# SELECT region, SUM(sales) as total FROM datalake_db.sales GROUP BY region;` },
+    { type:'resources', items:[{ title:`What is AWS Lake Formation?`, url:`https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html`, kind:`Docs` }] }
   ]
 };
 
 /* ─── MODULE 3 — Data Processing & ETL ──────────────────────────────────── */
 
 L['aws-w3-l1'] = {
+  practice: 'assets/data/aws/sales.csv',
   title: 'AWS Glue — Crawlers, Data Catalog & ETL Jobs',
   sections: [
     { type: 'text', body: `<h2>What is AWS Glue?</h2>
@@ -835,9 +898,12 @@ raw = glueContext.create_dynamic_frame.from_catalog(
 df = raw.toDF()
 
 # Transform
-df = df.filter(df['status'] == 'completed')
-df = df.dropDuplicates(['order_id'])
-df = df.withColumn('profit_margin', df['profit'] / df['sales'])
+from pyspark.sql.functions import col, to_date, year, month
+df = df.filter(col('status') == 'completed').dropDuplicates(['order_id'])
+df = (df.withColumn('order_date', to_date(col('order_date')))
+        .withColumn('profit_margin', col('profit') / col('sales'))
+        .withColumn('year', year('order_date'))          # partition columns must exist
+        .withColumn('month', month('order_date')))
 
 # Write to processed zone as Parquet
 df.write.mode('overwrite').partitionBy('year', 'month').parquet(
@@ -845,7 +911,7 @@ df.write.mode('overwrite').partitionBy('year', 'month').parquet(
 
 job.commit()</code></pre>` },
     { type: 'tip', body: `Use <strong>Glue job bookmarks</strong> for incremental ETL. On the first run, the bookmark is empty and the job processes all data. On subsequent runs, it tracks the high-water mark (last processed S3 path or timestamp) and only processes new data. This makes nightly ETL jobs run in minutes rather than hours by skipping already-processed files.` },
-    { type: 'exercise', title: 'Create a Glue crawler and ETL job to process raw sales data', hint: 'Create a Glue service role, run a crawler on your raw zone, write a PySpark ETL script to filter and convert to Parquet', solution: `# 1. Create Glue service role in IAM with:
+    { type: 'exercise', lang: 'python', title: 'Create a Glue crawler and ETL job to process raw sales data', hint: 'Create a Glue service role, run a crawler on your raw zone, write a PySpark ETL script to filter and convert to Parquet', solution: `# 1. Create Glue service role in IAM with:
 #    - AWSGlueServiceRole (managed policy)
 #    - AmazonS3FullAccess (or scoped bucket policy)
 
@@ -872,11 +938,18 @@ clean = df.filter(df.status == 'completed').dropDuplicates(['order_id'])
 clean.write.mode('overwrite').parquet('s3://my-lake/processed/sales/')
 job.commit()
 
-# 4. Run the job → monitor in Glue Console → verify Parquet files in processed zone` }
+# 4. Run the job → monitor in Glue Console → verify Parquet files in processed zone` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Partitioning by columns that don't exist`, wrong:`df.write.partitionBy('year', 'month') \\
+  .parquet('s3://my-lake/processed/sales/')
+# AnalysisException: year not found`, right:`df = (df.withColumn('year', year('order_date'))
+        .withColumn('month', month('order_date')))
+df.write.partitionBy('year', 'month').parquet(…)`, why:`partitionBy needs real columns. Derive them from the date first; Spark then writes year=2024/month=3/ folders that Athena can prune.` }] },
+    { type:'resources', items:[{ title:`Glue crawlers`, url:`https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html`, kind:`Docs` }, { title:`Job bookmarks`, url:`https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html`, kind:`Docs` }] }
   ]
 };
 
 L['aws-w3-l2'] = {
+  practice: 'assets/data/aws/sales.csv',
   title: 'Amazon Athena — Serverless SQL on S3',
   sections: [
     { type: 'text', body: `<h2>What is Amazon Athena?</h2>
@@ -911,6 +984,7 @@ LOCATION 's3://my-lake/processed/sales/';
 
 -- Load partition metadata
 MSCK REPAIR TABLE datalake_db.sales;</code></pre>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/athena-partitions.svg`, alt:`Twenty-four monthly partition folders; a query for March 2024 reads only one of them`, caption:`Partition on the columns you filter by, store as Parquet, and Athena reads (and bills) far less.` },
     { type: 'text', body: `<h3>Querying Data</h3>
 <pre><code>-- Basic aggregation
 SELECT region, SUM(sales) as total_sales, AVG(profit/sales) as avg_margin
@@ -957,20 +1031,21 @@ print(df)</code></pre>` },
     { type: 'tip', body: `<strong>Use Parquet + partitioning to reduce Athena costs by 95%+.</strong> A 100 GB CSV scans 100 GB at $0.50/query. The same data in Parquet scans 5–10 GB (columnar compression). Add date partitioning and a WHERE year=2024 filter — Athena reads only 1 month of data instead of 5 years. A query that cost $0.50 on CSV can cost $0.002 on partitioned Parquet.` },
     { type: 'text', body: `<h3>Athena Federated Query</h3>
 <p>Athena can query data sources beyond S3 using Lambda-based connectors. Query RDS, DynamoDB, Redshift, CloudWatch Logs, DocumentDB, and even on-premises JDBC sources directly from Athena SQL — joining them with S3 data in a single query.</p>
-<pre><code>-- Join S3 data with RDS data (via federated connector)
+<pre><code>-- Join S3 data with RDS data. "rds_catalog" is the name you gave the connector
+-- when you registered it as an Athena data source (catalog.database.table)
 SELECT s.order_id, c.customer_name, s.sales
 FROM datalake_db.sales s
-JOIN lambda:rds_connector.customers c ON s.customer_id = c.id
+JOIN rds_catalog.crm.customers c ON s.customer_id = c.id
 WHERE s.year = 2024;</code></pre>
 <h3>Athena for ML</h3>
-<p>Athena integrates with SageMaker via the <strong>Athena ML</strong> feature — invoke a SageMaker endpoint directly from a SQL query:</p>
+<p>Athena can call a SageMaker endpoint from SQL (Athena ML). Declare the function with <code>USING EXTERNAL FUNCTION … SAGEMAKER</code>, then use it like any function (Athena engine v2 or later):</p>
 <pre><code>-- Score every customer using a deployed SageMaker model
-SELECT customer_id, age, spend,
-  ML_PREDICT(USING FUNCTION predict_churn(age INT, spend DOUBLE)
-  RETURNS DOUBLE TYPE SAGEMAKER_INVOKE_ENDPOINT
-  WITH (sagemaker_endpoint = 'churn-endpoint-v2'))(age, spend) as churn_score
+USING EXTERNAL FUNCTION predict_churn(age INTEGER, spend DOUBLE)
+    RETURNS DOUBLE
+    SAGEMAKER 'churn-endpoint-v2'
+SELECT customer_id, age, spend, predict_churn(age, spend) AS churn_score
 FROM datalake_db.customers;</code></pre>` },
-    { type: 'exercise', title: 'Run partitioned Athena queries and measure cost savings', hint: 'Create a partitioned Parquet table, run a query with and without partition filter, compare data scanned', solution: `-- 1. Create partitioned table
+    { type: 'exercise', lang: 'python', title: 'Run partitioned Athena queries and measure cost savings', hint: 'Create a partitioned Parquet table, run a query with and without partition filter, compare data scanned', solution: `-- 1. Create partitioned table
 CREATE EXTERNAL TABLE datalake_db.sales_partitioned (
   order_id STRING, region STRING, category STRING,
   sales DOUBLE, profit DOUBLE
@@ -992,14 +1067,21 @@ WHERE year = 2024 AND month = 3;
 
 -- 4. From Python: use PyAthena for easier querying
 -- pip install pyathena
+import pandas as pd
 from pyathena import connect
 conn = connect(s3_staging_dir='s3://my-bucket/athena-results/', region_name='ap-south-1')
 df = pd.read_sql("SELECT * FROM datalake_db.sales_partitioned WHERE year=2024 LIMIT 100", conn)
-print(df.head())` }
+print(df.head())` },
+    { type:'mistakes', lang:`sql`, items:[{ title:`Scanning the whole lake for one month`, wrong:`SELECT * FROM datalake_db.sales;`, right:`SELECT region, SUM(sales) AS total
+FROM datalake_db.sales
+WHERE year = 2024 AND month = 3
+GROUP BY region;`, why:`Athena charges for bytes scanned. Filter on partition columns and name only the columns you need — with Parquet, unread columns are not scanned.` }] },
+    { type:'resources', items:[{ title:`Partitioning data in Athena`, url:`https://docs.aws.amazon.com/athena/latest/ug/partitions.html`, kind:`Docs` }, { title:`Athena performance tuning`, url:`https://docs.aws.amazon.com/athena/latest/ug/performance-tuning.html`, kind:`Guide` }, { title:`Using machine learning with Athena`, url:`https://docs.aws.amazon.com/athena/latest/ug/querying-mlmodel.html`, kind:`Docs` }] }
   ]
 };
 
 L['aws-w3-l3'] = {
+  practice: 'assets/data/aws/words.txt',
   title: 'Amazon EMR — Spark & Hadoop Clusters on AWS',
   sections: [
     { type: 'text', body: `<h2>What is Amazon EMR?</h2>
@@ -1044,8 +1126,8 @@ from pyspark.sql.functions import col, sum as spark_sum, year, month
 
 spark = SparkSession.builder.appName("SalesETL").getOrCreate()
 
-# Read from S3 (EMRFS)
-df = spark.read.parquet("s3://my-lake/raw/sales/")
+# Read the raw CSV from S3 (EMRFS)
+df = spark.read.csv("s3://my-lake/raw/sales/", header=True, inferSchema=True)
 
 # Transform
 clean = (df
@@ -1078,7 +1160,7 @@ aws emr-serverless start-job-run \\
       "s3MonitoringConfiguration": {"logUri": "s3://my-bucket/emr-logs/"}
     }
   }'</code></pre>` },
-    { type: 'exercise', title: 'Run a PySpark word count on EMR Serverless', hint: 'Create an EMR Serverless application, upload a PySpark script to S3, submit the job, and check output', solution: `# 1. Upload PySpark script to S3
+    { type: 'exercise', lang: 'text', title: 'Run a PySpark word count on EMR Serverless', hint: 'Create an EMR Serverless application, upload a PySpark script to S3, submit the job, and check output', solution: `# 1. Upload PySpark script to S3
 # wordcount.py:
 from pyspark.sql import SparkSession
 spark = SparkSession.builder.appName("WordCount").getOrCreate()
@@ -1096,11 +1178,13 @@ aws emr-serverless start-job-run \\
   --job-driver '{"sparkSubmit":{"entryPoint":"s3://my-bucket/scripts/wordcount.py"}}'
 
 # 4. Monitor: aws emr-serverless get-job-run --application-id APP_ID --job-run-id JOB_ID
-# 5. Check results: aws s3 ls s3://my-bucket/output/wordcount/` }
+# 5. Check results: aws s3 ls s3://my-bucket/output/wordcount/` },
+    { type:'resources', items:[{ title:`What is EMR Serverless?`, url:`https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html`, kind:`Docs` }] }
   ]
 };
 
 L['aws-w3-l4'] = {
+  practice: 'assets/data/aws/sales.csv',
   title: 'AWS Lambda — Serverless Functions for Data Transforms',
   sections: [
     { type: 'text', body: `<h2>What is AWS Lambda?</h2>
@@ -1123,14 +1207,14 @@ L['aws-w3-l4'] = {
 </ul>` },
     { type: 'text', body: `<h3>S3-Triggered Lambda</h3>
 <pre><code>import json, boto3, pandas as pd
-from io import StringIO
+from urllib.parse import unquote_plus
 
 s3 = boto3.client('s3')
 
 def lambda_handler(event, context):
-    # Get bucket and key from the S3 event
+    # Get bucket and key from the S3 event (keys arrive URL-encoded: "my file.csv" → "my+file.csv")
     bucket = event['Records'][0]['s3']['bucket']['name']
-    key = event['Records'][0]['s3']['object']['key']
+    key = unquote_plus(event['Records'][0]['s3']['object']['key'])
 
     # Read the uploaded CSV
     obj = s3.get_object(Bucket=bucket, Key=key)
@@ -1183,13 +1267,13 @@ def lambda_handler(event, context):
         'churn_probability': churn_probability,
         'risk_level': 'HIGH' if churn_probability > 0.6 else 'MEDIUM' if churn_probability > 0.3 else 'LOW'
     }</code></pre>` },
-    { type: 'exercise', title: 'Create an S3-triggered Lambda that validates and transforms data', hint: 'Write a Lambda function, add the AWSSDKPandas layer, configure S3 event trigger, and test with a CSV upload', solution: `# Lambda function code (Python 3.11):
+    { type: 'exercise', lang: 'python', title: 'Create an S3-triggered Lambda that validates and transforms data', hint: 'Write a Lambda function, add the AWSSDKPandas layer, configure S3 event trigger, and test with a CSV upload', solution: `# Lambda function code (Python 3.12):
 import awswrangler as wr
-import boto3
+from urllib.parse import unquote_plus
 
 def lambda_handler(event, context):
     bucket = event['Records'][0]['s3']['bucket']['name']
-    key = event['Records'][0]['s3']['object']['key']
+    key = unquote_plus(event['Records'][0]['s3']['object']['key'])
 
     if not key.endswith('.csv') or not key.startswith('raw/'):
         return {'skipped': True}
@@ -1207,16 +1291,25 @@ def lambda_handler(event, context):
     return {'rows': len(df), 'output': out_key}
 
 # Setup:
-# 1. Lambda Console → Create function → Python 3.11 → name "s3-data-validator"
+# 1. Lambda Console → Create function → Python 3.12 → name "s3-data-validator"
 # 2. Layers → Add layer → AWS-provided → AWSSDKPandas
 # 3. IAM role: add S3 read+write permissions
 # 4. S3 → your bucket → Properties → Event notifications → Add:
 #    Event type: s3:ObjectCreated:* → Prefix: raw/ → Destination: Lambda → select function
-# 5. Upload a CSV to raw/ → check CloudWatch logs for function output` }
+# 5. Upload a CSV to raw/ → check CloudWatch logs for function output` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Using the S3 event key as-is`, wrong:`key = event['Records'][0]['s3']['object']['key']
+# 'raw/may+sales.csv' → NoSuchKey`, right:`from urllib.parse import unquote_plus
+key = unquote_plus(
+    event['Records'][0]['s3']['object']['key'])`, why:`S3 URL-encodes keys in event notifications (a space arrives as +). Decode before calling get_object.` }, { title:`A trigger that fires on its own output`, wrong:`Trigger: s3:ObjectCreated:* on the whole bucket
+Function writes processed/… to the same bucket
+→ endless invocations`, right:`Trigger: prefix raw/ (and suffix .csv)
+Function writes to processed/`, why:`If the function's output matches the trigger, every write invokes it again — a loop that runs up a bill. Filter the trigger by prefix, or write to another bucket.` }] },
+    { type:'resources', items:[{ title:`Tutorial: using an S3 trigger to invoke a Lambda function`, url:`https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html`, kind:`Tutorial` }, { title:`AWS SDK for pandas (awswrangler)`, url:`https://aws-sdk-pandas.readthedocs.io/en/stable/`, kind:`Docs` }] }
   ]
 };
 
 L['aws-w3-l5'] = {
+  practice: 'assets/data/aws/sales.csv',
   title: 'AWS Glue DataBrew — No-Code Data Preparation',
   sections: [
     { type: 'text', body: `<h2>What is AWS Glue DataBrew?</h2>
@@ -1260,17 +1353,19 @@ L['aws-w3-l5'] = {
   <tr><td>Multi-terabyte data at scale</td><td>— Has limits</td><td>✓ MPP Spark</td></tr>
 </table>
 <p>In practice: use DataBrew for the initial data quality assessment and simple cleaning; graduate to Glue ETL jobs when the transformation logic exceeds what the DataBrew UI can express.</p>` },
-    { type: 'exercise', title: 'Profile a dataset and build a DataBrew cleaning recipe', hint: 'Create a DataBrew dataset from S3, run a profile job, build a recipe to handle nulls and standardise a numeric column, run the recipe job', solution: `1. DataBrew Console → Datasets → Create dataset
+    { type: 'exercise', lang: 'text', title: 'Profile a dataset and build a DataBrew cleaning recipe', hint: 'Create a DataBrew dataset from S3, run a profile job, build a recipe to handle nulls and standardise a numeric column, run the recipe job', solution: `1. DataBrew Console → Datasets → Create dataset
    Name: "raw-sales" → Source: Amazon S3 → select s3://my-lake/raw/sales/sales.csv → Create.
 
 2. Projects → Create project
    Name: "sales-cleaning" → Dataset: raw-sales → Create new recipe → IAM role → Create.
 
-3. In the DataBrew project grid:
-   a. Click "sales" column header → Missing values → Fill with mode.
-   b. Click "order_date" column → Change type → Date → format MM/DD/YYYY.
-   c. Click "sales" column → Normalise → Min-Max scaling (0–1 range).
-   d. Remove "internal_notes" column (irrelevant).
+3. In the DataBrew project grid (sales.csv from the Practice files):
+   a. "region" column → Format → Remove leading and trailing whitespace, then Change to capital case
+      (" west", "WEST" and "West " all become "West").
+   b. "profit" column → Missing values → Fill with median.
+   c. Duplicates → Remove duplicate rows (25 exact copies).
+   d. "status" column → Filter → keep "completed".
+   e. "order_date" column → check the type is date (format yyyy-MM-dd).
 
 4. Profile Job → Create profile job → Name: "sales-profile" → Full dataset → S3 output → Run.
    View profile: note missing value % per column, value distributions.
@@ -1278,7 +1373,8 @@ L['aws-w3-l5'] = {
 5. Recipe Job → Publish recipe → Create job → Name: "sales-clean-job"
    Output: s3://my-lake/processed/sales/ → Format: Parquet → Run.
 
-6. Check processed zone: aws s3 ls s3://my-lake/processed/sales/` }
+6. Check processed zone: aws s3 ls s3://my-lake/processed/sales/` },
+    { type:'resources', items:[{ title:`What is AWS Glue DataBrew?`, url:`https://docs.aws.amazon.com/databrew/latest/dg/what-is.html`, kind:`Docs` }] }
   ]
 };
 
@@ -1292,9 +1388,9 @@ L['aws-w4-l1'] = {
 <p>Amazon SageMaker Studio is a web-based, fully integrated development environment (IDE) for machine learning. It brings together every SageMaker capability — notebooks, training jobs, experiments, model registry, pipelines, feature store, and monitoring — into a single interface accessible from a browser.</p>
 <h3>SageMaker Studio Components</h3>
 <ul>
-  <li><strong>Studio Notebooks</strong> — Jupyter-compatible notebooks running on dedicated persistent storage (EFS). Unlike local notebooks, the kernel runs on a managed EC2 instance (configurable: ml.t3.medium through ml.p4d.24xlarge). You can switch instance type mid-session without losing work.</li>
+  <li><strong>JupyterLab and Code Editor spaces</strong> — in the current Studio (since late 2023) you create a "space" that runs JupyterLab or Code Editor (VS Code) on an instance you choose (ml.t3.medium up to GPU instances), with its own storage. Stop the space to stop paying; change the instance type while it is stopped. (The older "Studio Classic" ran notebooks on shared EFS storage.)</li>
   <li><strong>Launcher</strong> — the home page. Launch notebooks, open terminals, access JumpStart, view running instances.</li>
-  <li><strong>SageMaker JumpStart</strong> — a model hub with pre-built ML solutions and foundation models (Llama 2, Stable Diffusion, Hugging Face models) that can be deployed to a SageMaker endpoint in a few clicks.</li>
+  <li><strong>SageMaker JumpStart</strong> — a model hub with foundation models (Llama, Mistral, Stable Diffusion and many Hugging Face models) and solution templates that can be fine-tuned or deployed to an endpoint in a few clicks.</li>
   <li><strong>Canvas</strong> — no-code AutoML tool for business analysts. Upload data, select target column, AutoML trains and evaluates models, generates predictions.</li>
 </ul>` },
     { type: 'text', body: `<h3>Setting Up SageMaker Studio</h3>
@@ -1313,7 +1409,8 @@ aws sagemaker create-user-profile \\
   --domain-id "DOMAIN_ID" \\
   --user-profile-name "data-scientist-1"</code></pre>
 <h3>SageMaker SDK Basics</h3>
-<pre><code>import sagemaker
+<pre><code># SageMaker Python SDK v2 — %pip install -q "sagemaker>=2.200,<3" (see the tip in Week 1, Lesson 3)
+import sagemaker
 from sagemaker import Session, get_execution_role
 
 session = Session()
@@ -1330,7 +1427,7 @@ import boto3
 s3 = boto3.client('s3')
 s3.upload_file('train.csv', bucket, 'data/train.csv')
 train_input = f"s3://{bucket}/data/train.csv"</code></pre>` },
-    { type: 'tip', body: `Create a <strong>SageMaker Lifecycle Configuration</strong> to auto-install packages when a notebook kernel starts. Add pip installs, conda installs, or custom setup scripts that run every time a user opens a notebook — so every team member gets a consistent environment without manual setup. This also pre-warms expensive GPU kernels so the first cell runs immediately.` },
+    { type: 'tip', body: `Create a <strong>SageMaker Lifecycle Configuration</strong> to auto-install packages when a notebook kernel starts. Add pip installs, conda installs, or custom setup scripts that run every time a user opens a notebook — so every team member gets a consistent environment without manual setup.` },
     { type: 'text', body: `<h3>SageMaker Studio vs Local Jupyter</h3>
 <table>
   <tr><th>Feature</th><th>Local Jupyter</th><th>SageMaker Studio</th></tr>
@@ -1341,7 +1438,7 @@ train_input = f"s3://{bucket}/data/train.csv"</code></pre>` },
   <tr><td>Model deployment</td><td>Flask/FastAPI yourself</td><td>One-line endpoint deployment</td></tr>
   <tr><td>Cost</td><td>Flat (always running)</td><td>Pay per use (stop kernels when idle)</td></tr>
 </table>` },
-    { type: 'exercise', title: 'Launch a SageMaker Studio notebook and explore the SDK', hint: 'Create a Studio domain, add a user profile, launch a notebook on ml.t3.medium, run SageMaker SDK to list S3 default bucket', solution: `# In a SageMaker Studio notebook (ml.t3.medium kernel):
+    { type: 'exercise', lang: 'python', title: 'Launch a SageMaker Studio notebook and explore the SDK', hint: 'Create a Studio domain, add a user profile, launch a notebook on ml.t3.medium, run SageMaker SDK to list S3 default bucket', solution: `# In a SageMaker Studio notebook (ml.t3.medium kernel):
 import sagemaker, boto3
 
 session = sagemaker.Session()
@@ -1361,7 +1458,8 @@ import pandas as pd
 df = pd.DataFrame({'x': range(100), 'y': [i*2+1 for i in range(100)]})
 df.to_csv('/tmp/train.csv', index=False)
 s3_path = session.upload_data('/tmp/train.csv', key_prefix='demo/data')
-print("Uploaded to:", s3_path)` }
+print("Uploaded to:", s3_path)` },
+    { type:'resources', items:[{ title:`Amazon SageMaker Studio`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated.html`, kind:`Docs` }, { title:`SageMaker Python SDK v2 documentation`, url:`https://sagemaker.readthedocs.io/en/v2.232.2/`, kind:`Docs`, note:`the version these lessons use` }] }
   ]
 };
 
@@ -1380,6 +1478,7 @@ L['aws-w4-l2'] = {
   <li><strong>DeepAR</strong> — probabilistic time-series forecasting using RNN. Trains a single model across many related time series simultaneously.</li>
   <li><strong>Image Classification / Object Detection</strong> — CV algorithms using ResNet/SSD, trainable on GPU clusters.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/sagemaker-flow.svg`, alt:`Training data in S3 feeds a training job that writes model.tar.gz to S3, which then serves an endpoint or a batch transform`, caption:`Training instances disappear when the job ends; an endpoint keeps running — and billing — until you delete it.` },
     { type: 'text', body: `<h3>Running a Training Job with XGBoost</h3>
 <pre><code>import sagemaker
 from sagemaker.inputs import TrainingInput
@@ -1418,10 +1517,10 @@ val_input   = TrainingInput(f's3://{bucket}/data/val/',   content_type='text/csv
 # Launch the training job
 xgb.fit({'train': train_input, 'validation': val_input})
 print("Model artifact:", xgb.model_data)</code></pre>` },
-    { type: 'tip', body: `Use <strong>Managed Spot Training</strong> to cut training costs by up to 90%. Add <code>use_spot_instances=True, max_wait=3600, max_run=1800</code> to your Estimator. SageMaker uses Spot EC2 instances and automatically resumes from the last checkpoint if the instance is interrupted — so you get the same result as on-demand training at a fraction of the cost.` },
+    { type: 'tip', body: `Use <strong>Managed Spot Training</strong> to cut training costs by up to 90%. Add <code>use_spot_instances=True, max_run=1800, max_wait=3600</code> (max_wait must be at least max_run) and a <code>checkpoint_s3_uri</code> to your Estimator. If the Spot instance is interrupted, SageMaker restarts the job and your training code (or the built-in algorithm) resumes from the last checkpoint saved there; without checkpoints it starts again from scratch.` },
     { type: 'text', body: `<h3>Bring Your Own Script — Script Mode</h3>
 <p>For custom models (sklearn, TensorFlow, PyTorch), use Script Mode: write your training code in a Python script and pass it to a framework Estimator. SageMaker installs the framework in the container and runs your script.</p>
-<pre><code"># train.py — your training script
+<pre><code># train.py — your training script
 import argparse, os, pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
@@ -1452,7 +1551,7 @@ estimator = SKLearn(
     hyperparameters={'n-estimators': 200, 'max-depth': 6}
 )
 estimator.fit({'train': train_input})</code></pre>` },
-    { type: 'exercise', title: 'Train an XGBoost classifier on SageMaker using built-in algorithm', hint: 'Upload train/val CSVs to S3, configure an XGBoost Estimator, set hyperparameters, call fit(), check model artifact in S3', solution: `import sagemaker, boto3, pandas as pd
+    { type: 'exercise', lang: 'text', title: 'Train an XGBoost classifier on SageMaker using built-in algorithm', hint: 'Upload train/val CSVs to S3, configure an XGBoost Estimator, set hyperparameters, call fit(), check model artifact in S3', solution: `import sagemaker, boto3, pandas as pd
 from sagemaker.inputs import TrainingInput
 from sklearn.datasets import make_classification
 from sklearn.model_selection import train_test_split
@@ -1483,7 +1582,12 @@ xgb.set_hyperparameters(max_depth=5, eta=0.2, num_round=50,
     objective='binary:logistic', eval_metric='auc')
 xgb.fit({'train': TrainingInput(f's3://{bucket}/xgb-demo/train/', content_type='text/csv'),
          'validation': TrainingInput(f's3://{bucket}/xgb-demo/val/', content_type='text/csv')})
-print("Model:", xgb.model_data)` }
+print("Model:", xgb.model_data)` },
+    { type:'mistakes', lang:`python`, items:[{ title:`CSV in the wrong shape for built-in XGBoost`, wrong:`train_df.to_csv('train.csv', index=False)
+# header row, label in the last column`, right:`train_df = train_df[['target'] + features]
+train_df.to_csv('train.csv', index=False,
+                header=False)`, why:`SageMaker's built-in XGBoost reads CSV with no header and the label in the first column. A header row becomes a training row of text and the job fails or learns nonsense.` }] },
+    { type:'resources', items:[{ title:`XGBoost algorithm in SageMaker`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/xgboost.html`, kind:`Docs` }, { title:`Managed Spot Training`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html`, kind:`Docs` }] }
   ]
 };
 
@@ -1491,7 +1595,7 @@ L['aws-w4-l3'] = {
   title: 'SageMaker Experiments & Debugger',
   sections: [
     { type: 'text', body: `<h2>SageMaker Experiments</h2>
-<p>SageMaker Experiments is an experiment management tool built into SageMaker Studio. It automatically tracks training job metadata — hyperparameters, metrics, input data, and output artifacts — and lets you compare runs side-by-side to find the best model.</p>
+<p>SageMaker Experiments is an experiment management tool built into SageMaker. (In the current Studio, AWS steers new projects to its managed <strong>MLflow</strong> tracking server; the <code>Run</code> API below still works and its results appear in Studio Classic.) It automatically tracks training job metadata — hyperparameters, metrics, input data, and output artifacts — and lets you compare runs side-by-side to find the best model.</p>
 <h3>How Experiments Work</h3>
 <ul>
   <li><strong>Experiment</strong> — a logical grouping of related trials. E.g. "churn-prediction-v2".</li>
@@ -1524,7 +1628,7 @@ with Run(experiment_name="churn-v2", run_name="xgb-depth5-eta02", sagemaker_sess
 <h3>SageMaker Debugger</h3>
 <p>SageMaker Debugger monitors training in real time — capturing tensors, detecting training issues, and providing automated analysis — without modifying your training code.</p>
 <ul>
-  <li><strong>Built-in rules</strong> — pre-written checks: vanishing gradient, exploding tensor, overfitting, poor weight initialisation, class imbalance, dead relu. SageMaker automatically stops the training job if a critical rule fires.</li>
+  <li><strong>Built-in rules</strong> — pre-written checks: vanishing gradient, exploding tensor, overfitting, poor weight initialisation, class imbalance, dead relu. A rule only reports an issue by default; add the built-in <code>StopTraining</code> action to a rule if you want it to stop the job.</li>
   <li><strong>Tensor collections</strong> — specify which tensors to save (weights, gradients, activations, losses) at which intervals.</li>
   <li><strong>Profiler</strong> — CPU/GPU utilisation, data loading bottlenecks, framework overhead. Generates a Profiler Report identifying the largest time consumers.</li>
 </ul>
@@ -1547,8 +1651,8 @@ hook_config = DebuggerHookConfig(
 estimator = sagemaker.estimator.Estimator(
     ..., rules=rules, debugger_hook_config=hook_config)
 estimator.fit(inputs)</code></pre>` },
-    { type: 'tip', body: `Enable the <strong>SageMaker Profiler</strong> on all GPU training jobs. The profiler report often reveals that 30–60% of GPU time is spent waiting for data — not computing. The fix is usually increasing DataLoader workers or switching to S3 Pipe Mode (streaming directly from S3 without download). Identifying and fixing data loading bottlenecks can cut training time in half.` },
-    { type: 'exercise', title: 'Run two experiment trials with different hyperparameters and compare in Studio', hint: 'Create a Run for each trial, log hyperparameters and metrics, then open Studio Experiments tab to compare', solution: `import sagemaker
+    { type: 'tip', body: `Enable the <strong>SageMaker Profiler</strong> on all GPU training jobs. The profiler report often reveals that 30–60% of GPU time is spent waiting for data — not computing. The fix is usually more DataLoader workers or streaming the data with FastFile input mode instead of copying it all to the instance first. Identifying and fixing data loading bottlenecks can cut training time in half.` },
+    { type: 'exercise', lang: 'text', title: 'Run two experiment trials with different hyperparameters and compare in Studio', hint: 'Create a Run for each trial, log hyperparameters and metrics, then open Studio Experiments tab to compare', solution: `import sagemaker
 from sagemaker.experiments.run import Run
 from sagemaker.sklearn.estimator import SKLearn
 from sagemaker.inputs import TrainingInput
@@ -1577,7 +1681,8 @@ for cfg in configs:
         # run.log_metric("val_auc", get_val_auc(est))
 
 # In Studio: Experiments → churn-rf-exp → select both trials → Compare
-# Hyperparameter columns + metric columns side by side` }
+# Hyperparameter columns + metric columns side by side` },
+    { type:'resources', items:[{ title:`Managed MLflow on SageMaker`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html`, kind:`Docs` }, { title:`SageMaker Debugger`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/train-debugger.html`, kind:`Docs` }] }
   ]
 };
 
@@ -1594,10 +1699,12 @@ L['aws-w4-l4'] = {
 </ul>` },
     { type: 'text', body: `<h3>Deploying a Real-Time Endpoint</h3>
 <pre><code># Deploy immediately after training
+from sagemaker.serializers import CSVSerializer
 predictor = xgb.deploy(
     initial_instance_count=1,
     instance_type='ml.m5.large',
-    endpoint_name='churn-predictor-v1'
+    endpoint_name='churn-predictor-v1',
+    serializer=CSVSerializer()          # built-in XGBoost expects text/csv
 )
 
 # Invoke the endpoint
@@ -1652,7 +1759,7 @@ transformer.wait()
 <h3>Auto Scaling</h3>
 <p>Real-time endpoints support Application Auto Scaling — scale instance count up/down based on InvocationsPerInstance CloudWatch metric. Set a target of 100 invocations/instance and the endpoint automatically adds instances when traffic spikes.</p>` },
     { type: 'tip', body: `Use <strong>Multi-Model Endpoints (MME)</strong> when you have dozens or hundreds of similar models (e.g., one model per customer/store). MME hosts multiple model artifacts behind a single endpoint. Models are loaded into memory on the first request and cached for subsequent calls. Cost: you pay for one endpoint instance instead of N endpoints — 90%+ cost reduction for multi-tenant ML.` },
-    { type: 'exercise', title: 'Deploy a trained model as a real-time endpoint and invoke it', hint: 'Call .deploy() on your trained estimator, invoke with test data, check prediction output, then delete the endpoint', solution: `# After training (xgb.fit() complete):
+    { type: 'exercise', lang: 'python', title: 'Deploy a trained model as a real-time endpoint and invoke it', hint: 'Call .deploy() on your trained estimator, invoke with test data, check prediction output, then delete the endpoint', solution: `# After training (xgb.fit() complete):
 predictor = xgb.deploy(
     initial_instance_count=1,
     instance_type='ml.m5.large',
@@ -1680,7 +1787,13 @@ print("boto3 result:", resp['Body'].read().decode())
 
 # Clean up — ALWAYS delete unused endpoints to avoid charges
 predictor.delete_endpoint()
-print("Endpoint deleted")` }
+print("Endpoint deleted")` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Leaving a test endpoint running`, wrong:`predictor = xgb.deploy(1, 'ml.m5.large')
+predictor.predict(row)
+# …close the notebook`, right:`predictor = xgb.deploy(1, 'ml.m5.large')
+predictor.predict(row)
+predictor.delete_endpoint()`, why:`An endpoint bills every hour it exists, whether or not anyone calls it. Delete test endpoints in the same notebook; for occasional traffic use Serverless Inference.` }] },
+    { type:'resources', items:[{ title:`Deploy models for inference`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html`, kind:`Docs` }, { title:`Serverless Inference`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html`, kind:`Docs` }] }
   ]
 };
 
@@ -1692,7 +1805,7 @@ L['aws-w4-l5'] = {
 <h3>Core Concepts</h3>
 <ul>
   <li><strong>Feature Group</strong> — a named collection of related features (analogous to a table). Defined with an Entity ID column (e.g. customer_id) and a record timestamp.</li>
-  <li><strong>Online Store</strong> — a low-latency key-value store backed by DynamoDB. Serves single-entity feature lookups in milliseconds for real-time inference. Example: fetch all features for customer_id=12345 in &lt;10ms.</li>
+  <li><strong>Online Store</strong> — a managed low-latency key-value store. Serves single-entity feature lookups in milliseconds for real-time inference. Example: fetch all features for customer_id=12345 in &lt;10ms.</li>
   <li><strong>Offline Store</strong> — a full historical feature record stored as Parquet in S3. Used for training data generation, point-in-time correct joins, and batch inference. Queryable via Athena.</li>
   <li><strong>Record</strong> — one row: entity_id + timestamp + feature values. Feature Store uses the timestamp for point-in-time correct queries — so training data reflects the feature values that would have been available at inference time, preventing data leakage.</li>
 </ul>` },
@@ -1712,6 +1825,7 @@ df = pd.DataFrame({
     'event_time': [time.time(), time.time(), time.time()]
 })
 df['event_time'] = df['event_time'].astype('float64')
+df['customer_id'] = df['customer_id'].astype('string')   # Feature Store cannot infer a type from 'object'
 
 # Create Feature Group
 fg = FeatureGroup(name='customer-features', sagemaker_session=session)
@@ -1723,12 +1837,13 @@ fg.create(
     role_arn=role,
     enable_online_store=True
 )
-time.sleep(30)  # wait for feature group to be active
+while fg.describe()['FeatureGroupStatus'] == 'Creating':   # wait until it is ready
+    time.sleep(10)
 
 # Ingest features
 fg.ingest(data_frame=df, max_workers=3, wait=True)</code></pre>` },
     { type: 'text', body: `<h3>SageMaker Data Wrangler</h3>
-<p>Data Wrangler is a visual data preparation tool in SageMaker Studio. Unlike DataBrew (which is standalone), Data Wrangler is ML-focused and outputs directly to SageMaker training pipelines.</p>
+<p>Data Wrangler is a visual data preparation tool for ML — in the current Studio it lives inside <strong>SageMaker Canvas</strong>. Unlike DataBrew (a separate Glue service), it is ML-focused and exports straight to SageMaker processing jobs, pipelines and Feature Store.</p>
 <ul>
   <li><strong>Import</strong> — connect to S3, Athena, Redshift, Feature Store, EMR, or Snowflake. Samples data for the UI.</li>
   <li><strong>Transform</strong> — 300+ transforms with a visual editor: handle missing values, encode categoricals, scale numerics, feature engineering (custom Pandas transform supported).</li>
@@ -1746,7 +1861,7 @@ record = featurestore_runtime.get_record(
 
 features = {f['FeatureName']: f['ValueAsString'] for f in record}
 print(features)  # {'customer_id': 'C001', 'age': '34', ...}</code></pre>` },
-    { type: 'exercise', title: 'Create a Feature Group, ingest records, and query the offline store', hint: 'Define a feature group with online+offline store, ingest a sample DataFrame, wait for offline sync, query via Athena', solution: `# (Assumes feature group 'customer-features' created above)
+    { type: 'exercise', lang: 'python', title: 'Create a Feature Group, ingest records, and query the offline store', hint: 'Define a feature group with online+offline store, ingest a sample DataFrame, wait for offline sync, query via Athena', solution: `# (Assumes feature group 'customer-features' created above)
 # Query offline store via Athena after ~15 min for data to sync
 
 import awswrangler as wr
@@ -1772,7 +1887,12 @@ print(df)
 
 # Point-in-time correct join for training:
 # fg.athena_query() returns a helper for point-in-time joins
-# to prevent data leakage in training datasets` }
+# to prevent data leakage in training datasets` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Letting Feature Store guess from 'object' columns`, wrong:`fg.load_feature_definitions(data_frame=df)
+# ValueError: Failed to infer Feature type
+# … dtype object`, right:`df['customer_id'] = df['customer_id'].astype('string')
+fg.load_feature_definitions(data_frame=df)`, why:`Feature Store maps pandas string, int64 and float64 dtypes to its types. Plain object columns must be cast to 'string' first.` }] },
+    { type:'resources', items:[{ title:`SageMaker Feature Store`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html`, kind:`Docs` }] }
   ]
 };
 
@@ -1784,11 +1904,12 @@ L['aws-w5-l1'] = {
     { type: 'text', body: `<h2>The Amazon Kinesis Family</h2>
 <p>Amazon Kinesis is a suite of services for collecting, processing, and analysing real-time streaming data at any scale — clickstreams, IoT sensors, server logs, financial transactions, social media feeds.</p>
 <ul>
-  <li><strong>Kinesis Data Streams (KDS)</strong> — a durable, real-time data stream. Producers write records; multiple consumers read independently. Retention: 24 hours (default) to 365 days. You manage throughput by choosing the number of shards.</li>
-  <li><strong>Kinesis Data Firehose</strong> — a fully managed, zero-code data delivery pipeline. Reads from KDS, HTTP endpoints, or MSK; buffers; and delivers to S3, Redshift, OpenSearch, Splunk, or a custom HTTP endpoint. No consumer code needed — configure, and data flows automatically.</li>
-  <li><strong>Kinesis Data Analytics</strong> — run Apache Flink applications on streaming data without managing Flink infrastructure. Write Flink SQL or Java/Python Flink code; Analytics manages the cluster.</li>
+  <li><strong>Kinesis Data Streams (KDS)</strong> — a durable, real-time data stream. Producers write records; multiple consumers read independently. Retention: 24 hours (default) to 365 days. Capacity is either provisioned (you choose the number of shards) or on-demand (AWS scales shards for you).</li>
+  <li><strong>Amazon Data Firehose</strong> (called Kinesis Data Firehose until 2024) — a fully managed, zero-code data delivery pipeline. Reads from KDS, HTTP endpoints, or MSK; buffers; and delivers to S3, Redshift, OpenSearch, Splunk, or a custom HTTP endpoint. No consumer code needed — configure, and data flows automatically.</li>
+  <li><strong>Amazon Managed Service for Apache Flink</strong> (formerly Kinesis Data Analytics) — run Apache Flink applications on streaming data without managing Flink infrastructure. Write Flink SQL or Java/Python Flink code; AWS manages the cluster.</li>
   <li><strong>Kinesis Video Streams</strong> — purpose-built for streaming video from devices to AWS for ML analysis (SageMaker, Rekognition Video).</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/kinesis.svg`, alt:`Producers write to a Kinesis stream with three shards; Lambda consumes it and Firehose delivers it to S3`, caption:`Shards set the throughput; partition keys keep each key's records in order.` },
     { type: 'text', body: `<h3>Kinesis Data Streams Deep Dive</h3>
 <p>A KDS stream is divided into <strong>shards</strong>. Each shard handles:</p>
 <ul>
@@ -1796,7 +1917,7 @@ L['aws-w5-l1'] = {
   <li>2 MB/s read (shared among all consumers on that shard)</li>
 </ul>
 <p>Records are distributed across shards by a partition key (hash). Records from the same partition key always land on the same shard — maintaining order for that key (e.g. all events for customer_id=12345 in order).</p>
-<pre><code">import boto3, json, time
+<pre><code>import boto3, json, time
 
 kinesis = boto3.client('kinesis', region_name='ap-south-1')
 
@@ -1815,7 +1936,7 @@ for i in range(10):
         f'U{i%3}'
     )
     time.sleep(0.1)</code></pre>
-<pre><code">import boto3, json, time
+<pre><code>import boto3, json, time
 
 kinesis = boto3.client('kinesis', region_name='ap-south-1')
 
@@ -1835,7 +1956,7 @@ while True:
     time.sleep(1)</code></pre>` },
     { type: 'tip', body: `Use <strong>Kinesis Data Firehose over KDS</strong> for simple S3/Redshift delivery — Firehose is zero-maintenance and handles buffering, compression, format conversion (JSON → Parquet), encryption, and retry automatically. KDS is for use cases where you need custom processing logic, multiple independent consumers, or sub-second latency. For ML feature pipelines that land enriched data in S3 for training, Firehose is almost always the right choice.` },
     { type: 'text', body: `<h3>Kinesis Data Firehose — Zero-Code Delivery</h3>
-<pre><code"># Firehose delivery stream: KDS → Firehose → S3
+<pre><code># Firehose delivery stream: KDS → Firehose → S3
 # Configure via Console: Kinesis → Firehose → Create delivery stream
 # Source: Kinesis Data Streams → clickstream-events
 # Destination: Amazon S3 → s3://my-lake/raw/clickstream/
@@ -1849,12 +1970,13 @@ while True:
 # ── clickstream-1-2024-05-23-12-00-00-abc.parquet
 
 # Put records into Firehose directly (bypassing KDS)
+import boto3, json, time
 firehose = boto3.client('firehose', region_name='ap-south-1')
 firehose.put_record(
     DeliveryStreamName='clickstream-to-s3',
     Record={'Data': json.dumps({'user_id': 'U001', 'event': 'add_to_cart', 'ts': time.time()}).encode()}
 )</code></pre>` },
-    { type: 'exercise', title: 'Build a Kinesis → Firehose → S3 pipeline and query with Athena', hint: 'Create a KDS stream (1 shard), a Firehose delivery stream sourced from KDS with S3 destination, produce 50 events, wait for delivery, query S3 with Athena', solution: `# 1. Create stream
+    { type: 'exercise', lang: 'python', title: 'Build a Kinesis → Firehose → S3 pipeline and query with Athena', hint: 'Create a KDS stream (1 shard), a Firehose delivery stream sourced from KDS with S3 destination, produce 50 events, wait for delivery, query S3 with Athena', solution: `# 1. Create stream
 aws kinesis create-stream --stream-name clickstream-demo --shard-count 1
 
 # 2. Create Firehose via Console (Console is easier than CLI for Firehose):
@@ -1869,17 +1991,24 @@ users = ['U001','U002','U003']
 events = ['page_view','add_to_cart','checkout','search']
 for i in range(50):
     user = random.choice(users)
+    record = {'user_id': user, 'event': random.choice(events), 'ts': time.time()}
     k.put_record(StreamName='clickstream-demo',
-                 Data=json.dumps({'user_id':user,'event':random.choice(events),'ts':time.time()}).encode(),
+                 Data=(json.dumps(record) + '\\n').encode(),   # newline: Firehose does not add one between records
                  PartitionKey=user)
     time.sleep(0.2)
 
 # 4. Wait 60-90 seconds for Firehose buffer to flush
 # 5. Verify: aws s3 ls s3://my-lake/firehose/clickstream/ --recursive
-# 6. Create Athena table and query:
+# 6. Create an Athena table over the JSON lines and query it:
 # CREATE EXTERNAL TABLE firehose_clickstream (user_id STRING, event STRING, ts DOUBLE)
-# STORED AS ... LOCATION 's3://my-lake/firehose/clickstream/'
-# SELECT user_id, COUNT(*) as cnt FROM firehose_clickstream GROUP BY user_id;` }
+# ROW FORMAT SERDE 'org.openx.data.jsonserde.JsonSerDe'
+# LOCATION 's3://my-lake/firehose/clickstream/';
+# SELECT user_id, COUNT(*) AS cnt FROM firehose_clickstream GROUP BY user_id;
+# (Firehose writes into year/month/day/hour sub-folders; Athena reads them all because LOCATION is the parent.)` },
+    { type:'mistakes', lang:`python`, items:[{ title:`JSON records without line breaks`, wrong:`Data=json.dumps(record).encode()
+# S3 file: {...}{...}{...}`, right:`Data=(json.dumps(record) + '\\n').encode()
+# S3 file: one JSON object per line`, why:`Firehose concatenates records exactly as sent. Without a newline the objects run together and Athena's JSON SerDe cannot split them.` }] },
+    { type:'resources', items:[{ title:`What is Kinesis Data Streams?`, url:`https://docs.aws.amazon.com/streams/latest/dev/introduction.html`, kind:`Docs` }, { title:`What is Amazon Data Firehose?`, url:`https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html`, kind:`Docs` }] }
   ]
 };
 
@@ -1896,13 +2025,13 @@ L['aws-w5-l2'] = {
   <li><strong>Task State</strong> — invokes a service: Lambda, SageMaker, Glue, EMR, ECS, SNS, DynamoDB, and 200+ others via SDK integrations. Supports retry (with exponential backoff), catch (error handling), and timeout.</li>
 </ul>` },
     { type: 'text', body: `<h3>ML Pipeline with Step Functions</h3>
-<pre><code">{
+<pre><code>{
   "Comment": "Churn prediction ML pipeline",
   "StartAt": "PreprocessData",
   "States": {
     "PreprocessData": {
       "Type": "Task",
-      "Resource": "arn:aws:states:::glue:startJobRun.sync:2",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
       "Parameters": {
         "JobName": "churn-feature-engineering",
         "Arguments": {"--input_path.$": "$.s3_raw_path"}
@@ -1912,7 +2041,7 @@ L['aws-w5-l2'] = {
     },
     "TrainModel": {
       "Type": "Task",
-      "Resource": "arn:aws:states:::sagemaker:createTrainingJob.sync:2",
+      "Resource": "arn:aws:states:::sagemaker:createTrainingJob.sync",
       "Parameters": {
         "TrainingJobName.$": "States.Format('churn-{}', $$.Execution.Name)",
         "AlgorithmSpecification": {"TrainingInputMode": "File",
@@ -1937,13 +2066,13 @@ L['aws-w5-l2'] = {
     },
     "IsAccurate": {
       "Type": "Choice",
-      "Choices": [{"Variable": "$.val_auc", "NumericGreaterThan": 0.85, "Next": "DeployModel"}],
+      "Choices": [{"Variable": "$.Payload.val_auc", "NumericGreaterThan": 0.85, "Next": "DeployModel"}],
       "Default": "NotifyFailure"
     },
     "DeployModel": {
       "Type": "Task",
-      "Resource": "arn:aws:states:::sagemaker:createEndpoint.sync:2",
-      "Parameters": {"EndpointName": "churn-predictor", "...": "..."},
+      "Resource": "arn:aws:states:::sagemaker:createEndpoint",
+      "Parameters": {"EndpointName": "churn-predictor", "EndpointConfigName": "churn-config-v2"},
       "End": true
     },
     "NotifyFailure": {
@@ -1954,8 +2083,8 @@ L['aws-w5-l2'] = {
     }
   }
 }</code></pre>` },
-    { type: 'tip', body: `Use <strong>Express Workflows</strong> (not Standard) for high-volume, short-duration ML inference pipelines — e.g., a pipeline that runs every time a batch of customer records arrives (many executions per minute, each finishing in &lt;5 minutes). Express Workflows are 10× cheaper than Standard and support 100,000 executions/second. Standard Workflows are for long-running pipelines (hours to days) with strong exactly-once execution guarantees.` },
-    { type: 'exercise', title: 'Create a Step Functions state machine that orchestrates a Glue job and Lambda', hint: 'Define a simple state machine: Glue ETL → Lambda evaluation → Choice → SNS notification; deploy and execute', solution: `# Simple two-step state machine: Glue → Lambda
+    { type: 'tip', body: `Use <strong>Express Workflows</strong> (not Standard) for high-volume, short-duration ML inference pipelines — e.g., a pipeline that runs every time a batch of customer records arrives (many executions per minute, each finishing in &lt;5 minutes). Express Workflows are priced per request and duration (usually much cheaper at high volume), run for up to 5 minutes and handle very high start rates. Standard Workflows run for up to a year, keep a full execution history and run each step exactly once.` },
+    { type: 'exercise', lang: 'python', title: 'Create a Step Functions state machine that orchestrates a Glue job and Lambda', hint: 'Define a simple state machine: Glue ETL → Lambda evaluation → Choice → SNS notification; deploy and execute', solution: `# Simple two-step state machine: Glue → Lambda
 import boto3, json
 
 sf = boto3.client('stepfunctions', region_name='ap-south-1')
@@ -1966,7 +2095,7 @@ definition = {
   "States": {
     "RunGlueETL": {
       "Type": "Task",
-      "Resource": "arn:aws:states:::glue:startJobRun.sync:2",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
       "Parameters": {"JobName": "my-etl-job"},
       "Next": "EvaluateOutput"
     },
@@ -1994,7 +2123,13 @@ exec_resp = sf.start_execution(
     name='run-001',
     input=json.dumps({'bucket': 'my-bucket', 'key': 'raw/sales.csv'})
 )
-print("Execution:", exec_resp['executionArn'])` }
+print("Execution:", exec_resp['executionArn'])` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Reading a Lambda result at the wrong path`, wrong:`"Resource": "arn:aws:states:::lambda:invoke",
+…
+"Variable": "$.val_auc"`, right:`"Resource": "arn:aws:states:::lambda:invoke",
+…
+"Variable": "$.Payload.val_auc"`, why:`The optimised lambda:invoke integration wraps the function's return value in Payload (next to StatusCode and headers). Read $.Payload… or reshape it with ResultSelector.` }] },
+    { type:'resources', items:[{ title:`Choosing Standard or Express workflows`, url:`https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html`, kind:`Guide` }, { title:`Step Functions with SageMaker`, url:`https://docs.aws.amazon.com/step-functions/latest/dg/connect-sagemaker.html`, kind:`Docs` }] }
   ]
 };
 
@@ -2019,7 +2154,7 @@ L['aws-w5-l3'] = {
   <li><strong>Workers</strong> — auto-scaled Fargate containers running Airflow tasks. Scale from 1 to N workers based on task queue depth.</li>
 </ul>` },
     { type: 'text', body: `<h3>Writing a MWAA DAG for ML</h3>
-<pre><code">from airflow import DAG
+<pre><code>from airflow import DAG
 from airflow.providers.amazon.aws.operators.glue import GlueJobOperator
 from airflow.providers.amazon.aws.operators.sagemaker import SageMakerTrainingOperator
 from airflow.providers.amazon.aws.operators.sagemaker import SageMakerEndpointOperator
@@ -2036,7 +2171,7 @@ default_args = {
 
 with DAG(
     dag_id='churn_ml_pipeline',
-    schedule_interval='0 2 * * *',  # 2 AM daily
+    schedule='0 2 * * *',  # 2 AM daily (UTC) — 'schedule' replaced 'schedule_interval' in Airflow 2.4
     start_date=datetime(2024, 1, 1),
     default_args=default_args,
     catchup=False,
@@ -2071,14 +2206,14 @@ with DAG(
 
     feature_engineering >> train_model >> deploy</code></pre>` },
     { type: 'tip', body: `Use Airflow's <strong>{{ ds }}</strong> and <strong>{{ ds_nodash }}</strong> template variables in task parameters to make DAGs date-aware. <code>{{ ds }}</code> renders to the logical run date (e.g. "2024-05-23"), making it trivial to pass the correct date partition to Glue jobs, S3 paths, and training job names without hardcoding anything. This is the key pattern for idempotent, rerunnable ML pipelines.` },
-    { type: 'exercise', title: 'Deploy a DAG to MWAA that runs a daily Glue job', hint: 'Write a DAG with GlueJobOperator, upload to the S3 dags/ folder, trigger it manually in the Airflow UI, check logs', solution: `# my_etl_dag.py — upload to s3://my-airflow-env/dags/
+    { type: 'exercise', lang: 'python', title: 'Deploy a DAG to MWAA that runs a daily Glue job', hint: 'Write a DAG with GlueJobOperator, upload to the S3 dags/ folder, trigger it manually in the Airflow UI, check logs', solution: `# my_etl_dag.py — upload to s3://my-airflow-env/dags/
 from airflow import DAG
 from airflow.providers.amazon.aws.operators.glue import GlueJobOperator
 from datetime import datetime
 
 with DAG(
     dag_id='daily_sales_etl',
-    schedule_interval='0 1 * * *',
+    schedule='0 1 * * *',
     start_date=datetime(2024, 1, 1),
     catchup=False
 ) as dag:
@@ -2097,8 +2232,9 @@ with DAG(
 # Airflow UI: DAGs → daily_sales_etl → Trigger DAG ▶
 # View logs: Airflow UI → Task Instance → Log
 
-# Verify Glue job ran:
-aws glue get-job-runs --job-name daily-sales-etl --max-results 1` }
+# Verify the Glue job ran (terminal):
+# aws glue get-job-runs --job-name daily-sales-etl --max-results 1` },
+    { type:'resources', items:[{ title:`What is Amazon MWAA?`, url:`https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html`, kind:`Docs` }] }
   ]
 };
 
@@ -2115,7 +2251,7 @@ L['aws-w5-l4'] = {
   <li><strong>Schedule</strong> — a cron or rate expression that triggers a target on a time schedule. E.g. trigger a Step Functions ML pipeline every day at 2 AM.</li>
 </ul>` },
     { type: 'text', body: `<h3>EventBridge Rule Examples for ML</h3>
-<pre><code"># Rule: trigger Step Functions when SageMaker training job completes
+<pre><code># Rule: trigger Step Functions when SageMaker training job completes
 {
   "source": ["aws.sagemaker"],
   "detail-type": ["SageMaker Training Job State Change"],
@@ -2130,6 +2266,7 @@ Schedule: cron(30 20 * * ? *)
 Target: Step Functions → ML pipeline ARN
 
 # Rule: trigger Lambda when new data file lands in S3
+# (first turn on: S3 bucket → Properties → Amazon EventBridge → Send notifications → On)
 {
   "source": ["aws.s3"],
   "detail-type": ["Object Created"],
@@ -2139,7 +2276,7 @@ Target: Step Functions → ML pipeline ARN
   }
 }
 # Target: Lambda → validate_and_trigger_etl</code></pre>
-<pre><code"># Create an EventBridge rule via boto3
+<pre><code># Create an EventBridge rule via boto3
 events = boto3.client('events', region_name='ap-south-1')
 
 # Scheduled rule: daily ML pipeline
@@ -2161,7 +2298,7 @@ events.put_targets(
 )</code></pre>` },
     { type: 'text', body: `<h3>Amazon SNS for ML Alerts</h3>
 <p>Amazon Simple Notification Service (SNS) is a pub/sub messaging service. In ML pipelines, SNS sends notifications to human operators or downstream systems when important events occur: model accuracy drops below threshold, training job fails, data drift detected, endpoint latency spikes.</p>
-<pre><code">sns = boto3.client('sns', region_name='ap-south-1')
+<pre><code>sns = boto3.client('sns', region_name='ap-south-1')
 
 # Create topic
 topic = sns.create_topic(Name='ml-pipeline-alerts')
@@ -2180,7 +2317,7 @@ Drift score: {drift_score:.3f} (threshold: 0.05)
 Action required: review feature distribution and consider retraining.
 Dashboard: https://console.aws.amazon.com/sagemaker/home#/model-monitoring"""
     )</code></pre>` },
-    { type: 'exercise', title: 'Create an EventBridge rule to trigger a Lambda when a training job completes', hint: 'Create an EventBridge rule matching SageMaker training completion, target a Lambda that sends an SNS notification', solution: `# 1. Create SNS topic and subscribe
+    { type: 'exercise', lang: 'python', title: 'Create an EventBridge rule to trigger a Lambda when a training job completes', hint: 'Create an EventBridge rule matching SageMaker training completion, target a Lambda that sends an SNS notification', solution: `# 1. Create SNS topic and subscribe
 import boto3, json
 sns = boto3.client('sns', region_name='ap-south-1')
 topic_arn = sns.create_topic(Name='training-alerts')['TopicArn']
@@ -2208,7 +2345,8 @@ def lambda_handler(event, context):
 }
 # Target: Lambda → notify-training-done
 
-# 4. Run a short training job and verify email arrives` }
+# 4. Run a short training job and verify email arrives` },
+    { type:'resources', items:[{ title:`What is Amazon EventBridge?`, url:`https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html`, kind:`Docs` }, { title:`Using EventBridge with S3`, url:`https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventBridge.html`, kind:`Docs` }] }
   ]
 };
 
@@ -2233,7 +2371,7 @@ L['aws-w5-l5'] = {
   <li><strong>Job</strong> — a single execution of a Job Definition. Can be standalone, part of an array job (fan-out: submit 1 job, Batch runs N parallel copies), or part of a dependency graph (Job B waits for Job A).</li>
 </ul>` },
     { type: 'text', body: `<h3>Running a Batch ML Job</h3>
-<pre><code">import boto3
+<pre><code>import boto3
 
 batch = boto3.client('batch', region_name='ap-south-1')
 
@@ -2243,8 +2381,8 @@ batch.register_job_definition(
     type='container',
     containerProperties={
         'image': 'ACCOUNT.dkr.ecr.ap-south-1.amazonaws.com/feature-eng:latest',
-        'vcpus': 4,
-        'memory': 8192,  # MB
+        'resourceRequirements': [{'type': 'VCPU', 'value': '4'},
+                                 {'type': 'MEMORY', 'value': '8192'}],  # MB
         'jobRoleArn': 'arn:aws:iam::ACCOUNT:role/BatchJobRole',
         'environment': [
             {'name': 'INPUT_BUCKET', 'value': 'my-data-lake'},
@@ -2277,7 +2415,7 @@ job_id = response['jobId']
 status = batch.describe_jobs(jobs=[job_id])['jobs'][0]['status']
 print("Status:", status)  # SUBMITTED → PENDING → RUNNABLE → STARTING → RUNNING → SUCCEEDED</code></pre>` },
     { type: 'tip', body: `Use <strong>Array Jobs</strong> for embarrassingly parallel ML tasks — e.g. generating features for 1000 customers, scoring 500 customer segments, or running hyperparameter search over 100 configs. Submit one array job with size=100; Batch fans out to 100 parallel container instances, each receiving an <code>AWS_BATCH_JOB_ARRAY_INDEX</code> environment variable (0–99) to identify which slice to process. No Spark cluster needed for this pattern.` },
-    { type: 'exercise', title: 'Submit an array job to AWS Batch that processes data partitions in parallel', hint: 'Create a compute environment and job queue, register a job definition with your Docker image, submit an array job of size 10, monitor completion', solution: `# 1. Create Compute Environment (Console: Batch → Compute Environments → Create)
+    { type: 'exercise', lang: 'python', title: 'Submit an array job to AWS Batch that processes data partitions in parallel', hint: 'Create a compute environment and job queue, register a job definition with your Docker image, submit an array job of size 10, monitor completion', solution: `# 1. Create Compute Environment (Console: Batch → Compute Environments → Create)
 # Type: Managed → EC2 → Spot → min 0, max 4 vCPUs → instance type: optimal
 
 # 2. Create Job Queue → associate compute environment
@@ -2290,8 +2428,8 @@ batch.register_job_definition(
     jobDefinitionName='partition-processor',
     type='container',
     containerProperties={
-        'image': 'python:3.11-slim',
-        'vcpus': 1, 'memory': 2048,
+        'image': 'public.ecr.aws/docker/library/python:3.12-slim',
+        'resourceRequirements': [{'type': 'VCPU', 'value': '1'}, {'type': 'MEMORY', 'value': '2048'}],
         'command': ['python', '-c',
             'import os; idx=int(os.environ["AWS_BATCH_JOB_ARRAY_INDEX"]); '
             'print(f"Processing partition {idx}"); '
@@ -2308,14 +2446,15 @@ resp = batch.submit_job(
 )
 print("Array Job ID:", resp['jobId'])
 
-# 5. Monitor
+# 5. Monitor the parent array job until every child has finished
 import time
 while True:
-    jobs = batch.list_jobs(jobQueue='ml-pipeline-queue', jobStatus='RUNNING')
-    print(f"Running: {len(jobs['jobSummaryList'])} jobs")
-    if not jobs['jobSummaryList']: break
-    time.sleep(10)
-print("All partitions complete")` }
+    job = batch.describe_jobs(jobs=[resp['jobId']])['jobs'][0]
+    print(job['status'], job.get('arrayProperties', {}).get('statusSummary'))
+    if job['status'] in ('SUCCEEDED', 'FAILED'):
+        break
+    time.sleep(15)` },
+    { type:'resources', items:[{ title:`Array jobs in AWS Batch`, url:`https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html`, kind:`Docs` }] }
   ]
 };
 
@@ -2341,8 +2480,9 @@ L['aws-w6-l1'] = {
   </li>
   <li><strong>Step dependencies</strong> — declared via Python: <code>train_step = TrainingStep(..., depends_on=[processing_step])</code>. Pipelines executes steps in topological order, parallelising independent steps automatically.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/mlops-loop.svg`, alt:`A loop from SageMaker Pipelines to the Model Registry, approval, the endpoint, Model Monitor, EventBridge and back to retraining`, caption:`The pieces of Weeks 4–6 joined into one loop.` },
     { type: 'text', body: `<h3>Building a SageMaker Pipeline</h3>
-<pre><code">import sagemaker
+<pre><code>import sagemaker
 from sagemaker.workflow.pipeline import Pipeline
 from sagemaker.workflow.steps import ProcessingStep, TrainingStep
 from sagemaker.workflow.parameters import ParameterString, ParameterFloat
@@ -2386,15 +2526,32 @@ estimator.set_hyperparameters(max_depth=5, num_round=100,
 train_step = TrainingStep(
     name="TrainXGBoost",
     estimator=estimator,
-    inputs={"train": TrainingInput(processing_step.properties.ProcessingOutputConfig.Outputs["train"].S3Output.S3Uri),
-            "validation": TrainingInput(processing_step.properties.ProcessingOutputConfig.Outputs["val"].S3Output.S3Uri)}
+    inputs={"train": TrainingInput(processing_step.properties.ProcessingOutputConfig.Outputs["train"].S3Output.S3Uri,
+                                   content_type="text/csv"),
+            "validation": TrainingInput(processing_step.properties.ProcessingOutputConfig.Outputs["val"].S3Output.S3Uri,
+                                        content_type="text/csv")}
 )
 
-# Step 3: Condition — only register if accurate
+# Step 3: Evaluation — a processing step writes evaluation.json, declared as a PropertyFile
+from sagemaker.workflow.properties import PropertyFile
+evaluation_report = PropertyFile(name="EvaluationReport", output_name="evaluation", path="evaluation.json")
+eval_step = ProcessingStep(
+    name="EvaluateModel",
+    processor=processor,
+    inputs=[ProcessingInput(source=train_step.properties.ModelArtifacts.S3ModelArtifacts,
+                            destination="/opt/ml/processing/model"),
+            ProcessingInput(source=processing_step.properties.ProcessingOutputConfig.Outputs["val"].S3Output.S3Uri,
+                            destination="/opt/ml/processing/val")],
+    outputs=[ProcessingOutput(output_name="evaluation", source="/opt/ml/processing/evaluation")],
+    code="evaluate.py",                      # writes {"val_auc": 0.91} to /opt/ml/processing/evaluation/evaluation.json
+    property_files=[evaluation_report]
+)
+
+# Step 4: Condition — only register if accurate (JsonGet reads a PropertyFile of a processing step)
 cond_step = ConditionStep(
     name="CheckAccuracy",
     conditions=[ConditionGreaterThan(
-        left=JsonGet(step_name=train_step.name, property_file="evaluation.json", json_path="val_auc"),
+        left=JsonGet(step_name=eval_step.name, property_file=evaluation_report, json_path="val_auc"),
         right=accuracy_threshold
     )],
     if_steps=[],  # RegisterModel step here
@@ -2404,13 +2561,13 @@ cond_step = ConditionStep(
 # Build and execute
 pipeline = Pipeline(name="ChurnPredictionPipeline",
     parameters=[input_data, accuracy_threshold],
-    steps=[processing_step, train_step, cond_step],
+    steps=[processing_step, train_step, eval_step, cond_step],
     sagemaker_session=session)
 
 pipeline.upsert(role_arn=role)
 pipeline.start(parameters={"InputData": "s3://bucket/raw/sales/2024/"})</code></pre>` },
     { type: 'tip', body: `Use <strong>SageMaker Model Registry</strong> with Pipelines for a human-in-the-loop approval gate. The pipeline auto-registers the model with status "PendingManualApproval". A team lead reviews model metrics in the Registry and clicks Approve. A separate EventBridge rule watches for the approval event and triggers the deployment pipeline automatically. This separates the science team (who trains) from the platform team (who deploys) with a clear audit trail.` },
-    { type: 'exercise', title: 'Build a two-step Pipeline (Processing → Training) and execute it', hint: 'Define pipeline parameters, create ProcessingStep and TrainingStep with step property references, call pipeline.upsert() and pipeline.start()', solution: `import sagemaker
+    { type: 'exercise', lang: 'text', title: 'Build a two-step Pipeline (Processing → Training) and execute it', hint: 'Define pipeline parameters, create ProcessingStep and TrainingStep with step property references, call pipeline.upsert() and pipeline.start()', solution: `import sagemaker
 from sagemaker.workflow.pipeline import Pipeline
 from sagemaker.workflow.steps import ProcessingStep, TrainingStep
 from sagemaker.workflow.parameters import ParameterString
@@ -2449,9 +2606,17 @@ pipeline = Pipeline(name="QuickMLPipeline",
     parameters=[raw_data], steps=[proc_step, train_step], sagemaker_session=session)
 
 pipeline.upsert(role_arn=role)
-exec = pipeline.start()
-print("Execution:", exec.arn)
-exec.wait()  # blocks until complete` }
+execution = pipeline.start()
+print("Execution:", execution.arn)
+execution.wait()  # blocks until complete` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Reading evaluation.json from a training step`, wrong:`JsonGet(step_name=train_step.name,
+        property_file='evaluation.json',
+        json_path='val_auc')`, right:`report = PropertyFile(name='EvaluationReport',
+    output_name='evaluation', path='evaluation.json')
+# eval_step = ProcessingStep(…, property_files=[report])
+JsonGet(step_name=eval_step.name,
+        property_file=report, json_path='val_auc')`, why:`Property files belong to processing steps. Add an evaluation step that writes the metrics file, declare it as a PropertyFile, and point JsonGet at that step.` }] },
+    { type:'resources', items:[{ title:`SageMaker Pipelines`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html`, kind:`Docs` }, { title:`Model Registry`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html`, kind:`Docs` }] }
   ]
 };
 
@@ -2462,13 +2627,13 @@ L['aws-w6-l2'] = {
 <p>A model trained on historical data degrades over time as the real world changes — new product categories, economic shifts, seasonal patterns. Without monitoring, production models silently deliver wrong predictions. SageMaker Model Monitor continuously analyses inference traffic and compares it against a baseline to detect data quality, model quality, feature attribution, and model bias drift.</p>
 <h3>Model Monitor Types</h3>
 <ul>
-  <li><strong>Data Quality Monitor</strong> — compares the statistical distribution of incoming inference inputs (feature values) against the baseline statistics from training data. Detects: new null values, out-of-range values, schema changes, distribution shift (high/low chi-squared divergence).</li>
+  <li><strong>Data Quality Monitor</strong> — compares the statistical distribution of incoming inference inputs (feature values) against the baseline statistics from training data. Detects: new null values, out-of-range values, schema changes, and distribution shift (a distance between the baseline and current distributions above a threshold).</li>
   <li><strong>Model Quality Monitor</strong> — compares model predictions against ground-truth labels (when labels become available later). Tracks: accuracy, AUC, F1, precision, recall over time. Detects accuracy degradation.</li>
   <li><strong>Feature Attribution Drift Monitor</strong> — uses SHAP values to compare feature importance distributions over time. Detects when important features become unimportant (upstream data change).</li>
   <li><strong>Model Bias Monitor</strong> — detects changes in fairness metrics (disparate impact, statistical parity) across demographic groups as the serving population shifts.</li>
 </ul>` },
     { type: 'text', body: `<h3>Setting Up Data Quality Monitoring</h3>
-<pre><code">import sagemaker
+<pre><code>import sagemaker
 from sagemaker.model_monitor import DefaultModelMonitor, DatasetFormat
 from sagemaker.model_monitor.dataset_format import DatasetFormat
 
@@ -2505,7 +2670,7 @@ monitor.baseline_job.wait()
 # Baseline statistics and constraints are now at:
 # s3://bucket/monitoring/baseline/statistics.json
 # s3://bucket/monitoring/baseline/constraints.json</code></pre>
-<pre><code"># Step 3: Create a monitoring schedule (runs hourly)
+<pre><code># Step 3: Create a monitoring schedule (runs hourly)
 from sagemaker.model_monitor import CronExpressionGenerator
 
 monitor.create_monitoring_schedule(
@@ -2527,7 +2692,7 @@ monitor.create_monitoring_schedule(
   <li><strong>categorical_statistics</strong> — for string features: distinct count, value frequency distribution. New categories appearing in inference that weren't in training cause model to extrapolate.</li>
 </ul>
 <p>In SageMaker Studio: Endpoint details → Monitor tab → Monitoring schedules → View report. Visual charts show distribution shifts over time with flagged violations highlighted.</p>` },
-    { type: 'exercise', title: 'Set up data capture and a baseline monitoring schedule on an endpoint', hint: 'Enable data capture on your endpoint, run suggest_baseline on your validation set, create an hourly monitoring schedule, send test traffic, check the report', solution: `import sagemaker, boto3, time, json
+    { type: 'exercise', lang: 'text', title: 'Set up data capture and a baseline monitoring schedule on an endpoint', hint: 'Enable data capture on your endpoint, run suggest_baseline on your validation set, create an hourly monitoring schedule, send test traffic, check the report', solution: `import sagemaker, boto3, time, json
 from sagemaker.model_monitor import DefaultModelMonitor, DataCaptureConfig, DatasetFormat, CronExpressionGenerator
 
 session = sagemaker.Session()
@@ -2567,7 +2732,8 @@ monitor.create_monitoring_schedule(
 
 # 5. After 1 hour, check reports:
 # aws s3 ls s3://{bucket}/monitor/reports/ --recursive
-# Reports show any distribution violations` }
+# Reports show any distribution violations` },
+    { type:'resources', items:[{ title:`SageMaker Model Monitor`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html`, kind:`Docs` }] }
   ]
 };
 
@@ -2576,13 +2742,14 @@ L['aws-w6-l3'] = {
   sections: [
     { type: 'text', body: `<h2>What is Amazon QuickSight?</h2>
 <p>Amazon QuickSight is AWS's cloud-native business intelligence service. It connects directly to AWS data sources (S3, Athena, Redshift, RDS, Aurora), renders interactive dashboards in a browser, and scales to tens of thousands of users without infrastructure management. Unlike Tableau/Power BI, there is no server to maintain — it's fully serverless.</p>
+<p><strong>Name change:</strong> QuickSight is now <em>Quick Sight</em>, the business-intelligence part of <strong>AWS Quick</strong> — a wider AI-assistant suite that also includes Quick Flows, Automate, Index and Research. The ideas in this lesson (SPICE, datasets, analyses, dashboards, row-level security) carry over; some menus may be labelled differently from the steps below.</p>
 <h3>QuickSight Key Concepts</h3>
 <ul>
   <li><strong>SPICE</strong> (Super-fast, Parallel, In-memory Calculation Engine) — QuickSight's in-memory engine. When you import data into SPICE, queries run against an optimised columnar in-memory store — not the source database. Dashboards load instantly even with millions of rows. SPICE data is refreshed on a schedule.</li>
   <li><strong>Dataset</strong> — a connection to a data source plus transformation logic (joins, calculated fields, filters). Multiple datasets can join in a single analysis.</li>
   <li><strong>Analysis</strong> — the design workspace. Drag fields onto canvases, choose chart types, add filters and parameters. Not shared directly — published as dashboards.</li>
   <li><strong>Dashboard</strong> — a published, read-only view of an analysis. Shared with users or groups. Supports filters, drill-downs, and cross-visual filtering. Embeddable in web applications via QuickSight Embedding SDK.</li>
-  <li><strong>ML Insights</strong> — built-in AutoML features: Anomaly Detection (flags outlier data points), Forecasting (ARIMA/Prophet-based predictions), Key Drivers (explains what factors drive a metric). Available from any visual's context menu.</li>
+  <li><strong>ML Insights</strong> — built-in ML features: anomaly detection and forecasting (both built on the Random Cut Forest algorithm) and contribution analysis (which dimensions drove a change). Added from a visual's menu or the Insights pane.</li>
 </ul>` },
     { type: 'text', body: `<h3>Connecting QuickSight to Athena</h3>
 <ol>
@@ -2593,7 +2760,7 @@ L['aws-w6-l3'] = {
   <li>Add calculated fields: <code>Profit Margin = profit / sales</code>, <code>YoY Growth = (this_year - last_year) / last_year</code></li>
 </ol>
 <h3>QuickSight Calculated Fields for ML Teams</h3>
-<pre><code"># In QuickSight's calculated field editor (pseudo-code):
+<pre><code># In QuickSight's calculated field editor (pseudo-code):
 
 # Model accuracy over time
 rolling_accuracy = avgOver(
@@ -2611,8 +2778,8 @@ drift_flag = ifelse(abs({feature_mean} - 3.45) / 3.45 > 0.1, 'DRIFT', 'OK')
 days_since_first = dateDiff({first_purchase_date}, now(), 'DD')</code></pre>
 <h3>Publishing and Sharing</h3>
 <p>Analysis → Publish → Dashboard → set name → Publish. Share with: specific users/groups, all users in the account, or externally via embedded URL. Row-Level Security restricts which data rows each user sees — configured with a permission dataset (user → allowed_regions mapping).</p>` },
-    { type: 'tip', body: `Use <strong>QuickSight Q</strong> (natural language querying) to let non-technical stakeholders self-serve answers from ML pipeline data. A product manager can type "show me churn rate by region this month vs last month" and Q generates the correct visualisation from the dataset — no SQL, no waiting for a data analyst. This reduces ad-hoc analysis requests to the data science team by 60–80%.` },
-    { type: 'exercise', title: 'Build a QuickSight dashboard from Athena data', hint: 'Create a QuickSight Athena dataset, build an analysis with a bar chart (sales by region) and a line chart (monthly trend), add a filter widget, publish as a dashboard', solution: `# QuickSight is a console-only workflow — steps:
+    { type: 'tip', body: `Use natural-language questions (<strong>Amazon Q in QuickSight</strong>, an add-on) to let non-technical stakeholders self-serve answers. A product manager can type "churn rate by region this month vs last month" and get a visual — no SQL. It works best on well-named, well-described datasets, so invest in field names and descriptions first.` },
+    { type: 'exercise', lang: 'text', title: 'Build a QuickSight dashboard from Athena data', hint: 'Create a QuickSight Athena dataset, build an analysis with a bar chart (sales by region) and a line chart (monthly trend), add a filter widget, publish as a dashboard', solution: `# QuickSight is a console-only workflow — steps:
 
 1. QuickSight Console (https://quicksight.aws.amazon.com) → Datasets → New dataset → Athena
    → Workgroup: primary → Database: datalake_db → Table: sales_partitioned → Import to SPICE
@@ -2623,8 +2790,8 @@ days_since_first = dateDiff({first_purchase_date}, now(), 'DD')</code></pre>
 3. Add second visual: Line chart → X-axis: order_date (by month) → Value: SUM(sales)
    → Right-click order_date → Format → Aggregate: Month
 
-4. Add calculated field: "Profit Margin" = profit / sales
-   → Add KPI visual: Value: AVG(Profit Margin) → Comparison: SPICE previous period
+4. Add calculated field: "Profit Margin" = sum(profit) / sum(sales)
+   → Add a KPI visual: Value: Profit Margin, Trend group: order_date (Month) — the KPI compares the latest month with the one before
 
 5. Add filter widget: date range filter on order_date
    → Filter type: Date range → Apply to all visuals in sheet
@@ -2633,7 +2800,8 @@ days_since_first = dateDiff({first_purchase_date}, now(), 'DD')</code></pre>
    → Share with: your email → Viewer
 
 7. Open dashboard link — verify filters work, visuals update interactively
-   → Enable ML Insights: select Sales line chart → Insights → Add anomaly detection → weekly granularity` }
+   → Enable ML Insights: select Sales line chart → Insights → Add anomaly detection → weekly granularity` },
+    { type:'resources', items:[{ title:`What is AWS Quick? (Quick Sight is its BI part)`, url:`https://docs.aws.amazon.com/quick/latest/userguide/what-is.html`, kind:`Docs` }] }
   ]
 };
 
@@ -2645,12 +2813,12 @@ L['aws-w6-l4'] = {
 <h3>Key CloudWatch Metrics for SageMaker</h3>
 <ul>
   <li><strong>Training Job Metrics</strong>: <code>/aws/sagemaker/TrainingJobs</code> — framework-emitted metrics (train:loss, validation:auc) are available as CloudWatch metrics for charting and alerting.</li>
-  <li><strong>Endpoint Metrics</strong>: ModelLatency (ms per inference), InvocationsPerInstance (requests/min), OverheadLatency, Invocations (total). All in the <code>AWS/SageMaker</code> namespace.</li>
+  <li><strong>Endpoint Metrics</strong>: ModelLatency (microseconds per inference), InvocationsPerInstance (requests/min), OverheadLatency, Invocations (total). All in the <code>AWS/SageMaker</code> namespace.</li>
   <li><strong>Instance Metrics</strong>: CPUUtilization, MemoryUtilization, GPUUtilization, GPUMemoryUtilization, DiskUtilization — per training job and processing job. View in CloudWatch → Metrics → SageMaker.</li>
   <li><strong>Model Monitor Metrics</strong>: feature_baseline_drift, data_missing_count, content_type_mismatch — emitted by monitoring schedule executions.</li>
 </ul>
 <h3>CloudWatch Logs for Debugging</h3>
-<pre><code">import boto3
+<pre><code>import boto3
 
 logs = boto3.client('logs', region_name='ap-south-1')
 
@@ -2674,15 +2842,15 @@ for stream in streams:
     { type: 'text', body: `<h3>ML Cost Optimisation on AWS</h3>
 <p>ML workloads can be expensive if not managed carefully. The key levers:</p>
 <ul>
-  <li><strong>Spot Instances for Training</strong> — use <code>use_spot_instances=True</code> on SageMaker Estimators. Save 70–90% on training costs. SageMaker handles checkpointing and auto-resume on interruption.</li>
+  <li><strong>Spot Instances for Training</strong> — use <code>use_spot_instances=True</code> on SageMaker Estimators. Save up to 90% on training costs. Add <code>checkpoint_s3_uri</code> so an interrupted job resumes from its last checkpoint.</li>
   <li><strong>Right-size Endpoints</strong> — start with ml.m5.large, load-test, then size down or use Serverless Inference for low-traffic endpoints (scale to zero, no idle cost).</li>
-  <li><strong>Stop Idle Studio Kernels</strong> — Studio kernels are billed per hour even when idle. Configure a Lifecycle Configuration that shuts down idle kernels after 1 hour: <code>jupyter notebook --KernelManager.cull_idle_timeout=3600</code>.</li>
+  <li><strong>Stop idle Studio spaces</strong> — a running JupyterLab or Code Editor space is billed per hour even when you are not using it. Turn on idle shutdown for the domain (Studio settings → idle shutdown, e.g. 60 minutes) and stop spaces when you finish.</li>
   <li><strong>Transient EMR Clusters</strong> — never leave an EMR cluster running. Use auto-termination or Step Functions to terminate the cluster after the job completes.</li>
   <li><strong>S3 Lifecycle Policies</strong> — move old model artifacts to S3 Glacier after 90 days. Training checkpoint data is often large and rarely accessed.</li>
   <li><strong>AWS Cost Explorer + Budgets</strong> — set a monthly budget with an SNS alert at 80% consumption. Filter by service (SageMaker) and by tag (project=churn-model) to attribute costs to teams.</li>
 </ul>` },
     { type: 'tip', body: `Tag every SageMaker resource (<code>project</code>, <code>team</code>, <code>environment</code>) from day one. AWS Cost Explorer can break costs by tag, showing exactly how much each project spends per week. Without tags, a $50K/month SageMaker bill is a single opaque number — with tags, you see that 70% comes from one team's unoptimised GPU training jobs that are running 24/7 on on-demand instances.` },
-    { type: 'exercise', title: 'Create a CloudWatch alarm on endpoint latency and a monthly budget alert', hint: 'Create a CloudWatch alarm on SageMaker/ModelLatency > 500ms targeting an SNS topic; create a Cost Explorer budget for SageMaker at $100/month', solution: `import boto3
+    { type: 'exercise', lang: 'text', title: 'Create a CloudWatch alarm on endpoint latency and a monthly budget alert', hint: 'Create a CloudWatch alarm on SageMaker/ModelLatency > 500ms targeting an SNS topic; create a Cost Explorer budget for SageMaker at $100/month', solution: `import boto3
 
 cw = boto3.client('cloudwatch', region_name='ap-south-1')
 sns = boto3.client('sns', region_name='ap-south-1')
@@ -2699,7 +2867,7 @@ cw.put_metric_alarm(
     MetricName='ModelLatency',
     Namespace='AWS/SageMaker',
     Period=60,  # 1 minute
-    Statistic='p99',
+    ExtendedStatistic='p99',   # percentiles use ExtendedStatistic; Statistic only takes Average, Sum, Minimum, Maximum, SampleCount
     Threshold=500000,  # microseconds (500ms)
     AlarmDescription='Churn endpoint p99 latency > 500ms',
     AlarmActions=[topic_arn],
@@ -2725,10 +2893,14 @@ budgets.create_budget(
     NotificationsWithSubscribers=[{
         'Notification': {'NotificationType': 'ACTUAL', 'ComparisonOperator': 'GREATER_THAN',
                          'Threshold': 80.0, 'ThresholdType': 'PERCENTAGE'},
-        'Subscribers': [{'SubscriptionType': 'SNS', 'Address': topic_arn}]
+        'Subscribers': [{'SubscriptionType': 'EMAIL', 'Address': 'you@email.com'}]
+        # (an SNS subscriber also works, but the topic's access policy must allow budgets.amazonaws.com to publish)
     }]
 )
-print("Budget alert created at 80% of $100")` }
+print("Budget alert created at 80% of $100")` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Percentiles in Statistic`, wrong:`cw.put_metric_alarm(…, Statistic='p99', …)
+# ValidationError`, right:`cw.put_metric_alarm(…, ExtendedStatistic='p99', …)`, why:`Statistic accepts only SampleCount, Average, Sum, Minimum and Maximum. Percentiles such as p90 or p99 go in ExtendedStatistic.` }] },
+    { type:'resources', items:[{ title:`SageMaker metrics in CloudWatch`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html`, kind:`Docs` }, { title:`Managing costs with AWS Budgets`, url:`https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html`, kind:`Docs` }] }
   ]
 };
 
@@ -2757,11 +2929,11 @@ S3 Raw Zone  ──→  EventBridge (daily)  ──→  SageMaker       ──�
                    Dashboard        SNS Alerts
 </pre>` },
     { type: 'text', body: `<h3>Phase 1: Data Layer</h3>
-<pre><code"># Data Lake Setup
+<pre><code># Data Lake Setup
 # S3 zones: raw/ processed/ curated/ models/ monitoring/
 
-# Glue Crawler: discover schema of daily CRM export
-aws glue start-crawler --name "crm-raw-crawler"
+# Glue Crawler: discover schema of daily CRM export (terminal)
+# aws glue start-crawler --name "crm-raw-crawler"
 
 # Glue ETL Job: feature_engineering.py
 # Reads raw CRM data, computes:
@@ -2784,7 +2956,7 @@ df['event_time'] = df['event_time'].astype('float64')
 fg = FeatureGroup(name='churn-features', sagemaker_session=sagemaker.Session())
 fg.ingest(data_frame=df, max_workers=5, wait=True)</code></pre>
 <h3>Phase 2: SageMaker Pipeline</h3>
-<pre><code"># pipeline.py — define and register the pipeline
+<pre><code># pipeline.py — define and register the pipeline
 # Steps:
 # 1. ProcessingStep: pull features from Feature Store (offline), create train/val/test splits
 # 2. TrainingStep: XGBoost on ml.m5.xlarge with Spot Instances
@@ -2800,7 +2972,7 @@ execution = pipeline.start(parameters={
     "AccuracyThreshold": 0.85
 })</code></pre>` },
     { type: 'text', body: `<h3>Phase 3: Deployment & Monitoring</h3>
-<pre><code"># After team lead approves in Model Registry:
+<pre><code># After team lead approves in Model Registry:
 # EventBridge rule on "SageMaker Model Package State Change" → APPROVED
 # → Triggers deployment Lambda:
 
@@ -2809,17 +2981,26 @@ def lambda_handler(event, context):
     sm = boto3.client('sagemaker')
     model_pkg_arn = event['detail']['ModelPackageArn']
 
-    # Create model from approved package
+    version = model_pkg_arn.split('/')[-1]          # model package version number → unique names
+
+    # Create a model from the approved package
     sm.create_model(
-        ModelName='churn-model-latest',
-        ExecutionRoleArn='SAGEMAKER_ROLE',
+        ModelName=f'churn-model-v{version}',
+        ExecutionRoleArn='SAGEMAKER_ROLE_ARN',
         Containers=[{'ModelPackageName': model_pkg_arn}]
     )
 
-    # Update endpoint (blue/green deploy)
+    # An endpoint points to an endpoint config, so create a new config for the new model
+    sm.create_endpoint_config(
+        EndpointConfigName=f'churn-config-v{version}',
+        ProductionVariants=[{'VariantName': 'AllTraffic', 'ModelName': f'churn-model-v{version}',
+                             'InstanceType': 'ml.m5.large', 'InitialInstanceCount': 2}]
+    )
+
+    # Update the endpoint (blue/green deploy, shifting traffic 10% at a time)
     sm.update_endpoint(
         EndpointName='churn-predictor-prod',
-        EndpointConfigName='churn-config-latest',
+        EndpointConfigName=f'churn-config-v{version}',
         DeploymentConfig={
             'BlueGreenUpdatePolicy': {
                 'TrafficRoutingConfiguration': {
@@ -2833,7 +3014,7 @@ def lambda_handler(event, context):
 # CloudWatch alarm: violations > 0 → SNS → retraining pipeline triggered
 # QuickSight dashboard: churn rate by segment, model accuracy over time, drift alerts</code></pre>` },
     { type: 'tip', body: `The most important MLOps habit: <strong>never deploy directly from a notebook</strong>. Always route through a Pipeline (reproducible) → Model Registry (versioned and audited) → approval gate → automated deployment. This gives you: full lineage (which data trained which model serving which endpoint), rollback capability (approve the previous model version), and compliance evidence (who approved what, when). Ad-hoc notebook deployments are the #1 source of "which model is in production?" confusion in ML teams.` },
-    { type: 'exercise', title: 'Build and run the complete churn pipeline end-to-end', hint: 'Assemble all phases: data prep → Feature Store ingest → Pipeline execution → endpoint deployment → monitoring schedule. Document the execution trace in SageMaker Studio.', solution: `# Full capstone checklist:
+    { type: 'exercise', lang: 'python', title: 'Build and run the complete churn pipeline end-to-end', hint: 'Assemble all phases: data prep → Feature Store ingest → Pipeline execution → endpoint deployment → monitoring schedule. Document the execution trace in SageMaker Studio.', solution: `# Full capstone checklist:
 
 # Phase 1 — Data Layer ✓
 # [ ] S3 bucket with raw/, processed/, curated/, models/, monitoring/ prefixes
@@ -2864,33 +3045,34 @@ import boto3
 sm = boto3.client('sagemaker')
 resp = sm.describe_endpoint(EndpointName='churn-predictor-prod')
 print("Endpoint status:", resp['EndpointStatus'])  # InService
-print("Current model:", resp['ProductionVariants'][0]['DeployedImages'])` }
+print("Current model:", resp['ProductionVariants'][0]['DeployedImages'])` },
+    { type:'resources', items:[{ title:`Machine Learning Lens — AWS Well-Architected`, url:`https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html`, kind:`Guide` }] }
   ]
 };
 
 
 L['aws-w1-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 1 Quiz — AWS Foundations &amp; Cloud Essentials</h2><p>Test your knowledge of cloud computing concepts (IaaS/PaaS/SaaS), AWS global infrastructure (regions, AZs), IAM (users, roles, policies, least-privilege), EC2 instance types, and the AWS Free Tier.</p>` }
+  { type:'text', body:`<h2>Module 1 Quiz — AWS Foundations &amp; Cloud Essentials</h2><p>Test your knowledge of AWS global infrastructure, IAM users, roles and policies, the CLI and boto3, EC2 and Spot Instances, and S3 basics.</p>` }
 ]};
 
 L['aws-w2-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 2 Quiz — Data Storage on AWS</h2><p>Test your knowledge of Amazon S3 (buckets, objects, versioning, storage classes, lifecycle policies), Amazon RDS (engines, read replicas, Multi-AZ), DynamoDB, Amazon Glacier, and selecting the right storage service for a use case.</p>` }
+  { type:'text', body:`<h2>Module 2 Quiz — Data Storage on AWS</h2><p>Test your knowledge of S3 versioning, storage classes and lifecycle rules, RDS, DynamoDB, Redshift, and data lake design.</p>` }
 ]};
 
 L['aws-w3-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 3 Quiz — Data Processing &amp; ETL</h2><p>Test your knowledge of AWS Glue (crawlers, data catalog, ETL jobs), Amazon Athena (querying S3 with SQL), Amazon EMR (Spark on AWS), AWS Lambda (serverless compute triggers), and building serverless ETL pipelines.</p>` }
+  { type:'text', body:`<h2>Module 3 Quiz — Data Processing &amp; ETL</h2><p>Test your knowledge of Glue crawlers and ETL, Athena, EMR, Lambda and Glue DataBrew.</p>` }
 ]};
 
 L['aws-w4-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 4 Quiz — Machine Learning with Amazon SageMaker</h2><p>Test your knowledge of SageMaker Studio, training jobs (built-in algorithms, custom containers), SageMaker Feature Store, model hosting (real-time and batch endpoints), SageMaker Pipelines, and Model Registry.</p>` }
+  { type:'text', body:`<h2>Module 4 Quiz — Machine Learning with Amazon SageMaker</h2><p>Test your knowledge of SageMaker Studio and the Python SDK, training jobs, experiments and Debugger, deployment options, and Feature Store.</p>` }
 ]};
 
 L['aws-w5-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 5 Quiz — Data Pipelines &amp; Streaming</h2><p>Test your knowledge of Amazon Kinesis (Data Streams, Firehose, Analytics), AWS Step Functions for workflow orchestration, Amazon MWAA (managed Airflow), and designing event-driven data pipeline architectures on AWS.</p>` }
+  { type:'text', body:`<h2>Module 5 Quiz — Data Pipelines &amp; Streaming</h2><p>Test your knowledge of Kinesis and Data Firehose, Step Functions, MWAA, EventBridge and SNS, and AWS Batch.</p>` }
 ]};
 
 L['aws-w6-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 6 Quiz — MLOps, Monitoring &amp; Capstone</h2><p>Test your knowledge of AWS CodePipeline and CodeBuild for ML CI/CD, Amazon CloudWatch for logging and alerting, SageMaker Model Monitor for drift detection, and the end-to-end capstone ML deployment on AWS.</p>` }
+  { type:'text', body:`<h2>Module 6 Quiz — MLOps, Monitoring &amp; Capstone</h2><p>Test your knowledge of SageMaker Pipelines and the Model Registry, Model Monitor, QuickSight, CloudWatch and cost control.</p>` }
 ]};
 
 })();
