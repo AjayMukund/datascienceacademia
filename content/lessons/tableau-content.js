@@ -198,17 +198,18 @@ L['tableau-w1-l4'] = {
     { type: 'exercise', lang: 'text', title: 'Add interactive filters and a Top N context filter', hint: 'Add Region filter (shown), then a Top 10 Sub-Category by Sales filter as a context filter', solution: `1. In your Sub-Category bar chart, drag [Region] to Filters → select all → OK → right-click pill → Show Filter.
 2. Set filter display type to Single Value (List).
 3. Drag [Sub-Category] to Filters → Top tab → By field → Top 10 → By SUM(Sales) → OK.
-4. Select "East" in the Region filter. The bars show East's sales — but the 10 sub-categories are still the top 10 for ALL regions,
-   because the Top N filter is worked out before the Region filter is applied.
+4. Select "South" in the Region filter. The bars show South's sales — but the 10 sub-categories are still the top 10 for ALL regions,
+   because the Top N filter is worked out before the Region filter is applied. (Bookcases and Copiers are in the list.)
 5. Right-click the [Region] filter pill → Add to Context (the pill turns grey).
-   Now the Top 10 is calculated within East — compare the list with step 4; some sub-categories change.
+   Now the Top 10 is calculated within South: Furnishings and Paper come in, Bookcases and Copiers drop out.
+   (Try East, West or Central too — there the regional top 10 happens to be the same ten as overall, so the list does not change.)
 6. Optional: make N adjustable — edit the Sub-Category filter → Top tab → in the "10" box choose Create a New Parameter → OK,
    then right-click the parameter → Show Parameter.` },
-    { type:'mistakes', lang:`text`, items:[{ title:`Top N that ignores your Region filter`, wrong:`Filters: Region = East
+    { type:'mistakes', lang:`text`, items:[{ title:`Top N that ignores your Region filter`, wrong:`Filters: Region = South
          Sub-Category: Top 10 by SUM(Sales)
-→ the overall top 10, shown for East`, right:`Filters: Region = East  (Add to Context)
+→ the overall top 10, shown for South`, right:`Filters: Region = South  (Add to Context)
          Sub-Category: Top 10 by SUM(Sales)
-→ East's own top 10`, why:`Top N filters run before ordinary dimension filters. Putting the Region filter in context makes it run first.` }] },
+→ South's own top 10`, why:`Top N filters run before ordinary dimension filters. Putting the Region filter in context makes it run first.` }] },
     { type:'resources', items:[{ title:`Tableau's order of operations`, url:`https://help.tableau.com/current/pro/desktop/en-us/order_of_operations.htm`, kind:`Docs` }, { title:`Filter data from your views`, url:`https://help.tableau.com/current/pro/desktop/en-us/filtering.htm`, kind:`Docs` }] }
   ]
 };

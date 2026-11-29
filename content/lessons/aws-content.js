@@ -1191,7 +1191,7 @@ L['aws-w3-l4'] = {
 <p>AWS Lambda runs code in response to events — without provisioning or managing servers. You write a function (Python, Node.js, Java, Go, etc.), Lambda handles execution environment, scaling, and infrastructure. You pay only for compute time consumed (per 1ms of execution) and the number of requests.</p>
 <h3>Lambda Limits</h3>
 <ul>
-  <li><strong>Maximum execution time</strong>: 15 minutes per invocation.</li>
+  <li><strong>Maximum execution time</strong>: 30 minutes per invocation (raised from 15 minutes; check the Lambda quotas page for the current value).</li>
   <li><strong>Memory</strong>: 128 MB to 10 GB (vCPU scales proportionally).</li>
   <li><strong>Ephemeral storage</strong>: /tmp directory up to 10 GB.</li>
   <li><strong>Deployment package</strong>: 50 MB zipped, 250 MB unzipped. For larger dependencies, use Lambda Layers or container images (up to 10 GB).</li>
@@ -1825,7 +1825,6 @@ df = pd.DataFrame({
     'event_time': [time.time(), time.time(), time.time()]
 })
 df['event_time'] = df['event_time'].astype('float64')
-df['customer_id'] = df['customer_id'].astype('string')   # Feature Store cannot infer a type from 'object'
 
 # Create Feature Group
 fg = FeatureGroup(name='customer-features', sagemaker_session=session)
@@ -1888,10 +1887,12 @@ print(df)
 # Point-in-time correct join for training:
 # fg.athena_query() returns a helper for point-in-time joins
 # to prevent data leakage in training datasets` },
-    { type:'mistakes', lang:`python`, items:[{ title:`Letting Feature Store guess from 'object' columns`, wrong:`fg.load_feature_definitions(data_frame=df)
+    { type:'mistakes', lang:`python`, items:[{ title:`A datetime column for event_time`, wrong:`df['event_time'] = pd.Timestamp.now()
+fg.load_feature_definitions(data_frame=df)
 # ValueError: Failed to infer Feature type
-# … dtype object`, right:`df['customer_id'] = df['customer_id'].astype('string')
-fg.load_feature_definitions(data_frame=df)`, why:`Feature Store maps pandas string, int64 and float64 dtypes to its types. Plain object columns must be cast to 'string' first.` }] },
+#   based on dtype datetime64[ns]`, right:`df['event_time'] = time.time()          # float seconds
+# or an ISO-8601 string: pd.Timestamp.now(tz='UTC').isoformat()
+fg.load_feature_definitions(data_frame=df)`, why:`load_feature_definitions maps only integer, float and text (object/string) columns. Datetime and boolean columns raise this error — store event_time as Unix seconds (float) or an ISO-8601 string.` }] },
     { type:'resources', items:[{ title:`SageMaker Feature Store`, url:`https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html`, kind:`Docs` }] }
   ]
 };

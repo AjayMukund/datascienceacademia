@@ -93,7 +93,7 @@ def filter_order():
         if i < len(steps) - 1:
             b += line(315, y + 28, 315, y + 35, NAVY, 1.4)
     b += path("M146 160 C 138 168, 138 188, 146 196", GOLD, 1.8)
-    b += t(132, 174, "Top 10 within East?", 11, GOLD, 700, anchor="end") + t(132, 190, "put Region in context", 11, GOLD, 700, anchor="end")
+    b += t(132, 174, "Top 10 within South?", 11, GOLD, 700, anchor="end") + t(132, 190, "put Region in context", 11, GOLD, 700, anchor="end")
     return svg(W, H, b, "Order of operations: extract, data source and context filters, then sets, Top N and FIXED, then dimension filters, INCLUDE/EXCLUDE, measure filters and table calculations")
 
 
