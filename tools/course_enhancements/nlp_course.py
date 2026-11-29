@@ -468,7 +468,187 @@ def build_sql() -> str:
     return str(path.relative_to(ROOT))
 
 
+
+# ── Chart examples (second pass, Nov 2026): real charts drawn by running these blocks (lesson_runner --charts-dir) ──
+CHART_CODE = {
+    "nlp-w1-l3": """# Word frequencies before and after removing stopwords
+import re
+from collections import Counter
+import matplotlib.pyplot as plt
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
+docs = fetch_20newsgroups(subset="train", categories=["sci.space"], remove=("headers", "footers", "quotes")).data
+words = [w for d in docs for w in re.findall(r"[a-z]+", d.lower())]
+before = Counter(words).most_common(15)
+after = Counter(w for w in words if w not in ENGLISH_STOP_WORDS and len(w) > 2).most_common(15)
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
+for ax, data, title in ((axes[0], before, "All words"), (axes[1], after, "After removing stopwords")):
+    labels, counts = zip(*data)
+    ax.barh(labels[::-1], counts[::-1], color="#2E7A72")
+    ax.set_title(title)
+plt.suptitle("Most frequent words in sci.space posts")
+plt.tight_layout()
+print(f"{len(words):,} words in {len(docs)} posts")
+print("top 5 before:", [w for w, _ in before[:5]])
+print("top 5 after: ", [w for w, _ in after[:5]])""",
+
+    "nlp-w2-l2": """# The highest-TF-IDF words in each newsgroup are its keywords
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+cats = ["comp.graphics", "rec.autos", "sci.med"]
+data = fetch_20newsgroups(subset="train", categories=cats, remove=("headers", "footers", "quotes"))
+vec = TfidfVectorizer(stop_words="english", min_df=5, max_df=0.5)
+X = vec.fit_transform(data.data)
+terms = np.array(vec.get_feature_names_out())
+
+fig, axes = plt.subplots(1, 3, figsize=(12, 4))
+for i, (ax, name) in enumerate(zip(axes, data.target_names)):
+    mean = np.asarray(X[data.target == i].mean(axis=0)).ravel()   # average TF-IDF of each word in this group
+    top = mean.argsort()[::-1][:10]
+    ax.barh(terms[top][::-1], mean[top][::-1], color="#2E7A72")
+    ax.set_title(name)
+    print(f"{name:14} {', '.join(terms[top][:6])}")
+# sci.med shows "gordon", "banks", "geb", "pitt": one prolific poster's signature. Real text needs that kind of cleaning too.
+plt.suptitle("Highest average TF-IDF per newsgroup")
+plt.tight_layout()""",
+
+    "nlp-w2-l5": """# A confusion matrix shows WHICH classes get mixed up — accuracy alone cannot
+import matplotlib.pyplot as plt
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score
+
+cats = ["comp.graphics", "comp.windows.x", "rec.autos", "sci.space"]
+kw = dict(categories=cats, remove=("headers", "footers", "quotes"))
+train, test = fetch_20newsgroups(subset="train", **kw), fetch_20newsgroups(subset="test", **kw)
+vec = TfidfVectorizer(stop_words="english", min_df=3)
+clf = MultinomialNB(alpha=0.1).fit(vec.fit_transform(train.data), train.target)
+pred = clf.predict(vec.transform(test.data))
+print(f"accuracy: {accuracy_score(test.target, pred):.3f}")
+ConfusionMatrixDisplay.from_predictions(test.target, pred, display_labels=test.target_names,
+                                        cmap="Blues", xticks_rotation=30)
+plt.title("The two computer groups are confused most often")
+plt.tight_layout()""",
+
+    "nlp-w3-l5": """# Sentence embeddings: similar meaning → high cosine similarity, even with different words
+import matplotlib.pyplot as plt
+from sentence_transformers import SentenceTransformer
+
+sents = ["The battery lasts all day", "Battery life is excellent", "The phone charges slowly",
+         "Delivery was quick", "My parcel arrived early", "The screen cracked"]
+model = SentenceTransformer("all-MiniLM-L6-v2")
+emb = model.encode(sents, normalize_embeddings=True)
+sim = emb @ emb.T                                   # cosine similarity (vectors are normalised)
+
+fig, ax = plt.subplots(figsize=(7, 5.5))
+im = ax.imshow(sim, cmap="Blues", vmin=0, vmax=1)
+ax.set_xticks(range(len(sents)), sents, rotation=40, ha="right")
+ax.set_yticks(range(len(sents)), sents)
+for i in range(len(sents)):
+    for j in range(len(sents)):
+        ax.text(j, i, f"{sim[i, j]:.2f}", ha="center", va="center", fontsize=8, color="white" if sim[i, j] > 0.6 else "black")
+plt.colorbar(im)
+plt.title("Cosine similarity of sentence embeddings")
+plt.tight_layout()
+print(f"battery vs battery: {sim[0, 1]:.2f}   delivery vs delivery: {sim[3, 4]:.2f}   battery vs delivery: {sim[0, 3]:.2f}")""",
+
+    "nlp-w4-l2": """# Which kinds of entities appear in real text?
+from collections import Counter
+import matplotlib.pyplot as plt
+import spacy
+from sklearn.datasets import fetch_20newsgroups
+
+nlp = spacy.load("en_core_web_sm")
+docs = fetch_20newsgroups(subset="train", categories=["talk.politics.misc"],
+                          remove=("headers", "footers", "quotes")).data[:300]
+counts = Counter(ent.label_ for doc in nlp.pipe(docs, batch_size=50) for ent in doc.ents)
+labels, values = zip(*counts.most_common(10))
+plt.figure(figsize=(8, 4))
+plt.barh(labels[::-1], values[::-1], color="#2E7A72")
+plt.title("Entity types spaCy finds in 300 politics posts")
+plt.tight_layout()
+print(counts.most_common(5))""",
+
+    "nlp-w7-l5": """# NMF topics: each topic is a weighted list of words
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.decomposition import NMF
+
+docs = fetch_20newsgroups(subset="train", categories=["comp.graphics", "rec.sport.hockey", "sci.space", "talk.religion.misc"],
+                          remove=("headers", "footers", "quotes")).data
+vec = TfidfVectorizer(stop_words="english", max_df=0.5, min_df=5)
+X = vec.fit_transform(docs)
+nmf = NMF(n_components=4, init="nndsvd", random_state=0, max_iter=400).fit(X)
+terms = np.array(vec.get_feature_names_out())
+
+fig, axes = plt.subplots(1, 4, figsize=(13, 3.8))
+for k, (ax, comp) in enumerate(zip(axes, nmf.components_)):
+    top = comp.argsort()[::-1][:8]
+    ax.barh(terms[top][::-1], comp[top][::-1], color="#2E7A72")
+    ax.set_title(f"Topic {k}")
+    print(f"Topic {k}: {', '.join(terms[top][:6])}")
+plt.suptitle("NMF topics found in four newsgroups — no labels were used")
+plt.tight_layout()""",
+
+    "nlp-w8-l3": """# Dynamic INT8 quantisation: measure the size saving and check the predictions still agree
+import io
+import matplotlib.pyplot as plt
+import torch
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+name = "distilbert-base-uncased-finetuned-sst-2-english"
+tok = AutoTokenizer.from_pretrained(name)
+model = AutoModelForSequenceClassification.from_pretrained(name).eval()
+qmodel = torch.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+
+def size_mb(m):
+    buf = io.BytesIO()
+    torch.save(m.state_dict(), buf)
+    return buf.tell() / 1e6
+
+texts = ["great phone", "terrible battery", "works as expected", "never buying again",
+         "superb camera", "screen broke in a week", "fast delivery", "waste of money"]
+enc = tok(texts, return_tensors="pt", padding=True)
+with torch.no_grad():
+    same = (model(**enc).logits.argmax(-1) == qmodel(**enc).logits.argmax(-1)).sum().item()
+s32, s8 = size_mb(model), size_mb(qmodel)
+print(f"FP32: {s32:.0f} MB   INT8 dynamic: {s8:.0f} MB   ({s8 / s32:.0%} of the size)")
+print(f"same prediction on {same} of {len(texts)} reviews")
+plt.figure(figsize=(6, 3.4))
+plt.bar(["FP32", "INT8 (dynamic)"], [s32, s8], color=["#10263D", "#2E7A72"])
+for i, v in enumerate([s32, s8]):
+    plt.text(i, v + 4, f"{v:.0f} MB", ha="center")
+plt.ylabel("saved model size (MB)")
+plt.title("DistilBERT before and after dynamic quantisation")
+plt.tight_layout()""",
+}
+
+
+def apply_chart_code() -> list[str]:
+    lf, log = LessonFile(FILE), []
+    for key, src in CHART_CODE.items():
+        first = src.splitlines()[0]
+        if not lf.has(key, first):
+            lf.insert_before_exercise(key, {"type": "code", "lang": "python", "src": src})
+            log.append(f"chart code {key}")
+    lf.save()
+    txt = lf.path.read_text(encoding="utf-8")
+    txt = re.sub(r"\{ type:`(\w+)`, lang:`(\w+)`", r"{ type: '\1', lang: '\2'", txt)
+    lf.path.write_text(txt, encoding="utf-8", newline="\n")
+    return log
+
 if __name__ == "__main__":
+    if "--chart-code" in sys.argv:
+        print("\n".join(apply_chart_code()))
+        sys.exit()
     assert all(len(v) == 10 for v in QUIZZES.values())
     if "--sql-only" not in sys.argv:
         for line in apply_content():

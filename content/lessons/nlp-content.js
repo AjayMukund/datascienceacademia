@@ -309,6 +309,31 @@ OUT: revenue grew <NUM> in q<NUM> <NUM> reaching <NUM> <NUM>b
 IN:  Café René's menu has 42 items — all délicieux!
 OUT: cafe rene s menu has <NUM> items all delicieux` },
     { type: 'tip', body: `Domain-specific stopwords often matter more than generic ones. In medical text, "patient" might appear in 95% of documents and should be treated as a stopword. Build a corpus-specific stopword list by looking at the top-50 most frequent terms in your dataset.` },
+    { type: 'code', lang: 'python', src:`# Word frequencies before and after removing stopwords
+import re
+from collections import Counter
+import matplotlib.pyplot as plt
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
+docs = fetch_20newsgroups(subset="train", categories=["sci.space"], remove=("headers", "footers", "quotes")).data
+words = [w for d in docs for w in re.findall(r"[a-z]+", d.lower())]
+before = Counter(words).most_common(15)
+after = Counter(w for w in words if w not in ENGLISH_STOP_WORDS and len(w) > 2).most_common(15)
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
+for ax, data, title in ((axes[0], before, "All words"), (axes[1], after, "After removing stopwords")):
+    labels, counts = zip(*data)
+    ax.barh(labels[::-1], counts[::-1], color="#2E7A72")
+    ax.set_title(title)
+plt.suptitle("Most frequent words in sci.space posts")
+plt.tight_layout()
+print(f"{len(words):,} words in {len(docs)} posts")
+print("top 5 before:", [w for w, _ in before[:5]])
+print("top 5 after: ", [w for w, _ in after[:5]])`, out: `119,303 words in 593 posts
+top 5 before: ['the', 'of', 'to', 'a', 'and']
+top 5 after:  ['space', 'nasa', 'launch', 'earth', 'like']` },
+    { type:'figure', src:'assets/lessons/nlp/charts/nlp-w1-l3-2.webp', alt:'Chart: All words / After removing stopwords', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Build a Text Cleaning Pipeline', hint: 'Write a clean_text() function that applies normalisation to a pandas Series. Apply it to the 20 Newsgroups dataset. Compare vocabulary size before and after cleaning.', solution: `from sklearn.datasets import fetch_20newsgroups
 import pandas as pd, re, unicodedata
 from nltk.tokenize import word_tokenize
@@ -771,6 +796,31 @@ for i in range(3):                       # keywords of the first three posts
     print(f"[{news.target_names[news.target[i]]}]  {', '.join(top)}")`, out: `[sci.med]  supplements, foods, avoid, says, day
 [rec.autos]  00, zoo, zip, 100, 1000
 [rec.autos]  opinions, convertibles, approaching, mg, reliable` },
+    { type: 'code', lang: 'python', src:`# The highest-TF-IDF words in each newsgroup are its keywords
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+cats = ["comp.graphics", "rec.autos", "sci.med"]
+data = fetch_20newsgroups(subset="train", categories=cats, remove=("headers", "footers", "quotes"))
+vec = TfidfVectorizer(stop_words="english", min_df=5, max_df=0.5)
+X = vec.fit_transform(data.data)
+terms = np.array(vec.get_feature_names_out())
+
+fig, axes = plt.subplots(1, 3, figsize=(12, 4))
+for i, (ax, name) in enumerate(zip(axes, data.target_names)):
+    mean = np.asarray(X[data.target == i].mean(axis=0)).ravel()   # average TF-IDF of each word in this group
+    top = mean.argsort()[::-1][:10]
+    ax.barh(terms[top][::-1], mean[top][::-1], color="#2E7A72")
+    ax.set_title(name)
+    print(f"{name:14} {', '.join(terms[top][:6])}")
+# sci.med shows "gordon", "banks", "geb", "pitt": one prolific poster's signature. Real text needs that kind of cleaning too.
+plt.suptitle("Highest average TF-IDF per newsgroup")
+plt.tight_layout()`, out: `comp.graphics  graphics, thanks, files, image, file, program
+rec.autos      car, cars, like, just, engine, new
+sci.med        edu, msg, don, gordon, know, banks` },
+    { type:'figure', src:'assets/lessons/nlp/charts/nlp-w2-l2-3.webp', alt:'Chart: comp.graphics / rec.autos / sci.med', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'BoW vs TF-IDF Accuracy Comparison', hint: 'Compare CountVectorizer vs TfidfVectorizer (both with same parameters) on 20 Newsgroups using 5-fold CV accuracy with LogisticRegression. Also try sublinear_tf=True.', solution: `from sklearn.datasets import fetch_20newsgroups
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -1160,6 +1210,25 @@ coherent sentences. Does that make you superior somehow?
 []` },
     { type: 'tip', body: `Error analysis is the highest-ROI activity in NLP. Reading 50 misclassified examples almost always reveals a pattern — a mislabelled class, domain-specific jargon the model misses, or a systematic ambiguity. Each insight drives a concrete improvement.` },
     { type: 'warn', title: 'Use Stratified K-Fold for Imbalanced Text Data', body: `Standard KFold splits may produce folds with very different class distributions. Always use <code>StratifiedKFold</code> (or pass <code>cv=StratifiedKFold(n_splits=5)</code> to cross_val_score) for classification tasks.` },
+    { type: 'code', lang: 'python', src:`# A confusion matrix shows WHICH classes get mixed up — accuracy alone cannot
+import matplotlib.pyplot as plt
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score
+
+cats = ["comp.graphics", "comp.windows.x", "rec.autos", "sci.space"]
+kw = dict(categories=cats, remove=("headers", "footers", "quotes"))
+train, test = fetch_20newsgroups(subset="train", **kw), fetch_20newsgroups(subset="test", **kw)
+vec = TfidfVectorizer(stop_words="english", min_df=3)
+clf = MultinomialNB(alpha=0.1).fit(vec.fit_transform(train.data), train.target)
+pred = clf.predict(vec.transform(test.data))
+print(f"accuracy: {accuracy_score(test.target, pred):.3f}")
+ConfusionMatrixDisplay.from_predictions(test.target, pred, display_labels=test.target_names,
+                                        cmap="Blues", xticks_rotation=30)
+plt.title("The two computer groups are confused most often")
+plt.tight_layout()`, out: `accuracy: 0.859` },
+    { type:'figure', src:'assets/lessons/nlp/charts/nlp-w2-l5-2.webp', alt:'Chart: The two computer groups are confused most often', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Imbalanced Text Classification', hint: 'Subsample the 20 Newsgroups dataset to create an imbalanced problem (90% one class, 10% others). Compare accuracy vs macro-F1 vs AUC. Try class_weight="balanced" in LogisticRegression.', solution: `import numpy as np
 from sklearn.datasets import fetch_20newsgroups
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -1792,6 +1861,28 @@ Top 3 results:
   2. [0.439] Neural networks are inspired by biological neurons
   3. [0.251] Data science involves statistics and programming` },
     { type: 'tip', body: `For semantic search over large corpora (millions of documents), pre-compute and store all document embeddings. At query time, compute only the query embedding and use FAISS (Facebook AI Similarity Search) for approximate nearest neighbour search — it can search 1M vectors in milliseconds.` },
+    { type: 'code', lang: 'python', src:`# Sentence embeddings: similar meaning → high cosine similarity, even with different words
+import matplotlib.pyplot as plt
+from sentence_transformers import SentenceTransformer
+
+sents = ["The battery lasts all day", "Battery life is excellent", "The phone charges slowly",
+         "Delivery was quick", "My parcel arrived early", "The screen cracked"]
+model = SentenceTransformer("all-MiniLM-L6-v2")
+emb = model.encode(sents, normalize_embeddings=True)
+sim = emb @ emb.T                                   # cosine similarity (vectors are normalised)
+
+fig, ax = plt.subplots(figsize=(7, 5.5))
+im = ax.imshow(sim, cmap="Blues", vmin=0, vmax=1)
+ax.set_xticks(range(len(sents)), sents, rotation=40, ha="right")
+ax.set_yticks(range(len(sents)), sents)
+for i in range(len(sents)):
+    for j in range(len(sents)):
+        ax.text(j, i, f"{sim[i, j]:.2f}", ha="center", va="center", fontsize=8, color="white" if sim[i, j] > 0.6 else "black")
+plt.colorbar(im)
+plt.title("Cosine similarity of sentence embeddings")
+plt.tight_layout()
+print(f"battery vs battery: {sim[0, 1]:.2f}   delivery vs delivery: {sim[3, 4]:.2f}   battery vs delivery: {sim[0, 3]:.2f}")`, out: `battery vs battery: 0.58   delivery vs delivery: 0.61   battery vs delivery: 0.06` },
+    { type:'figure', src:'assets/lessons/nlp/charts/nlp-w3-l5-3.webp', alt:'Chart: Cosine similarity of sentence embeddings', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Build a Semantic FAQ Search Engine', hint: 'Create 20 FAQ Q&A pairs. Embed all questions with SBERT. Given a new user query, return the top-3 most similar FAQ questions and their answers using cosine similarity.', solution: `from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
@@ -2092,6 +2183,23 @@ for tok in doc:
 print("Entities:", [(e.text, e.label_) for e in doc.ents])
 print("Pronoun links (naive):", resolved)`, out: `Entities: [('Infosys', 'ORG'), ('2021', 'DATE'), ('Chennai', 'GPE')]
 Pronoun links (naive): ['its → Infosys']` },
+    { type: 'code', lang: 'python', src:`# Which kinds of entities appear in real text?
+from collections import Counter
+import matplotlib.pyplot as plt
+import spacy
+from sklearn.datasets import fetch_20newsgroups
+
+nlp = spacy.load("en_core_web_sm")
+docs = fetch_20newsgroups(subset="train", categories=["talk.politics.misc"],
+                          remove=("headers", "footers", "quotes")).data[:300]
+counts = Counter(ent.label_ for doc in nlp.pipe(docs, batch_size=50) for ent in doc.ents)
+labels, values = zip(*counts.most_common(10))
+plt.figure(figsize=(8, 4))
+plt.barh(labels[::-1], values[::-1], color="#2E7A72")
+plt.title("Entity types spaCy finds in 300 politics posts")
+plt.tight_layout()
+print(counts.most_common(5))`, out: `[('ORG', 1106), ('PERSON', 973), ('GPE', 713), ('DATE', 615), ('CARDINAL', 600)]` },
+    { type:'figure', src:'assets/lessons/nlp/charts/nlp-w4-l2-3.webp', alt:'Chart: Entity types spaCy finds in 300 politics posts', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'NER-based Information Extraction Pipeline', hint: 'Process 20 job postings with spaCy NER to extract company names (ORG), locations (GPE), and monetary values (MONEY). Store results in a DataFrame and compute the most mentioned companies and cities.', solution: `import spacy, pandas as pd
 from collections import Counter
 
@@ -4312,8 +4420,46 @@ sample = [d for d in news.data if len(d.split()) > 20][:1000]
 topic_model = BERTopic(min_topic_size=20, verbose=False)
 topics_b, _ = topic_model.fit_transform(sample)      # a minute or two on a CPU
 print("\\nBERTopic topic info (topic -1 = documents that fit no topic):")
-print(topic_model.get_topic_info()[['Topic', 'Count', 'Name']].head(6).to_string())` },
+print(topic_model.get_topic_info()[['Topic', 'Count', 'Name']].head(6).to_string())`, out: `Topics:
+  Topic 0: 1.000*"learning"
+  Topic 1: 1.000*"learning"
+  Topic 2: 1.000*"learning"
+
+Coherence (c_v): 1.0000
+
+Dominant topic: 0 (prob=0.338)
+
+BERTopic topic info (topic -1 = documents that fit no topic):
+   Topic  Count             Name
+0      0    765  0_the_of_to_and
+1      1    235  1_the_to_in_and` },
     { type: 'tip', body: 'To choose K for LDA, train models for K=5,10,15,...,50 and plot coherence vs K. The elbow or peak is your best K. BERTopic automatically selects the number of topics via HDBSCAN min_cluster_size.' },
+    { type: 'code', lang: 'python', src:`# NMF topics: each topic is a weighted list of words
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.decomposition import NMF
+
+docs = fetch_20newsgroups(subset="train", categories=["comp.graphics", "rec.sport.hockey", "sci.space", "talk.religion.misc"],
+                          remove=("headers", "footers", "quotes")).data
+vec = TfidfVectorizer(stop_words="english", max_df=0.5, min_df=5)
+X = vec.fit_transform(docs)
+nmf = NMF(n_components=4, init="nndsvd", random_state=0, max_iter=400).fit(X)
+terms = np.array(vec.get_feature_names_out())
+
+fig, axes = plt.subplots(1, 4, figsize=(13, 3.8))
+for k, (ax, comp) in enumerate(zip(axes, nmf.components_)):
+    top = comp.argsort()[::-1][:8]
+    ax.barh(terms[top][::-1], comp[top][::-1], color="#2E7A72")
+    ax.set_title(f"Topic {k}")
+    print(f"Topic {k}: {', '.join(terms[top][:6])}")
+plt.suptitle("NMF topics found in four newsgroups — no labels were used")
+plt.tight_layout()`, out: `Topic 0: thanks, graphics, files, image, file, know
+Topic 1: game, team, hockey, players, play, games
+Topic 2: god, jesus, people, don, just, think
+Topic 3: space, nasa, launch, shuttle, moon, orbit` },
+    { type:'figure', src:'assets/lessons/nlp/charts/nlp-w7-l5-1.webp', alt:'Chart: Topic 0 / Topic 1 / Topic 2 / Topic 3', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Topic Model on 20 Newsgroups', hint: 'Load `20newsgroups` from sklearn (4 categories). Train LDA with K=4. Print top words per topic and compute coherence. Do the topics align with the categories?', solution: `from sklearn.datasets import fetch_20newsgroups
 from gensim.models import LdaModel, CoherenceModel
 import gensim.corpora as corpora
@@ -4696,6 +4842,39 @@ t0    = time.perf_counter()
 out   = sess.run(None, feeds)
 print(f"ONNX latency: {(time.perf_counter()-t0)*1000:.1f} ms")` },
     { type: 'tip', body: 'Use `optimum-cli export onnx --model distilbert-base-uncased-finetuned-sst-2-english sentiment-onnx/` for a one-command export with graph optimisations from HuggingFace Optimum.' },
+    { type: 'code', lang: 'python', src:`# Dynamic INT8 quantisation: measure the size saving and check the predictions still agree
+import io
+import matplotlib.pyplot as plt
+import torch
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+name = "distilbert-base-uncased-finetuned-sst-2-english"
+tok = AutoTokenizer.from_pretrained(name)
+model = AutoModelForSequenceClassification.from_pretrained(name).eval()
+qmodel = torch.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+
+def size_mb(m):
+    buf = io.BytesIO()
+    torch.save(m.state_dict(), buf)
+    return buf.tell() / 1e6
+
+texts = ["great phone", "terrible battery", "works as expected", "never buying again",
+         "superb camera", "screen broke in a week", "fast delivery", "waste of money"]
+enc = tok(texts, return_tensors="pt", padding=True)
+with torch.no_grad():
+    same = (model(**enc).logits.argmax(-1) == qmodel(**enc).logits.argmax(-1)).sum().item()
+s32, s8 = size_mb(model), size_mb(qmodel)
+print(f"FP32: {s32:.0f} MB   INT8 dynamic: {s8:.0f} MB   ({s8 / s32:.0%} of the size)")
+print(f"same prediction on {same} of {len(texts)} reviews")
+plt.figure(figsize=(6, 3.4))
+plt.bar(["FP32", "INT8 (dynamic)"], [s32, s8], color=["#10263D", "#2E7A72"])
+for i, v in enumerate([s32, s8]):
+    plt.text(i, v + 4, f"{v:.0f} MB", ha="center")
+plt.ylabel("saved model size (MB)")
+plt.title("DistilBERT before and after dynamic quantisation")
+plt.tight_layout()`, out: `FP32: 268 MB   INT8 dynamic: 139 MB   (52% of the size)
+same prediction on 7 of 8 reviews` },
+    { type:'figure', src:'assets/lessons/nlp/charts/nlp-w8-l3-1.webp', alt:'Chart: DistilBERT before and after dynamic quantisation', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Compare Model Sizes', hint: 'Use `os.path.getsize` to compare FP32 weights vs INT8 quantised model saved to disk. Also benchmark latency on your CPU for both.', solution: `import torch, os
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
