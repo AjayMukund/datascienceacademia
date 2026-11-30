@@ -1,0 +1,76 @@
+{
+ "vm": {
+  "Standard_D2s_v5": {
+   "spot": 0.018665,
+   "payg": 0.101,
+   "ri1": 546.0,
+   "ri3": 1048.0
+  },
+  "Standard_D4s_v5": {
+   "payg": 0.202,
+   "ri1": 1092.0,
+   "ri3": 2097.0,
+   "spot": 0.03733
+  },
+  "Standard_D4s_v3": {
+   "spot": 0.038808,
+   "payg": 0.21
+  },
+  "Standard_DS2_v2": {
+   "payg": 0.169,
+   "spot": 0.039326
+  },
+  "Standard_DS3_v2": {
+   "payg": 0.337,
+   "spot": 0.07842
+  },
+  "Standard_E4s_v5": {
+   "spot": 0.048048,
+   "payg": 0.26,
+   "ri1": 1405.0,
+   "ri3": 2699.0
+  },
+  "Standard_NC4as_T4_v3": {
+   "payg": 0.579,
+   "ri1": 2982.0,
+   "ri3": 5778.0,
+   "spot": 0.18059
+  },
+  "Standard_NC24ads_A100_v4": {
+   "payg": 5.142,
+   "ri1": 29446.0,
+   "ri3": 50149.0,
+   "spot": 0.950242
+  },
+  "Standard_D4_v3": {
+   "payg": 0.21,
+   "spot": 0.038808
+  }
+ },
+ "blob": {
+  "Archive": {
+   "read_10k": 6.0,
+   "gb_month": 0.002,
+   "retrieval_gb": 0.024
+  },
+  "Hot": {
+   "gb_month": 0.02,
+   "read_10k": 0.0044
+  },
+  "Cold": {
+   "gb_month": 0.0045,
+   "read_10k": 0.1,
+   "retrieval_gb": 0.03
+  },
+  "Turbo": {
+   "gb_month": 0.154
+  },
+  "Cool": {
+   "read_10k": 0.01,
+   "retrieval_gb": 0.01,
+   "gb_month": 0.011
+  }
+ },
+ "dbu_jobs_premium": 0.3,
+ "synapse_tb": 6.0
+}

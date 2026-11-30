@@ -9,23 +9,24 @@ L['azure-w1-l1'] = {
   title: 'The Azure Cloud — Regions, Availability Zones & Global Infrastructure',
   sections: [
     { type: 'text', body: `<h2>Microsoft Azure at a Glance</h2>
-<p>Microsoft Azure is the second-largest public cloud provider, with 60+ regions across 140 countries. It offers 200+ services spanning compute, storage, databases, AI/ML, networking, and developer tooling. For data scientists, Azure provides a tightly integrated stack from raw data ingestion through model deployment — anchored by Azure Machine Learning, Azure Databricks, and a comprehensive suite of managed data services.</p>
+<p>Microsoft Azure is the second-largest public cloud provider, with more than 60 regions around the world. It offers 200+ services spanning compute, storage, databases, AI/ML, networking, and developer tooling. For data scientists, Azure provides a tightly integrated stack from raw data ingestion through model deployment — anchored by Azure Machine Learning, Azure Databricks, and a comprehensive suite of managed data services.</p>
 <h3>Azure Global Infrastructure</h3>
 <ul>
   <li><strong>Geography</strong> — a market boundary (e.g. India, United States, Europe) that groups regions for data residency and compliance requirements. Data stored within a Geography stays within that boundary unless explicitly replicated out.</li>
   <li><strong>Region</strong> — a geographic area containing one or more data centres. Examples: East US, West Europe, Central India. Each region is independently operated with its own power, cooling, and network infrastructure. You choose the region closest to your users or required by compliance.</li>
-  <li><strong>Region Pair</strong> — every region is paired with another within the same Geography (e.g. East US ↔ West US). Azure uses region pairs for planned maintenance, disaster recovery, and geo-redundant storage replication — updates are rolled out to one region at a time.</li>
+  <li><strong>Region Pair</strong> — many regions are paired with another in the same Geography (East US ↔ West US, Central India ↔ South India). Azure uses pairs for disaster recovery and geo-redundant storage, and rolls platform updates out to one region of a pair at a time. Newer regions often have <em>no</em> pair and rely on availability zones instead — check before you design around one.</li>
   <li><strong>Availability Zone (AZ)</strong> — physically separate data centres within a single region, each with independent power, cooling, and networking. Deploying across 3 AZs protects against single-facility failures and provides a 99.99% uptime SLA for VMs.</li>
   <li><strong>Availability Set</strong> — for VMs within a single data centre: spreads VMs across fault domains (different power/network racks) and update domains (patching batches). Provides 99.95% SLA but does not protect against full data-centre failure.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/global-infra.svg`, alt:`The India geography with Central India and South India as a region pair, each with three availability zones`, caption:`Zones protect against losing a data centre; the region pair protects against losing a region.` },
     { type: 'text', body: `<h3>Azure Service Categories for Data Science</h3>
 <table>
   <tr><th>Category</th><th>Key Services</th><th>Use in DS/ML</th></tr>
   <tr><td>Compute</td><td>VMs, Azure ML Compute, Databricks, Functions</td><td>Training, ETL, inference</td></tr>
   <tr><td>Storage</td><td>Blob Storage, ADLS Gen2, Azure Files</td><td>Data lake, model artefacts</td></tr>
   <tr><td>Databases</td><td>Cosmos DB, Azure SQL, PostgreSQL, Synapse</td><td>Feature store, analytics DW</td></tr>
-  <tr><td>AI/ML</td><td>Azure ML, Cognitive Services, Azure OpenAI</td><td>Model lifecycle, pre-built AI</td></tr>
-  <tr><td>Analytics</td><td>Synapse Analytics, HDInsight, Stream Analytics</td><td>Big data, real-time streams</td></tr>
+  <tr><td>AI/ML</td><td>Azure ML, Azure AI services (Foundry Tools), Azure OpenAI</td><td>Model lifecycle, pre-built AI</td></tr>
+  <tr><td>Analytics</td><td>Microsoft Fabric, Synapse Analytics, HDInsight, Stream Analytics</td><td>Big data, real-time streams</td></tr>
   <tr><td>Integration</td><td>Azure Data Factory, Event Hubs, Service Bus</td><td>Pipelines, streaming ingestion</td></tr>
   <tr><td>DevOps</td><td>Azure DevOps, GitHub Actions, Container Registry</td><td>MLOps CI/CD</td></tr>
 </table>
@@ -35,10 +36,11 @@ L['azure-w1-l1'] = {
   <li><strong>Reserved Instances</strong> — commit to 1 or 3 years for up to 72% discount on VMs and Azure ML compute.</li>
   <li><strong>Spot VMs</strong> — unused Azure capacity at up to 90% discount; can be evicted with 30-second notice.</li>
   <li><strong>Azure Hybrid Benefit</strong> — bring existing on-premises Windows Server or SQL Server licences to Azure to save up to 40%.</li>
-  <li><strong>Free Tier</strong> — 12 months of free popular services, 55+ always-free services, and $200 credit for the first 30 days.</li>
+  <li><strong>Free account</strong> — a credit to spend in your first 30 days, popular services free for 12 months, and services that are always free up to monthly limits. Amounts change, so check azure.microsoft.com/free before you plan around them.</li>
 </ul>` },
-    { type: 'tip', body: `When choosing an Azure region for ML workloads, prioritise <strong>East US</strong> or <strong>West Europe</strong> — they have the widest service availability (every new Azure service launches there first), the most GPU VM types, and the lowest latency to Azure's global backbone. If you're building in India, <strong>Central India</strong> (Pune) is your primary option, with <strong>South India</strong> (Chennai) as a paired backup for geo-redundancy.` },
-    { type: 'exercise', title: 'Explore Azure global infrastructure and create your first resource group', hint: 'Use the Azure Portal to view regions, then use the CLI to create a resource group in Central India', solution: `# Install Azure CLI: https://docs.microsoft.com/cli/azure/install-azure-cli
+    { type:'figure', src:`assets/lessons/azure/charts/vm-pricing.webp`, alt:`Hourly price of a D4s v5 and an NC24ads A100 v4 VM in Central India: pay-as-you-go, 1-year and 3-year reservation, and Spot`, caption:`Real list prices from the Azure Retail Prices API: reservations save about 35–60%, Spot about 82% — but Spot VMs can be evicted.` },
+    { type: 'tip', body: `When choosing an Azure region for ML workloads, prioritise <strong>East US</strong> or <strong>West Europe</strong> — they have the widest service availability (new services and GPU sizes usually reach them first), the most GPU VM types, and the lowest latency to Azure's global backbone. If you're building in India, <strong>Central India</strong> (Pune) is your primary option, with <strong>South India</strong> (Chennai) as a paired backup for geo-redundancy.` },
+    { type: 'exercise', lang: 'text', title: 'Explore Azure global infrastructure and create your first resource group', hint: 'Use the Azure Portal to view regions, then use the CLI to create a resource group in Central India', solution: `# Install Azure CLI: https://learn.microsoft.com/cli/azure/install-azure-cli
 # Login
 az login
 
@@ -58,7 +60,8 @@ az group list --query "[].{Name:name, Location:location, State:properties.provis
 az group update --name "dsa-ml-rg" --tags project=ml-course environment=dev team=data-science
 
 # Delete when done (removes all resources inside)
-# az group delete --name "dsa-ml-rg" --yes --no-wait` }
+# az group delete --name "dsa-ml-rg" --yes --no-wait` },
+    { type:'resources', items:[{ title:`Azure region pairs and nonpaired regions`, url:`https://learn.microsoft.com/en-us/azure/reliability/regions-paired`, kind:`Docs` }, { title:`What are availability zones?`, url:`https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview`, kind:`Docs` }, { title:`Azure Retail Prices API`, url:`https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices`, kind:`Docs`, note:`the public price list behind this course's charts` }] }
   ]
 };
 
@@ -87,14 +90,15 @@ az account show --query "{Name:name, ID:id}"
 
 # Create a storage account
 az storage account create \\
-  --name dsastreagecentralindia \\
+  --name dsastoragecentralin \\
   --resource-group dsa-ml-rg \\
   --location centralindia \\
   --sku Standard_LRS \\
   --kind StorageV2 \\
   --enable-hierarchical-namespace true  # enables ADLS Gen2
 
-# Create an Azure ML workspace
+# Create an Azure ML workspace ('az ml' comes from the ml extension, v2)
+az extension add --name ml
 az ml workspace create \\
   --name dsa-ml-workspace \\
   --resource-group dsa-ml-rg \\
@@ -107,7 +111,8 @@ az ml compute list --workspace-name dsa-ml-workspace --resource-group dsa-ml-rg<
 from azure.mgmt.resource import ResourceManagementClient
 from azure.storage.blob import BlobServiceClient
 
-# DefaultAzureCredential tries: env vars → managed identity → Azure CLI → VS Code
+# DefaultAzureCredential tries, in order: environment variables → workload identity → managed identity
+#   → VS Code → Azure CLI → Azure PowerShell → Azure Developer CLI — the first one that works is used
 credential = DefaultAzureCredential()
 
 # Resource management
@@ -118,14 +123,14 @@ for rg in client.resource_groups.list():
 
 # Blob Storage
 blob_service = BlobServiceClient(
-    account_url="https://dsastreage.blob.core.windows.net",
+    account_url="https://dsastoragecentralin.blob.core.windows.net",
     credential=credential
 )
 container = blob_service.get_container_client("raw-data")
 container.upload_blob(name="sales.csv", data=open("sales.csv", "rb"), overwrite=True)
 print("Uploaded sales.csv")</code></pre>` },
     { type: 'tip', body: `Use <strong>DefaultAzureCredential</strong> in all Python code — never hardcode connection strings or keys. On your local machine it reads Azure CLI credentials; on an Azure VM or Azure ML compute it reads the Managed Identity automatically; in GitHub Actions it reads the service principal from environment variables. The same code runs everywhere without modification, and you never risk leaking a credential in source control.` },
-    { type: 'exercise', title: 'Install the Azure CLI and SDK, authenticate, and list your resources', hint: 'Install azure-cli and azure-identity, run az login, then use Python DefaultAzureCredential to list resource groups', solution: `# 1. Install
+    { type: 'exercise', lang: 'python', title: 'Install the Azure CLI and SDK, authenticate, and list your resources', hint: 'Install azure-cli and azure-identity, run az login, then use Python DefaultAzureCredential to list resource groups', solution: `# 1. Install
 pip install azure-identity azure-mgmt-resource azure-storage-blob azure-ai-ml
 
 # 2. Login via CLI (sets credentials that DefaultAzureCredential will use)
@@ -153,7 +158,14 @@ for rg in rm_client.resource_groups.list():
 # 4. Create a resource group and storage account
 import subprocess
 subprocess.run(['az', 'group', 'create', '--name', 'dsa-test-rg', '--location', 'centralindia'])
-print("\\nResource group created")` }
+print("\\nResource group created")` },
+    { type:'mistakes', lang:`text`, items:[{ title:`A comment after a line-continuation backslash`, wrong:`az vm create \\
+  --size Standard_D4s_v5 \\   # 4 vCPUs
+  --name dsa-dev-vm`, right:`# Standard_D4s_v5 = 4 vCPUs
+az vm create \\
+  --size Standard_D4s_v5 \\
+  --name dsa-dev-vm`, why:`The backslash must be the last character on the line. With a comment after it, the command ends early and the next line runs as a separate (broken) command.` }] },
+    { type:'resources', items:[{ title:`Install the Azure CLI`, url:`https://learn.microsoft.com/en-us/cli/azure/install-azure-cli`, kind:`Docs` }, { title:`Credential chains in the Azure Identity library for Python`, url:`https://learn.microsoft.com/en-us/azure/developer/python/sdk/authentication/credential-chains`, kind:`Docs`, note:`what DefaultAzureCredential tries, in order` }] }
   ]
 };
 
@@ -170,6 +182,7 @@ L['azure-w1-l3'] = {
   <li><strong>Service Principal</strong> — an application identity. When your Python script or CI/CD pipeline needs to authenticate to Azure, it uses a service principal (App Registration + client secret or certificate). No human interaction required — fully automated authentication.</li>
   <li><strong>Managed Identity</strong> — a service principal whose credentials are managed automatically by Azure. An Azure VM, Azure ML compute, or Azure Function with a Managed Identity can authenticate to any Azure service without storing any credentials — Azure handles rotation, storage, and retrieval of the secret internally.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/rbac.svg`, alt:`A role assignment combines a security principal, a role definition and a scope`, caption:`Who + what + where. Grant the narrowest scope that does the job.` },
     { type: 'text', body: `<h3>Azure RBAC — Role-Based Access Control</h3>
 <p>Azure RBAC controls who can do what to which Azure resources. A <strong>role assignment</strong> = Security Principal + Role Definition + Scope.</p>
 <ul>
@@ -180,7 +193,7 @@ L['azure-w1-l3'] = {
       <li><strong>Contributor</strong> — full access to create and manage resources, but cannot assign roles.</li>
       <li><strong>Reader</strong> — read-only view of all resources.</li>
       <li><strong>Storage Blob Data Contributor</strong> — read/write/delete access to blob data (not account-level settings).</li>
-      <li><strong>AzureML Data Scientist</strong> — submit training jobs, manage experiments, register models; cannot manage compute or workspace settings.</li>
+      <li><strong>AzureML Data Scientist</strong> — everything inside an Azure ML workspace (jobs, data, models, endpoints) except creating or deleting compute and changing the workspace itself.</li>
     </ul>
   </li>
   <li><strong>Scope</strong>: Management Group → Subscription → Resource Group → Individual Resource. A role assigned at a higher scope is inherited by all resources below it.</li>
@@ -207,8 +220,8 @@ credential = DefaultAzureCredential()
 
 # Read from ADLS Gen2 — no connection string, no account key, no SAS token
 blob_client = BlobServiceClient(
-    account_url="https://dsadatalake.dfs.core.windows.net",  # dfs endpoint for ADLS
-    credential=credential
+    account_url="https://dsadatalake.blob.core.windows.net",  # Blob SDK → blob endpoint
+    credential=credential                                      # (DataLakeServiceClient uses the dfs endpoint)
 )
 
 container = blob_client.get_container_client("processed")
@@ -224,8 +237,8 @@ az ad sp create-for-rbac \\
   --name "dsa-mlops-sp" \\
   --role "Contributor" \\
   --scopes "/subscriptions/SUB_ID/resourceGroups/dsa-ml-rg" \\
-  --sdk-auth  # outputs JSON for AZURE_CREDENTIALS GitHub secret</code></pre>` },
-    { type: 'exercise', title: 'Assign RBAC roles and authenticate with DefaultAzureCredential', hint: 'Create a user-assigned managed identity, assign Storage Blob Data Reader, authenticate from Python and list blobs', solution: `# 1. Create user-assigned managed identity
+  --json-auth   # prints a JSON secret (formerly --sdk-auth); for GitHub Actions prefer OpenID Connect — no secret at all (Week 6)</code></pre>` },
+    { type: 'exercise', lang: 'text', title: 'Assign RBAC roles and authenticate with DefaultAzureCredential', hint: 'Create a user-assigned managed identity, assign Storage Blob Data Reader, authenticate from Python and list blobs', solution: `# 1. Create user-assigned managed identity
 az identity create --name "dsa-ml-identity" --resource-group dsa-ml-rg --location centralindia
 
 # 2. Get the managed identity's object (principal) ID
@@ -249,7 +262,10 @@ for container in bsc.list_containers():
     print(f"  {container.name}")
 
 # 5. Check current user's role assignments
-az role assignment list --all --query "[?principalName=='your@email.com'].{Role:roleDefinitionName,Scope:scope}" -o table` }
+az role assignment list --all --query "[?principalName=='your@email.com'].{Role:roleDefinitionName,Scope:scope}" -o table` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Blob SDK pointed at the dfs endpoint`, wrong:`BlobServiceClient("https://acct.dfs.core.windows.net", credential)`, right:`BlobServiceClient("https://acct.blob.core.windows.net", credential)
+# or: DataLakeServiceClient("https://acct.dfs.core.windows.net", credential)`, why:`Each SDK talks to its own endpoint. The data is the same; the client must match the URL.` }] },
+    { type:'resources', items:[{ title:`What is Azure role-based access control?`, url:`https://learn.microsoft.com/en-us/azure/role-based-access-control/overview`, kind:`Docs` }, { title:`Managed identities for Azure resources`, url:`https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview`, kind:`Docs` }] }
   ]
 };
 
@@ -264,18 +280,19 @@ L['azure-w1-l4'] = {
   <tr><td>D-series (Dsv5)</td><td>General purpose CPU, balanced memory</td><td>Development, preprocessing, small models</td></tr>
   <tr><td>E-series (Esv5)</td><td>Memory-optimised CPU</td><td>In-memory data processing, large DataFrames</td></tr>
   <tr><td>NC-series (NC A100 v4)</td><td>NVIDIA A100 GPU</td><td>Deep learning training, LLM inference</td></tr>
-  <tr><td>ND-series (NDasrA100_v4)</td><td>8× A100 80GB GPU + NVLink</td><td>Large model training, multi-GPU DL</td></tr>
+  <tr><td>ND-series (ND A100 v4)</td><td>8× A100 40 GB GPUs + InfiniBand</td><td>Large model training, multi-GPU DL</td></tr>
   <tr><td>NV-series (NVadsA10_v5)</td><td>NVIDIA A10 GPU</td><td>Visualisation, moderate GPU inference</td></tr>
 </table>
 <h3>Data Science VM (DSVM)</h3>
 <p>The Azure Data Science Virtual Machine is a pre-built VM image with data science tools pre-installed: Python (Anaconda, conda environments), Jupyter, VS Code, R, Julia, PyTorch, TensorFlow, scikit-learn, RAPIDS (GPU), Azure ML SDK, and CLI. Start working within minutes without environment setup.</p>` },
     { type: 'text', body: `<h3>Creating a VM for ML Development</h3>
-<pre><code># Create a Data Science VM (Ubuntu DSVM image)
+<pre><code># Create a Data Science VM (Ubuntu DSVM image) — Standard_D4s_v5 = 4 vCPUs, 16 GB RAM
+# (never put a # comment after a trailing \ — the line break stops being escaped and the command ends there)
 az vm create \\
   --resource-group dsa-ml-rg \\
   --name dsa-dev-vm \\
   --image microsoft-dsvm:ubuntu-2004:2004:latest \\
-  --size Standard_D4s_v5 \\          # 4 vCPUs, 16 GB RAM
+  --size Standard_D4s_v5 \\
   --admin-username azureuser \\
   --ssh-key-values ~/.ssh/id_rsa.pub \\
   --location centralindia \\
@@ -302,8 +319,9 @@ az vm deallocate --name dsa-dev-vm --resource-group dsa-ml-rg
 az vm start --name dsa-dev-vm --resource-group dsa-ml-rg
 
 # Auto-shutdown: configure in Portal → VM → Auto-shutdown → set daily shutdown time</code></pre>` },
-    { type: 'tip', body: `Always configure <strong>Auto-shutdown</strong> on development VMs. A Standard_NC6s_v3 (V100 GPU) left running overnight costs ~$2.50/hour = $900/month. Set auto-shutdown to 7 PM daily from the Portal (VM → Operations → Auto-shutdown). For shared team VMs, use Azure Bastion instead of exposing SSH ports publicly — Bastion provides browser-based SSH/RDP without a public IP on the VM.` },
-    { type: 'exercise', title: 'Create a development VM, SSH in, and run a training script', hint: 'Create an Ubuntu VM with --size Standard_D2s_v5, SSH in, install sklearn, run a quick training script, then deallocate', solution: `# 1. Create lightweight dev VM
+    { type:'figure', src:`assets/lessons/azure/charts/vm-monthly.webp`, alt:`Monthly cost of five VM sizes left running 730 hours, from $74 for a D2s v5 to $3,754 for an NC24ads A100 v4`, caption:`Central India pay-as-you-go list prices (Nov 2026). Deallocate — don't just shut down from inside the OS.` },
+    { type: 'tip', body: `Always configure <strong>Auto-shutdown</strong> on development VMs. A single-A100 Standard_NC24ads_A100_v4 lists at $5.14 an hour in Central India (Linux, pay-as-you-go, Nov 2026) — about $3,750 a month if it is never switched off. Set auto-shutdown to 7 PM daily from the Portal (VM → Operations → Auto-shutdown). For shared team VMs, use Azure Bastion instead of exposing SSH ports publicly — Bastion provides browser-based SSH/RDP without a public IP on the VM.` },
+    { type: 'exercise', lang: 'text', title: 'Create a development VM, SSH in, and run a training script', hint: 'Create an Ubuntu VM with --size Standard_D2s_v5, SSH in, install sklearn, run a quick training script, then deallocate', solution: `# 1. Create lightweight dev VM
 az vm create \\
   --resource-group dsa-ml-rg \\
   --name dsa-dev-vm \\
@@ -321,7 +339,8 @@ az vm open-port --port 22 --resource-group dsa-ml-rg --name dsa-dev-vm
 
 # 4. SSH and run training
 ssh azureuser@$IP << 'EOF'
-pip install scikit-learn pandas numpy --quiet
+sudo apt-get update -qq && sudo apt-get install -y -qq python3-pip   # Ubuntu images ship without pip
+pip install --user scikit-learn pandas numpy --quiet
 python3 - << 'PYEOF'
 from sklearn.datasets import make_classification
 from sklearn.ensemble import RandomForestClassifier
@@ -337,7 +356,9 @@ PYEOF
 EOF
 
 # 5. DEALLOCATE to stop billing
-az vm deallocate --name dsa-dev-vm --resource-group dsa-ml-rg` }
+az vm deallocate --name dsa-dev-vm --resource-group dsa-ml-rg` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Shutting down from inside the VM`, wrong:`ssh azureuser@vm 'sudo shutdown now'   # state: Stopped — still billed`, right:`az vm deallocate --name dsa-dev-vm --resource-group dsa-ml-rg   # Stopped (deallocated)`, why:`Only deallocation releases the hardware. An NC24ads A100 v4 'stopped' from inside keeps costing $5.14 an hour.` }] },
+    { type:'resources', items:[{ title:`Data Science Virtual Machine overview`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/data-science-virtual-machine/overview`, kind:`Docs` }, { title:`States and billing of Azure VMs`, url:`https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing`, kind:`Docs`, note:`stopped vs deallocated` }] }
   ]
 };
 
@@ -396,11 +417,12 @@ for blob in container_client.list_blobs(name_starts_with="sales/"):
 <ul>
   <li><strong>LRS (Locally Redundant Storage)</strong> — 3 copies within one data centre. Cheapest. No zone or region protection.</li>
   <li><strong>ZRS (Zone-Redundant Storage)</strong> — 3 copies across 3 AZs in one region. Protects against data-centre failure. Recommended for production.</li>
-  <li><strong>GRS (Geo-Redundant Storage)</strong> — 6 copies: 3 in primary region + 3 in secondary (read-only). Protects against full region failure.</li>
+  <li><strong>GRS (Geo-Redundant Storage)</strong> — 6 copies: 3 in the primary region + 3 in a secondary region. Protects against a full region failure. The secondary copy can be read only after a failover — or at any time if you choose RA-GRS (read-access GRS).</li>
   <li><strong>GZRS</strong> — combines ZRS (primary) + GRS (secondary). Maximum durability.</li>
 </ul>` },
-    { type: 'tip', body: `For ML pipelines, always use the <strong>DFS endpoint</strong> (<code>https://account.dfs.core.windows.net</code>) instead of the blob endpoint when your storage account has Hierarchical Namespace enabled (ADLS Gen2). The DFS endpoint enables true directory operations (rename, delete folder), atomic file operations, and dramatically faster performance for Spark workloads — critical for Databricks and Synapse jobs that read/write partitioned datasets.` },
-    { type: 'exercise', title: 'Create a storage account, upload ML data, and read it back with pandas', hint: 'Create a storage account with ZRS redundancy, create containers for raw/processed/models, upload a CSV, download and read it', solution: `# 1. Create storage account (enable hierarchical namespace for ADLS Gen2)
+    { type:'figure', src:`assets/lessons/azure/diagrams/redundancy.svg`, alt:`LRS, ZRS, GRS and GZRS shown as copies of data across zones and a paired region`, caption:`More copies in more places means more resilience — and a higher price per GB.` },
+    { type: 'tip', body: `With Hierarchical Namespace on (ADLS Gen2), Spark reads and writes through the <strong>DFS endpoint</strong> (<code>abfss://container@account.dfs.core.windows.net/…</code>) and gets real directories — renaming or deleting a folder is one metadata change, which Spark relies on when it commits partitioned output. From Python, <code>BlobServiceClient</code> talks to the blob endpoint and <code>DataLakeServiceClient</code> to the dfs endpoint; both see the same files.` },
+    { type: 'exercise', lang: 'python', title: 'Create a storage account, upload ML data, and read it back with pandas', hint: 'Create a storage account with ZRS redundancy, create containers for raw/processed/models, upload a CSV, download and read it', solution: `# 1. Create storage account (enable hierarchical namespace for ADLS Gen2)
 az storage account create \\
   --name dsacoursestorage \\
   --resource-group dsa-ml-rg \\
@@ -442,7 +464,9 @@ print("Uploaded", len(df), "rows")
 raw = bsc.get_blob_client("raw-data", "customers/customers.parquet").download_blob().readall()
 df_back = pd.read_parquet(io.BytesIO(raw))
 print(df_back.describe())
-print("Churn rate:", df_back["churned"].mean())` }
+print("Churn rate:", df_back["churned"].mean())` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Expecting to read the GRS copy`, wrong:`--sku Standard_GRS   # 'we can read from the secondary if East US is slow'`, right:`--sku Standard_RAGRS   # read-access to the secondary at any time`, why:`With plain GRS the secondary is only reachable after a failover.` }] },
+    { type:'resources', items:[{ title:`Introduction to Azure Blob Storage`, url:`https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction`, kind:`Docs` }, { title:`Azure Storage redundancy`, url:`https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy`, kind:`Docs` }] }
   ]
 };
 
@@ -461,6 +485,7 @@ L['azure-w2-l1'] = {
   <tr><td>Archive</td><td>Lowest</td><td>Highest + rehydration</td><td>180 days</td><td>Compliance retention, audit logs, old training data</td></tr>
 </table>
 <p>Archive blobs are offline — they must be <strong>rehydrated</strong> (moved to Hot or Cool) before they can be read. Rehydration takes 1–15 hours depending on priority. Standard priority: up to 15 hours. High priority (costs more): under 1 hour for blobs under 10 GB.</p>` },
+    { type:'figure', src:`assets/lessons/azure/charts/blob-tiers.webp`, alt:`Cost of storing 1 TB for a month and of reading it back once in the Hot, Cool, Cold and Archive tiers`, caption:`Archive is a tenth of Hot to keep but far dearer to read. Central India LRS list prices, Nov 2026.` },
     { type: 'text', body: `<h3>Lifecycle Management Policies</h3>
 <p>Lifecycle policies automatically transition blobs between tiers or delete them based on age. This is how you implement cost-efficient ML data management without manual intervention.</p>
 <pre><code># lifecycle-policy.json
@@ -531,7 +556,7 @@ import pandas as pd
 df = pd.read_parquet(sas_url)
 print(df.head())</code></pre>` },
     { type: 'tip', body: `Prefer <strong>User Delegation SAS</strong> over Account Key SAS for all external sharing. Account Key SAS uses a shared account secret that, if leaked, grants access to the entire account until the key is rotated. User Delegation SAS is backed by your Entra ID token — it automatically revokes when you revoke the user's permissions in RBAC, or when the delegation key expires. Rotate storage account keys only as a break-glass measure.` },
-    { type: 'exercise', title: 'Set up blob lifecycle tiers and generate a 24-hour SAS download URL', hint: 'Create a lifecycle policy that moves blobs to Cool after 30 days; generate a read-only SAS URL for a parquet file and verify it works with pandas', solution: `from azure.storage.blob import BlobServiceClient, generate_blob_sas, BlobSasPermissions
+    { type: 'exercise', lang: 'python', title: 'Set up blob lifecycle tiers and generate a 24-hour SAS download URL', hint: 'Create a lifecycle policy that moves blobs to Cool after 30 days; generate a read-only SAS URL for a parquet file and verify it works with pandas', solution: `from azure.storage.blob import BlobServiceClient, generate_blob_sas, BlobSasPermissions
 from azure.identity import DefaultAzureCredential
 from datetime import datetime, timedelta, timezone
 import pandas as pd, io
@@ -569,7 +594,10 @@ print("Rows returned:", len(df_back))
 
 # Check the lifecycle policy applied
 print("\\nApply lifecycle via CLI:")
-print("az storage account management-policy create --account-name", ACCOUNT, "--resource-group dsa-ml-rg --policy @lifecycle-policy.json")` }
+print("az storage account management-policy create --account-name", ACCOUNT, "--resource-group dsa-ml-rg --policy @lifecycle-policy.json")` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Account-key SAS for sharing`, wrong:`generate_blob_sas(..., account_key=ACCOUNT_KEY, expiry=now + timedelta(days=365))`, right:`key = bsc.get_user_delegation_key(now, now + timedelta(hours=24))
+generate_blob_sas(..., user_delegation_key=key, expiry=now + timedelta(hours=24))`, why:`An account-key SAS can only be revoked by rotating the key. A user delegation SAS is tied to an Entra identity and lasts at most 7 days.` }] },
+    { type:'resources', items:[{ title:`Access tiers for blob data`, url:`https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview`, kind:`Docs` }, { title:`Create a user delegation SAS (Python)`, url:`https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-user-delegation-sas-create-python`, kind:`Docs` }, { title:`Lifecycle management policies`, url:`https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview`, kind:`Docs` }] }
   ]
 };
 
@@ -581,10 +609,10 @@ L['azure-w2-l2'] = {
 <h3>Azure SQL Database</h3>
 <p>A fully managed PaaS version of Microsoft SQL Server. Supports T-SQL, advanced analytics functions, row-level security, and integration with Azure ML and Power BI. Key features:</p>
 <ul>
-  <li><strong>Serverless tier</strong> — auto-pauses after a configurable inactivity period (down to 1 hour) and resumes on the next connection. Pay only for compute seconds used — ideal for dev/test databases.</li>
-  <li><strong>Hyperscale tier</strong> — up to 100 TB storage, read scale-out with replicas, fast backups/restores using distributed page servers. For very large analytical workloads.</li>
+  <li><strong>Serverless tier</strong> — auto-pauses after a configurable inactivity period (as short as 15 minutes on General Purpose) and resumes on the next connection. Pay only for compute seconds used — ideal for dev/test databases.</li>
+  <li><strong>Hyperscale tier</strong> — up to 128 TB per database, read scale-out with replicas, fast backups/restores using distributed page servers. For very large analytical workloads.</li>
   <li><strong>Always Encrypted</strong> — client-side encryption where data is encrypted before it reaches the database. Azure never sees plaintext values of encrypted columns.</li>
-  <li><strong>Built-in ML</strong> — call Azure ML endpoints directly from T-SQL using sp_invoke_external_script (via SQL Server Machine Learning Services).</li>
+  <li><strong>Call AI from T-SQL</strong> — <code>sp_invoke_external_rest_endpoint</code> calls an HTTPS endpoint (an Azure ML endpoint, Azure OpenAI) from inside a query. (Machine Learning Services, which runs Python inside the engine, exists in SQL Server and Azure SQL Managed Instance — not in Azure SQL Database.)</li>
 </ul>
 <pre><code># Create Azure SQL Database
 az sql server create \\
@@ -594,14 +622,15 @@ az sql server create \\
   --admin-user sqladmin \\
   --admin-password "SecureP@ss123!"
 
+# S2 = Standard tier, 50 DTUs
 az sql db create \\
   --resource-group dsa-ml-rg \\
   --server dsa-sql-server \\
   --name dsa-mldb \\
-  --service-objective S2 \\   # Standard tier, 50 DTUs
+  --service-objective S2 \\
   --max-size 10GB</code></pre>` },
     { type: 'text', body: `<h3>Azure Database for PostgreSQL — Flexible Server</h3>
-<p>Fully managed PostgreSQL with Flexible Server offering granular control over maintenance windows, zone-redundant HA, and stop/start to reduce costs. Preferred for Python data science teams due to native PostgreSQL extensions (pgvector, PostGIS, pg_stat_statements, TimescaleDB).</p>
+<p>Fully managed PostgreSQL with Flexible Server offering granular control over maintenance windows, zone-redundant HA, and stop/start to reduce costs. Preferred for Python data science teams due to native PostgreSQL extensions (pgvector, PostGIS, pg_stat_statements — TimescaleDB is not offered on Flexible Server).</p>
 <pre><code># Create PostgreSQL Flexible Server
 az postgres flexible-server create \\
   --name dsa-postgres \\
@@ -624,10 +653,8 @@ az postgres flexible-server firewall-rule create \\
   --end-ip-address YOUR_IP</code></pre>
 <h3>Connecting from Python</h3>
 <pre><code>import psycopg2, pandas as pd
-from azure.identity import DefaultAzureCredential
-import struct
 
-# For PostgreSQL — password authentication
+# Password authentication (Microsoft Entra tokens also work — see the Go deeper link)
 conn = psycopg2.connect(
     host="dsa-postgres.postgres.database.azure.com",
     port=5432,
@@ -663,8 +690,8 @@ conn.commit()
 df = pd.read_sql("SELECT * FROM customer_features ORDER BY churn_score DESC", conn)
 print(df)
 conn.close()</code></pre>` },
-    { type: 'tip', body: `Enable the <strong>pgvector extension</strong> on Azure Database for PostgreSQL for vector similarity search. After storing OpenAI embedding vectors in a <code>VECTOR(1536)</code> column, you can run cosine similarity search directly in SQL: <code>SELECT id, text, embedding &lt;=&gt; query_vec AS distance FROM documents ORDER BY distance LIMIT 5</code> — making PostgreSQL your vector store for RAG applications without a separate vector database service.` },
-    { type: 'exercise', title: 'Create a PostgreSQL database, write feature data, and query with pandas', hint: 'Create an Azure PostgreSQL Flexible Server, open a firewall rule, connect with psycopg2, create a table, insert customer features, read back with pd.read_sql', solution: `# After creating the server (az postgres flexible-server create above):
+    { type: 'tip', body: `Enable the <strong>pgvector extension</strong> on Azure Database for PostgreSQL for vector similarity search. After storing OpenAI embedding vectors in a <code>VECTOR(1536)</code> column, allow-list it (server parameter <code>azure.extensions</code> = <code>VECTOR</code>), run <code>CREATE EXTENSION vector;</code>, and you can run cosine-distance search directly in SQL: <code>SELECT id, text, embedding &lt;=&gt; query_vec AS distance FROM documents ORDER BY distance LIMIT 5</code> — making PostgreSQL your vector store for RAG applications without a separate vector database service.` },
+    { type: 'exercise', lang: 'python', title: 'Create a PostgreSQL database, write feature data, and query with pandas', hint: 'Create an Azure PostgreSQL Flexible Server, open a firewall rule, connect with psycopg2, create a table, insert customer features, read back with pd.read_sql', solution: `# After creating the server (az postgres flexible-server create above):
 import psycopg2, pandas as pd
 from sklearn.datasets import make_classification
 import numpy as np
@@ -672,7 +699,7 @@ import numpy as np
 conn = psycopg2.connect(
     host="dsa-postgres.postgres.database.azure.com",
     database="postgres",
-    user="pgadmin@dsa-postgres",
+    user="pgadmin",              # Flexible Server: plain user name (user@server was the retired Single Server format)
     password="SecureP@ss123!",
     sslmode="require"
 )
@@ -709,7 +736,9 @@ print(f"Inserted {len(rows)} rows")
 train_df = pd.read_sql("SELECT * FROM ml_features WHERE split='train'", conn)
 print(train_df.shape)
 print("Label distribution:", train_df['label'].value_counts().to_dict())
-conn.close()` }
+conn.close()` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Single Server user name on Flexible Server`, wrong:`psycopg2.connect(host="dsa-postgres.postgres.database.azure.com", user="pgadmin@dsa-postgres", ...)`, right:`psycopg2.connect(host="dsa-postgres.postgres.database.azure.com", user="pgadmin", sslmode="require", ...)`, why:`The user@server form belonged to the retired Single Server. Flexible Server takes the plain user name.` }] },
+    { type:'resources', items:[{ title:`Azure SQL Database serverless`, url:`https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview`, kind:`Docs` }, { title:`Connect to PostgreSQL Flexible Server with Python`, url:`https://learn.microsoft.com/en-us/azure/postgresql/connectivity/connect-python`, kind:`Docs` }, { title:`Use pgvector on Azure Database for PostgreSQL`, url:`https://learn.microsoft.com/en-us/azure/postgresql/extensions/how-to-use-pgvector`, kind:`Docs` }] }
   ]
 };
 
@@ -720,11 +749,12 @@ L['azure-w2-l3'] = {
 <p>Azure Cosmos DB is a globally distributed, multi-model NoSQL database designed for single-digit millisecond latency at any scale. It is the go-to Azure service for applications requiring low-latency feature lookups, event storage, or global data distribution across multiple Azure regions.</p>
 <h3>Key Differentiators</h3>
 <ul>
-  <li><strong>Multi-model APIs</strong> — a single Cosmos DB account can be accessed via: NoSQL (Core SQL, JSON documents), MongoDB API, Cassandra API, Gremlin (graph), and Table API. Choose the API your application already knows.</li>
+  <li><strong>Several APIs</strong> — NoSQL (the native API, JSON documents), MongoDB, Apache Cassandra, Apache Gremlin (graph) and Table. You pick the API when you create the account, and that account speaks only that API — choose the one your application already knows.</li>
   <li><strong>Turnkey global distribution</strong> — add any Azure region with one click. Cosmos DB automatically replicates data to all regions. Reads can be served from the nearest region; writes can be configured for single-region or multi-region.</li>
   <li><strong>Configurable consistency</strong> — five levels from strongest to weakest: Strong → Bounded Staleness → Session → Consistent Prefix → Eventual. Strong = always reads latest write (expensive). Eventual = reads may lag (cheapest). Session = most used in practice — reads your own writes.</li>
   <li><strong>Request Units (RUs)</strong> — the billing unit. 1 RU ≈ cost of reading a 1 KB item. Write operations consume more RUs than reads. You provision or auto-scale the RU/s capacity.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/cosmos-consistency.svg`, alt:`Five Cosmos DB consistency levels from Strong to Eventual, Session in the middle as the default`, caption:`Session is the default and the right choice for most apps.` },
     { type: 'text', body: `<h3>Cosmos DB for ML Use Cases</h3>
 <ul>
   <li><strong>Online feature store</strong> — store precomputed features keyed by entity ID (customer_id, product_id). Millisecond reads at inference time from any global region.</li>
@@ -738,20 +768,21 @@ ENDPOINT = "https://dsa-cosmos.documents.azure.com:443/"
 credential = DefaultAzureCredential()
 client = CosmosClient(ENDPOINT, credential)
 
-# Create database and container
-db = client.create_database_if_not_exists("mldb")
-container = db.create_container_if_not_exists(
-    id="customer-features",
-    partition_key=PartitionKey(path="/customer_id"),
-    offer_throughput=400  # 400 RU/s — minimum, $24/month
-)
+# With Microsoft Entra ID the SDK reads and writes ITEMS, but creating databases and containers is a
+# control-plane job — do it once with the CLI (or portal / Bicep):
+#   az cosmosdb sql database create -a dsa-cosmos -g dsa-ml-rg -n mldb
+#   az cosmosdb sql container create -a dsa-cosmos -g dsa-ml-rg -d mldb -n customer-features \
+#       --partition-key-path /customer_id --throughput 400      # 400 RU/s ≈ $23–27 a month at list price
+# and give your identity the "Cosmos DB Built-in Data Contributor" data-plane role.
+db = client.get_database_client("mldb")
+container = db.get_container_client("customer-features")
 
 # Upsert feature documents
 features = [
     {"id": "C001", "customer_id": "C001", "age": 34, "spend_30d": 450.5,
-     "purchase_count_30d": 12, "churn_score": 0.12, "_ts": 1716393600},
+     "purchase_count_30d": 12, "churn_score": 0.12},
     {"id": "C002", "customer_id": "C002", "age": 28, "spend_30d": 89.0,
-     "purchase_count_30d": 3, "churn_score": 0.78, "_ts": 1716393600},
+     "purchase_count_30d": 3, "churn_score": 0.78},   # _ts is a system property — Cosmos sets it
 ]
 for doc in features:
     container.upsert_item(doc)
@@ -762,7 +793,11 @@ item = container.read_item("C001", partition_key="C001")
 print(f"Customer C001 churn score: {item['churn_score']}")</code></pre>` },
     { type: 'text', body: `<h3>Cosmos DB Change Feed</h3>
 <p>The Change Feed is a persistent, ordered log of all changes (inserts and updates) to a Cosmos DB container. It enables event-driven architectures: trigger Azure Functions when new predictions are logged, stream changes to Azure Event Hubs for real-time analytics, or accumulate changes for batch reprocessing.</p>
-<pre><code># Query via SQL API (NoSQL model)
+<pre><code># Read the change feed — every insert/update in order (here: from the beginning)
+for change in container.query_items_change_feed(start_time="Beginning"):
+    print("changed:", change["id"], change.get("churn_score"))
+
+# Query via SQL API (NoSQL model)
 query = "SELECT c.customer_id, c.churn_score FROM c WHERE c.churn_score > @threshold"
 items = list(container.query_items(
     query=query,
@@ -782,7 +817,7 @@ for _, row in df.iterrows():
     container.upsert_item(doc)
 print(f"Refreshed {len(df)} feature records")</code></pre>` },
     { type: 'tip', body: `Choose the <strong>Serverless capacity mode</strong> for development, testing, and workloads with unpredictable or low traffic — you pay per actual RU consumed with no minimum. Switch to <strong>Provisioned Throughput with autoscale</strong> for production: set a max RU/s and Cosmos scales from 10% of that max down to the minimum — you get burst capacity without over-provisioning. Avoid fixed provisioned throughput unless your workload is perfectly predictable.` },
-    { type: 'exercise', title: 'Build a simple feature store with Cosmos DB and serve features at inference time', hint: 'Create a Cosmos DB account (Serverless), create a container partitioned by customer_id, batch-upsert 100 features, then simulate an inference pipeline that looks up features', solution: `from azure.cosmos import CosmosClient, PartitionKey
+    { type: 'exercise', lang: 'python', title: 'Build a simple feature store with Cosmos DB and serve features at inference time', hint: 'Create a Cosmos DB account (Serverless), create a container partitioned by customer_id, batch-upsert 100 features, then simulate an inference pipeline that looks up features', solution: `from azure.cosmos import CosmosClient, PartitionKey
 from azure.identity import DefaultAzureCredential
 import pandas as pd, numpy as np, time
 
@@ -790,11 +825,11 @@ ENDPOINT = "https://dsa-cosmos.documents.azure.com:443/"
 credential = DefaultAzureCredential()
 client = CosmosClient(ENDPOINT, credential)
 
-db = client.create_database_if_not_exists("mldb")
-container = db.create_container_if_not_exists(
-    "churn-features",
-    partition_key=PartitionKey("/customer_id")
-)
+# Create the database and container once (control plane) — Entra ID data-plane access can't:
+#   az cosmosdb sql database create -a dsa-cosmos -g dsa-ml-rg -n mldb
+#   az cosmosdb sql container create -a dsa-cosmos -g dsa-ml-rg -d mldb -n churn-features --partition-key-path /customer_id
+db = client.get_database_client("mldb")
+container = db.get_container_client("churn-features")
 
 # Generate and store 100 customer features
 np.random.seed(42)
@@ -823,7 +858,12 @@ import joblib
 for cid in customer_ids[:5]:
     features = get_features_for_inference(cid)
     # score = model.predict_proba([features])[0][1]  # when model is available
-    print(f"{cid}: features={features}")` }
+    print(f"{cid}: features={features}")` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Creating containers with Entra ID credentials`, wrong:`client = CosmosClient(ENDPOINT, DefaultAzureCredential())
+client.create_database_if_not_exists("mldb")   # 403 Forbidden`, right:`# create once with the CLI / portal / Bicep (control plane):
+#   az cosmosdb sql database create -a dsa-cosmos -g dsa-ml-rg -n mldb
+db = client.get_database_client("mldb")`, why:`Entra ID data-plane roles read and write items. Creating databases and containers needs control-plane access.` }] },
+    { type:'resources', items:[{ title:`Consistency levels in Azure Cosmos DB`, url:`https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels`, kind:`Docs` }, { title:`Connect with role-based access control and Microsoft Entra ID`, url:`https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control`, kind:`Docs`, note:`data plane vs control plane` }] }
   ]
 };
 
@@ -832,10 +872,11 @@ L['azure-w2-l4'] = {
   sections: [
     { type: 'text', body: `<h2>What is Azure Synapse Analytics?</h2>
 <p>Azure Synapse Analytics is a limitless analytics service that brings together enterprise data warehousing and big data analytics in a single, unified studio. It is the central analytics hub in the Azure data platform — replacing the traditional approach of separately managing a data warehouse, a Spark cluster, and a data integration tool.</p>
+<p><strong>Where Synapse stands today:</strong> Synapse is still supported, but Microsoft now steers new analytics projects to <strong>Microsoft Fabric</strong>, which carries the same ideas — serverless SQL over the lake, Spark, a warehouse, pipelines — onto one SaaS platform. What you learn here transfers directly.</p>
 <h3>Synapse Components</h3>
 <ul>
   <li><strong>Synapse Studio</strong> — a web-based unified workspace for data engineers, data scientists, and analysts. Develop SQL scripts, Spark notebooks, data flows, and pipelines in one interface connected to all Synapse services.</li>
-  <li><strong>Dedicated SQL Pool (formerly SQL DW)</strong> — a massively parallel processing (MPP) data warehouse. Distributes data across 60 compute nodes for fast analytical queries on petabytes of structured data. Pay for provisioned DWUs (Data Warehouse Units). Pause when not in use to save cost.</li>
+  <li><strong>Dedicated SQL Pool (formerly SQL DW)</strong> — a massively parallel processing (MPP) data warehouse. Splits every table into 60 distributions spread over its compute nodes, so one query runs as 60 smaller queries in parallel. Pay for provisioned DWUs (Data Warehouse Units). Pause when not in use to save cost.</li>
   <li><strong>Serverless SQL Pool</strong> — query files directly in ADLS Gen2 using T-SQL without provisioning a cluster. No data movement — reads Parquet, CSV, Delta, ORC in place. Pay per TB scanned. The fastest way to run SQL on your data lake.</li>
   <li><strong>Apache Spark Pool</strong> — managed Spark clusters for big data processing, ML, and data engineering. Integrates with Azure ML, Delta Lake, and Synapse ML library. Auto-scales and auto-pauses.</li>
   <li><strong>Synapse Link</strong> — zero-ETL analytical access to operational data: link Cosmos DB, Dataverse, or SQL Server databases and query them analytically from Synapse without impact on the source system.</li>
@@ -887,13 +928,16 @@ df = spark.read.parquet("abfss://processed@dsadatalake.dfs.core.windows.net/feat
 assembler = VectorAssembler(inputCols=["age","spend_30d","purchase_count"], outputCol="features")
 assembled = assembler.transform(df)
 
-# Train with Spark ML
-rf = RandomForestClassifier(labelCol="churned", featuresCol="features", numTrees=100)
+# Train with Spark ML (the label must be numeric)
+from pyspark.ml.evaluation import BinaryClassificationEvaluator
+assembled = assembled.withColumn("label", assembled["churned"].cast("double"))
+rf = RandomForestClassifier(labelCol="label", featuresCol="features", numTrees=100)
 train, test = assembled.randomSplit([0.8, 0.2], seed=42)
 model = rf.fit(train)
-print("Test AUC:", model.summary.areaUnderROC)</code></pre>` },
-    { type: 'tip', body: `Use the <strong>Serverless SQL Pool for all ad-hoc exploration</strong> — it has no provisioning delay, costs $5/TB scanned, and requires zero setup beyond the workspace. Reserve the Dedicated SQL Pool for dashboards and reports that run the same queries repeatedly at high concurrency (where caching and materialised views pay off). Most data science teams only ever need Serverless SQL — Dedicated SQL is a separate purchase that many teams provision and never fully utilise.` },
-    { type: 'exercise', title: 'Query ADLS Gen2 data with Synapse Serverless SQL and Spark', hint: 'In Synapse Studio, run a Serverless SQL query on a Parquet file using OPENROWSET, then attach a Spark pool and read the same file into a DataFrame', solution: `-- Step 1: Serverless SQL (in Synapse Studio → SQL Script → Built-in)
+auc = BinaryClassificationEvaluator(labelCol="label").evaluate(model.transform(test))
+print("Test AUC:", auc)   # model.summary would report the TRAINING data, not the test set</code></pre>` },
+    { type: 'tip', body: `Use the <strong>Serverless SQL Pool for all ad-hoc exploration</strong> — it has no provisioning delay, costs about $5 per TB processed ($6 in Central India, Nov 2026 list price), and requires zero setup beyond the workspace. Reserve the Dedicated SQL Pool for dashboards and reports that run the same queries repeatedly at high concurrency (where caching and materialised views pay off). Most data science teams only ever need Serverless SQL — Dedicated SQL is a separate purchase that many teams provision and never fully utilise.` },
+    { type: 'exercise', lang: 'text', title: 'Query ADLS Gen2 data with Synapse Serverless SQL and Spark', hint: 'In Synapse Studio, run a Serverless SQL query on a Parquet file using OPENROWSET, then attach a Spark pool and read the same file into a DataFrame', solution: `-- Step 1: Serverless SQL (in Synapse Studio → SQL Script → Built-in)
 SELECT
     category,
     COUNT(*) as record_count,
@@ -917,14 +961,17 @@ SELECT TOP 10 * FROM sales_view;
 
 ## Step 3: Spark Pool Notebook (attach to Spark Pool)
 df = spark.read.parquet(
-    "https://dsacoursestorage.blob.core.windows.net/processed/sales/"
+    "abfss://processed@dsacoursestorage.dfs.core.windows.net/sales/"   # Spark reads abfss:// paths, not https:// URLs
 )
 df.printSchema()
 df.groupBy("category").agg({"sales":"sum","profit":"avg"}).show()
 
 # Save aggregated result back to ADLS
 df.groupBy("category").sum("sales").write.mode("overwrite") \\
-  .parquet("abfss://curated@dsacoursestorage.dfs.core.windows.net/sales_by_category/")` }
+  .parquet("abfss://curated@dsacoursestorage.dfs.core.windows.net/sales_by_category/")` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Reading the training AUC as the test AUC`, wrong:`model = rf.fit(train)
+print("Test AUC:", model.summary.areaUnderROC)`, right:`auc = BinaryClassificationEvaluator(labelCol="label").evaluate(model.transform(test))`, why:`A Spark ML model's summary describes the data it was fitted on.` }] },
+    { type:'resources', items:[{ title:`What is Azure Synapse Analytics?`, url:`https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is`, kind:`Docs` }, { title:`Serverless SQL pool: query files with OPENROWSET`, url:`https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-openrowset`, kind:`Docs` }] }
   ]
 };
 
@@ -940,7 +987,7 @@ L['azure-w2-l5'] = {
   <tr><td>POSIX-style ACLs</td><td>RBAC only</td><td>RBAC + fine-grained ACLs at file/directory level</td></tr>
   <tr><td>Spark/Hadoop compat.</td><td>Via WASB (slow)</td><td>Via ABFS (fast, native)</td></tr>
   <tr><td>Rename-as-commit</td><td>Expensive (copy all)</td><td>Instant (metadata update)</td></tr>
-  <tr><td>Cost</td><td>Lower per GB</td><td>Slightly higher (HNS overhead)</td></tr>
+  <tr><td>Cost</td><td colspan="2">Same storage price per GB (Hot LRS in Central India: $0.020 either way); some operations are metered differently</td></tr>
 </table>
 <h3>ADLS Gen2 Zone Architecture for ML</h3>
 <pre>
@@ -955,6 +1002,7 @@ adls-account/
   └── models/        — model artefacts, pipeline configs, metadata
        └── churn/v3/model.pkl
 </pre>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/lakehouse.svg`, alt:`Data flows from sources into raw, processed and curated zones on ADLS Gen2`, caption:`Never edit raw; rebuild everything downstream from it.` },
     { type: 'text', body: `<h3>Delta Lake on ADLS Gen2</h3>
 <p>Delta Lake is an open-source storage layer that brings ACID transactions, schema enforcement, and time travel to Parquet files on ADLS Gen2. It is the default storage format in Azure Databricks and is natively supported in Synapse Spark and Azure ML.</p>
 <h3>Why Delta Lake for ML?</h3>
@@ -992,8 +1040,8 @@ delta_table.alias("existing").merge(
 
 # Query table history
 display(delta_table.history(10))</code></pre>` },
-    { type: 'tip', body: `Run <strong>OPTIMIZE + ZORDER</strong> on Delta tables after large writes to compact small files and improve query performance: <code>OPTIMIZE delta.\`/path/\` ZORDER BY (customer_id, date)</code>. In Databricks this is a one-line SQL command. Small files (the "small file problem") are the #1 cause of slow Spark reads — Delta auto-handles most of it, but OPTIMIZE on large tables with frequent writes cuts query time by 5–20×.` },
-    { type: 'exercise', title: 'Create a Delta Lake table, perform time travel, and run a MERGE upsert', hint: 'In Databricks or Synapse Spark, write a DataFrame as Delta to ADLS Gen2, update some rows, then query the original version using time travel', solution: `## Databricks / Synapse Spark notebook
+    { type: 'tip', body: `Run <strong>OPTIMIZE + ZORDER</strong> on Delta tables after large writes to compact small files and improve query performance: <code>OPTIMIZE delta.\`/path/\` ZORDER BY (customer_id, date)</code>. In Databricks this is a one-line SQL command. Many small files (the "small file problem") are a common cause of slow Spark reads; OPTIMIZE rewrites them into fewer, larger files. On new Databricks tables, <strong>liquid clustering</strong> (<code>CLUSTER BY</code>) is the recommended replacement for ZORDER.` },
+    { type: 'exercise', lang: 'python', title: 'Create a Delta Lake table, perform time travel, and run a MERGE upsert', hint: 'In Databricks or Synapse Spark, write a DataFrame as Delta to ADLS Gen2, update some rows, then query the original version using time travel', solution: `## Databricks / Synapse Spark notebook
 from pyspark.sql.functions import col, lit
 import pandas as pd
 
@@ -1025,7 +1073,9 @@ print("Version 0 snapshot:"); df_v0.show()
 spark.read.format("delta").load(path).show()
 
 # Table history
-dt.history().select("version","timestamp","operation").show()` }
+dt.history().select("version","timestamp","operation").show()` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Spark with an https:// URL`, wrong:`spark.read.parquet("https://acct.blob.core.windows.net/processed/sales/")`, right:`spark.read.parquet("abfss://processed@acct.dfs.core.windows.net/sales/")`, why:`Spark's Azure storage driver understands abfss:// (ADLS Gen2) and wasbs:// paths, not web URLs.` }] },
+    { type:'resources', items:[{ title:`Introduction to Azure Data Lake Storage`, url:`https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction`, kind:`Docs` }, { title:`What is Delta Lake? (Azure Databricks)`, url:`https://learn.microsoft.com/en-us/azure/databricks/delta/`, kind:`Docs` }] }
   ]
 };
 
@@ -1035,7 +1085,7 @@ L['azure-w3-l1'] = {
   title: 'Azure Data Factory — Orchestrating Data Pipelines',
   sections: [
     { type: 'text', body: `<h2>What is Azure Data Factory?</h2>
-<p>Azure Data Factory (ADF) is a cloud-based data integration service — the Azure equivalent of Apache Airflow or AWS Glue, purpose-built for ETL/ELT pipelines. It orchestrates data movement and transformation across 90+ source/destination connectors: Azure services, on-premises databases, SaaS platforms (Salesforce, SAP, Google BigQuery), and custom REST APIs.</p>
+<p>Azure Data Factory (ADF) is a cloud-based data integration service — the Azure equivalent of Apache Airflow or AWS Glue, purpose-built for ETL/ELT pipelines. It orchestrates data movement and transformation across 90+ source/destination connectors: Azure services, on-premises databases, SaaS platforms (Salesforce, SAP, Google BigQuery), and custom REST APIs. (Microsoft describes Data Factory in Microsoft Fabric as the next generation of ADF; the concepts below carry over unchanged.)</p>
 <h3>ADF Core Concepts</h3>
 <ul>
   <li><strong>Linked Service</strong> — a named connection definition. Store the connection string and credentials (securely, via Azure Key Vault reference) for a data source or destination. Activities reference linked services by name — credentials never appear in pipeline code.</li>
@@ -1053,16 +1103,18 @@ L['azure-w3-l1'] = {
   <li><strong>Trigger</strong> — what starts a pipeline run. Schedule (cron), Tumbling Window (fixed intervals with backfill), Storage Event (blob arrive/delete), Custom Event (Event Grid).</li>
   <li><strong>Integration Runtime (IR)</strong> — the compute infrastructure for pipeline execution. Azure IR (cloud managed), Self-hosted IR (on-premises or other VNet), Azure-SSIS IR (SSIS package execution).</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/adf.svg`, alt:`Trigger, pipeline, activities, datasets, linked services and integration runtime in Azure Data Factory`, caption:`Six words to learn — every ADF screen is built from them.` },
     { type: 'text', body: `<h3>Building a Pipeline via Python SDK</h3>
 <pre><code>from azure.identity import DefaultAzureCredential
 from azure.mgmt.datafactory import DataFactoryManagementClient
 from azure.mgmt.datafactory.models import *
+from datetime import datetime, timezone
 
 credential = DefaultAzureCredential()
 adf_client = DataFactoryManagementClient(credential, "SUBSCRIPTION_ID")
 
-# Create ADF instance
-factory = Factory(location="centralindia")
+# Create ADF instance with a system-assigned managed identity (used by the linked service below)
+factory = Factory(location="centralindia", identity=FactoryIdentity(type="SystemAssigned"))
 adf_client.factories.create_or_update("dsa-ml-rg", "dsa-adf", factory)
 
 # Create a Linked Service for ADLS Gen2 (using Managed Identity)
@@ -1073,13 +1125,14 @@ ls_adls = LinkedServiceResource(properties=AzureBlobFSLinkedService(
 adf_client.linked_services.create_or_update("dsa-ml-rg", "dsa-adf", "ADLS-LS", ls_adls)
 
 # Create a pipeline with Copy Activity (JSON → Parquet conversion)
-copy_source = BlobSource()
+# (the datasets RawJsonDataset and ProcessedParquetDataset must exist — create them with adf_client.datasets.create_or_update)
+copy_source = JsonSource()
 copy_sink = ParquetSink(store_settings=AzureBlobFSWriteSettings())
 
 copy_activity = CopyActivity(
     name="CopyJsonToParquet",
-    inputs=[DatasetReference(reference_name="RawJsonDataset")],
-    outputs=[DatasetReference(reference_name="ProcessedParquetDataset")],
+    inputs=[DatasetReference(type="DatasetReference", reference_name="RawJsonDataset")],     # the SDK leaves type empty
+    outputs=[DatasetReference(type="DatasetReference", reference_name="ProcessedParquetDataset")],  # unless you set it
     source=copy_source,
     sink=copy_sink,
     translator=TabularTranslator(column_mappings=[
@@ -1093,16 +1146,17 @@ adf_client.pipelines.create_or_update("dsa-ml-rg", "dsa-adf", "IngestRawSales", 
 
 # Create a Schedule Trigger (daily at 1 AM UTC)
 trigger = TriggerResource(properties=ScheduleTrigger(
-    pipelines=[TriggerPipelineReference(pipeline_reference=PipelineReference(reference_name="IngestRawSales"))],
+    pipelines=[TriggerPipelineReference(pipeline_reference=PipelineReference(type="PipelineReference", reference_name="IngestRawSales"))],
     recurrence=ScheduleTriggerRecurrence(
         frequency="Day", interval=1,
-        start_time="2024-01-01T01:00:00Z",
+        start_time=datetime(2026, 1, 1, 1, 0, tzinfo=timezone.utc),
         time_zone="UTC"
     )
 ))
-adf_client.triggers.create_or_update("dsa-ml-rg", "dsa-adf", "DailyIngestTrigger", trigger)</code></pre>` },
+adf_client.triggers.create_or_update("dsa-ml-rg", "dsa-adf", "DailyIngestTrigger", trigger)
+adf_client.triggers.begin_start("dsa-ml-rg", "dsa-adf", "DailyIngestTrigger").result()   # triggers are created stopped</code></pre>` },
     { type: 'tip', body: `Use <strong>Azure Key Vault Linked Service</strong> in ADF and reference secrets by name instead of pasting connection strings. In the ADF Studio, set Linked Service → "Azure Key Vault" for credentials. This means no credentials exist inside ADF — a rotation in Key Vault propagates automatically. If ADF is compromised, attackers cannot extract secrets because ADF only ever calls Key Vault at runtime with its Managed Identity.` },
-    { type: 'exercise', title: 'Create an ADF pipeline that copies a CSV from blob to ADLS as Parquet', hint: 'In ADF Studio: create linked services for source (Blob) and sink (ADLS), create datasets, build a Copy Activity with CSV source and Parquet sink, run the pipeline', solution: `# ADF Studio (UI) walkthrough:
+    { type: 'exercise', lang: 'text', title: 'Create an ADF pipeline that copies a CSV from blob to ADLS as Parquet', hint: 'In ADF Studio: create linked services for source (Blob) and sink (ADLS), create datasets, build a Copy Activity with CSV source and Parquet sink, run the pipeline', solution: `# ADF Studio (UI) walkthrough:
 # 1. ADF Studio → Manage → Linked Services → New
 #    → Azure Blob Storage → Authentication: Managed Identity → Account: dsacoursestorage
 
@@ -1132,9 +1186,13 @@ adf_client.triggers.create_or_update("dsa-ml-rg", "dsa-adf", "DailyIngestTrigger
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient
 credential = DefaultAzureCredential()
-bsc = BlobServiceClient("https://dsadatalake.dfs.core.windows.net", credential)
+bsc = BlobServiceClient("https://dsadatalake.blob.core.windows.net", credential)   # blob endpoint for the Blob SDK
 for b in bsc.get_container_client("processed").list_blobs(name_starts_with="sales/"):
-    print(b.name, b.size)` }
+    print(b.name, b.size)` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Trigger created but never started`, wrong:`adf_client.triggers.create_or_update(rg, factory, "DailyIngestTrigger", trigger)
+# … the pipeline never runs`, right:`adf_client.triggers.create_or_update(rg, factory, "DailyIngestTrigger", trigger)
+adf_client.triggers.begin_start(rg, factory, "DailyIngestTrigger").result()`, why:`Data Factory triggers are created in the Stopped state.` }] },
+    { type:'resources', items:[{ title:`What is Azure Data Factory?`, url:`https://learn.microsoft.com/en-us/azure/data-factory/introduction`, kind:`Docs` }, { title:`Quickstart: create a data factory with Python`, url:`https://learn.microsoft.com/en-us/azure/data-factory/quickstart-create-data-factory-python`, kind:`Tutorial` }] }
   ]
 };
 
@@ -1149,7 +1207,7 @@ L['azure-w3-l2'] = {
   <li><strong>Cluster</strong> — a Spark execution environment. All-purpose clusters (interactive notebooks) or Job clusters (single-job, auto-terminated). Configurable: VM size, min/max workers, auto-scaling, Spot VMs, Databricks Runtime version.</li>
   <li><strong>Databricks Runtime for ML</strong> — a pre-built cluster image with ML libraries: scikit-learn, TensorFlow, PyTorch, XGBoost, LightGBM, MLflow, Hugging Face Transformers, and RAPIDS (GPU). No setup needed.</li>
   <li><strong>MLflow</strong> — open-source experiment tracking, model packaging, and model registry built into every Databricks workspace. Log metrics, parameters, and artefacts from any notebook.</li>
-  <li><strong>Delta Live Tables (DLT)</strong> — a declarative ETL framework where you define tables as SQL or Python, and Databricks automatically manages pipeline execution, data quality, and orchestration.</li>
+  <li><strong>Lakeflow Spark Declarative Pipelines</strong> (formerly Delta Live Tables) — a declarative ETL framework where you define tables in SQL or Python, and Databricks manages execution order, data-quality expectations and orchestration.</li>
 </ul>` },
     { type: 'text', body: `<h3>PySpark for ML Feature Engineering</h3>
 <pre><code>from pyspark.sql import SparkSession
@@ -1160,35 +1218,32 @@ import mlflow
 
 spark = SparkSession.builder.getOrCreate()
 
-# Read from ADLS Gen2 (credential passthrough via Entra ID in Databricks)
+# Read from ADLS Gen2 — access granted through a Unity Catalog external location
+# (Entra ID credential passthrough is a legacy feature; don't build on it)
 orders = spark.read.format("delta") \\
   .load("abfss://raw@dsadatalake.dfs.core.windows.net/orders/")
 customers = spark.read.format("delta") \\
   .load("abfss://raw@dsadatalake.dfs.core.windows.net/customers/")
 
-# Feature engineering
-window_30d = Window.partitionBy("customer_id") \\
-  .orderBy(col("order_date").cast("long")) \\
-  .rangeBetween(-30*86400, 0)
+# Feature engineering — one row per customer
+from pyspark.sql.functions import date_sub, max as spark_max
+recent = orders.filter(col("order_date") >= date_sub(current_date(), 30))      # last 30 days only
+activity_30d = recent.groupBy("customer_id").agg(
+    count("order_id").alias("purchase_count_30d"),
+    spark_sum("amount").alias("spend_30d"))
+last_order = orders.groupBy("customer_id").agg(
+    datediff(current_date(), spark_max("order_date")).alias("days_since_last_order"))
 
-features = orders.join(customers, "customer_id") \\
-  .withColumn("purchase_count_30d", count("order_id").over(window_30d)) \\
-  .withColumn("spend_30d", spark_sum("amount").over(window_30d)) \\
+features = customers.select("customer_id", "age", "join_date", "churned") \\
+  .join(activity_30d, "customer_id", "left") \\
+  .join(last_order, "customer_id", "left") \\
+  .fillna({"purchase_count_30d": 0, "spend_30d": 0.0}) \\
   .withColumn("account_age_days", datediff(current_date(), col("join_date"))) \\
-  .withColumn("days_since_last_order", datediff(current_date(), col("order_date"))) \\
-  .groupBy("customer_id") \\
-  .agg(
-    avg("age").alias("age"),
-    spark_sum("purchase_count_30d").alias("purchase_count_30d"),
-    spark_sum("spend_30d").alias("spend_30d"),
-    avg("account_age_days").alias("account_age_days"),
-    spark_sum("days_since_last_order").alias("days_since_last_order"),
-    avg("churned").alias("churn_label")
-  )
+  .withColumn("churn_label", col("churned").cast("int")) \\
+  .drop("join_date", "churned")
 
 # Write to curated Delta table
 features.write.format("delta").mode("overwrite") \\
-  .partitionBy("churn_label") \\
   .save("abfss://curated@dsadatalake.dfs.core.windows.net/churn_features/")</code></pre>
 <h3>MLflow Experiment Tracking</h3>
 <pre><code>import mlflow, mlflow.sklearn
@@ -1212,10 +1267,10 @@ with mlflow.start_run(run_name="gbm-depth4-lr01"):
     mlflow.log_metric("val_auc", auc)
     mlflow.sklearn.log_model(model, "churn-gbm")
     print(f"AUC: {auc:.4f} | Run ID: {mlflow.active_run().info.run_id}")</code></pre>` },
-    { type: 'tip', body: `Use <strong>Databricks Repos</strong> (Git integration) to version-control notebooks as .py or .ipynb files in a GitHub or Azure DevOps repo. Every pull request triggers CI checks (unit tests, linting) via GitHub Actions. When the PR merges, a Databricks Job automatically runs the updated notebook on a job cluster — giving you full MLOps without leaving the Databricks ecosystem.` },
-    { type: 'exercise', title: 'Run a feature engineering and MLflow tracking notebook in Databricks', hint: 'Create a Databricks workspace, attach a cluster with ML Runtime, write features to Delta Lake, run an MLflow experiment, compare two runs in the Experiments UI', solution: `# 1. Create Databricks workspace (Portal → Azure Databricks → Create)
+    { type: 'tip', body: `Use <strong>Databricks Git folders</strong> (formerly Repos) to version-control notebooks as .py or .ipynb files in a GitHub or Azure DevOps repo. Every pull request triggers CI checks (unit tests, linting) via GitHub Actions. When the PR merges, a Databricks Job automatically runs the updated notebook on a job cluster — giving you full MLOps without leaving the Databricks ecosystem.` },
+    { type: 'exercise', lang: 'python', title: 'Run a feature engineering and MLflow tracking notebook in Databricks', hint: 'Create a Databricks workspace, attach a cluster with ML Runtime, write features to Delta Lake, run an MLflow experiment, compare two runs in the Experiments UI', solution: `# 1. Create Databricks workspace (Portal → Azure Databricks → Create)
 #    → Premium tier (required for Unity Catalog and RBAC)
-#    → Launch Workspace → Create Cluster → ML Runtime 14.x → Standard_D4s_v5
+#    → Launch Workspace → Create Cluster → latest LTS ML runtime (18 LTS ML in Nov 2026) → Standard_D4s_v5
 
 # 2. In a notebook (attach to cluster):
 import mlflow, pandas as pd, numpy as np
@@ -1244,7 +1299,11 @@ for model_class, params, name in [
         print(f"{name}: AUC = {auc:.4f}")
 
 # 3. Experiments UI → compare both runs → select best
-# 4. Register best model: right-click run → Register Model → "churn-model"` }
+# 4. Register best model: right-click run → Register Model → "churn-model"` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Summing window results after a groupBy`, wrong:`.withColumn("cnt_30d", count("order_id").over(window_30d))
+.groupBy("customer_id").agg(sum("cnt_30d"))   # counts each order many times`, right:`recent = orders.filter(col("order_date") >= date_sub(current_date(), 30))
+recent.groupBy("customer_id").agg(count("order_id"))`, why:`Each row's window already holds up to 30 days of orders; adding those up multiplies the count. Filter first, then aggregate once.` }] },
+    { type:'resources', items:[{ title:`Azure Databricks documentation`, url:`https://learn.microsoft.com/en-us/azure/databricks/`, kind:`Docs` }, { title:`Lakeflow Spark Declarative Pipelines`, url:`https://learn.microsoft.com/en-us/azure/databricks/ldp/`, kind:`Docs`, note:`formerly Delta Live Tables` }, { title:`Databricks Git folders`, url:`https://learn.microsoft.com/en-us/azure/databricks/repos/`, kind:`Docs` }] }
   ]
 };
 
@@ -1268,7 +1327,7 @@ az eventhubs eventhub create \\
   --namespace-name dsa-eventhubs \\
   --resource-group dsa-ml-rg \\
   --partition-count 4 \\
-  --message-retention 1  # retain events for 1 day
+  --retention-time 24     # hours to keep events (Standard tier: up to 7 days)
 
 # Send events from Python
 from azure.eventhub import EventHubProducerClient, EventData
@@ -1323,8 +1382,9 @@ JOIN products p
   AND DATEDIFF(second, c, p) BETWEEN 0 AND 10</code></pre>
 <h3>Output Routing</h3>
 <p>A single ASA job can have multiple outputs — route different queries to different destinations simultaneously. Route anomaly detections to Cosmos DB for low-latency reads, aggregated metrics to Power BI for real-time dashboards, and raw enriched events to ADLS Gen2 for ML training.</p>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/stream-windows.svg`, alt:`Tumbling, hopping and sliding windows drawn over the same stream of events`, caption:`Tumbling for reports, hopping for rolling totals, sliding for alerts.` },
     { type: 'tip', body: `Use <strong>Reference Data</strong> in ASA to enrich streaming events with static lookup tables. Upload a CSV file to Blob Storage (e.g. product catalogue, customer segments, model score thresholds) and join it with your live stream in SQL: <code>JOIN products ON click.product_id = products.id</code>. ASA loads the reference data into memory and updates it periodically without restarting the job — enabling enrichment without an external database call per event.` },
-    { type: 'exercise', title: 'Create an ASA job that counts events per user per minute and writes to ADLS', hint: 'Create an Event Hub, send 200 synthetic events, create an ASA job with Event Hub input and ADLS output, write a tumbling window query, start the job', solution: `# 1. Send test events to Event Hub
+    { type: 'exercise', lang: 'python', title: 'Create an ASA job that counts events per user per minute and writes to ADLS', hint: 'Create an Event Hub, send 200 synthetic events, create an ASA job with Event Hub input and ADLS output, write a tumbling window query, start the job', solution: `# 1. Send test events to Event Hub
 from azure.eventhub import EventHubProducerClient, EventData
 import json, time, random
 
@@ -1364,7 +1424,8 @@ FROM [clickstream-input] TIMESTAMP BY timestamp
 GROUP BY user_id, event, TumblingWindow(minute, 1)
 
 # 6. Start job → wait 2-3 minutes → check ADLS output folder
-# az storage fs file list --account-name dsacoursestorage -f asa-output --auth-mode login` }
+# az storage fs file list --account-name dsacoursestorage -f asa-output --auth-mode login` },
+    { type:'resources', items:[{ title:`Stream Analytics windowing functions`, url:`https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-window-functions`, kind:`Docs` }, { title:`Azure Event Hubs overview`, url:`https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about`, kind:`Docs` }] }
   ]
 };
 
@@ -1372,7 +1433,7 @@ L['azure-w3-l4'] = {
   title: 'Azure Functions — Serverless Compute for Data Pipelines',
   sections: [
     { type: 'text', body: `<h2>What is Azure Functions?</h2>
-<p>Azure Functions is Azure's serverless compute service — you write code (Python, C#, JavaScript, PowerShell, Java, TypeScript), deploy it, and Azure runs it in response to triggers. You pay only for execution time (per 100ms) and the number of executions — no idle cost. For data science pipelines, Functions are the glue: trigger ETL jobs on file arrival, validate data, invoke ML endpoints, and send alerts.</p>
+<p>Azure Functions is Azure's serverless compute service — you write code (Python, C#, JavaScript, PowerShell, Java, TypeScript), deploy it, and Azure runs it in response to triggers. On the Flex Consumption plan you pay for memory-seconds while instances run plus the number of executions, after a monthly free grant — no idle cost. For data science pipelines, Functions are the glue: trigger ETL jobs on file arrival, validate data, invoke ML endpoints, and send alerts.</p>
 <h3>Trigger Types for Data Pipelines</h3>
 <ul>
   <li><strong>Blob Trigger</strong> — fires when a new file is created or updated in a specific blob container path. The ideal trigger for file-arrival ETL: when a new CSV lands in raw/, trigger validation and conversion to Parquet.</li>
@@ -1390,6 +1451,8 @@ import pandas as pd
 
 app = func.FunctionApp()
 
+# The default blob trigger polls the container and can lag on a quiet app; add
+# source=func.BlobSource.EVENT_GRID (plus an Event Grid subscription) for near-instant starts.
 @app.blob_trigger(arg_name="myblob",
                   path="raw-data/{name}",
                   connection="AzureWebJobsStorage")
@@ -1417,7 +1480,7 @@ def validate_and_convert(myblob: func.InputStream, name: str):
 
     # Write Parquet to processed/
     credential = DefaultAzureCredential()
-    bsc = BlobServiceClient("https://dsadatalake.dfs.core.windows.net", credential)
+    bsc = BlobServiceClient("https://dsadatalake.blob.core.windows.net", credential)
     output_name = name.replace(".csv", ".parquet").replace("raw-data/", "processed/")
     buf = io.BytesIO()
     df.to_parquet(buf, index=False)
@@ -1431,8 +1494,8 @@ def validate_and_convert(myblob: func.InputStream, name: str):
 # azure-identity
 # pandas
 # pyarrow</code></pre>` },
-    { type: 'tip', body: `Use the <strong>Consumption Plan</strong> for event-driven data pipeline functions — you get 1 million free executions/month and pay only for actual execution time. Upgrade to the <strong>Premium Plan</strong> only if you need: VNet integration (private data sources), always-warm instances (no cold start), or functions running longer than 10 minutes (Consumption Plan limit). Most data pipeline triggers (blob arrival, queue messages) are infrequent enough that Consumption Plan is near-free.` },
-    { type: 'exercise', title: 'Deploy a blob-triggered Azure Function that validates CSVs and converts to Parquet', hint: 'Create a Function App, write a blob trigger function in Python, deploy via Azure Functions Core Tools or VS Code, upload a test CSV and verify Parquet output', solution: `# 1. Install Azure Functions Core Tools
+    { type: 'tip', body: `Use the <strong>Flex Consumption plan</strong> for event-driven pipeline functions: it scales to zero, includes a monthly free grant of executions and memory-seconds, and supports virtual-network integration for private data sources. The older Linux <strong>Consumption plan</strong> is legacy — it gets no new features or language versions and Microsoft asks you to move to Flex Consumption before it retires. Most pipeline triggers (blob arrival, queue messages) are infrequent enough that the bill is close to zero; add an always-ready instance only if a cold start really matters.` },
+    { type: 'exercise', lang: 'text', title: 'Deploy a blob-triggered Azure Function that validates CSVs and converts to Parquet', hint: 'Create a Function App, write a blob trigger function in Python, deploy via Azure Functions Core Tools or VS Code, upload a test CSV and verify Parquet output', solution: `# 1. Install Azure Functions Core Tools
 npm install -g azure-functions-core-tools@4
 
 # 2. Create function project
@@ -1463,22 +1526,24 @@ func new --name BlobValidator --template "Azure Blob Storage trigger"
 func start
 # Upload a test CSV to raw-data container — watch console output
 
-# 7. Deploy to Azure
+# 7. Deploy to Azure on the Flex Consumption plan
+#    (az functionapp list-flexconsumption-locations lists the regions that offer it)
 az functionapp create \\
   --resource-group dsa-ml-rg \\
-  --consumption-plan-location centralindia \\
-  --runtime python \\
-  --runtime-version 3.11 \\
-  --functions-version 4 \\
   --name dsa-blob-validator \\
   --storage-account dsacoursestorage \\
+  --flexconsumption-location centralindia \\
+  --runtime python \\
+  --runtime-version 3.12 \\
   --assign-identity
 
 func azure functionapp publish dsa-blob-validator
 
 # 8. Assign Storage Blob Data Contributor to Function's Managed Identity
 FUNC_ID=$(az functionapp identity show --name dsa-blob-validator --resource-group dsa-ml-rg --query principalId -o tsv)
-az role assignment create --assignee-object-id $FUNC_ID --role "Storage Blob Data Contributor" --scope "/subscriptions/SUB_ID/resourceGroups/dsa-ml-rg"` }
+az role assignment create --assignee-object-id $FUNC_ID --role "Storage Blob Data Contributor" --scope "/subscriptions/SUB_ID/resourceGroups/dsa-ml-rg"` },
+    { type:'mistakes', lang:`text`, items:[{ title:`New apps on the legacy Consumption plan`, wrong:`az functionapp create --consumption-plan-location centralindia --runtime python ...`, right:`az functionapp create --flexconsumption-location centralindia --runtime python --runtime-version 3.12 ...`, why:`The Linux Consumption plan gets no new features or Python versions and is being retired; Flex Consumption is its replacement.` }] },
+    { type:'resources', items:[{ title:`Flex Consumption plan`, url:`https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan`, kind:`Docs` }, { title:`Blob storage trigger for Azure Functions`, url:`https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-storage-blob-trigger`, kind:`Docs`, note:`polling vs Event Grid` }] }
   ]
 };
 
@@ -1486,12 +1551,13 @@ L['azure-w3-l5'] = {
   title: 'Azure HDInsight — Managed Hadoop & Spark Clusters',
   sections: [
     { type: 'text', body: `<h2>What is Azure HDInsight?</h2>
-<p>Azure HDInsight is a fully managed cloud service for deploying open-source big data frameworks — Apache Spark, Hadoop (HDFS/YARN/MapReduce), HBase, Kafka, Hive, and Storm. Unlike Azure Databricks (Databricks-optimised Spark with a proprietary runtime), HDInsight gives you standard, unmodified Apache distributions with full configuration access.</p>
+<p>Azure HDInsight is a fully managed cloud service for deploying open-source big data frameworks — Apache Spark, Hadoop (HDFS/YARN/MapReduce), HBase, Kafka and Hive (with Interactive Query/LLAP). Unlike Azure Databricks (Databricks-optimised Spark with a proprietary runtime), HDInsight gives you standard, unmodified Apache distributions with full configuration access.</p>
+<p><strong>Where it stands today:</strong> HDInsight 5.1 (Spark 3.3, Kafka 3.2, HBase 2.4, Hive 3.1) is the current version and suits existing Hadoop, Kafka and HBase workloads. HDInsight <em>on AKS</em> was retired on 31 January 2025, and for new big-data projects Microsoft points to Azure Databricks or Microsoft Fabric.</p>
 <h3>HDInsight vs Azure Databricks</h3>
 <table>
   <tr><th>Aspect</th><th>HDInsight</th><th>Azure Databricks</th></tr>
   <tr><td>Runtime</td><td>Standard Apache distribution</td><td>Databricks-optimised Spark (faster)</td></tr>
-  <tr><td>Frameworks</td><td>Spark, Hadoop, HBase, Kafka, Hive, Storm</td><td>Spark only (+ Delta Lake)</td></tr>
+  <tr><td>Frameworks</td><td>Spark, Hadoop, HBase, Kafka, Hive</td><td>Spark only (+ Delta Lake)</td></tr>
   <tr><td>Configuration</td><td>Full cluster config (Ambari)</td><td>Managed, limited config</td></tr>
   <tr><td>Notebook</td><td>Zeppelin, Jupyter</td><td>Databricks Notebooks (collaborative)</td></tr>
   <tr><td>MLflow</td><td>Manual install</td><td>Built-in</td></tr>
@@ -1506,7 +1572,8 @@ L['azure-w3-l5'] = {
   <li><strong>Interactive Query (LLAP)</strong> — Hive LLAP for sub-second interactive SQL on large datasets. Used by BI tools directly against data lake data.</li>
 </ul>` },
     { type: 'text', body: `<h3>Creating an HDInsight Spark Cluster</h3>
-<pre><code># Create HDInsight Spark cluster
+<pre><code># Create HDInsight Spark cluster — the default storage here is a Blob account WITHOUT
+# hierarchical namespace (wasbs://); an ADLS Gen2 default needs a managed identity instead of a key
 az hdinsight create \\
   --name dsa-hdinsight-spark \\
   --resource-group dsa-ml-rg \\
@@ -1525,13 +1592,13 @@ az hdinsight create \\
   --storage-account-key "ACCOUNT_KEY" \\
   --storage-default-container hdinsight
 
-# SSH into the head node
-IP=$(az hdinsight show --name dsa-hdinsight-spark --resource-group dsa-ml-rg --query properties.connectivityEndpoints[0].location -o tsv)
-ssh sshuser@$IP
+# SSH into the head node (every cluster gets CLUSTERNAME-ssh.azurehdinsight.net)
+ssh sshuser@dsa-hdinsight-spark-ssh.azurehdinsight.net
 
-# Submit a PySpark job via Livy REST API
-curl -X POST http://HEAD_NODE:8998/batches \\
+# Submit a PySpark job through the cluster's Livy REST API (HTTPS gateway + cluster login)
+curl -u admin -X POST https://dsa-hdinsight-spark.azurehdinsight.net/livy/batches \\
   -H "Content-Type: application/json" \\
+  -H "X-Requested-By: admin" \\
   --data '{
     "file": "wasbs://hdinsight@dsacoursestorage.blob.core.windows.net/scripts/etl.py",
     "args": ["--date", "2024-05-23"],
@@ -1551,8 +1618,8 @@ result = df.groupBy("region","category").sum("sales","profit")
 result.write.mode("overwrite").parquet(
     "wasbs://processed@dsacoursestorage.blob.core.windows.net/sales_by_region_category/")
 print("Written", result.count(), "rows")</code></pre>` },
-    { type: 'tip', body: `<strong>Delete HDInsight clusters when not in use.</strong> Unlike Databricks which can scale to 0 workers, HDInsight head nodes are always running even when no jobs are executing — head nodes on a Standard_D4_v3 cost ~$0.25/hour even idle. For batch workloads that run once daily, create the cluster at the start of your ADF pipeline and delete it at the end with the HDInsight ADF activity. Store all data in Azure Blob/ADLS Gen2 (not HDFS) so data persists after cluster deletion.` },
-    { type: 'exercise', title: 'Submit a PySpark job to HDInsight and read results from ADLS', hint: 'Create a Spark cluster, SSH in, submit a pyspark script via spark-submit, write results to blob storage, and read back in pandas', solution: `# 1. Create cluster (5-10 min)
+    { type: 'tip', body: `<strong>Delete HDInsight clusters when not in use.</strong> HDInsight has no pause: you pay for every node — including the two head nodes — from creation until deletion, whether or not jobs are running (a D4 v3 VM alone lists at $0.21 an hour in Central India, before the HDInsight charge). For batch workloads that run once daily, create the cluster at the start of your ADF pipeline and delete it at the end with the HDInsight ADF activity. Store all data in Azure Blob/ADLS Gen2 (not HDFS) so data persists after cluster deletion.` },
+    { type: 'exercise', lang: 'python', title: 'Submit a PySpark job to HDInsight and read results from ADLS', hint: 'Create a Spark cluster, SSH in, submit a pyspark script via spark-submit, write results to blob storage, and read back in pandas', solution: `# 1. Create cluster (5-10 min)
 az hdinsight create --name dsa-hdi --resource-group dsa-ml-rg \\
   --location centralindia --type Spark --version 5.1 \\
   --component-version Spark=3.3 \\
@@ -1594,7 +1661,8 @@ for blob in bsc.get_container_client("processed").list_blobs(name_starts_with="s
         break
 
 # 5. DELETE cluster to stop billing
-az hdinsight delete --name dsa-hdi --resource-group dsa-ml-rg --yes` }
+az hdinsight delete --name dsa-hdi --resource-group dsa-ml-rg --yes` },
+    { type:'resources', items:[{ title:`HDInsight 5.x component versions`, url:`https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-5x-component-versioning`, kind:`Docs` }, { title:`Submit Spark jobs with Apache Livy`, url:`https://learn.microsoft.com/en-us/azure/hdinsight/spark/apache-spark-livy-rest-interface`, kind:`Docs` }] }
   ]
 };
 
@@ -1605,7 +1673,7 @@ L['azure-w4-l1'] = {
   title: 'Azure Machine Learning Workspace & Studio',
   sections: [
     { type: 'text', body: `<h2>Azure Machine Learning Workspace</h2>
-<p>The Azure ML Workspace is the top-level resource for everything ML in Azure. It acts as a central hub — every experiment run, dataset, compute target, model, and endpoint belongs to a workspace. When you create a workspace, Azure automatically provisions four companion resources: a Storage Account (artefacts), a Key Vault (secrets), a Container Registry (Docker images), and Application Insights (monitoring).</p>
+<p>The Azure ML Workspace is the top-level resource for everything ML in Azure. It acts as a central hub — every experiment run, dataset, compute target, model, and endpoint belongs to a workspace. When you create a workspace, Azure provisions companion resources: a Storage Account (artefacts), a Key Vault (secrets) and Application Insights (monitoring) — plus a Container Registry the first time a custom Docker image is built.</p>
 <h3>Creating a Workspace</h3>
 <pre><code>from azure.ai.ml import MLClient
 from azure.ai.ml.entities import Workspace
@@ -1635,13 +1703,14 @@ ml_client = MLClient(
 <p>Azure ML Studio is the web UI for the workspace — the primary interface for data scientists. Key sections:</p>
 <ul>
   <li><strong>Notebooks</strong> — browser-based Jupyter notebooks running on a Compute Instance. Full VS Code integration, Git support, and terminal access.</li>
-  <li><strong>Experiments</strong> — all training runs listed with metrics, parameters, and artefact links. Compare runs side-by-side.</li>
+  <li><strong>Jobs</strong> — every training run, grouped by experiment, with metrics, parameters and artefacts. Compare runs side-by-side.</li>
   <li><strong>Models</strong> — the Model Registry. Browse registered model versions, view metrics, and initiate deployment.</li>
   <li><strong>Endpoints</strong> — manage real-time and batch inference endpoints. View invocation metrics and logs.</li>
   <li><strong>Pipelines</strong> — view pipeline runs, step-by-step execution graphs, and intermediate outputs.</li>
   <li><strong>Data</strong> — registered datasets (URIs to ADLS/Blob with schema metadata).</li>
   <li><strong>Compute</strong> — manage Compute Instances, Compute Clusters, and attached Kubernetes clusters.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/aml-workspace.svg`, alt:`An Azure ML workspace with its assets and companion resources`, caption:`The workspace organises; storage, Key Vault and the registry hold the bytes and secrets.` },
     { type: 'text', body: `<h3>Working with the Azure ML Python SDK v2</h3>
 <pre><code>from azure.ai.ml import MLClient, command
 from azure.ai.ml.entities import Data
@@ -1671,19 +1740,19 @@ for compute in ml_client.compute.list():
     print(f"{compute.name} ({compute.type}) — {compute.provisioning_state}")</code></pre>
 <h3>Datastores</h3>
 <p>A Datastore is a named reference to an Azure storage service registered with the workspace. It stores the connection info once and lets all pipelines, jobs, and notebooks reference data by name — no connection strings in code.</p>
-<pre><code>from azure.ai.ml.entities import AzureBlobDatastore, AccountKeyConfiguration
+<pre><code>from azure.ai.ml.entities import AzureDataLakeGen2Datastore
 
-# Register an ADLS Gen2 datastore
-datastore = AzureBlobDatastore(
-    name="adls-processed",
+# Register an ADLS Gen2 datastore — identity-based: no key stored; each job uses
+# the caller's identity or the compute's managed identity (give it Storage Blob Data Reader)
+datastore = AzureDataLakeGen2Datastore(
+    name="adls_processed",
     description="Processed data lake zone",
     account_name="dsadatalake",
-    container_name="processed",
-    credentials=AccountKeyConfiguration(account_key="..."),  # or use Managed Identity
+    filesystem="processed",
 )
 ml_client.datastores.create_or_update(datastore)</code></pre>` },
     { type: 'tip', body: `Connect Azure ML Studio to your <strong>GitHub or Azure DevOps repo</strong> from the Notebooks section (Notebooks → Manage files → Clone repo). Every notebook you write is version-controlled in your repo automatically. Push changes with a single click. This turns ad-hoc notebook exploration into tracked, reproducible work without requiring team members to copy notebooks manually.` },
-    { type: 'exercise', title: 'Create an Azure ML workspace, register a data asset, and explore the Studio UI', hint: 'Create a workspace via SDK or CLI, register a dataset pointing to your ADLS storage, open ml.azure.com and verify the dataset appears, list compute targets', solution: `# 1. Create workspace via CLI
+    { type: 'exercise', lang: 'text', title: 'Create an Azure ML workspace, register a data asset, and explore the Studio UI', hint: 'Create a workspace via SDK or CLI, register a dataset pointing to your ADLS storage, open ml.azure.com and verify the dataset appears, list compute targets', solution: `# 1. Create workspace via CLI
 az ml workspace create \\
   --name dsa-ml-workspace \\
   --resource-group dsa-ml-rg \\
@@ -1714,7 +1783,8 @@ for d in ml_client.data.list():
     print(f"  {d.name} v{d.version}")
 
 # 3. Open ml.azure.com → Data → verify "sample-features" appears
-# 4. Compute → Compute Instances → create one (Standard_DS3_v2) for development` }
+# 4. Compute → Compute Instances → create one (Standard_DS3_v2) for development` },
+    { type:'resources', items:[{ title:`What is an Azure Machine Learning workspace?`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/concept-workspace`, kind:`Docs` }, { title:`Datastores`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/concept-data`, kind:`Docs`, note:`identity-based access` }] }
   ]
 };
 
@@ -1724,19 +1794,16 @@ L['azure-w4-l2'] = {
     { type: 'text', body: `<h2>Azure ML AutoML</h2>
 <p>Azure ML Automated ML (AutoML) automatically trains and tunes many models for a given ML task, evaluating algorithms and hyperparameter combinations, and surfacing the best model ranked by a target metric. It supports classification, regression, time-series forecasting, natural language processing, and computer vision tasks.</p>
 <h3>AutoML via Python SDK v2</h3>
-<pre><code>from azure.ai.ml import MLClient, automl
-from azure.ai.ml.constants import TabularTrainingMode
-from azure.ai.ml.entities import Data
+<pre><code>from azure.ai.ml import MLClient, Input, automl
 from azure.ai.ml.constants import AssetTypes
 from azure.identity import DefaultAzureCredential
-import pandas as pd, io
-from azure.storage.blob import BlobServiceClient
 
 credential = DefaultAzureCredential()
 ml_client = MLClient(credential, "SUB_ID", "dsa-ml-rg", "dsa-ml-workspace")
 
-# Register training data (must be in ADLS/Blob as a URI)
-train_data = ml_client.data.get("churn-training-data", version="1")
+# AutoML (SDK v2) reads tabular data as an MLTable: a folder holding the data file(s) plus an
+# MLTable file that says how to read them (see the exercise below)
+train_data = Input(type=AssetTypes.MLTABLE, path="azureml:churn-mltable:1")
 
 # Configure AutoML classification job
 classification_job = automl.classification(
@@ -1746,11 +1813,14 @@ classification_job = automl.classification(
     target_column_name="churned",
     primary_metric="AUC_weighted",
     n_cross_validations=5,
-    training_mode=TabularTrainingMode.ENSEMBLE,
-    timeout_minutes=60,                 # stop after 60 min
+    enable_model_explainability=True    # explanations for the best model
+)
+
+# Limits live in set_limits() — classification() does not accept them
+classification_job.set_limits(
+    timeout_minutes=60,                 # stop the whole job after 60 min
     trial_timeout_minutes=15,           # each model gets 15 min max
     max_trials=20,                      # try up to 20 models
-    enable_model_explainability=True    # generate SHAP feature importance
 )
 
 # Set allowed/blocked algorithms
@@ -1791,54 +1861,57 @@ ml_client.jobs.create_or_update(forecasting_job)</code></pre>
 <ul>
   <li>Good for: teaching ML concepts, prototyping, and non-programmers who need to run standard ML workflows.</li>
   <li>Limitations: no custom code in the drag-drop canvas (you can insert a Python Script module), fixed set of algorithms, limited for advanced use cases.</li>
-  <li>Exports as YAML pipeline for version control.</li>
+  <li>Designer pipelines run as ordinary pipeline jobs, so they appear under Jobs next to the pipelines you write in code.</li>
 </ul>
 <p>In Azure ML Studio → Designer → New pipeline → drag components from the asset library → connect → Submit.</p>` },
-    { type: 'tip', body: `After AutoML completes, use the <strong>Model Explanability report</strong> generated automatically for the best model — it shows global and local SHAP feature importance. In Studio → Experiment → best run → Explanations tab. Share this with business stakeholders to get buy-in before deploying: "the model gives high churn scores to customers with low spend_30d and high days_since_last_visit" is a story stakeholders understand, validating the model's logic before production.` },
-    { type: 'exercise', title: 'Run an AutoML classification job and inspect the best model', hint: 'Register a tabular dataset, configure an AutoML classification job targeting AUC_weighted, submit, wait for completion, print the best run metrics', solution: `from azure.ai.ml import MLClient, automl
+    { type: 'tip', body: `After AutoML completes, open the <strong>explanations</strong> generated for the best model (enable_model_explainability=True) — global and per-row feature importance. In Studio → Jobs → your AutoML job → Models → best model → Explanations. Share this with business stakeholders to get buy-in before deploying: "the model gives high churn scores to customers with low spend_30d and high days_since_last_visit" is a story stakeholders understand, validating the model's logic before production.` },
+    { type: 'exercise', lang: 'python', title: 'Run an AutoML classification job and inspect the best model', hint: 'Register a tabular dataset, configure an AutoML classification job targeting AUC_weighted, submit, wait for completion, print the best run metrics', solution: `from azure.ai.ml import MLClient, Input, automl
 from azure.ai.ml.entities import Data
-from azure.ai.ml.constants import AssetTypes, TabularTrainingMode
+from azure.ai.ml.constants import AssetTypes
 from azure.identity import DefaultAzureCredential
-import pandas as pd, io
-from azure.storage.blob import BlobServiceClient
-
-credential = DefaultAzureCredential()
-ml_client = MLClient(credential, "SUB_ID", "dsa-ml-rg", "dsa-ml-workspace")
-
-# Upload sample data to blob first
 from sklearn.datasets import make_classification
-import numpy as np
+import pandas as pd, os
+
+ml_client = MLClient(DefaultAzureCredential(), "SUB_ID", "dsa-ml-rg", "dsa-ml-workspace")
+
+# 1. Build an MLTable folder locally: the CSV + an MLTable file describing it
 X, y = make_classification(n_samples=2000, n_features=10, random_state=42)
 df = pd.DataFrame(X, columns=[f"f{i}" for i in range(10)])
 df["churned"] = y
-df.to_csv("/tmp/churn_train.csv", index=False)
+os.makedirs("churn_mltable", exist_ok=True)
+df.to_csv("churn_mltable/churn_train.csv", index=False)
+with open("churn_mltable/MLTable", "w") as f:
+    f.write("""paths:
+  - file: ./churn_train.csv
+transformations:
+  - read_delimited:
+      delimiter: ','
+      encoding: utf8
+      header: all_files_same_headers
+""")
 
-bsc = BlobServiceClient("https://dsacoursestorage.blob.core.windows.net", credential)
-with open("/tmp/churn_train.csv", "rb") as f:
-    bsc.get_blob_client("processed", "automl/churn_train.csv").upload_blob(f, overwrite=True)
+# 2. Register it — create_or_update uploads the local folder for you
+ml_client.data.create_or_update(Data(name="churn-automl-train", version="1",
+                                     path="./churn_mltable", type=AssetTypes.MLTABLE))
 
-# Register dataset
-data = Data(name="churn-automl-train", version="1",
-    path="azureml://datastores/workspaceblobstore/paths/processed/automl/churn_train.csv",
-    type=AssetTypes.URI_FILE)
-ml_client.data.create_or_update(data)
-
-# Submit AutoML job
+# 3. Submit AutoML job
 job = automl.classification(
     compute="cpu-cluster",
     experiment_name="churn-automl-demo",
-    training_data=data,
+    training_data=Input(type=AssetTypes.MLTABLE, path="azureml:churn-automl-train:1"),
     target_column_name="churned",
     primary_metric="AUC_weighted",
     n_cross_validations=3,
-    timeout_minutes=30,
-    max_trials=10
 )
+job.set_limits(timeout_minutes=30, max_trials=10)
 returned = ml_client.jobs.create_or_update(job)
 print("Job URL:", returned.studio_url)
 
 # Monitor in Studio → Jobs → churn-automl-demo
-# Best model appears in Models tab after completion` }
+# Best model appears in Models tab after completion` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Giving AutoML a plain file`, wrong:`automl.classification(training_data=Input(type=AssetTypes.URI_FILE, path="azureml:churn-csv:1"), ...)`, right:`automl.classification(training_data=Input(type=AssetTypes.MLTABLE, path="azureml:churn-mltable:1"), ...)
+job.set_limits(timeout_minutes=60, max_trials=20)`, why:`AutoML in SDK v2 reads tabular data as an MLTable. Time and trial limits go in set_limits(), not in classification().` }] },
+    { type:'resources', items:[{ title:`Set up AutoML training with the Python SDK v2`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/how-to-configure-auto-train`, kind:`Docs`, note:`MLTable input, limits` }, { title:`Working with tables (MLTable)`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/how-to-mltable`, kind:`Docs` }] }
   ]
 };
 
@@ -1861,24 +1934,24 @@ cpu_cluster = AmlCompute(
     min_instances=0,               # scale to zero — no idle cost
     max_instances=4,
     idle_time_before_scale_down=120,  # seconds before scaling down
-    tier="Dedicated"               # or "LowPriority" for spot (cheaper, preemptible)
+    tier="dedicated"               # or "low_priority" — Spot-priced, can be preempted
 )
 ml_client.compute.begin_create_or_update(cpu_cluster).result()
 
 # GPU cluster for deep learning
 gpu_cluster = AmlCompute(
     name="gpu-cluster",
-    size="Standard_NC6s_v3",      # 1× V100 GPU
+    size="Standard_NC4as_T4_v3",  # 1× NVIDIA T4 GPU
     min_instances=0, max_instances=2,
-    tier="LowPriority"             # up to 80% cheaper; job may be preempted
+    tier="low_priority"            # billed at the Spot rate (Central India: $0.18/h vs $0.58/h); can be preempted
 )
 ml_client.compute.begin_create_or_update(gpu_cluster).result()</code></pre>
 <h3>Environments</h3>
 <p>An Azure ML Environment defines the runtime for a training job — the Docker base image plus Python packages. Environments are versioned and cached so the same environment is reused across jobs without rebuilding.</p>
 <pre><code>from azure.ai.ml.entities import Environment
 
-# Curated environments (pre-built by Microsoft) — fastest startup
-env_curated = ml_client.environments.get("AzureML-sklearn-1.0-ubuntu20.04-py38-cpu", version="1")
+# Curated environments (pre-built by Microsoft, fastest start) are listed in Studio → Environments → Curated.
+# Their names change as frameworks update, so this course builds its own:
 
 # Custom environment from conda spec
 env_custom = Environment(
@@ -1886,21 +1959,21 @@ env_custom = Environment(
     version="2",
     description="Custom env with LightGBM, SHAP, mlflow",
     conda_file="conda.yml",        # see below
-    image="mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu20.04"
+    image="mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:latest"
 )
 ml_client.environments.create_or_update(env_custom)
 
 # conda.yml:
 # channels: [conda-forge, defaults]
 # dependencies:
-#   - python=3.10
+#   - python=3.11
 #   - pip:
-#     - lightgbm==4.2.0
-#     - scikit-learn==1.4.0
-#     - pandas==2.1.0
-#     - mlflow==2.11.0
-#     - shap==0.45.0
-#     - azure-ai-ml</code></pre>` },
+#     - lightgbm==4.6.0
+#     - scikit-learn==1.6.1
+#     - pandas==2.2.3
+#     - mlflow
+#     - azureml-mlflow        # lets mlflow log to the Azure ML workspace
+#     - shap</code></pre>` },
     { type: 'text', body: `<h3>Submitting a Training Job</h3>
 <pre><code>from azure.ai.ml import MLClient, command
 from azure.ai.ml import Input
@@ -1914,6 +1987,7 @@ ml_client = MLClient(DefaultAzureCredential(), "SUB_ID", "dsa-ml-rg", "dsa-ml-wo
 # import argparse, mlflow, pandas as pd
 # from sklearn.ensemble import GradientBoostingClassifier
 # from sklearn.metrics import roc_auc_score
+# from sklearn.model_selection import train_test_split
 # parser = argparse.ArgumentParser()
 # parser.add_argument("--data", type=str)
 # parser.add_argument("--n-estimators", type=int, default=100)
@@ -1921,10 +1995,11 @@ ml_client = MLClient(DefaultAzureCredential(), "SUB_ID", "dsa-ml-rg", "dsa-ml-wo
 # args = parser.parse_args()
 # df = pd.read_csv(args.data + "/churn_train.csv")
 # X, y = df.drop("churned",axis=1), df["churned"]
+# X_tr, X_val, y_tr, y_val = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
 # mlflow.sklearn.autolog()
 # model = GradientBoostingClassifier(n_estimators=args.n_estimators, max_depth=args.max_depth)
-# model.fit(X, y)
-# mlflow.log_metric("val_auc", roc_auc_score(y, model.predict_proba(X)[:,1]))
+# model.fit(X_tr, y_tr)
+# mlflow.log_metric("val_auc", roc_auc_score(y_val, model.predict_proba(X_val)[:,1]))   # held-out rows
 # --------------------------------
 
 job = command(
@@ -1948,8 +2023,8 @@ print("Job:", returned_job.name)
 print("Studio URL:", returned_job.studio_url)
 
 ml_client.jobs.stream(returned_job.name)  # wait for completion</code></pre>` },
-    { type: 'tip', body: `Use <strong>mlflow.autolog()</strong> in every training script — a single line that automatically logs all parameters, metrics, and the trained model to the Azure ML experiment without any manual log calls. For sklearn it logs: all hyperparameters, training/validation metrics, feature importance, confusion matrix, and the serialised model — all viewable in Studio without changing any other code.` },
-    { type: 'exercise', title: 'Create a compute cluster, custom environment, and submit a training job', hint: 'Create a cpu-cluster (min=0, max=2, Standard_D2s_v3), define a conda environment with sklearn and mlflow, write train.py, submit a command job, and monitor in Studio', solution: `# src/train.py
+    { type: 'tip', body: `Use <strong>mlflow.autolog()</strong> in every training script — a single line that automatically logs all parameters, metrics, and the trained model to the Azure ML experiment without any manual log calls. For scikit-learn it logs all hyperparameters, training metrics (accuracy, precision, recall, F1, ROC AUC), plots such as the training confusion matrix, and the fitted model. On Azure ML the environment needs <code>azureml-mlflow</code> so MLflow writes to the workspace.` },
+    { type: 'exercise', lang: 'python', title: 'Create a compute cluster, custom environment, and submit a training job', hint: 'Create a cpu-cluster (min=0, max=2, Standard_D2s_v3), define a conda environment with sklearn and mlflow, write train.py, submit a command job, and monitor in Studio', solution: `# src/train.py
 import argparse, mlflow, mlflow.sklearn, pandas as pd, os
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
@@ -1962,7 +2037,8 @@ parser.add_argument("--max-depth", type=int, default=5)
 args = parser.parse_args()
 
 X, y = make_classification(n_samples=5000, n_features=15, random_state=42)
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2)
+X = pd.DataFrame(X, columns=[f"f{i}" for i in range(15)])   # named columns → the logged model expects f0…f14
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
 
 mlflow.sklearn.autolog()
 with mlflow.start_run():
@@ -1981,12 +2057,18 @@ job = command(
     code="./src",
     command="python train.py --n-estimators \${{inputs.n_estimators}} --max-depth \${{inputs.max_depth}}",
     inputs={"n_estimators": 150, "max_depth": 6},
-    environment="AzureML-sklearn-1.0-ubuntu20.04-py38-cpu:1",
+    environment="dsa-ml-env@latest",   # the custom environment from this lesson
     compute="cpu-cluster",
     experiment_name="churn-demo"
 )
 returned = ml_client.jobs.create_or_update(job)
-ml_client.jobs.stream(returned.name)` }
+ml_client.jobs.stream(returned.name)` },
+    { type:'mistakes', lang:`python`, items:[{ title:`No azureml-mlflow in the environment`, wrong:`# conda.yml
+#   - mlflow
+# metrics never appear in Studio`, right:`# conda.yml
+#   - mlflow
+#   - azureml-mlflow`, why:`azureml-mlflow is the plug-in that sends MLflow's logging to the Azure ML workspace.` }] },
+    { type:'resources', items:[{ title:`Create a compute cluster`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/how-to-create-attach-compute-cluster`, kind:`Docs` }, { title:`Manage environments`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-environments-v2`, kind:`Docs` }, { title:`Track experiments with MLflow`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/how-to-use-mlflow-cli-runs`, kind:`Docs` }] }
   ]
 };
 
@@ -2025,7 +2107,7 @@ model_v3 = ml_client.models.get("churn-predictor", version="3")</code></pre>` },
 <pre><code>from azure.ai.ml.entities import (ManagedOnlineEndpoint, ManagedOnlineDeployment,
                                     CodeConfiguration)
 
-# Create the endpoint (just the URL, no compute yet)
+# Create the endpoint (just the URL, no compute yet) — the name must be unique within the Azure region
 endpoint = ManagedOnlineEndpoint(
     name="churn-endpoint",
     description="Real-time churn prediction",
@@ -2065,8 +2147,9 @@ ep = ml_client.online_endpoints.get("churn-endpoint")
 keys = ml_client.online_endpoints.get_keys("churn-endpoint")
 print("URI:", ep.scoring_uri)
 print("Key:", keys.primary_key[:20] + "...")</code></pre>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/blue-green.svg`, alt:`A managed online endpoint sending 90% of traffic to deployment blue and 10% to green`, caption:`Roll out gradually; roll back by changing one number.` },
     { type: 'tip', body: `Use <strong>traffic splitting</strong> for safe model rollouts. Deploy the new model as a "green" deployment alongside the existing "blue": <code>endpoint.traffic = {"blue": 90, "green": 10}</code>. Monitor green's latency and accuracy metrics for 24 hours. If healthy, shift to 50/50, then 100% green. Delete blue. This gradual rollout prevents a bad model from affecting all users — and the rollback is a one-line traffic update, not a redeployment.` },
-    { type: 'exercise', title: 'Register a model and deploy it to a Managed Online Endpoint', hint: 'Train a model with mlflow autolog, register it in the Model Registry, create a Managed Online Endpoint, create a blue deployment, invoke with test data', solution: `from azure.ai.ml import MLClient, command
+    { type: 'exercise', lang: 'python', title: 'Register a model and deploy it to a Managed Online Endpoint', hint: 'Train a model with mlflow autolog, register it in the Model Registry, create a Managed Online Endpoint, create a blue deployment, invoke with test data', solution: `from azure.ai.ml import MLClient, command
 from azure.ai.ml.entities import (Model, ManagedOnlineEndpoint,
     ManagedOnlineDeployment)
 from azure.ai.ml.constants import AssetTypes
@@ -2107,12 +2190,15 @@ endpoint.traffic = {"blue": 100}
 ml_client.online_endpoints.begin_create_or_update(endpoint).result()
 
 import json
-result = ml_client.online_endpoints.invoke(
-    "churn-demo-endpoint",
-    request_file=None,
-    request_body='{"input_data":{"columns":["f0","f1","f2","f3","f4","f5","f6","f7","f8","f9","f10","f11","f12","f13","f14"],"data":[[0.5,1.2,-0.3,0.8,0.1,0.4,-0.9,1.1,0.2,0.6,0.3,-0.5,0.7,0.9,0.1]]}}'
-)
-print("Prediction:", result)` }
+request = {"input_data": {"columns": [f"f{i}" for i in range(15)],   # same names as in train.py
+                          "data": [[0.5, 1.2, -0.3, 0.8, 0.1, 0.4, -0.9, 1.1, 0.2, 0.6, 0.3, -0.5, 0.7, 0.9, 0.1]]}}
+with open("request.json", "w") as f:
+    json.dump(request, f)
+result = ml_client.online_endpoints.invoke("churn-demo-endpoint", request_file="request.json")   # invoke takes a file
+print("Prediction:", result)` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Passing a JSON string to invoke()`, wrong:`ml_client.online_endpoints.invoke("churn-endpoint", request_body='{"input_data": …}')`, right:`json.dump(request, open("request.json", "w"))
+ml_client.online_endpoints.invoke("churn-endpoint", request_file="request.json")`, why:`invoke() takes a request_file. For a plain HTTP call use the scoring URI and key with requests.post.` }] },
+    { type:'resources', items:[{ title:`Deploy MLflow models to online endpoints`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints`, kind:`Docs` }, { title:`Safe rollout for online endpoints`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/how-to-safely-rollout-online-endpoints`, kind:`Docs`, note:`blue/green traffic` }] }
   ]
 };
 
@@ -2130,23 +2216,21 @@ from azure.identity import DefaultAzureCredential
 
 ml_client = MLClient(DefaultAzureCredential(), "SUB_ID", "dsa-ml-rg", "dsa-ml-workspace")
 
-# Method 1: @command_component decorator (SDK v2)
-from azure.ai.ml import command_component
+# Method 1: @command_component decorator — it lives in the mldesigner package (pip install mldesigner)
+from mldesigner import command_component, Input, Output
 
 @command_component(
     name="prep_data",
     version="1",
     display_name="Prepare Training Data",
     description="Cleans raw data and splits into train/val",
-    environment="dsa-ml-env:2",
-    outputs={"train_data": Output(type=AssetTypes.URI_FOLDER),
-             "val_data": Output(type=AssetTypes.URI_FOLDER)}
+    environment="azureml:dsa-ml-env:2",
 )
-def prep_data_component(
-    raw_data: Input(type=AssetTypes.URI_FOLDER),
+def prep_data_component(                      # inputs and outputs are declared by the annotations
+    raw_data: Input(type="uri_folder"),
+    train_data: Output(type="uri_folder"),
+    val_data: Output(type="uri_folder"),
     test_size: float = 0.2,
-    train_data: Output(type=AssetTypes.URI_FOLDER) = None,
-    val_data: Output(type=AssetTypes.URI_FOLDER) = None
 ):
     import pandas as pd
     from sklearn.model_selection import train_test_split
@@ -2216,8 +2300,9 @@ pipeline_job = churn_pipeline(
 returned = ml_client.jobs.create_or_update(pipeline_job, experiment_name="churn-pipeline")
 print("Pipeline URL:", returned.studio_url)
 ml_client.jobs.stream(returned.name)</code></pre>` },
-    { type: 'tip', body: `Enable <strong>step caching</strong> on expensive pipeline steps. When a step's inputs (data + parameters + code) haven't changed since the last run, Azure ML skips re-running it and reuses the cached output. This makes iterative pipeline development fast — fix the evaluation step and rerun: prep and training are skipped instantly, only evaluation reruns. Set <code>component.is_deterministic = True</code> to opt in.` },
-    { type: 'exercise', title: 'Build a two-step Azure ML Pipeline (prep + train) and run it', hint: 'Define prep_data and train_model components, wire them together in a @pipeline function, submit with custom parameters, monitor the DAG in Studio', solution: `from azure.ai.ml.dsl import pipeline
+    { type:'figure', src:`assets/lessons/azure/diagrams/aml-pipeline.svg`, alt:`A four-step Azure ML pipeline with the first step reused from cache`, caption:`Change the evaluation step and rerun: unchanged steps are reused.` },
+    { type: 'tip', body: `Enable <strong>step caching</strong> on expensive pipeline steps. When a step's inputs (data + parameters + code) haven't changed since the last run, Azure ML skips re-running it and reuses the cached output. This makes iterative pipeline development fast — fix the evaluation step and rerun: prep and training are skipped instantly, only evaluation reruns. Reuse is on by default (<code>is_deterministic=True</code>); set it to False for a step that must always run again, such as one that reads "today's" data.` },
+    { type: 'exercise', lang: 'text', title: 'Build a two-step Azure ML Pipeline (prep + train) and run it', hint: 'Define prep_data and train_model components, wire them together in a @pipeline function, submit with custom parameters, monitor the DAG in Studio', solution: `from azure.ai.ml.dsl import pipeline
 from azure.ai.ml import MLClient, Input, Output, command
 from azure.ai.ml.constants import AssetTypes
 from azure.identity import DefaultAzureCredential
@@ -2232,7 +2317,7 @@ prep_component = command(
     command="python prep.py --raw \${{inputs.raw_data}} --train \${{outputs.train}} --val \${{outputs.val}}",
     inputs={"raw_data": Input(type=AssetTypes.URI_FOLDER)},
     outputs={"train": Output(type=AssetTypes.URI_FOLDER), "val": Output(type=AssetTypes.URI_FOLDER)},
-    environment="AzureML-sklearn-1.0-ubuntu20.04-py38-cpu:1",
+    environment="dsa-ml-env@latest",
     compute="cpu-cluster"
 )
 
@@ -2243,7 +2328,7 @@ train_component = command(
     command="python train.py --train \${{inputs.train_data}} --depth \${{inputs.depth}}",
     inputs={"train_data": Input(type=AssetTypes.URI_FOLDER), "depth": 5},
     outputs={"model": Output(type=AssetTypes.URI_FOLDER)},
-    environment="AzureML-sklearn-1.0-ubuntu20.04-py38-cpu:1",
+    environment="dsa-ml-env@latest",
     compute="cpu-cluster"
 )
 
@@ -2258,7 +2343,9 @@ pj = churn_pipeline(
     depth=6
 )
 returned = ml_client.jobs.create_or_update(pj)
-print("Pipeline:", returned.studio_url)` }
+print("Pipeline:", returned.studio_url)` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Looking for command_component in azure.ai.ml`, wrong:`from azure.ai.ml import command_component   # ImportError`, right:`from mldesigner import command_component, Input, Output   # pip install mldesigner`, why:`The decorator ships in the separate mldesigner package; inputs and outputs are declared with type annotations.` }] },
+    { type:'resources', items:[{ title:`Create and run pipelines with components (Python SDK)`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/how-to-create-component-pipeline-python`, kind:`Docs` }] }
   ]
 };
 
@@ -2272,7 +2359,7 @@ L['azure-w5-l1'] = {
 <h3>Service Categories</h3>
 <table>
   <tr><th>Category</th><th>Services</th><th>Use Cases</th></tr>
-  <tr><td>Vision</td><td>Computer Vision, Custom Vision, Face API, Video Indexer</td><td>Image classification, OCR, face detection, video transcription</td></tr>
+  <tr><td>Vision</td><td>Azure AI Vision, Custom Vision, Face (limited access), Video Indexer</td><td>Image classification, OCR, face detection, video transcription</td></tr>
   <tr><td>Speech</td><td>Speech-to-Text, Text-to-Speech, Speech Translation (Speaker Recognition was retired in September 2025)</td><td>Call centre transcription, voice assistants, subtitles</td></tr>
   <tr><td>Language</td><td>Azure AI Language (sentiment, NER, key phrases, conversational language understanding), Translator, Question Answering — LUIS is retired</td><td>Sentiment analysis, NER, translation, chatbots</td></tr>
   <tr><td>Safety</td><td>Azure AI Content Safety (replaces Content Moderator)</td><td>Filtering harmful text and images, moderating LLM inputs and outputs</td></tr>
@@ -2329,8 +2416,8 @@ result = client.analyze_from_url(
 print("Caption:", result.caption.text, f"(confidence {result.caption.confidence:.2f})")
 print("Tags:", [(t.name, t.confidence) for t in result.tags.list[:5]])
 print("Detected objects:", [(o.tags[0].name, o.bounding_box) for o in result.objects.list])</code></pre>` },
-    { type: 'tip', body: `Use the <strong>multi-service Cognitive Services resource</strong> (kind: CognitiveServices) instead of creating separate resources per service. One endpoint, one key, one resource group — covers Text Analytics, Vision, Speech, Translation, and more. Simplifies key management and reduces Azure resource sprawl. Only create service-specific resources when you need regional isolation or separate billing by service type.` },
-    { type: 'exercise', title: 'Analyse customer review sentiment and extract entities with Text Analytics', hint: 'Create an Azure AI Language resource, install azure-ai-textanalytics, run sentiment analysis and NER on 5 sample reviews, print results', solution: `# 1. Create resource
+    { type: 'tip', body: `Use one <strong>Microsoft Foundry resource</strong> (API kind <code>AIServices</code>, the successor to the multi-service Cognitive Services resource) instead of a separate resource per service. One endpoint, one key or Entra ID role — covers Language, Vision, Speech, Translator, Azure OpenAI and more. Simplifies key management and reduces Azure resource sprawl. Only create service-specific resources when you need regional isolation or separate billing by service type.` },
+    { type: 'exercise', lang: 'python', title: 'Analyse customer review sentiment and extract entities with Text Analytics', hint: 'Create an Azure AI Language resource, install azure-ai-textanalytics, run sentiment analysis and NER on 5 sample reviews, print results', solution: `# 1. Create resource
 # az cognitiveservices account create \\
 #   --name dsa-language --resource-group dsa-ml-rg \\
 #   --kind TextAnalytics --sku S --location centralindia
@@ -2372,7 +2459,8 @@ df = pd.DataFrame(results)
 print(df[["review","sentiment","pos","neg"]])
 for r in results:
     print(f"\\n{r['review'][:40]}...")
-    print(f"  Entities: {r['entities']}")` }
+    print(f"  Entities: {r['entities']}")` },
+    { type:'resources', items:[{ title:`Create a Microsoft Foundry resource`, url:`https://learn.microsoft.com/en-us/azure/ai-services/multi-service-resource`, kind:`Docs` }, { title:`What is Azure AI Language?`, url:`https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview`, kind:`Docs` }] }
   ]
 };
 
@@ -2389,31 +2477,30 @@ L['azure-w5-l2'] = {
   <li><strong>GPT Image</strong> — text-to-image generation and image editing (DALL-E 3 has been retired). Use for product images, marketing assets and mockups.</li>
   <li><strong>Whisper</strong> — speech-to-text transcription. Use for meeting transcription, call centre audio processing.</li>
 </ul>
-<pre><code>from openai import AzureOpenAI
+<pre><code>from openai import OpenAI
 
-client = AzureOpenAI(
-    azure_endpoint="https://dsa-openai.openai.azure.com/",
+# The v1 API (GA): the standard OpenAI client pointed at your resource — no api_version to manage.
+# (Older code uses AzureOpenAI(azure_endpoint=..., api_version="2024-…"); it still works.)
+client = OpenAI(
+    base_url="https://dsa-openai.openai.azure.com/openai/v1/",
     api_key="YOUR_AZURE_OPENAI_KEY",
-    api_version="2024-02-01"
 )
 
 # Chat completion
 response = client.chat.completions.create(
-    model="gpt-4o",               # your deployment name
+    model="chat-mini",            # YOUR deployment name (e.g. a gpt-4.1-mini or gpt-5-mini deployment)
     messages=[
         {"role": "system", "content": "You are a data science expert."},
         {"role": "user", "content": "Explain gradient boosting in 3 sentences."}
     ],
-    temperature=0.3,
-    max_tokens=200
 )
+# Reasoning models (gpt-5, o-series) reject temperature; cap output with max_completion_tokens, not max_tokens
 print(response.choices[0].message.content)</code></pre>` },
     { type: 'text', body: `<h3>Embeddings for Semantic Search & RAG</h3>
 <pre><code>import numpy as np
-from openai import AzureOpenAI
+from openai import OpenAI
 
-client = AzureOpenAI(azure_endpoint="https://dsa-openai.openai.azure.com/",
-                     api_key="KEY", api_version="2024-02-01")
+client = OpenAI(base_url="https://dsa-openai.openai.azure.com/openai/v1/", api_key="KEY")
 
 def embed(texts: list[str]) -> np.ndarray:
     response = client.embeddings.create(model="text-embedding-3-small", input=texts)
@@ -2443,32 +2530,31 @@ print(f"Similarity: {scores[best_idx]:.4f}")
 # RAG — pass retrieved context to GPT
 context = "\\n".join([docs[i] for i in np.argsort(scores)[-2:][::-1]])
 answer = client.chat.completions.create(
-    model="gpt-4o",
+    model="chat-mini",
     messages=[
         {"role": "system", "content": f"Answer using only this context:\\n{context}"},
         {"role": "user", "content": query}
     ]
 )
 print("Answer:", answer.choices[0].message.content)</code></pre>` },
-    { type: 'tip', body: `Always use <strong>DefaultAzureCredential with Azure OpenAI</strong> in production — not API keys. Configure the Azure OpenAI resource to use Entra ID authentication, assign the "Cognitive Services OpenAI User" role to your managed identity, and use <code>AzureOpenAI(azure_ad_token_provider=get_bearer_token_provider(DefaultAzureCredential(), "https://cognitiveservices.azure.com/.default"))</code>. API keys are rotation-prone and create a security risk in shared environments.` },
-    { type: 'exercise', title: 'Build a RAG chatbot that answers questions from a custom knowledge base', hint: 'Embed 10 DSA FAQ documents, store embeddings in memory, retrieve top-2 by cosine similarity for each query, pass to GPT-4o, print the grounded answer', solution: `from openai import AzureOpenAI
+    { type: 'tip', body: `Always use <strong>DefaultAzureCredential with Azure OpenAI</strong> in production — not API keys. Assign the "Cognitive Services OpenAI User" role to your managed identity and pass a token provider as the key: <code>OpenAI(base_url=".../openai/v1/", api_key=get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default"))</code> — the client refreshes the token for you. API keys are rotation-prone and create a security risk in shared environments.` },
+    { type: 'exercise', lang: 'python', title: 'Build a RAG chatbot that answers questions from a custom knowledge base', hint: 'Embed 10 short documents, keep the embeddings in memory, retrieve the top 2 by cosine similarity for each question, pass them to your chat deployment, print the grounded answer', solution: `from openai import OpenAI
 import numpy as np
 
-client = AzureOpenAI(azure_endpoint="https://dsa-openai.openai.azure.com/",
-                     api_key="YOUR_KEY", api_version="2024-02-01")
+client = OpenAI(base_url="https://dsa-openai.openai.azure.com/openai/v1/", api_key="YOUR_KEY")
 
-# Knowledge base: DSA course FAQs
+# Knowledge base: facts from this course
 knowledge_base = [
-    "Data Science Academia offers 18 courses covering Python, SQL, ML, DL, NLP, CV, and cloud platforms.",
-    "Each course has 6 modules with 5 text lessons and 1 quiz per module, totalling 36 lessons.",
-    "Students can track progress, earn certificates, and access lessons via the student portal.",
-    "The Python course covers 47 lessons including pandas, NumPy, Matplotlib, and scikit-learn.",
-    "Azure for Data Science covers Azure ML, Databricks, Synapse, ADF, and AI Services.",
-    "Certificates are auto-generated upon completing all modules with a passing quiz score.",
-    "Admins can seed course content using the seed tools in the admin panel.",
-    "The platform is built with Supabase (Postgres), Vanilla JS frontend, and Flutter mobile app.",
-    "Feature Engineering course covers missing values, encoding, scaling, and feature selection.",
-    "Deep Learning course covers neural networks, CNNs, RNNs, transformers, and deployment."
+    "Azure ML compute clusters scale to zero nodes when idle, so they cost nothing between jobs.",
+    "A managed online endpoint bills for its instances around the clock, even with no traffic.",
+    "Blob Storage has Hot, Cool, Cold and Archive tiers; Archive blobs must be rehydrated before reading.",
+    "A user delegation SAS is signed with an Entra ID key instead of the storage account key.",
+    "Delta Lake adds ACID transactions and time travel to Parquet files in ADLS Gen2.",
+    "Azure AI Search hybrid queries combine keyword (BM25) and vector results with Reciprocal Rank Fusion.",
+    "Cosmos DB bills throughput in Request Units; a 1 KB point read costs about 1 RU.",
+    "Event Hubs Standard keeps events for up to 7 days; Capture can write them to ADLS automatically.",
+    "AutoML in the Azure ML Python SDK v2 needs training data registered as an MLTable.",
+    "Low-priority compute is billed at the Spot rate and can be preempted at any time."
 ]
 
 # Embed knowledge base
@@ -2484,15 +2570,19 @@ def answer(question: str) -> str:
     top_indices = np.argsort(sims)[-2:][::-1]
     context = "\\n".join([knowledge_base[i] for i in top_indices])
     # Generate answer
-    resp = client.chat.completions.create(model="gpt-4o", messages=[
+    resp = client.chat.completions.create(model="chat-mini", messages=[
         {"role": "system", "content": f"Answer using only this context. Be concise.\\n\\nContext:\\n{context}"},
         {"role": "user", "content": question}
-    ], temperature=0)
+    ])
     return resp.choices[0].message.content
 
-print(answer("How many courses does the platform have?"))
-print(answer("What does the Azure course cover?"))
-print(answer("How do certificates work?"))` }
+print(answer("Why does my endpoint cost money at night?"))
+print(answer("How do I share a file without giving out the account key?"))
+print(answer("What format does AutoML want for training data?"))` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Old client, old API version, fixed model name`, wrong:`AzureOpenAI(azure_endpoint=EP, api_key=KEY, api_version="2024-02-01")
+client.chat.completions.create(model="gpt-4o", temperature=0.3, ...)`, right:`OpenAI(base_url=EP + "openai/v1/", api_key=KEY)
+client.chat.completions.create(model="my-deployment", ...)`, why:`model= is your deployment name. The v1 API needs no api_version; reasoning models reject temperature.` }] },
+    { type:'resources', items:[{ title:`Azure OpenAI v1 API and versioning`, url:`https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle`, kind:`Docs`, note:`OpenAI client with base_url` }, { title:`Model deprecations and retirements`, url:`https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements`, kind:`Docs` }] }
   ]
 };
 
@@ -2508,16 +2598,18 @@ L['azure-w5-l3'] = {
   <li><strong>Vector Search (HNSW)</strong> — approximate nearest neighbour search over embedding vectors. Finds semantically similar documents even with no keyword overlap. You store pre-computed embeddings in the index.</li>
   <li><strong>Hybrid Search</strong> — combines BM25 + vector search with Reciprocal Rank Fusion (RRF). Best of both worlds: precision of keyword + semantic breadth of vectors. The recommended approach for production RAG.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/rag-search.svg`, alt:`A question goes through Azure AI Search keyword and vector retrieval, fusion and the semantic ranker, then to the chat model`, caption:`Retrieval quality decides answer quality.` },
     { type: 'text', body: `<h3>Building an AI Search Index with Vector Fields</h3>
 <pre><code>from azure.search.documents.indexes import SearchIndexClient
 from azure.search.documents.indexes.models import (
     SearchIndex, SearchField, SearchFieldDataType,
     SimpleField, SearchableField, VectorSearch,
-    HnswAlgorithmConfiguration, VectorSearchProfile
+    HnswAlgorithmConfiguration, HnswParameters, VectorSearchProfile,
+    SemanticSearch, SemanticConfiguration, SemanticPrioritizedFields, SemanticField
 )
 from azure.search.documents import SearchClient
 from azure.core.credentials import AzureKeyCredential
-from openai import AzureOpenAI
+from openai import OpenAI
 import json
 
 SEARCH_ENDPOINT = "https://dsa-search.search.windows.net"
@@ -2542,15 +2634,19 @@ index = SearchIndex(
         )
     ],
     vector_search=VectorSearch(
-        algorithms=[HnswAlgorithmConfiguration(name="hnsw", parameters={"m": 4, "efConstruction": 400})],
+        algorithms=[HnswAlgorithmConfiguration(name="hnsw", parameters=HnswParameters(m=4, ef_construction=400))],
         profiles=[VectorSearchProfile(name="hnsw-profile", algorithm_configuration_name="hnsw")]
-    )
+    ),
+    # semantic ranking needs a semantic configuration on the index
+    semantic_search=SemanticSearch(configurations=[SemanticConfiguration(
+        name="default",
+        prioritized_fields=SemanticPrioritizedFields(title_field=SemanticField(field_name="title"),
+                                                     content_fields=[SemanticField(field_name="content")]))])
 )
 index_client.create_or_update_index(index)
 print("Index created")</code></pre>
 <pre><code># Index documents with embeddings
-oai = AzureOpenAI(azure_endpoint="https://dsa-openai.openai.azure.com/",
-                  api_key="OAI_KEY", api_version="2024-02-01")
+oai = OpenAI(base_url="https://dsa-openai.openai.azure.com/openai/v1/", api_key="OAI_KEY")
 
 documents = [
     {"id": "1", "course": "Azure", "title": "Compute Clusters",
@@ -2580,35 +2676,35 @@ results = search_client.search(
 )
 for r in results:
     print(f"{r['title']}: {r['content'][:80]}")</code></pre>` },
-    { type: 'tip', body: `Configure <strong>Integrated Vectorisation</strong> in Azure AI Search (preview) to auto-embed documents and queries using Azure OpenAI without writing embedding code. The index automatically calls your Azure OpenAI embedding deployment when documents are indexed and when search queries arrive — turning AI Search into a zero-code vector store for RAG. Pair with ADF or Logic Apps to auto-index new content from Blob Storage.` },
-    { type: 'exercise', title: 'Build a hybrid search index and query it with vector + keyword search', hint: 'Create an AI Search service, define an index with a vector field, embed and upload 10 documents, query with hybrid search and print ranked results', solution: `from azure.search.documents.indexes import SearchIndexClient
+    { type: 'tip', body: `Configure <strong>integrated vectorisation</strong> in Azure AI Search to auto-embed documents and queries using Azure OpenAI without writing embedding code. The index automatically calls your Azure OpenAI embedding deployment when documents are indexed and when search queries arrive — turning AI Search into a zero-code vector store for RAG. Pair with ADF or Logic Apps to auto-index new content from Blob Storage.` },
+    { type: 'exercise', lang: 'python', title: 'Build a hybrid search index and query it with vector + keyword search', hint: 'Create an AI Search service, define an index with a vector field, embed and upload 10 documents, query with hybrid search and print ranked results', solution: `from azure.search.documents.indexes import SearchIndexClient
 from azure.search.documents.indexes.models import *
 from azure.search.documents import SearchClient
 from azure.search.documents.models import VectorizedQuery
 from azure.core.credentials import AzureKeyCredential
-from openai import AzureOpenAI
+from openai import OpenAI
 
 SEARCH_EP = "https://dsa-search.search.windows.net"
 SEARCH_KEY = "ADMIN_KEY"
 OAI_EP = "https://dsa-openai.openai.azure.com/"
 OAI_KEY = "OAI_KEY"
 
-oai = AzureOpenAI(azure_endpoint=OAI_EP, api_key=OAI_KEY, api_version="2024-02-01")
+oai = OpenAI(base_url=OAI_EP + "openai/v1/", api_key=OAI_KEY)
 idx_client = SearchIndexClient(SEARCH_EP, AzureKeyCredential(SEARCH_KEY))
 
 # Create index
 idx_client.create_or_update_index(SearchIndex(
     name="dsa-kb",
-    fields=[
-        SimpleField("id", SearchFieldDataType.String, key=True),
-        SearchableField("text", SearchFieldDataType.String),
-        SearchField("vec", SearchFieldDataType.Collection(SearchFieldDataType.Single),
-                   searchable=True, vector_search_dimensions=1536,
-                   vector_search_profile_name="p")
+    fields=[                                    # the field classes take keyword arguments only
+        SimpleField(name="id", type=SearchFieldDataType.String, key=True),
+        SearchableField(name="text", type=SearchFieldDataType.String),
+        SearchField(name="vec", type=SearchFieldDataType.Collection(SearchFieldDataType.Single),
+                    searchable=True, vector_search_dimensions=1536,
+                    vector_search_profile_name="p")
     ],
     vector_search=VectorSearch(
-        algorithms=[HnswAlgorithmConfiguration("hnsw")],
-        profiles=[VectorSearchProfile("p", "hnsw")]
+        algorithms=[HnswAlgorithmConfiguration(name="hnsw")],
+        profiles=[VectorSearchProfile(name="p", algorithm_configuration_name="hnsw")]
     )
 ))
 
@@ -2616,7 +2712,7 @@ idx_client.create_or_update_index(SearchIndex(
 docs = [
     "Azure ML Compute Clusters scale to zero when idle, reducing cost.",
     "Delta Lake adds ACID transactions to Parquet files on ADLS Gen2.",
-    "Azure OpenAI provides GPT-4 with enterprise security and data residency.",
+    "Azure OpenAI serves OpenAI models inside Azure with Entra ID, private networking and data residency.",
     "Managed Online Endpoints handle TLS, load balancing, and auto-scaling.",
     "SAS tokens provide time-limited access to Blob Storage without sharing keys.",
 ]
@@ -2633,7 +2729,9 @@ results = SearchClient(SEARCH_EP, "dsa-kb", AzureKeyCredential(SEARCH_KEY)).sear
     top=3
 )
 for r in results:
-    print(f"Score {r['@search.score']:.3f}: {r['text']}")` }
+    print(f"Score {r['@search.score']:.3f}: {r['text']}")` },
+    { type:'mistakes', lang:`python`, items:[{ title:`Positional arguments to index field classes`, wrong:`SimpleField("id", SearchFieldDataType.String, key=True)   # TypeError`, right:`SimpleField(name="id", type=SearchFieldDataType.String, key=True)`, why:`SimpleField, HnswAlgorithmConfiguration and VectorSearchProfile take keyword arguments only.` }] },
+    { type:'resources', items:[{ title:`Hybrid search`, url:`https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview`, kind:`Docs` }, { title:`Integrated vectorisation`, url:`https://learn.microsoft.com/en-us/azure/search/vector-search-integrated-vectorization`, kind:`Docs` }, { title:`Semantic ranking`, url:`https://learn.microsoft.com/en-us/azure/search/semantic-search-overview`, kind:`Docs` }] }
   ]
 };
 
@@ -2647,9 +2745,8 @@ L['azure-w5-l4'] = {
   <li><strong>Invoice</strong> — extracts: vendor name, invoice number, invoice date, due date, line items (description, quantity, unit price, amount), subtotal, tax, total.</li>
   <li><strong>Receipt</strong> — extracts: merchant name, date, items, quantities, prices, total, tip.</li>
   <li><strong>ID Document</strong> — extracts: first name, last name, date of birth, document number, expiry, country from passports and driving licences.</li>
-  <li><strong>Business Card</strong> — extracts: name, title, company, email, phone, address.</li>
-  <li><strong>General Document</strong> — extracts key-value pairs and tables from any document without a pre-defined template.</li>
-  <li><strong>Layout</strong> — extracts text, tables, selection marks, and the document structure with bounding box coordinates.</li>
+  <li><strong>Layout</strong> — extracts text, tables, selection marks and document structure with bounding boxes; add the key-value-pairs feature to get what the old General Document model returned.</li>
+  <li><strong>More prebuilt models</strong> — bank statement, pay stub, contract, health-insurance card, US tax forms and others. (Business Card is deprecated in v4.)</li>
 </ul>
 <p><strong>SDK note:</strong> use the current package <code>azure-ai-documentintelligence</code> (<code>pip install azure-ai-documentintelligence</code>). The older <code>azure-ai-formrecognizer</code> package and its <code>DocumentAnalysisClient</code> belong to the retired Form Recognizer API versions.</p>
 <pre><code>from azure.ai.documentintelligence import DocumentIntelligenceClient
@@ -2696,7 +2793,7 @@ for doc in result.documents:
 <h3>Other Applied AI Services</h3>
 <ul>
   <li><strong>Azure Video Indexer</strong> — transcribes audio, detects speakers, identifies faces, extracts topics, OCR text in video, and detects brands and emotions. Upload an MP4 and get a structured JSON of everything that happened.</li>
-  <li><strong>Azure Content Understanding</strong> — the newer Foundry service that extracts structured fields from documents, images, audio and video with one analyser definition (it appears on the AI-901 exam).</li>
+  <li><strong>Azure Content Understanding</strong> — the newer Foundry service that extracts structured fields from documents, images, audio and video with one analyser definition.</li>
   <li><strong>Azure Content Safety</strong> — classify text and images for hate speech, violence, sexual content, and self-harm. Used to moderate LLM outputs and user-generated content before display.</li>
 </ul>
 <p><strong>Retired:</strong> Azure AI Anomaly Detector and Personalizer were retired on 1 October 2026. For time-series anomaly detection, Microsoft now points to Microsoft Fabric and the open-source time-series-anomaly-detector package — or build your own with the methods from the Machine Learning course:</p>
@@ -2709,7 +2806,8 @@ roll = s.rolling(window=5, min_periods=3)
 z = (s - roll.mean().shift(1)) / roll.std().shift(1)
 print(s[z.abs() > 3])   # flags 2026-01-09 (value 50)</code></pre>` },
     { type: 'tip', body: `Use <strong>Azure AI Document Intelligence Studio</strong> (documentintelligence.ai.azure.com) to test pre-built models on your actual documents before writing any code. Upload a PDF or image, select the model (invoice, receipt, layout), and see the extracted fields instantly with confidence scores highlighted. This tells you in 60 seconds whether the pre-built model covers your use case or whether you need a custom model — saving days of development time.` },
-    { type: 'exercise', title: 'Extract invoice data with Document Intelligence and load into a DataFrame', hint: 'Create a Document Intelligence resource, use begin_analyze_document with prebuilt-invoice on a sample PDF, extract line items into a pandas DataFrame', solution: `# pip install azure-ai-documentintelligence pandas requests
+    { type:'figure', src:`assets/lessons/azure/charts/anomaly-zscore.webp`, alt:`An 11-day series with a spike of 50 on 9 January circled as an anomaly, and the mean ± 3 standard deviations band`, caption:`The rolling z-score from the code above — z = 35 on 2026-01-09.` },
+    { type: 'exercise', lang: 'python', title: 'Extract invoice data with Document Intelligence and load into a DataFrame', hint: 'Create a Document Intelligence resource, use begin_analyze_document with prebuilt-invoice on a sample PDF, extract line items into a pandas DataFrame', solution: `# pip install azure-ai-documentintelligence pandas requests
 from azure.ai.documentintelligence import DocumentIntelligenceClient
 from azure.core.credentials import AzureKeyCredential
 import pandas as pd, requests, io
@@ -2751,7 +2849,8 @@ for invoice in result.documents:
 df = pd.DataFrame(rows)
 print(df)
 print(f"\\nTotal items: {len(df)}")
-print(f"Invoice total: {df['invoice_total'].iloc[0]}")` }
+print(f"Invoice total: {df['invoice_total'].iloc[0]}")` },
+    { type:'resources', items:[{ title:`Document Intelligence models`, url:`https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/model-overview`, kind:`Docs` }, { title:`Content Understanding`, url:`https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview`, kind:`Docs` }] }
   ]
 };
 
@@ -2771,23 +2870,14 @@ L['azure-w5-l5'] = {
 </ul>` },
     { type: 'text', body: `<h3>Responsible AI Dashboard in Azure ML</h3>
 <p>The Responsible AI Dashboard in Azure ML Studio consolidates fairness, explainability, error analysis, and data exploration into a single interface for any registered model.</p>
-<pre><code>from azure.ai.ml import MLClient
-from azure.identity import DefaultAzureCredential
-from raiutils.cohort import Cohort, CohortFilterMethods
-import responsibleai
+<pre><code># The dashboard itself is built by Microsoft's Responsible AI pipeline components (in the azureml registry).
+# Easiest route — Studio: Models → select an MLflow model → Responsible AI → Create dashboard,
+# choose the train/test data assets, tick the components you want:
+#   error analysis · model explanations · counterfactuals · causal analysis · data explorer
+# Then "Generate scorecard" turns it into a PDF to share with reviewers.
 
-ml_client = MLClient(DefaultAzureCredential(), "SUB_ID", "dsa-ml-rg", "dsa-ml-workspace")
-
-# Create a Responsible AI pipeline (adds RAI components to a training pipeline)
-from azure.ai.ml.entities import (
-    ResponsibleAIInsights, ResponsibleAITextInsights
-)
-
-# In Studio: Models → select model → Responsible AI → Create RAI Dashboard
-# Generates: feature importance (SHAP), error analysis heatmap,
-#            data explorer, counterfactuals, causal analysis
-
-# Fairlearn — measure bias across groups
+# The fairness numbers behind it come from Fairlearn — you can compute them locally:
+from fairlearn.metrics import MetricFrame, selection_rate, false_positive_rate
 from fairlearn.metrics import MetricFrame, selection_rate, false_positive_rate
 from sklearn.metrics import accuracy_score
 
@@ -2802,24 +2892,18 @@ metric_frame = MetricFrame(
 print("By group:")
 print(metric_frame.by_group)
 print("\\nDisparity in accuracy:", metric_frame.difference(method="between_groups")["accuracy"])</code></pre>
-<h3>InterpretML — Model Explanations</h3>
-<pre><code>from interpret.ext.blackbox import TabularExplainer
-from interpret import show
+<h3>Model Explanations — Which Features Drive Predictions?</h3>
+<pre><code>from sklearn.inspection import permutation_importance
 
-# Global explanations — feature importance across all predictions
-explainer = TabularExplainer(model, X_train, features=feature_names)
-global_exp = explainer.explain_global(X_test)
-print("Global feature importance:")
-for name, importance in sorted(zip(feature_names, global_exp.get_feature_importance_dict().values()),
-                                key=lambda x: -x[1])[:5]:
-    print(f"  {name}: {importance:.4f}")
-
-# Local explanations — why did the model predict this for customer C001?
-local_exp = explainer.explain_local(X_test[:1])
-print("\\nLocal explanation for row 0:")
-show(local_exp)</code></pre>` },
-    { type: 'tip', body: `Generate a <strong>Model Card</strong> for every model you deploy to production — a structured document capturing: intended use, training data characteristics, evaluation metrics by demographic group, known limitations, and responsible AI assessment. Azure ML now supports automated model card generation from the Responsible AI Dashboard. Model cards create accountability (who approved it, under what conditions) and are increasingly required by regulators and enterprise risk teams.` },
-    { type: 'exercise', title: 'Measure model fairness across demographic groups with Fairlearn', hint: 'Train a classifier on a dataset with a sensitive attribute (age_group or gender), use Fairlearn MetricFrame to compute accuracy and FPR per group, identify the fairness gap', solution: `from sklearn.ensemble import GradientBoostingClassifier
+# Global explanation: shuffle one feature at a time on held-out data and measure how much AUC drops
+result = permutation_importance(model, X_test, y_test, scoring="roc_auc", n_repeats=10, random_state=42)
+for name, drop in sorted(zip(X_test.columns, result.importances_mean), key=lambda x: -x[1]):
+    print(f"  {name:8s} {drop:.3f}")
+# The Responsible AI dashboard adds per-row (local) explanations on top of this.
+# (The older interpret-community TabularExplainer package is no longer maintained.)</code></pre>` },
+    { type: 'tip', body: `Generate a <strong>Model Card</strong> for every model you deploy to production — a structured document capturing: intended use, training data characteristics, evaluation metrics by demographic group, known limitations, and responsible AI assessment. Azure ML's Responsible AI dashboard can export a <strong>Responsible AI scorecard</strong> (a PDF) that covers much of it. Model cards create accountability (who approved it, under what conditions) and are increasingly required by regulators and enterprise risk teams.` },
+    { type:'figure', src:`assets/lessons/azure/charts/fairness-by-group.webp`, alt:`Accuracy, false positive rate and selection rate for age groups 18-30, 31-50 and 50+`, caption:`From the exercise's model (fairlearn): the 50+ group gets accuracy 0.64 and a false positive rate of 0.25.` },
+    { type: 'exercise', lang: 'python', title: 'Measure model fairness across demographic groups with Fairlearn', hint: 'Train a classifier on a dataset with a sensitive attribute (age_group or gender), use Fairlearn MetricFrame to compute accuracy and FPR per group, identify the fairness gap', solution: `from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.model_selection import train_test_split
 from fairlearn.metrics import MetricFrame, false_positive_rate, selection_rate
 from sklearn.metrics import accuracy_score
@@ -2859,7 +2943,14 @@ print("\\nBy age group:")
 print(mf.by_group)
 print("\\nMax accuracy disparity:", mf.difference()["accuracy"])
 print("Max FPR disparity:", mf.difference()["FPR"])
-# High disparity → consider reweighting or Fairlearn's reductions (ExponentiatedGradient)` }
+# High disparity → consider reweighting or Fairlearn's reductions (ExponentiatedGradient)
+# Output (run with fairlearn 0.14, scikit-learn 1.7):
+#              accuracy    FPR  selection_rate
+# 18-30           0.817  0.095           0.099
+# 31-50           0.800  0.011           0.009
+# 50+             0.640  0.250           0.377
+# Max accuracy disparity: 0.177 · Max FPR disparity: 0.239` },
+    { type:'resources', items:[{ title:`Responsible AI dashboard`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard`, kind:`Docs` }, { title:`Responsible AI scorecard`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-scorecard`, kind:`Docs` }, { title:`Fairlearn user guide`, url:`https://fairlearn.org/main/user_guide/index.html`, kind:`Docs` }] }
   ]
 };
 
@@ -2871,6 +2962,7 @@ L['azure-w6-l1'] = {
     { type: 'text', body: `<h2>MLOps CI/CD on Azure</h2>
 <p>MLOps extends DevOps practices to the ML lifecycle — version-controlling data and code, automating training and evaluation, and deploying models through a governed pipeline. Azure supports MLOps via two complementary tools: <strong>Azure DevOps</strong> (enterprise pipelines, boards, repos) and <strong>GitHub Actions</strong> (lightweight, code-first, widely adopted in the open-source community).</p>
 <h3>MLOps Maturity Levels</h3>
+<p>A common three-level view (popularised by Google) is below. Microsoft's own MLOps maturity model splits the same journey into five levels, from 0 (no MLOps) to 4 (full automated operations).</p>
 <ul>
   <li><strong>Level 0</strong> — manual: notebooks on a laptop, models deployed by hand. No reproducibility, no auditability.</li>
   <li><strong>Level 1</strong> — ML pipeline automation: training is a scheduled Azure ML Pipeline; model is registered automatically after training completes. Deployment is still manual.</li>
@@ -2905,12 +2997,15 @@ jobs:
   train-and-deploy:
     needs: ci
     runs-on: ubuntu-latest
+    permissions: {id-token: write, contents: read}   # OpenID Connect: no client secret stored anywhere
     steps:
       - uses: actions/checkout@v4
       - name: Azure Login
         uses: azure/login@v2
         with:
-          creds: \${{ secrets.AZURE_CREDENTIALS }}     # service principal JSON
+          client-id: \${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: \${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: \${{ secrets.AZURE_SUBSCRIPTION_ID }}
       - name: Install Azure ML SDK
         run: pip install azure-ai-ml azure-identity
       - name: Submit Training Pipeline
@@ -2923,11 +3018,22 @@ jobs:
         run: python pipelines/deploy_endpoint.py --env staging
       - name: Run Integration Tests on Staging
         run: python tests/integration_test.py --env staging
-      - name: Deploy to Production (with approval)
-        uses: trstringer/manual-approval@v1
+
+  deploy-production:
+    needs: train-and-deploy
+    runs-on: ubuntu-latest
+    environment: production          # Settings → Environments → required reviewers = the approval gate
+    permissions: {id-token: write, contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
         with:
-          approvers: ml-leads-team
+          client-id: \${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: \${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: \${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - run: pip install azure-ai-ml azure-identity
       - run: python pipelines/deploy_endpoint.py --env production</code></pre>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/cicd.svg`, alt:`Push, CI, train, staging, approval and production stages of a GitHub Actions ML workflow`, caption:`OpenID Connect for the login, a GitHub environment for the approval gate.` },
     { type: 'text', body: `<h3>Pipeline Submission Script</h3>
 <pre><code># pipelines/submit_pipeline.py
 import os
@@ -2986,13 +3092,16 @@ stages:
         scriptLocation: inlineScript
         inlineScript: python pipelines/submit_pipeline.py</code></pre>` },
     { type: 'tip', body: `Store all Azure ML Pipeline definitions as <strong>YAML component files</strong> in your git repo (<code>components/prep_data.yml</code>, <code>components/train_model.yml</code>, <code>pipelines/churn_pipeline.yml</code>). The <code>az ml job create --file pipelines/churn_pipeline.yml</code> CLI command submits the pipeline directly from YAML. This means the pipeline definition is code-reviewed in pull requests — a data scientist can't change training logic without a teammate's approval.` },
-    { type: 'exercise', title: 'Set up a GitHub Actions workflow that submits an Azure ML training job on push', hint: 'Create AZURE_CREDENTIALS secret from az ad sp create-for-rbac, write a .github/workflows/train.yml that logs in to Azure and runs submit_pipeline.py, push a commit to trigger it', solution: `# 1. Create service principal
-az ad sp create-for-rbac \\
-  --name "dsa-mlops-sp" \\
-  --role Contributor \\
-  --scopes /subscriptions/SUB_ID/resourceGroups/dsa-ml-rg \\
-  --sdk-auth > azure_credentials.json
-# Copy JSON → GitHub repo → Settings → Secrets → AZURE_CREDENTIALS
+    { type: 'exercise', lang: 'python', title: 'Set up a GitHub Actions workflow that submits an Azure ML training job on push', hint: 'Create an Entra app with a federated credential for your repo (OpenID Connect), store its IDs as GitHub secrets, write a .github/workflows/train.yml that logs in to Azure and runs submit_pipeline.py, push a commit to trigger it', solution: `# 1. App registration + federated credential for this repo's main branch — no secret to leak
+APP_ID=$(az ad app create --display-name dsa-mlops-gh --query appId -o tsv)
+az ad sp create --id $APP_ID
+az role assignment create --assignee $APP_ID --role "AzureML Data Scientist" \\
+  --scope /subscriptions/SUB_ID/resourceGroups/dsa-ml-rg/providers/Microsoft.MachineLearningServices/workspaces/dsa-ml-workspace
+az ad app federated-credential create --id $APP_ID --parameters '{"name": "gh-main",
+  "issuer": "https://token.actions.githubusercontent.com",
+  "subject": "repo:YOUR_ORG/YOUR_REPO:ref:refs/heads/main",
+  "audiences": ["api://AzureADTokenExchange"]}'
+# GitHub repo → Settings → Secrets: AZURE_CLIENT_ID (= APP_ID), AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
 
 # 2. .github/workflows/train.yml
 cat > .github/workflows/train.yml << 'EOF'
@@ -3004,6 +3113,7 @@ on:
 jobs:
   train:
     runs-on: ubuntu-latest
+    permissions: {id-token: write, contents: read}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -3011,7 +3121,9 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          creds: \${{ secrets.AZURE_CREDENTIALS }}
+          client-id: \${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: \${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: \${{ secrets.AZURE_SUBSCRIPTION_ID }}
       - name: Install deps
         run: pip install azure-ai-ml azure-identity scikit-learn pandas
       - name: Submit training job
@@ -3027,12 +3139,14 @@ from azure.identity import DefaultAzureCredential
 
 ml = MLClient(DefaultAzureCredential(), os.environ["SUBSCRIPTION_ID"], "dsa-ml-rg", "dsa-ml-workspace")
 job = command(code="./src", command="python train.py",
-              environment="AzureML-sklearn-1.0-ubuntu20.04-py38-cpu:1",
+              environment="dsa-ml-env@latest",
               compute="cpu-cluster", experiment_name="ci-triggered")
 returned = ml.jobs.create_or_update(job)
 ml.jobs.stream(returned.name)
 
-# 4. git add .github/ pipelines/ && git push → workflow triggers` }
+# 4. git add .github/ pipelines/ && git push → workflow triggers` },
+    { type:'mistakes', lang:`text`, items:[{ title:`A long-lived client secret in GitHub`, wrong:`az ad sp create-for-rbac --role Contributor --json-auth > azure_credentials.json   # secret in a repo setting`, right:`az ad app federated-credential create --id $APP_ID --parameters …   # azure/login with client-id, tenant-id, subscription-id`, why:`OpenID Connect gives the workflow a short-lived token; there is nothing to leak or rotate.` }] },
+    { type:'resources', items:[{ title:`Use GitHub Actions with Azure ML`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/how-to-github-actions-machine-learning`, kind:`Docs` }, { title:`Authenticate to Azure from GitHub Actions by OpenID Connect`, url:`https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect`, kind:`Docs` }, { title:`MLOps maturity model`, url:`https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/mlops-maturity-model`, kind:`Docs` }] }
   ]
 };
 
@@ -3043,7 +3157,7 @@ L['azure-w6-l2'] = {
 <p>Azure Monitor is the unified observability platform for Azure — collecting metrics, logs, and traces from all Azure resources including Azure ML training jobs, endpoints, Databricks clusters, and ADF pipelines. Data flows into a <strong>Log Analytics Workspace</strong> where you query it with KQL (Kusto Query Language).</p>
 <h3>What Azure Monitor Collects from Azure ML</h3>
 <ul>
-  <li><strong>Endpoint metrics</strong> — ModelLatency (ms), Invocations (count), InvocationErrors, RequestsPerMinute. Automatically emitted to Azure Monitor Metrics with no configuration.</li>
+  <li><strong>Endpoint metrics</strong> — RequestLatency (with P50/P90/P95/P99 versions), RequestsPerMinute (split by status-code class, so 4xx/5xx errors are visible), ConnectionsActive, and per-deployment CPU/GPU and memory utilisation. Emitted to Azure Monitor Metrics with no configuration.</li>
   <li><strong>Training job logs</strong> — stdout/stderr from training jobs, stored in the workspace's Log Analytics workspace. View in Studio or query via KQL.</li>
   <li><strong>Resource metrics</strong> — CPU/GPU utilisation, memory, disk I/O for Compute Instances and Compute Clusters during training.</li>
   <li><strong>Quota usage</strong> — VM family quota consumption per region. Critical for avoiding "quota exceeded" failures in automated pipelines.</li>
@@ -3062,63 +3176,58 @@ az monitor diagnostic-settings create \\
 // Training job failures in the last 7 days
 AmlRunStatusChangedEvent
 | where TimeGenerated > ago(7d)
-| where RunStatus == "Failed"
-| project TimeGenerated, RunId, ExperimentName, ErrorCode, ErrorMessage
+| where Status == "Failed"
+| project TimeGenerated, RunId, Status, Message, WorkspaceName
 | order by TimeGenerated desc
 
 // Endpoint latency P99 over the last 24 hours
 AzureMetrics
 | where TimeGenerated > ago(24h)
 | where ResourceProvider == "MICROSOFT.MACHINELEARNINGSERVICES"
-| where MetricName == "ModelLatency"
-| summarize P99=percentile(Total,99), P50=percentile(Total,50) by bin(TimeGenerated, 5m)
+| where MetricName == "RequestLatency"          // exported to logs via the diagnostic setting
+| summarize P99=percentile(Average,99), P50=percentile(Average,50) by bin(TimeGenerated, 5m)
 | render timechart
 
-// Compute cluster utilisation
-AmlComputeClusterNodeEvent
+// Compute cluster size over the day — busy vs idle nodes
+AmlComputeClusterEvent
 | where TimeGenerated > ago(24h)
-| summarize avg(GPUUtilizationPercentage), avg(CPUUtilizationPercentage) by bin(TimeGenerated, 10m)
-| render timechart</code></pre>
+| summarize nodes=max(CurrentNodeCount), idle=max(IdleNodeCount) by ClusterName, bin(TimeGenerated, 10m)
+| render timechart
+// (CPU/GPU utilisation is a workspace METRIC — CpuUtilizationPercentage, GpuUtilizationPercentage — not a log table)</code></pre>
 <h3>Application Insights for Endpoint Monitoring</h3>
-<p>Azure ML endpoints automatically connect to Application Insights for request/response logging and custom telemetry from the scoring script.</p>
-<pre><code># In your scoring script (score.py) — log custom telemetry
-import logging
-from applicationinsights import TelemetryClient
+<p>Set <code>app_insights_enabled=True</code> on a deployment and its requests and console logs flow into the workspace's Application Insights. For custom telemetry, use OpenTelemetry — the old <code>applicationinsights</code> package and instrumentation keys are no longer supported; Application Insights now takes a connection string.</p>
+<pre><code># score.py — custom telemetry with Microsoft's OpenTelemetry distro
+# pip install microsoft-opentelemetry ; set APPLICATIONINSIGHTS_CONNECTION_STRING on the deployment
+import json, logging, time
+from microsoft.opentelemetry import use_microsoft_opentelemetry
+from opentelemetry import metrics
 
-logger = logging.getLogger(__name__)
-tc = TelemetryClient(instrumentation_key="YOUR_KEY")
+use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name="churn-scoring")
+logger = logging.getLogger("churn-scoring")
+logger.setLevel(logging.INFO)
+latency_ms = metrics.get_meter("churn-scoring").create_histogram("inference_duration_ms")
 
 def run(data):
-    import json, time
     start = time.time()
     features = json.loads(data)["input_data"]
     prediction = model.predict(features)
     duration_ms = (time.time() - start) * 1000
-
-    # Log custom metric — tracked in App Insights
-    tc.track_metric("inference_duration_ms", duration_ms)
-    tc.track_event("ChurnPrediction", {
-        "model_version": "v3",
-        "prediction": str(prediction[0]),
-        "features_count": str(len(features))
-    })
-    tc.flush()
-
-    logger.info(f"Predicted {prediction[0]} in {duration_ms:.1f}ms")
+    latency_ms.record(duration_ms, {"model_version": "v3"})          # custom metric
+    logger.info("prediction=%s duration_ms=%.1f", prediction[0], duration_ms)   # trace in App Insights
     return {"prediction": prediction.tolist(), "duration_ms": duration_ms}</code></pre>
 <h3>Alert Rules</h3>
-<pre><code># Create a metric alert: endpoint errors > 5 in 5 minutes
+<pre><code># Create a metric alert: more than 5 server errors a minute (5xx requests)
 az monitor metrics alert create \\
   --name "endpoint-error-spike" \\
   --resource-group dsa-ml-rg \\
   --scopes /subscriptions/SUB_ID/resourceGroups/dsa-ml-rg/providers/Microsoft.MachineLearningServices/workspaces/dsa-ml-workspace/onlineEndpoints/churn-endpoint \\
-  --condition "count InvocationErrors > 5" \\
+  --condition "avg RequestsPerMinute > 5 where statusCodeClass includes 5xx" \\
   --window-size 5m \\
   --evaluation-frequency 1m \\
   --action-groups /subscriptions/SUB_ID/resourceGroups/dsa-ml-rg/providers/microsoft.insights/actionGroups/ml-alerts \\
-  --description "Fires when endpoint errors exceed 5 in a 5-minute window"</code></pre>` },
+  --description "Fires when the endpoint returns more than 5 server errors a minute"</code></pre>` },
     { type: 'tip', body: `Build a <strong>Workbook</strong> in Azure Monitor (Monitor → Workbooks → New) as a single-pane-of-glass ML operations dashboard: endpoint latency and error rate charts, training job status table, compute utilisation heatmap, and cost breakdown by resource group. Share the Workbook URL with the team lead — it updates in real time and requires no BI tool licence. Azure Monitor Workbooks are free.` },
-    { type: 'exercise', title: 'Create an alert rule for endpoint latency and query training logs with KQL', hint: 'Set a metric alert on ModelLatency p99 > 500ms targeting an SNS action group; write a KQL query in Log Analytics to find failed jobs in the last 7 days', solution: `# 1. Create action group (email notification)
+    { type: 'exercise', lang: 'python', title: 'Create an alert rule for endpoint latency and query training logs with KQL', hint: 'Set a metric alert on RequestLatency_P99 > 500 ms with an email action group; write a KQL query in Log Analytics to find failed jobs in the last 7 days', solution: `# 1. Create action group (email notification)
 az monitor action-group create \\
   --name "ml-ops-alerts" \\
   --resource-group dsa-ml-rg \\
@@ -3130,7 +3239,7 @@ az monitor metrics alert create \\
   --name "high-endpoint-latency" \\
   --resource-group dsa-ml-rg \\
   --scopes "/subscriptions/SUB_ID/resourceGroups/dsa-ml-rg/providers/Microsoft.MachineLearningServices/workspaces/dsa-ml-workspace/onlineEndpoints/churn-demo-endpoint" \\
-  --condition "avg ModelLatency > 500" \\
+  --condition "avg RequestLatency_P99 > 500" \\
   --window-size 5m \\
   --evaluation-frequency 1m \\
   --severity 2 \\
@@ -3139,8 +3248,8 @@ az monitor metrics alert create \\
 # 3. KQL queries (run in Log Analytics → Logs):
 # Recent failed training jobs:
 # AmlRunStatusChangedEvent
-# | where TimeGenerated > ago(7d) and RunStatus == "Failed"
-# | project TimeGenerated, ExperimentName, RunId, ErrorCode
+# | where TimeGenerated > ago(7d) and Status == "Failed"
+# | project TimeGenerated, RunId, Message
 # | order by TimeGenerated desc
 # | take 20
 
@@ -3154,12 +3263,14 @@ workspace_id = "YOUR_LOG_ANALYTICS_WORKSPACE_ID"
 query = """
 AmlRunStatusChangedEvent
 | where TimeGenerated > ago(7d)
-| where RunStatus in ("Failed", "Completed")
-| summarize count() by RunStatus, ExperimentName
+| where Status in ("Failed", "Completed")
+| summarize count() by Status, WorkspaceName
 """
 resp = client.query_workspace(workspace_id, query, timespan=datetime.timedelta(days=7))
 for row in resp.tables[0].rows:
-    print(row)` }
+    print(row)` },
+    { type:'mistakes', lang:`text`, items:[{ title:`Alerting on a metric that doesn't exist`, wrong:`--condition "avg ModelLatency > 500"`, right:`--condition "avg RequestLatency_P99 > 500"`, why:`Managed online endpoints emit RequestLatency (and _P50…_P99) and RequestsPerMinute; check the metrics reference for exact names.` }] },
+    { type:'resources', items:[{ title:`Monitor online endpoints`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/how-to-monitor-online-endpoints`, kind:`Docs` }, { title:`Azure ML monitoring data reference`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/monitor-azure-machine-learning-reference`, kind:`Docs`, note:`exact metric names` }, { title:`Enable Azure Monitor OpenTelemetry`, url:`https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-enable`, kind:`Docs` }] }
   ]
 };
 
@@ -3179,34 +3290,30 @@ L['azure-w6-l3'] = {
 <ul>
   <li><strong>Data Map</strong> — automated scanning of registered sources (ADLS Gen2, Azure SQL, Synapse, Power BI, Cosmos DB, on-premises SQL Server, AWS S3, Snowflake). Discovers tables, columns, data types, and samples. Scheduled or on-demand scans.</li>
   <li><strong>Data Catalogue</strong> — searchable inventory of all discovered assets. Each asset has: technical metadata (columns, types, row count), business metadata (owners, descriptions, domain), classification labels, and lineage visualisation. Editable by data stewards.</li>
-  <li><strong>Data Lineage</strong> — visual graph showing data movement. An Azure ML training job that reads from Synapse and writes a model is automatically captured as a lineage edge: Synapse table → AML training run → registered model → endpoint. No manual documentation needed.</li>
+  <li><strong>Data Lineage</strong> — a visual graph of how data moves. Pipelines in connected Data Factory and Synapse workspaces report lineage automatically (source table → copy/data flow → sink). Steps Purview can't see — such as which data trained a model — can be added through the lineage API.</li>
   <li><strong>Classifications</strong> — 200+ built-in classifiers for: credit card numbers, email addresses, passport numbers, government IDs (India: Aadhaar, PAN), SWIFT codes, and custom regex patterns.</li>
-  <li><strong>Sensitivity Labels</strong> — apply Microsoft Information Protection labels (Confidential, Internal, Public) to data assets. Integrates with Azure Policy to enforce access controls based on sensitivity level.</li>
+  <li><strong>Sensitivity Labels</strong> — Microsoft Purview Information Protection labels (Confidential, Internal, Public) can be applied to data assets, so the same labels you use in Office documents show up in the catalogue.</li>
 </ul>
-<pre><code>from azure.purview.scanning import PurviewScanningClient
-from azure.purview.catalog import PurviewCatalogClient
+<pre><code># pip install azure-purview-datamap   (the Data Map API, api-version 2023-09-01; the older
+# azure-purview-catalog package is retired)
+from azure.purview.datamap import DataMapClient
 from azure.identity import DefaultAzureCredential
 
 PURVIEW_ENDPOINT = "https://dsa-purview.purview.azure.com"
-credential = DefaultAzureCredential()
+client = DataMapClient(endpoint=PURVIEW_ENDPOINT, credential=DefaultAzureCredential())
 
-# Catalog client — search and browse assets
-catalog_client = PurviewCatalogClient(endpoint=PURVIEW_ENDPOINT, credential=credential)
-
-# Search for datasets containing "customer"
-results = catalog_client.discovery.search_advanced(
-    search={"keywords": "customer churn features", "limit": 10}
-)
+# Search for assets about customer churn
+results = client.discovery.query({"keywords": "customer churn features", "limit": 10})
 for entity in results.get("value", []):
-    print(f"{entity['qualifiedName']}: {entity.get('classification', [])}")</code></pre>` },
-    { type: 'tip', body: `Register your <strong>Azure ML Workspace as a source in Purview</strong> to automatically capture ML lineage. When a training job completes, Purview shows: which data assets were consumed → which experiment run processed them → which model version was produced → which endpoint serves it. This lineage is the "data provenance" regulators and auditors ask for — and it's generated automatically, not maintained manually.` },
-    { type: 'exercise', title: 'Register an ADLS Gen2 source in Purview and scan for PII classifications', hint: 'Create a Purview account, register your ADLS Gen2 storage as a source, run a scan with PII classification rules, view discovered tables and their sensitivity labels in the Data Catalogue', solution: `# 1. Create Purview account
+    print(f"{entity.get('qualifiedName')}: {entity.get('classification', [])}")</code></pre>` },
+    { type: 'tip', body: `Connect your <strong>Data Factory and Synapse workspaces to Purview</strong> so every pipeline run reports lineage automatically, then add the last hop yourself — tag each registered model with the data asset and version it was trained on (or push that edge through the lineage API). Source → pipeline → training data → model is the "data provenance" regulators and auditors ask for.` },
+    { type: 'exercise', lang: 'text', title: 'Register an ADLS Gen2 source in Purview and scan for PII classifications', hint: 'Create a Purview account, register your ADLS Gen2 storage as a source, run a scan with PII classification rules, view discovered tables and their sensitivity labels in the Data Catalogue', solution: `# 1. Create Purview account
 az purview account create \\
   --account-name dsa-purview \\
   --resource-group dsa-ml-rg \\
   --location centralindia
 
-# 2. Register ADLS Gen2 source (via Purview Studio: purview.microsoft.com)
+# 2. Register ADLS Gen2 source (Microsoft Purview portal: purview.microsoft.com → Data Map)
 # Management → Sources → New → Azure Data Lake Storage Gen2
 # Name: dsa-adls-source
 # Azure subscription: your sub
@@ -3226,20 +3333,21 @@ az purview account create \\
 # View: schema, classifications (CreditCardNumber, Email, etc.), lineage
 
 # 6. Python — search the catalogue
-from azure.purview.catalog import PurviewCatalogClient
+from azure.purview.datamap import DataMapClient   # pip install azure-purview-datamap
 from azure.identity import DefaultAzureCredential
 
-client = PurviewCatalogClient("https://dsa-purview.purview.azure.com", DefaultAzureCredential())
+client = DataMapClient(endpoint="https://dsa-purview.purview.azure.com", credential=DefaultAzureCredential())
 
 # Search for assets classified as email
-results = client.discovery.search_advanced({
+results = client.discovery.query({
     "keywords": "*",
     "filter": {"classification": "MICROSOFT.PERSONAL.EMAIL"},
     "limit": 20
 })
 for asset in results.get("value", []):
     print(f"PII found in: {asset.get('qualifiedName', 'unknown')}")
-    print(f"  Type: {asset.get('entityType')}, Owner: {asset.get('owner')}")` }
+    print(f"  Type: {asset.get('entityType')}, Owner: {asset.get('owner')}")` },
+    { type:'resources', items:[{ title:`Microsoft Purview overview`, url:`https://learn.microsoft.com/en-us/purview/purview`, kind:`Docs` }, { title:`Data Map: Discovery – Query (REST)`, url:`https://learn.microsoft.com/en-us/rest/api/purview/datamapdataplane/discovery/query`, kind:`Docs` }] }
   ]
 };
 
@@ -3261,18 +3369,18 @@ L['azure-w6-l4'] = {
 <h3>Key Cost Optimisation Actions</h3>
 <ul>
   <li><strong>min_instances=0 on all Compute Clusters</strong> — the single highest-impact action. A cluster at min=1 bills 24/7 even with no jobs.</li>
-  <li><strong>Use LowPriority (Spot) VMs for training</strong> — up to 80% cheaper. Azure ML handles checkpointing and restart automatically for AML Pipelines.</li>
+  <li><strong>Use low-priority nodes for training</strong> — billed at the Spot rate (a D4s v3 in Central India: about $0.04/h instead of $0.21/h, Nov 2026 list prices). A node can be preempted at any time: Azure ML requeues the job, but saving checkpoints so it can resume is your training script's job.</li>
   <li><strong>Schedule Compute Instance auto-shutdown</strong> — configure daily shutdown at 6 PM to prevent overnight billing (forgot-to-stop-the-VM tax).</li>
-  <li><strong>Right-size endpoints</strong> — start with Standard_DS2_v2 (2 vCPU, 7 GB). Only scale up if latency or CPU is consistently high. Use Serverless Inference for low-traffic endpoints (scale to zero).</li>
+  <li><strong>Right-size endpoints</strong> — start with Standard_DS2_v2 (2 vCPU, 7 GB). Only scale up if latency or CPU is consistently high. A managed online endpoint never scales to zero — at least one instance bills around the clock — so for occasional scoring use a batch endpoint (compute only while a job runs).</li>
   <li><strong>Blob lifecycle policies</strong> — transition model artefacts and old training data to Cool/Cold/Archive tiers automatically.</li>
   <li><strong>Tag all resources</strong> — tag by <code>project</code>, <code>team</code>, and <code>environment</code>. Filter Cost Analysis by tag to understand which models and teams drive cost.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/charts/capstone-cost.webp`, alt:`Monthly cost of the capstone: the managed endpoint $247 (93%), Databricks $13, training $3, storage $2`, caption:`Real list prices: the always-on endpoint is almost the whole bill.` },
     { type: 'text', body: `<h3>Azure Cost Management</h3>
 <pre><code># View current month spending by resource type
-az consumption usage list \\
-  --billing-period-name 202405 \\
+az consumption usage list --top 20 \\
   --query "[].{Service:consumedService, Cost:pretaxCost, Currency:currency}" \\
-  --output table | sort -k2 -rn | head -20
+  --output table
 
 # Python — query costs by tag
 from azure.mgmt.costmanagement import CostManagementClient
@@ -3292,8 +3400,9 @@ result = cost_client.query.usage(scope, QueryDefinition(
                   QueryGrouping(type="TagKey", name="project")]
     )
 ))
-for row in result.rows:
-    print(f"Date: {row[1]}, Service: {row[2]}, Project: {row[3]}, Cost: \${row[0]:.2f}")</code></pre>
+cols = [c.name for c in result.columns]      # e.g. Cost, UsageDate, ServiceName, TagKey, TagValue, Currency
+for row in result.rows[:20]:
+    print(dict(zip(cols, row)))</code></pre>
 <h3>Budgets and Alerts</h3>
 <pre><code># Create a budget with 80% alert
 az consumption budget create \\
@@ -3304,7 +3413,7 @@ az consumption budget create \\
   --resource-group dsa-ml-rg \\
   --notifications '{"Actual_GreaterThan_80Percent":{"enabled":true,"operator":"GreaterThan","threshold":80,"contactEmails":["you@email.com"],"thresholdType":"Actual"}}'</code></pre>` },
     { type: 'tip', body: `Set up a <strong>monthly Azure Budget with 50% and 80% alerts</strong> from day one, before any substantial workloads run. It is far easier to catch cost overruns early (GPU cluster left at min_instances=2) than to explain a surprise bill to finance at month end. Combine the budget alert with an Azure Automation runbook that automatically scales Compute Clusters to min_instances=0 when the 80% threshold fires — self-healing cost governance.` },
-    { type: 'exercise', title: 'Audit compute costs and set min_instances=0 on all compute clusters', hint: 'List all compute clusters via SDK, check min_instances, update any with min>0 to min=0, then set a monthly budget alert at 80% of $200', solution: `from azure.ai.ml import MLClient
+    { type: 'exercise', lang: 'python', title: 'Audit compute costs and set min_instances=0 on all compute clusters', hint: 'List all compute clusters via SDK, check min_instances, update any with min>0 to min=0, then set a monthly budget alert at 80% of $200', solution: `from azure.ai.ml import MLClient
 from azure.ai.ml.entities import AmlCompute
 from azure.identity import DefaultAzureCredential
 
@@ -3324,12 +3433,8 @@ for compute in ml_client.compute.list():
         # Fix: set min_instances to 0
         if min_n > 0:
             print(f"  → Fixing {compute.name}: setting min_instances=0")
-            updated = AmlCompute(
-                name=compute.name,
-                min_instances=0,
-                max_instances=max_n
-            )
-            ml_client.compute.begin_create_or_update(updated).result()
+            compute.min_instances = 0                           # change only this setting
+            ml_client.compute.begin_update(compute).result()
             print(f"  ✓ Fixed {compute.name}")
 
 print("\\nAll clusters now scale to zero when idle.")
@@ -3345,7 +3450,10 @@ subprocess.run([
     "--resource-group", "dsa-ml-rg",
     "--notifications",
     '{"Actual_80":{"enabled":true,"operator":"GreaterThan","threshold":80,"contactEmails":["you@email.com"],"thresholdType":"Actual"}}'
-])` }
+])` },
+    { type:'mistakes', lang:`python`, items:[{ title:`A cluster that never scales to zero`, wrong:`AmlCompute(name="gpu-cluster", size="Standard_NC4as_T4_v3", min_instances=1, max_instances=2)`, right:`AmlCompute(name="gpu-cluster", size="Standard_NC4as_T4_v3", min_instances=0, max_instances=2,
+           idle_time_before_scale_down=600)`, why:`With min_instances=1 one node bills around the clock — $423 a month for a T4 node in Central India.` }] },
+    { type:'resources', items:[{ title:`Plan to manage costs for Azure Machine Learning`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/concept-plan-manage-cost`, kind:`Docs` }, { title:`Use low-priority VMs`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/how-to-use-low-priority-batch`, kind:`Docs` }, { title:`Create budgets`, url:`https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets`, kind:`Tutorial` }] }
   ]
 };
 
@@ -3353,25 +3461,8 @@ L['azure-w6-l5'] = {
   title: 'Capstone — End-to-End ML Pipeline on Azure',
   sections: [
     { type: 'text', body: `<h2>Capstone: Customer Churn Prediction on Azure</h2>
-<p>This capstone integrates every service from the course into a production-grade ML system: data ingestion through ADF, feature engineering in Databricks, ML training and deployment via Azure ML, real-time inference through a Managed Online Endpoint, monitoring with Azure Monitor, and governance via Purview.</p>
-<h3>Architecture</h3>
-<pre>
-[Sources]           [Ingest]        [Process]         [ML]              [Serve]
-    │                   │               │                │                  │
-CRM Database  ──→  Azure Data  ──→  Azure         ──→  Azure ML  ──→  Managed Online
-(Azure SQL)        Factory         Databricks           Pipelines        Endpoint
-                       │           (PySpark +          (Train →              │
-Clickstream  ──→  Event Hubs  ──→  Delta Lake)         Register →        Real-time
-(browser)          → ASA                               Deploy)          predictions
-                       │               │                │                  │
-                  ADLS Gen2 ──────────────────→  Azure ML              Application
-                  (raw/processed/             Model Registry            Insights
-                   curated zones)                    │                  (logging)
-                       │                       Microsoft                    │
-                   Purview        ←────────────── Purview  ────────→  Azure Monitor
-                  (catalogue +                 (lineage, PII)          (alerts)
-                   governance)
-</pre>` },
+<p>This capstone integrates every service from the course into a production-grade ML system: data ingestion through ADF, feature engineering in Databricks, ML training and deployment via Azure ML, real-time inference through a Managed Online Endpoint, monitoring with Azure Monitor, and governance via Purview.</p>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/capstone.svg`, alt:`Capstone architecture from ingestion through storage, ML and serving, with Purview and Azure Monitor`, caption:`Every service from the course, in one system.` },
     { type: 'text', body: `<h3>Phase 1: Data Ingestion (ADF)</h3>
 <pre><code># ADF Pipeline: "IngestDaily"
 # Trigger: Schedule — daily at 00:30 UTC
@@ -3380,7 +3471,7 @@ Clickstream  ──→  Event Hubs  ──→  Delta Lake)         Register → 
 # Source: Azure SQL → customers table (WHERE updated_date = @trigger_date)
 # Sink: ADLS → raw/crm/date=@{formatDateTime(trigger().scheduledTime,'yyyy-MM-dd')}/
 
-# Activity 2: Batch import Event Hubs → ADLS via Firehose-like Capture
+# Activity 2: Event Hubs Capture lands clickstream in ADLS
 # Event Hubs Capture → automatically writes Avro to ADLS hourly
 # ADF copies Avro from capture → raw/clickstream/date=@{trigger_date}/
 
@@ -3413,7 +3504,8 @@ features = crm.join(
     ), "customer_id", "left"
 ).fillna(0, subset=["sessions_30d","page_views_30d","active_days_30d"]) \\
  .withColumn("account_age_days", datediff(lit(run_date), col("join_date"))) \\
- .withColumn("days_since_last_order", datediff(lit(run_date), col("last_order_date")))
+ .withColumn("days_since_last_order", datediff(lit(run_date), col("last_order_date"))) \\
+ .withColumn("run_date", lit(run_date))          # the partition column must exist before partitionBy
 
 # Write to Delta curated zone
 features.write.format("delta").mode("overwrite") \\
@@ -3425,44 +3517,44 @@ features.write.format("delta").mode("overwrite") \\
 # OR by GitHub Actions on code push to main
 
 # churn_pipeline.yml (Azure ML Pipeline as YAML)
-# Steps: prep_data → train_model → evaluate → conditional_register → deploy
+# Steps: prep_data → train_model → evaluate → register_if_good
 
-# The pipeline uses a ConditionStep:
-# IF val_auc > 0.85:
-#   → RegisterModel in Model Registry (status: PendingApproval)
-#   → Send approval request email via Logic App
-# ELSE:
-#   → Send failure alert via Azure Monitor action group
+# register_if_good reads evaluate's metrics:
+#   IF val_auc >= 0.85 → register the model with tags {"stage": "candidate", "val_auc": ...}
+#   ELSE              → exit with an error, so the run shows Failed and the Azure Monitor
+#                       alert on failed runs (Week 6, lesson 2) notifies the team
+# (Azure ML's registry has no built-in "approval status" — the approval lives in your CI/CD.)
 
-# After team lead approves in Model Registry:
-# GitHub Actions listens for approval event →
-# Runs deploy_endpoint.py → updates "churn-prod" endpoint with new model version</code></pre>
+# Approval and release:
+# GitHub Actions deploy job runs in a "production" environment with required reviewers →
+# once a lead approves, deploy_endpoint.py rolls the new version out to "churn-prod" (blue/green)</code></pre>
 <h3>Phase 4: Monitoring & Governance</h3>
 <pre><code># After deployment:
-# 1. Data drift monitoring: Azure ML data drift job (weekly)
-#    Compare inference input distribution vs training data baseline
-#    Alert via Azure Monitor when drift score > 0.1
+# 1. Data drift: an Azure ML model monitor (data drift signal), run weekly,
+#    compares production inputs with the training data and alerts when drift passes your threshold
 
 # 2. Model quality: accuracy degrades as predictions vs ground truth (30-day lag)
 #    Collect ground truth from CRM (did customer actually churn?)
 #    Log accuracy weekly to Azure Monitor custom metric
 
-# 3. Purview: all assets auto-catalogued
-#    Lineage: SQL → ADF → Databricks → Delta → AML training → Model → Endpoint
+# 3. Purview: scheduled scans catalogue ADLS and Azure SQL and flag PII;
+#    Data Factory reports its pipeline lineage automatically; record the training-data → model
+#    link yourself (model tags, or the Purview lineage API)
 
 # 4. Budget: $300/month alert at 80%
 #    Compute Clusters: min_instances=0 (zero idle cost)
 #    Endpoint: Standard_DS2_v2 × 2 instances (for HA)
 
-# Full cost estimate:
-# - Compute Cluster (training): ~$15/month (30 min daily on D4s_v3)
-# - Managed Endpoint: ~$90/month (2× DS2_v2, 24/7)
-# - ADLS Gen2: ~$5/month (100 GB processed data)
-# - Azure ML workspace: free (pay only for compute)
-# - Databricks: ~$50/month (2 node cluster, 30 min daily, Standard_D4s_v3, LowPriority)
-# Total: ~$160/month</code></pre>` },
+# Cost estimate — Central India list prices from the Azure Retail Prices API (Nov 2026, USD, Linux):
+# - Training cluster, D4s_v3 at $0.21/h, 30 min a day:        ≈ $3/month
+# - Managed endpoint, 2 × DS2_v2 at $0.169/h, 24/7:           ≈ $247/month
+# - ADLS Gen2, 100 GB Hot LRS at $0.020/GB:                    ≈ $2/month (+ transactions)
+# - Databricks jobs cluster, 2 × D4s_v3, 30 min a day:        ≈ $13/month (VMs $6 + DBUs at $0.30)
+# - Azure ML workspace: no charge of its own
+# Total ≈ $265/month — the always-on endpoint is over 90% of it, so that is where to save first</code></pre>` },
     { type: 'tip', body: `The most important operational habit: <strong>define a retraining trigger policy before deploying</strong>. Document: "retrain when weekly accuracy drops below 0.82, OR when data drift score exceeds 0.1, OR on the 1st of each month regardless." Without a written policy, retraining happens reactively after users complain — by which time the model has been underperforming for weeks. The trigger policy belongs in your model card and is enforced by the monitoring pipeline.` },
-    { type: 'exercise', title: 'Assemble the full end-to-end pipeline and verify each phase', hint: 'Trace a record from ADF ingestion → Databricks features → AML training → endpoint prediction → Monitor alert. Verify lineage in Purview.', solution: `# Capstone verification checklist:
+    { type:'figure', src:`assets/lessons/azure/charts/capstone-cost.webp`, alt:`Monthly cost of the capstone by component, dominated by the always-on endpoint`, caption:`The Phase 4 estimate, computed from Central India list prices (Nov 2026).` },
+    { type: 'exercise', lang: 'python', title: 'Assemble the full end-to-end pipeline and verify each phase', hint: 'Trace a record from ADF ingestion → Databricks features → AML training → endpoint prediction → Monitor alert. Verify lineage in Purview.', solution: `# Capstone verification checklist:
 
 # Phase 1 — Data Layer
 # [ ] ADF pipeline "IngestDaily" exists with Schedule trigger
@@ -3485,43 +3577,48 @@ features.write.format("delta").mode("overwrite") \\
 from azure.ai.ml import MLClient
 from azure.identity import DefaultAzureCredential
 ml = MLClient(DefaultAzureCredential(), "SUB_ID", "dsa-ml-rg", "dsa-ml-workspace")
-result = ml.online_endpoints.invoke("churn-prod",
-    request_body='{"input_data":{"columns":["age","spend_30d","sessions_30d","active_days_30d","account_age_days","days_since_last_order"],"data":[[34,450.5,12,20,730,15]]}}')
+import json
+with open("request.json", "w") as f:
+    json.dump({"input_data": {"columns": ["age", "spend_30d", "sessions_30d", "active_days_30d",
+                                          "account_age_days", "days_since_last_order"],
+                              "data": [[34, 450.5, 12, 20, 730, 15]]}}, f)
+result = ml.online_endpoints.invoke("churn-prod", request_file="request.json")
 print("Prediction:", result)
 
 # Phase 4 — Monitoring
-# [ ] Azure Monitor alert: InvocationErrors > 5 in 5 min → action group
-# [ ] Budget alert: $200/month at 80% → email
+# [ ] Azure Monitor alert: 5xx RequestsPerMinute > 5 → action group
+# [ ] Budget alert: $300/month at 80% → email
 # [ ] Purview scan completed on ADLS → assets visible in catalogue
-# [ ] Lineage visible: SQL table → ADF pipeline → Delta table → AML run → Model
+# [ ] Lineage visible: SQL table → ADF pipeline → raw zone; model tagged with its training data asset + version
 
-print("Capstone complete — Azure ML pipeline is live")` }
+print("Capstone complete — Azure ML pipeline is live")` },
+    { type:'resources', items:[{ title:`Model monitoring in Azure ML`, url:`https://learn.microsoft.com/en-us/azure/machine-learning/concept-model-monitoring`, kind:`Docs` }, { title:`Azure Architecture Center: MLOps`, url:`https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2`, kind:`Docs` }] }
   ]
 };
 
 
 L['azure-w1-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 1 Quiz — Azure Fundamentals &amp; Cloud Essentials</h2><p>Test your knowledge of Azure global infrastructure (regions, availability zones), Microsoft Entra ID (Azure AD), resource groups and subscriptions, Azure Virtual Machines, the Azure portal and CLI, and AZ-900 core concepts.</p>` }
+  { type:'text', body:`<h2>Module 1 Quiz — Azure Fundamentals &amp; Cloud Essentials</h2><p>Test your knowledge of regions, zones and pairs, the CLI and SDK, Microsoft Entra ID and RBAC, virtual machines and Blob Storage basics.</p>` }
 ]};
 
 L['azure-w2-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 2 Quiz — Data Storage on Azure</h2><p>Test your knowledge of Azure Blob Storage (access tiers, lifecycle management), Azure Data Lake Storage Gen2, Azure Cosmos DB, Azure SQL Database vs Azure Synapse Analytics, and choosing the right storage service for analytics workloads.</p>` }
+  { type:'text', body:`<h2>Module 2 Quiz — Data Storage on Azure</h2><p>Test your knowledge of blob tiers and SAS, Azure SQL and PostgreSQL, Cosmos DB, Synapse Analytics and ADLS Gen2 with Delta Lake.</p>` }
 ]};
 
 L['azure-w3-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 3 Quiz — Data Processing &amp; ETL</h2><p>Test your knowledge of Azure Data Factory (pipelines, linked services, datasets, triggers), Azure Databricks (Spark clusters, notebooks, Delta Lake), Azure Synapse Analytics (dedicated SQL pools, Spark pools), and building end-to-end ETL workflows on Azure.</p>` }
+  { type:'text', body:`<h2>Module 3 Quiz — Data Processing &amp; ETL</h2><p>Test your knowledge of Data Factory, Databricks, Event Hubs and Stream Analytics, Azure Functions and HDInsight.</p>` }
 ]};
 
 L['azure-w4-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 4 Quiz — Machine Learning with Azure ML</h2><p>Test your knowledge of the Azure Machine Learning workspace, compute clusters and instances, experiment tracking, model training (AutoML, custom scripts), model registration, managed online endpoints, and Azure ML Pipelines.</p>` }
+  { type:'text', body:`<h2>Module 4 Quiz — Machine Learning with Azure ML</h2><p>Test your knowledge of the Azure ML workspace, AutoML, compute and environments, endpoints and pipelines.</p>` }
 ]};
 
 L['azure-w5-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 5 Quiz — AI Services &amp; Cognitive APIs</h2><p>Test your knowledge of Azure OpenAI Service (GPT deployment, prompt engineering), Azure Cognitive Services (Vision, Speech, Language, Translator), Azure Bot Service, and integrating AI APIs into data science applications.</p>` }
+  { type:'text', body:`<h2>Module 5 Quiz — AI Services &amp; Cognitive APIs</h2><p>Test your knowledge of Foundry Tools, Azure OpenAI, Azure AI Search, Document Intelligence and Responsible AI.</p>` }
 ]};
 
 L['azure-w6-quiz'] = { duration_mins: 15, sections: [
-  { type:'text', body:`<h2>Module 6 Quiz — MLOps, Monitoring &amp; Capstone</h2><p>Test your knowledge of Azure DevOps pipelines for ML CI/CD, Azure Monitor and Application Insights, responsible AI principles and the Azure Fairness toolkit, Microsoft Purview for data governance, and the end-to-end Azure ML capstone.</p>` }
+  { type:'text', body:`<h2>Module 6 Quiz — MLOps, Monitoring &amp; Capstone</h2><p>Test your knowledge of CI/CD with GitHub Actions, Azure Monitor, Purview, cost management and the capstone.</p>` }
 ]};
 
 })();
