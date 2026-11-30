@@ -131,7 +131,7 @@ def check() -> None:
                 st = validate_pdf_signature(s, vc)
                 ok = st.intact and st.valid and st.trusted
                 print(f"   {'OK ' if ok else 'BAD'} {s.field_name:38s} {s.signer_cert.subject.native['common_name']:30s} "
-                      f"{s.self_reported_timestamp:%d %b %Y %H:%M}  {st.summary()}")
+                      f"{s.self_reported_timestamp.astimezone(IST):%d %b %Y %I:%M %p} IST  {st.summary()}")
 
 
 def main() -> None:
