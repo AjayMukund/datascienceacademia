@@ -38,8 +38,8 @@ SIGNATORIES = [   # names and designations exactly as on datascienceacademia.in/
     ("Advocate Chamundeeswari", "Managing Director", SIG_DIR / "chamundeeswari.png"),
     ("Ajay Mukund S", "Founder & Director — Academic & Technology", SIG_DIR / "ajay-mukund.png"),
 ]
-MSME_LINE = "A division of Sai Chamundeeswari Academy (MSME Registered)"   # as on the About page
-UDYAM_NO = ""          # e.g. "UDYAM-TN-02-0012345" — shown after the MSME line once filled in
+MSME_LINE = "Data Science Wing of Sai Chamundeeswari Academy"   # same wording as the DSA invoices
+UDYAM_NO = "UDYAM-TN-02-0166477"   # Sai Chamundeeswari Academy's MSME (Udyam) registration
 VERIFY_URL = "https://datascienceacademia.in/verify.html?letter="
 SQL_OUT = ROOT / "docs/private/sql/offer-letters.sql"
 
@@ -82,7 +82,7 @@ def letter_html(p: dict, s: dict, logo: str) -> str:
     a = s["address"]
     e = {k: html.escape(v) for k, v in p.items()}
     vurl = VERIFY_URL + p["verify_id"]
-    msme = html.escape(MSME_LINE + (f" · Udyam: {UDYAM_NO}" if UDYAM_NO else ""))
+    msme = html.escape(MSME_LINE) + (f"<br>MSME Udyam Reg. No. {html.escape(UDYAM_NO)}" if UDYAM_NO else "")
     sig = ""
     for name, role, img in SIGNATORIES:
         mark = (f'<img class="sig" src="{data_uri(img, "image/png")}" alt="">' if img.exists() else '<div class="sig-space"></div>')
@@ -133,7 +133,7 @@ tr:first-child th, tr:first-child td {{ border-top: 0.6mm solid {NAVY}; }}
 .signer {{ width: 72mm; }}
 .signer .sigrole {{ white-space: nowrap; font-size: 8.4pt; }}
 .sig {{ height: 14mm; max-width: 55mm; object-fit: contain; display: block; margin: 0 0 1mm; }}
-.sig-space {{ height: 15mm; }}
+.sig-space {{ height: 19mm; }}   /* room for the eMudhra DSC stamp */
 .sigline {{ border-top: 0.3mm solid {NAVY}; width: 55mm; margin-bottom: 1.2mm; }}
 .signame {{ font-weight: 700; color: {NAVY}; }}
 .sigrole {{ font-size: 9pt; color: {MUTED}; }}
