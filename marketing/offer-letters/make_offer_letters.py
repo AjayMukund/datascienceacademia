@@ -253,6 +253,34 @@ select ref, intern_name, issued_on, revoked from public.offer_letters order by r
     print("SQL →", SQL_OUT.relative_to(ROOT))
 
 
+def add_signature_fields(pdf: Path, boxes: list, ref: str) -> None:
+    """Put one empty digital-signature field (/FT /Sig) over each signature space, so Adobe Reader / the eMudhra signer
+    show "click to sign" there. Boxes come from the rendered page in CSS px (96 dpi) → PDF points, origin bottom-left."""
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import ArrayObject, DictionaryObject, FloatObject, NameObject, NumberObject, TextStringObject
+    w = PdfWriter(clone_from=PdfReader(pdf))
+    page = w.pages[0]
+    ph = float(page.mediabox.height)
+    fields = ArrayObject()
+    for (name, role, _), (x1, y1, x2, y2) in zip(SIGNATORIES, boxes):
+        k = 72 / 96
+        rect = [x1 * k, ph - y2 * k, (x1 + 56 / 25.4 * 96) * k, ph - (y1 - 1) * k]   # 56 mm wide, sits on the line
+        field = DictionaryObject({
+            NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/Widget"),
+            NameObject("/FT"): NameObject("/Sig"),
+            NameObject("/T"): TextStringObject(f"Signature - {name}"),
+            NameObject("/TU"): TextStringObject(f"{name}, {role} — digitally sign offer letter {ref}".replace("—", "-")),
+            NameObject("/Rect"): ArrayObject(FloatObject(round(v, 2)) for v in rect),
+            NameObject("/F"): NumberObject(4), NameObject("/P"): page.indirect_reference,
+        })
+        ref_obj = w._add_object(field)
+        page.setdefault(NameObject("/Annots"), ArrayObject()).append(ref_obj)
+        fields.append(ref_obj)
+    w._root_object[NameObject("/AcroForm")] = DictionaryObject({NameObject("/Fields"): fields})
+    with open(pdf, "wb") as f:
+        w.write(f)
+
+
 def main() -> None:
     from playwright.sync_api import sync_playwright
     s = site()
@@ -269,7 +297,10 @@ def main() -> None:
             pg.goto(src.as_uri())
             pg.wait_for_timeout(300)
             overflow = pg.evaluate("document.querySelector('.verify').getBoundingClientRect().bottom > document.querySelector('footer').getBoundingClientRect().top - 4")
+            boxes = pg.evaluate("[...document.querySelectorAll('.signer .sig-space, .signer .sig')].map(e => {"
+                                "const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; })")
             pg.pdf(path=str(OUT / f"{stem}.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
+            add_signature_fields(OUT / f"{stem}.pdf", boxes, p["ref"])
             pg.screenshot(path=str(OUT / f"{stem}.png"), full_page=True)
             src.unlink()
             print(f"{stem}.pdf" + ("   ⚠ content overflows the page" if overflow else ""))
