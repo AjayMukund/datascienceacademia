@@ -142,6 +142,7 @@ def main() -> None:
         check()
         return
     import pkcs11
+    from pyhanko.config.pkcs11 import TokenCriteria
     from pyhanko.sign.pkcs11 import open_pkcs11_session
     todo = [p for p in sorted(LETTERS.glob("DSA-INT-*.pdf")) if not is_signed(p)]
     if not todo:
@@ -150,7 +151,7 @@ def main() -> None:
     print("Letters to sign:", *[p.name for p in todo], sep="\n  ")
     for field, label in SIGNERS:
         pin = getpass.getpass(f"PIN for '{label}': ")
-        with open_pkcs11_session(PKCS11_LIB, token_label=label, user_pin=pin) as session:
+        with open_pkcs11_session(PKCS11_LIB, token_criteria=TokenCriteria(label=label), user_pin=pin) as session:
             signer = token_signer(session)
             for p in todo:
                 sign_field(p, field, signer)
