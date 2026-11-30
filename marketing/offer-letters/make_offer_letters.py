@@ -4,7 +4,8 @@
 
 Reads the interns from docs/private/internship/dec-2026-interns.csv (git-ignored — it holds personal data) and writes
 docs/private/internship/offer-letters/<ref>_<name>.pdf plus a PNG preview of each. Nothing personal is committed.
-Batch facts (dates, schedule, fees) come from SITE["batch"] in tools/build.py, so they always match the website.
+Batch facts (dates, schedule) come from SITE["batch"] in tools/build.py, so they always match the website.
+Owner choices (30 Nov 2026): no fee or payment details in the letter; signature space left blank.
 Wording rule: paid internships are "NEP 2020-aligned" / "credit-ready" — never AICTE-aligned (see the brand notes).
 """
 from __future__ import annotations
@@ -55,16 +56,10 @@ def logo_uri() -> str:
     return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
 
 
-def rupees(n: int) -> str:
-    return f"₹{n:,}"
-
-
 def letter_html(p: dict, s: dict, logo: str) -> str:
     b = s["batch"]
     a = s["address"]
     e = {k: html.escape(v) for k, v in p.items()}
-    fee = int(p["fee"])
-    fee_line = f"{rupees(fee)} (partner-college concession of 50% applied)" if fee < b["fee"] else rupees(fee)
     sig = (f'<img class="sig" src="{data_uri(SIGNATURE_IMG, "image/png")}" alt="">' if SIGNATURE_IMG.exists()
            else '<div class="sig-space"></div>')
     fonts = "".join(
@@ -76,7 +71,6 @@ def letter_html(p: dict, s: dict, logo: str) -> str:
         ("Schedule", html.escape(b["schedule"])),
         ("Structure", "Month 1: live machine learning training · Month 2: an end-to-end group project"),
         ("Supervision", "Guided throughout by the Internship Supervisor"),
-        ("Programme fee", fee_line),
     ]
     table = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows)
     return f"""<!doctype html><html><head><meta charset="utf-8"><title>Offer Letter – {e['name']}</title><style>
