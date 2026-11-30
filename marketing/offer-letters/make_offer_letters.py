@@ -253,6 +253,13 @@ select ref, intern_name, issued_on, revoked from public.offer_letters order by r
     print("SQL →", SQL_OUT.relative_to(ROOT))
 
 
+def is_signed(pdf: Path) -> bool:
+    if not pdf.exists():
+        return False
+    from pypdf import PdfReader
+    return any(f.get("/V") is not None for f in (PdfReader(pdf).get_fields() or {}).values() if f.get("/FT") == "/Sig")
+
+
 def add_signature_fields(pdf: Path, boxes: list, ref: str) -> None:
     """Put one empty digital-signature field (/FT /Sig) over each signature space, so Adobe Reader / the eMudhra signer
     show "click to sign" there. Boxes come from the rendered page in CSS px (96 dpi) → PDF points, origin bottom-left."""
@@ -292,6 +299,9 @@ def main() -> None:
         pg = br.new_page(viewport={"width": 794, "height": 1123}, device_scale_factor=2)
         for p in people:
             stem = p["ref"].replace("/", "-") + "_" + re.sub(r"[^A-Za-z0-9]+", "-", p["name"]).strip("-")
+            if is_signed(OUT / f"{stem}.pdf"):          # never overwrite a letter that already carries a DSC signature
+                print(f"{stem}.pdf   (already digitally signed — kept as is)")
+                continue
             src = OUT / f"{stem}.html"
             src.write_text(letter_html(p, s, logo), encoding="utf-8")
             pg.goto(src.as_uri())
