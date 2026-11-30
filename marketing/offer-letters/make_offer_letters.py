@@ -277,7 +277,7 @@ def add_signature_fields(pdf: Path, boxes: list, ref: str) -> None:
             NameObject("/FT"): NameObject("/Sig"),
             NameObject("/T"): TextStringObject(f"Signature - {name}"),
             NameObject("/TU"): TextStringObject(f"{name}, {role} — digitally sign offer letter {ref}".replace("—", "-")),
-            NameObject("/Rect"): ArrayObject(FloatObject(round(v, 2)) for v in rect),
+            NameObject("/Rect"): ArrayObject(NumberObject(round(v)) for v in rect),   # whole points (pyHanko needs ints)
             NameObject("/F"): NumberObject(4), NameObject("/P"): page.indirect_reference,
         })
         ref_obj = w._add_object(field)
