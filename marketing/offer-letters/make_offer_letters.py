@@ -82,7 +82,6 @@ def letter_html(p: dict, s: dict, logo: str) -> str:
     a = s["address"]
     e = {k: html.escape(v) for k, v in p.items()}
     vurl = VERIFY_URL + p["verify_id"]
-    msme = html.escape(MSME_LINE) + (f"<br>MSME Udyam Reg. No. {html.escape(UDYAM_NO)}" if UDYAM_NO else "")
     sig = ""
     for name, role, img in SIGNATORIES:
         mark = (f'<img class="sig" src="{data_uri(img, "image/png")}" alt="">' if img.exists() else '<div class="sig-space"></div>')
@@ -106,10 +105,11 @@ body {{ margin: 0; font-family: Outfit, 'Segoe UI', Arial, sans-serif; color: {I
 .page {{ width: 210mm; height: 297mm; position: relative; padding: 11mm 17mm 0; overflow: hidden; background: #fff; }}
 .topbar {{ position: absolute; top: 0; left: 0; right: 0; height: 4mm; background: {NAVY}; }}
 .topbar::after {{ content: ""; position: absolute; left: 0; right: 0; bottom: -1.2mm; height: 1.2mm; background: {GOLD}; }}
-header {{ display: flex; justify-content: space-between; align-items: center; margin-top: 4mm; }}
-header img {{ height: 15mm; }}
-.contact {{ text-align: right; font-size: 8.4pt; color: {MUTED}; line-height: 1.45; }}
-.contact b {{ color: {NAVY}; font-weight: 600; }}
+header {{ display: flex; justify-content: space-between; align-items: center; margin-top: 3mm; }}
+header img {{ height: 16mm; }}
+.contact {{ text-align: right; font-size: 8.3pt; color: {MUTED}; line-height: 1.55; border-right: 0.8mm solid {GOLD}; padding-right: 3.5mm; }}
+.contact .org {{ color: {NAVY}; font-weight: 700; font-size: 9pt; letter-spacing: .02em; }}
+.contact .reg {{ color: {GOLD_TXT}; font-weight: 600; letter-spacing: .03em; }}
 .rule {{ height: 0.4mm; background: {GOLD}; margin: 4mm 0 3.5mm; opacity: .7; }}
 .meta {{ display: flex; justify-content: space-between; font-size: 9.2pt; color: {MUTED}; }}
 .meta b {{ color: {NAVY}; font-weight: 600; }}
@@ -133,7 +133,7 @@ tr:first-child th, tr:first-child td {{ border-top: 0.6mm solid {NAVY}; }}
 .signer {{ width: 72mm; }}
 .signer .sigrole {{ white-space: nowrap; font-size: 8.4pt; }}
 .sig {{ height: 14mm; max-width: 55mm; object-fit: contain; display: block; margin: 0 0 1mm; }}
-.sig-space {{ height: 19mm; }}   /* room for the eMudhra DSC stamp */
+.sig-space {{ height: 18mm; }}   /* room for the eMudhra DSC stamp */
 .sigline {{ border-top: 0.3mm solid {NAVY}; width: 55mm; margin-bottom: 1.2mm; }}
 .signame {{ font-weight: 700; color: {NAVY}; }}
 .sigrole {{ font-size: 9pt; color: {MUTED}; }}
@@ -141,19 +141,18 @@ tr:first-child th, tr:first-child td {{ border-top: 0.6mm solid {NAVY}; }}
 .qr {{ width: 24mm; text-align: center; font-size: 7pt; color: {MUTED}; letter-spacing: .04em; }}
 .qr img {{ width: 21mm; height: 21mm; display: block; margin: 0 auto 0.8mm; }}
 .mono {{ color: {NAVY}; font-weight: 600; }}
-.msme {{ color: {GOLD_TXT}; font-weight: 600; }}
-footer {{ position: absolute; left: 0; right: 0; bottom: 0; background: {NAVY}; color: #E9E4D8; font-size: 8pt;
-          padding: 3.6mm 17mm; display: flex; justify-content: space-between; }}
+footer {{ position: absolute; left: 0; right: 0; bottom: 0; background: {NAVY}; color: #E9E4D8; font-size: 7.8pt;
+          padding: 3.2mm 17mm; display: flex; justify-content: space-between; align-items: center; }}
 footer b {{ color: {GOLD}; font-weight: 600; }}
 </style></head><body><div class="page">
 <div class="topbar"></div>
 <header>
   <img src="{logo}" alt="Data Science Academia">
   <div class="contact">
-    <b>Data Science Academia</b><br>
-    {html.escape(a['street'])},<br>{html.escape(a['locality'])} – {a['postal']}, {html.escape(a['region'])}<br>
+    <span class="org">{html.escape(MSME_LINE)}</span><br>
+    <span class="reg">MSME Udyam Reg. No. {html.escape(UDYAM_NO)}</span><br>
     {SENDER_EMAIL} · {s['phone']}<br>
-    <span class="msme">{msme}</span>
+    datascienceacademia.in
   </div>
 </header>
 <div class="rule"></div>
@@ -180,12 +179,12 @@ project-based and NEP 2020-aligned, and is designed to meet typical university i
 <div class="cols">
   <div class="box"><h3>On completion you will receive</h3><ul>
     <li>Internship Completion Certificate</li>
-    <li>Project Completion Certificate (with project title)</li>
-    <li>Project Documentation for your group project</li></ul></div>
+    <li>Project Completion Certificate</li>
+    <li>Project Documentation</li></ul></div>
   <div class="box gold"><h3>What we ask of you</h3><ul>
-    <li>Attend the live sessions on time</li>
-    <li>Complete the exercises and contribute fully to your group project</li>
-    <li>Submit your own work and treat everyone with respect</li></ul></div>
+    <li>Attend every live session on time</li>
+    <li>Complete the exercises and group project</li>
+    <li>Submit your own work; respect everyone</li></ul></div>
 </div>
 
 <p>Your joining link and timetable will be sent to this email address and your WhatsApp number before the first session
@@ -195,10 +194,9 @@ write to {SENDER_EMAIL} or call/WhatsApp {s['phone']}.</p>
 
 <div>Warm regards,<br>For <b>Data Science Academia</b></div>
 <div class="sign">{sig}<div class="qr"><img src="{qr_svg(vurl)}" alt="Verification QR code"><div>Scan to verify</div></div></div>
-<div class="verify">Verify at <span class="mono">datascienceacademia.in/verify.html</span> with Letter ID
-<span class="mono">{e['verify_id']}</span> · Issued to the named intern only, for the {html.escape(b['months_display'])} batch.</div>
+<div class="verify">Verify at <span class="mono">datascienceacademia.in/verify.html</span> · Letter ID <span class="mono">{e['verify_id']}</span></div>
 
-<footer><span><b>Data Science Academia</b> · Chennai</span><span>datascienceacademia.in</span><span>{SENDER_EMAIL}</span></footer>
+<footer><span><b>Data Science Academia</b></span><span>{html.escape(a['street'])}, {html.escape(a['locality'])} – {a['postal']}, {html.escape(a['region'])}</span></footer>
 </div></body></html>"""
 
 
@@ -270,7 +268,7 @@ def main() -> None:
             src.write_text(letter_html(p, s, logo), encoding="utf-8")
             pg.goto(src.as_uri())
             pg.wait_for_timeout(300)
-            overflow = pg.evaluate("document.querySelector('.page').scrollHeight > document.querySelector('.page').clientHeight + 1")
+            overflow = pg.evaluate("document.querySelector('.verify').getBoundingClientRect().bottom > document.querySelector('footer').getBoundingClientRect().top - 4")
             pg.pdf(path=str(OUT / f"{stem}.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
             pg.screenshot(path=str(OUT / f"{stem}.png"), full_page=True)
             src.unlink()
