@@ -5,8 +5,13 @@
 Reads the interns from docs/private/internship/dec-2026-interns.csv (git-ignored — it holds personal data) and writes
 docs/private/internship/offer-letters/<ref>_<name>.pdf plus a PNG preview of each. Nothing personal is committed.
 Batch facts (dates, schedule) come from SITE["batch"] in tools/build.py, so they always match the website.
-Owner choices (30 Nov 2026): no fee or payment details in the letter; signature space left blank.
+Owner choices (30 Nov 2026): no fee or payment details; two signatories (designations as on the About page);
+a verification QR code per letter; the MSME line as on the About page (Udyam number added once the owner supplies it).
 Wording rule: paid internships are "NEP 2020-aligned" / "credit-ready" — never AICTE-aligned (see the brand notes).
+
+Verification: each intern row has a verify_id (UUID). The QR opens verify.html?letter=<verify_id>, which calls the Supabase
+function verify_offer_letter. The script also writes docs/private/sql/offer-letters.sql — the owner pastes it into Supabase
+(it creates the table + function once and upserts these letters) BEFORE the letters are sent, so the QR codes work.
 """
 from __future__ import annotations
 
@@ -29,10 +34,14 @@ SENDER_EMAIL = "internships@datascienceacademia.in"
 # (name, designation, signature image). Put each signature as a PNG (transparent or white background) in
 # docs/private/internship/signatures/ — git-ignored; a missing image leaves a blank space above the line.
 SIG_DIR = ROOT / "docs/private/internship/signatures"
-SIGNATORIES = [
-    ("Ajay Mukund S", "Founder, Data Science Academia", SIG_DIR / "ajay-mukund.png"),
-    ("Chamundeeswari", "[Designation]", SIG_DIR / "chamundeeswari.png"),
+SIGNATORIES = [   # names and designations exactly as on datascienceacademia.in/about.html
+    ("Advocate Chamundeeswari", "Managing Director", SIG_DIR / "chamundeeswari.png"),
+    ("Ajay Mukund S", "Founder & Director — Academic & Technology", SIG_DIR / "ajay-mukund.png"),
 ]
+MSME_LINE = "A division of Sai Chamundeeswari Academy (MSME Registered)"   # as on the About page
+UDYAM_NO = ""          # e.g. "UDYAM-TN-02-0012345" — shown after the MSME line once filled in
+VERIFY_URL = "https://datascienceacademia.in/verify.html?letter="
+SQL_OUT = ROOT / "docs/private/sql/offer-letters.sql"
 
 NAVY, TEAL, TEAL_TXT, GOLD, GOLD_TXT, IVORY, INK, MUTED = "#10263D", "#499A91", "#2E7A72", "#C9A970", "#6E5420", "#F6F3EC", "#282D30", "#5B6670"
 
@@ -61,10 +70,19 @@ def logo_uri() -> str:
     return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
 
 
+def qr_svg(url: str) -> str:
+    import segno
+    b = io.BytesIO()
+    segno.make(url, error="m").save(b, kind="svg", scale=4, border=0, dark=NAVY, xmldecl=False, svgns=True)
+    return "data:image/svg+xml;base64," + base64.b64encode(b.getvalue()).decode()
+
+
 def letter_html(p: dict, s: dict, logo: str) -> str:
     b = s["batch"]
     a = s["address"]
     e = {k: html.escape(v) for k, v in p.items()}
+    vurl = VERIFY_URL + p["verify_id"]
+    msme = html.escape(MSME_LINE + (f" · Udyam: {UDYAM_NO}" if UDYAM_NO else ""))
     sig = ""
     for name, role, img in SIGNATORIES:
         mark = (f'<img class="sig" src="{data_uri(img, "image/png")}" alt="">' if img.exists() else '<div class="sig-space"></div>')
@@ -112,13 +130,18 @@ tr:first-child th, tr:first-child td {{ border-top: 0.6mm solid {NAVY}; }}
 .box ul {{ margin: 0; padding-left: 4.2mm; }}
 .box li {{ margin: 0.5mm 0; }}
 .sign {{ margin-top: 2mm; display: flex; justify-content: space-between; align-items: flex-end; }}
-.signer {{ width: 62mm; }}
+.signer {{ width: 72mm; }}
+.signer .sigrole {{ white-space: nowrap; font-size: 8.4pt; }}
 .sig {{ height: 14mm; max-width: 55mm; object-fit: contain; display: block; margin: 0 0 1mm; }}
 .sig-space {{ height: 15mm; }}
 .sigline {{ border-top: 0.3mm solid {NAVY}; width: 55mm; margin-bottom: 1.2mm; }}
 .signame {{ font-weight: 700; color: {NAVY}; }}
 .sigrole {{ font-size: 9pt; color: {MUTED}; }}
-.accept {{ font-size: 8.2pt; color: {MUTED}; margin-top: 3mm; }}
+.verify {{ margin-top: 2.5mm; padding-top: 1.8mm; border-top: 0.25mm solid #E4DED1; font-size: 7.6pt; color: {MUTED}; }}
+.qr {{ width: 24mm; text-align: center; font-size: 7pt; color: {MUTED}; letter-spacing: .04em; }}
+.qr img {{ width: 21mm; height: 21mm; display: block; margin: 0 auto 0.8mm; }}
+.mono {{ color: {NAVY}; font-weight: 600; }}
+.msme {{ color: {GOLD_TXT}; font-weight: 600; }}
 footer {{ position: absolute; left: 0; right: 0; bottom: 0; background: {NAVY}; color: #E9E4D8; font-size: 8pt;
           padding: 3.6mm 17mm; display: flex; justify-content: space-between; }}
 footer b {{ color: {GOLD}; font-weight: 600; }}
@@ -129,7 +152,8 @@ footer b {{ color: {GOLD}; font-weight: 600; }}
   <div class="contact">
     <b>Data Science Academia</b><br>
     {html.escape(a['street'])},<br>{html.escape(a['locality'])} – {a['postal']}, {html.escape(a['region'])}<br>
-    {SENDER_EMAIL} · {s['phone']}
+    {SENDER_EMAIL} · {s['phone']}<br>
+    <span class="msme">{msme}</span>
   </div>
 </header>
 <div class="rule"></div>
@@ -170,11 +194,65 @@ write to {SENDER_EMAIL} or call/WhatsApp {s['phone']}.</p>
 <p>We look forward to learning and building with you.</p>
 
 <div>Warm regards,<br>For <b>Data Science Academia</b></div>
-<div class="sign">{sig}</div>
-<div class="accept">This letter is issued to the named intern only and is valid for the {html.escape(b['months_display'])} batch.</div>
+<div class="sign">{sig}<div class="qr"><img src="{qr_svg(vurl)}" alt="Verification QR code"><div>Scan to verify</div></div></div>
+<div class="verify">Verify at <span class="mono">datascienceacademia.in/verify.html</span> with Letter ID
+<span class="mono">{e['verify_id']}</span> · Issued to the named intern only, for the {html.escape(b['months_display'])} batch.</div>
 
 <footer><span><b>Data Science Academia</b> · Chennai</span><span>datascienceacademia.in</span><span>{SENDER_EMAIL}</span></footer>
 </div></body></html>"""
+
+
+def q(v: str) -> str:
+    return "'" + v.replace("'", "''") + "'"
+
+
+def write_sql(people: list[dict], s: dict) -> None:
+    import datetime as dt
+    b = s["batch"]
+    issued = dt.datetime.strptime(ISSUE_DATE, "%d %B %Y").date().isoformat()
+    rows = ",\n".join(
+        f"  ({q(p['verify_id'])}::uuid, {q(p['ref'])}, {q(p['name'])}, {q(b['name'])}, "
+        f"{q(b['start_display'] + ' – ' + b['end_display'])}, {q(issued)}::date)" for p in people)
+    SQL_OUT.parent.mkdir(parents=True, exist_ok=True)
+    SQL_OUT.write_text(f"""-- Offer-letter verification (generated by marketing/offer-letters/make_offer_letters.py)
+-- Paste into Supabase → SQL Editor → Run, BEFORE emailing the letters (their QR codes look these rows up).
+-- Safe to re-run: creates the table/function once and upserts the letters below.
+begin;
+
+create table if not exists public.offer_letters (
+  id          uuid primary key,
+  ref         text not null unique,
+  intern_name text not null,
+  programme   text not null,
+  period      text not null,
+  issued_on   date not null,
+  revoked     boolean not null default false,
+  created_at  timestamptz not null default now()
+);
+alter table public.offer_letters enable row level security;   -- no policies: the table is never read directly
+
+-- Public lookup by exact letter ID only (like verify_certificate): no listing, no search.
+create or replace function public.verify_offer_letter(letter_id uuid)
+returns json language sql stable security definer set search_path = public as $$
+  select json_build_object('letter_id', id, 'ref', ref, 'intern_name', intern_name,
+                           'programme', programme, 'period', period, 'issued_on', issued_on)
+  from public.offer_letters where id = letter_id and not revoked;
+$$;
+revoke all on function public.verify_offer_letter(uuid) from public;
+grant execute on function public.verify_offer_letter(uuid) to anon, authenticated;
+
+insert into public.offer_letters (id, ref, intern_name, programme, period, issued_on) values
+{rows}
+on conflict (id) do update set ref = excluded.ref, intern_name = excluded.intern_name, programme = excluded.programme,
+  period = excluded.period, issued_on = excluded.issued_on;
+
+commit;
+
+-- check: should list {len(people)} letter(s)
+select ref, intern_name, issued_on, revoked from public.offer_letters order by ref;
+-- to withdraw a letter later: update public.offer_letters set revoked = true where ref = 'DSA/INT/ML/…';
+""", encoding="utf-8", newline="\n")
+    print("SQL →", SQL_OUT.relative_to(ROOT))
 
 
 def main() -> None:
@@ -198,6 +276,7 @@ def main() -> None:
             src.unlink()
             print(f"{stem}.pdf" + ("   ⚠ content overflows the page" if overflow else ""))
         br.close()
+    write_sql(people, s)
 
 
 if __name__ == "__main__":

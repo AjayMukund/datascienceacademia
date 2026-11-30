@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Verify a Certificate | Data Science Academia</title>
-<meta name="description" content="Verify the authenticity of a Data Science Academia course, internship or programme certificate by its certificate ID.">
+<meta name="description" content="Verify the authenticity of a Data Science Academia certificate or internship offer letter by its ID.">
 <link rel="canonical" href="https://datascienceacademia.in/verify.html">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -26,10 +26,10 @@
 
     <!-- No ID: lookup form (what search engines and visitors without a link see) -->
     <div id="state-form" style="display:none;">
-      <div class="auth-title" style="font-size:1.35rem;margin-bottom:.4rem;">Verify a certificate</div>
-      <p class="auth-sub" style="margin-bottom:1.2rem;">Every course, internship and programme certificate issued by Data Science Academia carries a unique certificate ID and a QR code. Scan the QR code, or paste the ID or verification link below, to confirm that the certificate is genuine and see who it was issued to.</p>
+      <div class="auth-title" style="font-size:1.35rem;margin-bottom:.4rem;">Verify a certificate or letter</div>
+      <p class="auth-sub" style="margin-bottom:1.2rem;">Every certificate and internship offer letter issued by Data Science Academia carries a unique ID and a QR code. Scan the QR code, or paste the ID or verification link below, to confirm that the document is genuine and see who it was issued to.</p>
       <form id="verify-form" style="display:flex;flex-direction:column;gap:.7rem;text-align:left;">
-        <label for="cert-input" style="font-family:var(--fm);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--fog2);">Certificate ID or link</label>
+        <label for="cert-input" style="font-family:var(--fm);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--fog2);">Certificate / Letter ID or link</label>
         <input id="cert-input" class="fi" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 3f2a9c1e-…" required style="width:100%;">
         <button type="submit" class="auth-btn" style="width:100%;">Verify certificate</button>
       </form>
@@ -46,8 +46,8 @@
     <!-- Valid -->
     <div id="state-valid" style="display:none;">
       <div style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,rgba(201,169,112,.14),rgba(201,169,112,.04));border:2px solid rgba(201,169,112,.55);display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;font-size:1.75rem;color:var(--teal);"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-      <div class="auth-title" style="font-size:1.4rem;color:var(--teal);margin-bottom:.4rem;">Certificate Verified</div>
-      <p class="auth-sub" style="margin-bottom:1.4rem;">This is a genuine certificate issued by Data Science Academia.</p>
+      <div class="auth-title" id="v-title" style="font-size:1.4rem;color:var(--teal);margin-bottom:.4rem;">Certificate Verified</div>
+      <p class="auth-sub" id="v-sub" style="margin-bottom:1.4rem;">This is a genuine certificate issued by Data Science Academia.</p>
       <div style="background:rgba(201,169,112,.05);border:1px solid rgba(201,169,112,.18);border-radius:12px;padding:1.2rem 1.4rem;text-align:left;margin-bottom:1.25rem;">
         <div style="display:flex;flex-direction:column;gap:.8rem;">
           <div>
@@ -55,7 +55,7 @@
             <div id="v-name" style="font-family:var(--fd);font-size:1.2rem;color:var(--cream);font-weight:600;letter-spacing:-.01em;"></div>
           </div>
           <div>
-            <div style="font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,169,112,.42);margin-bottom:.22rem;">Course Completed</div>
+            <div style="font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,169,112,.42);margin-bottom:.22rem;" id="v-course-label">Course Completed</div>
             <div id="v-course" style="font-family:var(--fb);font-size:.92rem;color:var(--fog);font-style:italic;"></div>
           </div>
           <div style="display:flex;gap:2rem;flex-wrap:wrap;">
@@ -64,7 +64,7 @@
               <div id="v-date" style="font-family:var(--fm);font-size:.78rem;color:var(--fog2);"></div>
             </div>
             <div>
-              <div style="font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,169,112,.42);margin-bottom:.22rem;">Certificate ID</div>
+              <div style="font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,169,112,.42);margin-bottom:.22rem;" id="v-id-label">Certificate ID</div>
               <div id="v-id" style="font-family:var(--fm);font-size:.78rem;color:var(--fog2);"></div>
             </div>
           </div>
@@ -100,7 +100,8 @@
 <script>
 (async () => {
   const params = new URLSearchParams(location.search);
-  const certId = params.get('id');
+  const letterId = params.get('letter');           // internship offer letters (QR on the letter)
+  const certId = params.get('id') || letterId;
 
   function show(state) {
     ['form','loading','valid','invalid'].forEach(s =>
@@ -125,24 +126,46 @@
 
   const uuidRx = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   if (!uuidRx.test(certId)) {
-    document.getElementById('v-err').textContent = 'The certificate ID format is invalid.';
+    document.getElementById('v-err').textContent = 'The ID format is invalid.';
     show('invalid');
     return;
   }
 
-  const [{ data, error }] = await Promise.all([
-    supa.rpc('verify_certificate', { cert_id: certId }),
+  const fmtDate = d => new Date(d).toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'});
+  async function lookupLetter() {
+    const { data, error } = await supa.rpc('verify_offer_letter', { letter_id: certId });
+    return (error || !data) ? null : data;
+  }
+  const [cert] = await Promise.all([
+    letterId ? Promise.resolve({ data: null }) : supa.rpc('verify_certificate', { cert_id: certId }),
     new Promise(r => setTimeout(r, 3000))
   ]);
+  let data = cert && !cert.error ? cert.data : null;
 
-  if (error || !data) {
-    show('invalid');
+  if (!data) {
+    // an ID typed into the form may belong to an offer letter rather than a certificate
+    const letter = await lookupLetter();
+    if (!letter) {
+      if (letterId) document.getElementById('v-err').textContent = 'This offer letter ID is invalid or does not exist in our records.';
+      show('invalid');
+      return;
+    }
+    document.title = 'Offer Letter Verified | Data Science Academia';
+    document.getElementById('v-title').textContent = 'Offer Letter Verified';
+    document.getElementById('v-sub').textContent = 'This is a genuine internship offer letter issued by Data Science Academia.';
+    document.getElementById('v-course-label').textContent = 'Internship';
+    document.getElementById('v-id-label').textContent = 'Letter Reference';
+    document.getElementById('v-name').textContent   = letter.intern_name;
+    document.getElementById('v-course').textContent = letter.programme + ' · ' + letter.period;
+    document.getElementById('v-date').textContent   = fmtDate(letter.issued_on);
+    document.getElementById('v-id').textContent     = letter.ref;
+    show('valid');
     return;
   }
 
   document.getElementById('v-name').textContent   = data.student_name;
   document.getElementById('v-course').textContent = data.course_title;
-  document.getElementById('v-date').textContent   = new Date(data.issued_at).toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('v-date').textContent   = fmtDate(data.issued_at);
   document.getElementById('v-id').textContent     = data.cert_id.slice(0, 8).toUpperCase();
   show('valid');
 })();
