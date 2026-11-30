@@ -1,0 +1,203 @@
+"""Internship Offer Letters (A4 PDF, one per intern) for the Machine Learning Internship batch.
+
+    python marketing/offer-letters/make_offer_letters.py [interns.csv]
+
+Reads the interns from docs/private/internship/dec-2026-interns.csv (git-ignored — it holds personal data) and writes
+docs/private/internship/offer-letters/<ref>_<name>.pdf plus a PNG preview of each. Nothing personal is committed.
+Batch facts (dates, schedule, fees) come from SITE["batch"] in tools/build.py, so they always match the website.
+Wording rule: paid internships are "NEP 2020-aligned" / "credit-ready" — never AICTE-aligned (see the brand notes).
+"""
+from __future__ import annotations
+
+import base64
+import csv
+import html
+import io
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "docs/private/internship/offer-letters"
+CSV = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs/private/internship/dec-2026-interns.csv"
+LOGO = ROOT / "Logo Design/Final_PNG_Logo_RGB/DSA-Logo-Horizontal-Colour-OnLight-GoldDivider-RGB.png"
+FONTS = ROOT / "tools/.fonts-ttf"
+
+ISSUE_DATE = "30 November 2026"
+SENDER_EMAIL = "internships@datascienceacademia.in"
+SIGNATORY = ("Ajay Mukund S", "Founder, Data Science Academia")
+SIGNATURE_IMG = ROOT / "docs/private/internship/signature.png"   # optional: a transparent PNG of the signature
+
+NAVY, TEAL, TEAL_TXT, GOLD, GOLD_TXT, IVORY, INK, MUTED = "#10263D", "#499A91", "#2E7A72", "#C9A970", "#6E5420", "#F6F3EC", "#282D30", "#5B6670"
+
+
+def site() -> dict:
+    """Read SITE from tools/build.py without running the site build."""
+    src = (ROOT / "tools/build.py").read_text(encoding="utf-8")
+    start = src.index("SITE = {")
+    end = src.index("\n}\n", start) + 2
+    ns: dict = {"dt": __import__("datetime")}
+    exec(src[start:end], ns)
+    return ns["SITE"]
+
+
+def data_uri(path: Path, mime: str) -> str:
+    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def logo_uri() -> str:
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None          # the designer's master PNG is 20,737 px wide
+    im = Image.open(LOGO)
+    im.thumbnail((1400, 1400))
+    b = io.BytesIO()
+    im.save(b, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
+
+
+def rupees(n: int) -> str:
+    return f"₹{n:,}"
+
+
+def letter_html(p: dict, s: dict, logo: str) -> str:
+    b = s["batch"]
+    a = s["address"]
+    e = {k: html.escape(v) for k, v in p.items()}
+    fee = int(p["fee"])
+    fee_line = f"{rupees(fee)} (partner-college concession of 50% applied)" if fee < b["fee"] else rupees(fee)
+    sig = (f'<img class="sig" src="{data_uri(SIGNATURE_IMG, "image/png")}" alt="">' if SIGNATURE_IMG.exists()
+           else '<div class="sig-space"></div>')
+    fonts = "".join(
+        f"@font-face{{font-family:'{fam}';font-weight:{w};src:url({data_uri(FONTS / f, 'font/ttf')}) format('truetype');}}"
+        for fam, w, f in [("Outfit", 400, "outfit-400.ttf"), ("Outfit", 600, "outfit-600.ttf"), ("Outfit", 700, "outfit-700.ttf")])
+    rows = [
+        ("Duration", f"{b['start_display']} – {b['end_display']} (2 months)"),
+        ("Mode", "Online — live sessions, not recorded"),
+        ("Schedule", html.escape(b["schedule"])),
+        ("Structure", "Month 1: live machine learning training · Month 2: an end-to-end group project"),
+        ("Supervision", "Guided throughout by the Internship Supervisor"),
+        ("Programme fee", fee_line),
+    ]
+    table = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows)
+    return f"""<!doctype html><html><head><meta charset="utf-8"><title>Offer Letter – {e['name']}</title><style>
+{fonts}
+@page {{ size: A4; margin: 0; }}
+* {{ box-sizing: border-box; }}
+body {{ margin: 0; font-family: Outfit, 'Segoe UI', Arial, sans-serif; color: {INK}; font-size: 9.7pt; line-height: 1.42; }}
+.page {{ width: 210mm; height: 297mm; position: relative; padding: 11mm 17mm 0; overflow: hidden; background: #fff; }}
+.topbar {{ position: absolute; top: 0; left: 0; right: 0; height: 4mm; background: {NAVY}; }}
+.topbar::after {{ content: ""; position: absolute; left: 0; right: 0; bottom: -1.2mm; height: 1.2mm; background: {GOLD}; }}
+header {{ display: flex; justify-content: space-between; align-items: center; margin-top: 4mm; }}
+header img {{ height: 15mm; }}
+.contact {{ text-align: right; font-size: 8.4pt; color: {MUTED}; line-height: 1.45; }}
+.contact b {{ color: {NAVY}; font-weight: 600; }}
+.rule {{ height: 0.4mm; background: {GOLD}; margin: 4mm 0 3.5mm; opacity: .7; }}
+.meta {{ display: flex; justify-content: space-between; font-size: 9.2pt; color: {MUTED}; }}
+.meta b {{ color: {NAVY}; font-weight: 600; }}
+h1 {{ margin: 4.5mm 0 0.5mm; font-size: 17pt; letter-spacing: .14em; color: {NAVY}; font-weight: 700; text-align: center; }}
+.kicker {{ text-align: center; color: {GOLD_TXT}; font-size: 8.6pt; letter-spacing: .28em; font-weight: 600; text-transform: uppercase; }}
+.to {{ margin-top: 4.5mm; font-size: 9.7pt; line-height: 1.45; }}
+.to .name {{ font-size: 12pt; font-weight: 700; color: {NAVY}; }}
+.subject {{ margin: 3.5mm 0 2.4mm; font-weight: 600; color: {NAVY}; }}
+p {{ margin: 0 0 2.2mm; text-align: justify; }}
+table {{ width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 9.2pt; }}
+th, td {{ padding: 1.35mm 3mm; vertical-align: top; border-bottom: 0.25mm solid #E4DED1; }}
+th {{ width: 33mm; text-align: left; color: {NAVY}; font-weight: 600; background: {IVORY}; }}
+tr:first-child th, tr:first-child td {{ border-top: 0.6mm solid {NAVY}; }}
+.cols {{ display: flex; gap: 6mm; margin: 1mm 0 3mm; }}
+.box {{ flex: 1; background: {IVORY}; border-left: 1.2mm solid {TEAL}; padding: 2.2mm 3.2mm; font-size: 8.8pt; }}
+.box.gold {{ border-left-color: {GOLD}; }}
+.box h3 {{ margin: 0 0 1.2mm; font-size: 9.6pt; color: {NAVY}; letter-spacing: .04em; }}
+.box ul {{ margin: 0; padding-left: 4.2mm; }}
+.box li {{ margin: 0.5mm 0; }}
+.sign {{ margin-top: 2.5mm; display: flex; justify-content: space-between; align-items: flex-end; }}
+.sig {{ height: 12mm; display: block; margin: 1mm 0; }}
+.sig-space {{ height: 12mm; }}
+.signame {{ font-weight: 700; color: {NAVY}; }}
+.sigrole {{ font-size: 9pt; color: {MUTED}; }}
+.accept {{ font-size: 8.6pt; color: {MUTED}; text-align: right; max-width: 70mm; }}
+footer {{ position: absolute; left: 0; right: 0; bottom: 0; background: {NAVY}; color: #E9E4D8; font-size: 8pt;
+          padding: 3.6mm 17mm; display: flex; justify-content: space-between; }}
+footer b {{ color: {GOLD}; font-weight: 600; }}
+</style></head><body><div class="page">
+<div class="topbar"></div>
+<header>
+  <img src="{logo}" alt="Data Science Academia">
+  <div class="contact">
+    <b>Data Science Academia</b><br>
+    {html.escape(a['street'])},<br>{html.escape(a['locality'])} – {a['postal']}, {html.escape(a['region'])}<br>
+    {SENDER_EMAIL} · {s['phone']}
+  </div>
+</header>
+<div class="rule"></div>
+<div class="meta"><span>Ref: <b>{e['ref']}</b></span><span>Date: <b>{ISSUE_DATE}</b></span></div>
+
+<h1>INTERNSHIP OFFER LETTER</h1>
+<div class="kicker">Machine Learning Internship · {html.escape(b['months_display'])}</div>
+
+<div class="to">
+  To<br>
+  <span class="name">{e['name']}</span><br>
+  {e['degree']} {e['branch']} · {e['year']}<br>
+  {e['college']}, {e['university']}
+</div>
+
+<div class="subject">Subject: Offer of internship — Machine Learning Intern</div>
+
+<p>Dear {e['name']},</p>
+<p>We are pleased to offer you a place as a <b>Machine Learning Intern</b> in the {html.escape(b['name'])} of
+Data Science Academia. Your registration has been received and your place in the batch is confirmed. The internship is
+project-based and NEP 2020-aligned, and is designed to meet typical university internship-credit requirements.</p>
+<table>{table}</table>
+
+<div class="cols">
+  <div class="box"><h3>On completion you will receive</h3><ul>
+    <li>Internship Completion Certificate</li>
+    <li>Project Completion Certificate (with project title)</li>
+    <li>Project Documentation for your group project</li></ul></div>
+  <div class="box gold"><h3>What we ask of you</h3><ul>
+    <li>Attend the live sessions on time</li>
+    <li>Complete the exercises and contribute fully to your group project</li>
+    <li>Submit your own work and treat everyone with respect</li></ul></div>
+</div>
+
+<p>Your joining link and timetable will be sent to this email address and your WhatsApp number before the first session
+on <b>{b['start_display']}</b>. Please reply to this email to confirm that you accept this offer. For any questions,
+write to {SENDER_EMAIL} or call/WhatsApp {s['phone']}.</p>
+<p>We look forward to learning and building with you.</p>
+
+<div class="sign">
+  <div>Warm regards,<br>For <b>Data Science Academia</b>{sig}
+    <div class="signame">{SIGNATORY[0]}</div><div class="sigrole">{SIGNATORY[1]}</div></div>
+  <div class="accept">This letter is issued to the named intern only and is valid for the {html.escape(b['months_display'])} batch.</div>
+</div>
+
+<footer><span><b>Data Science Academia</b> · Chennai</span><span>datascienceacademia.in</span><span>{SENDER_EMAIL}</span></footer>
+</div></body></html>"""
+
+
+def main() -> None:
+    from playwright.sync_api import sync_playwright
+    s = site()
+    logo = logo_uri()
+    people = list(csv.DictReader(CSV.open(encoding="utf-8")))
+    OUT.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as pw:
+        br = pw.chromium.launch()
+        pg = br.new_page(viewport={"width": 794, "height": 1123}, device_scale_factor=2)
+        for p in people:
+            stem = p["ref"].replace("/", "-") + "_" + re.sub(r"[^A-Za-z0-9]+", "-", p["name"]).strip("-")
+            src = OUT / f"{stem}.html"
+            src.write_text(letter_html(p, s, logo), encoding="utf-8")
+            pg.goto(src.as_uri())
+            pg.wait_for_timeout(300)
+            overflow = pg.evaluate("document.querySelector('.page').scrollHeight > document.querySelector('.page').clientHeight + 1")
+            pg.pdf(path=str(OUT / f"{stem}.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
+            pg.screenshot(path=str(OUT / f"{stem}.png"), full_page=True)
+            src.unlink()
+            print(f"{stem}.pdf" + ("   ⚠ content overflows the page" if overflow else ""))
+        br.close()
+
+
+if __name__ == "__main__":
+    main()
