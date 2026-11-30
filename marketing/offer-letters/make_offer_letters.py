@@ -26,8 +26,13 @@ FONTS = ROOT / "tools/.fonts-ttf"
 
 ISSUE_DATE = "30 November 2026"
 SENDER_EMAIL = "internships@datascienceacademia.in"
-SIGNATORY = ("Ajay Mukund S", "Founder, Data Science Academia")
-SIGNATURE_IMG = ROOT / "docs/private/internship/signature.png"   # optional: a transparent PNG of the signature
+# (name, designation, signature image). Put each signature as a PNG (transparent or white background) in
+# docs/private/internship/signatures/ — git-ignored; a missing image leaves a blank space above the line.
+SIG_DIR = ROOT / "docs/private/internship/signatures"
+SIGNATORIES = [
+    ("Ajay Mukund S", "Founder, Data Science Academia", SIG_DIR / "ajay-mukund.png"),
+    ("Chamundeeswari", "[Designation]", SIG_DIR / "chamundeeswari.png"),
+]
 
 NAVY, TEAL, TEAL_TXT, GOLD, GOLD_TXT, IVORY, INK, MUTED = "#10263D", "#499A91", "#2E7A72", "#C9A970", "#6E5420", "#F6F3EC", "#282D30", "#5B6670"
 
@@ -60,8 +65,10 @@ def letter_html(p: dict, s: dict, logo: str) -> str:
     b = s["batch"]
     a = s["address"]
     e = {k: html.escape(v) for k, v in p.items()}
-    sig = (f'<img class="sig" src="{data_uri(SIGNATURE_IMG, "image/png")}" alt="">' if SIGNATURE_IMG.exists()
-           else '<div class="sig-space"></div>')
+    sig = ""
+    for name, role, img in SIGNATORIES:
+        mark = (f'<img class="sig" src="{data_uri(img, "image/png")}" alt="">' if img.exists() else '<div class="sig-space"></div>')
+        sig += f'<div class="signer">{mark}<div class="sigline"></div><div class="signame">{html.escape(name)}</div><div class="sigrole">{html.escape(role)}</div></div>'
     fonts = "".join(
         f"@font-face{{font-family:'{fam}';font-weight:{w};src:url({data_uri(FONTS / f, 'font/ttf')}) format('truetype');}}"
         for fam, w, f in [("Outfit", 400, "outfit-400.ttf"), ("Outfit", 600, "outfit-600.ttf"), ("Outfit", 700, "outfit-700.ttf")])
@@ -104,12 +111,14 @@ tr:first-child th, tr:first-child td {{ border-top: 0.6mm solid {NAVY}; }}
 .box h3 {{ margin: 0 0 1.2mm; font-size: 9.6pt; color: {NAVY}; letter-spacing: .04em; }}
 .box ul {{ margin: 0; padding-left: 4.2mm; }}
 .box li {{ margin: 0.5mm 0; }}
-.sign {{ margin-top: 2.5mm; display: flex; justify-content: space-between; align-items: flex-end; }}
-.sig {{ height: 12mm; display: block; margin: 1mm 0; }}
-.sig-space {{ height: 12mm; }}
+.sign {{ margin-top: 2mm; display: flex; justify-content: space-between; align-items: flex-end; }}
+.signer {{ width: 62mm; }}
+.sig {{ height: 14mm; max-width: 55mm; object-fit: contain; display: block; margin: 0 0 1mm; }}
+.sig-space {{ height: 15mm; }}
+.sigline {{ border-top: 0.3mm solid {NAVY}; width: 55mm; margin-bottom: 1.2mm; }}
 .signame {{ font-weight: 700; color: {NAVY}; }}
 .sigrole {{ font-size: 9pt; color: {MUTED}; }}
-.accept {{ font-size: 8.6pt; color: {MUTED}; text-align: right; max-width: 70mm; }}
+.accept {{ font-size: 8.2pt; color: {MUTED}; margin-top: 3mm; }}
 footer {{ position: absolute; left: 0; right: 0; bottom: 0; background: {NAVY}; color: #E9E4D8; font-size: 8pt;
           padding: 3.6mm 17mm; display: flex; justify-content: space-between; }}
 footer b {{ color: {GOLD}; font-weight: 600; }}
@@ -160,11 +169,9 @@ on <b>{b['start_display']}</b>. Please reply to this email to confirm that you a
 write to {SENDER_EMAIL} or call/WhatsApp {s['phone']}.</p>
 <p>We look forward to learning and building with you.</p>
 
-<div class="sign">
-  <div>Warm regards,<br>For <b>Data Science Academia</b>{sig}
-    <div class="signame">{SIGNATORY[0]}</div><div class="sigrole">{SIGNATORY[1]}</div></div>
-  <div class="accept">This letter is issued to the named intern only and is valid for the {html.escape(b['months_display'])} batch.</div>
-</div>
+<div>Warm regards,<br>For <b>Data Science Academia</b></div>
+<div class="sign">{sig}</div>
+<div class="accept">This letter is issued to the named intern only and is valid for the {html.escape(b['months_display'])} batch.</div>
 
 <footer><span><b>Data Science Academia</b> · Chennai</span><span>datascienceacademia.in</span><span>{SENDER_EMAIL}</span></footer>
 </div></body></html>"""
