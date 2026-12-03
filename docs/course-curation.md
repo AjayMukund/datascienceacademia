@@ -1,6 +1,6 @@
 # Student-portal course curation — status and how to resume
 
-_Last updated: 30 Nov 2026. Shelved after 11 of 18 courses. Resume on Thursday with **Deep Learning**._
+_Last updated: 3 Dec 2026. 12 of 18 courses done (Deep Learning finished 3 Dec). Next: **Computer Vision**._
 _This file is in `docs/`, which the website deploy does not publish (see `.github/workflows/deploy-pages.yml`)._
 
 ## 1. Where things stand
@@ -18,15 +18,15 @@ _This file is in `docs/`, which the website deploy does not publish (see `.githu
 | 9 | Excel | `excel` | ✅ done | cc75d6b | `excel-course.sql` | practice workbook (zip) |
 | 10 | Data Visualization | `dataviz` | ✅ done | 5e0e246 | `dataviz-course.sql` | Colab notebooks |
 | 11 | Azure for Data Science | `azure` | ✅ done | 1d5740d | `azure-course.sql` | — (needs an Azure account) |
-| 12 | Deep Learning | `dl` | ⏸ next | — | — | — |
-| 13 | Computer Vision | `cv` | ⏸ | — | — | — |
+| 12 | Deep Learning | `dl` | ✅ done | 3 Dec (see git log) | `dl-course.sql` | Colab notebooks |
+| 13 | Computer Vision | `cv` | ⏸ next | — | — | — |
 | 14 | Generative AI | `genai` | ⏸ | — | — | — |
 | 15 | Large Language Models | `llm` | ⏸ | — | — | — |
 | 16 | MLOps | `mlops` | ⏸ | — | — | — |
 | 17 | R Programming | `r` | ⏸ | — | — | — |
 | 18 | Reinforcement Learning | `rl` | ⏸ | — | — | — |
 
-All 11 finished courses are **live** on the site. The quiz SQL files live in `docs/private/sql/` (git-ignored).
+All 12 finished courses are **live** on the site. The quiz SQL files live in `docs/private/sql/` (git-ignored).
 **Owner decision (29 Nov):** nothing is run in Supabase until all 18 are done; then produce **one combined SQL file**
 (concatenate the 18 files in table order — each is a self-contained, re-runnable transaction) and the owner pastes it once.
 
@@ -87,6 +87,7 @@ Model-heavy courses (dl, cv, genai, llm) are slow on CPU; budget the time.
 | Python 3.10 (system) | Playwright + Chromium, pandas, scikit-learn, matplotlib |
 | `E:\dsa-scratch\nlpvenv` | torch 2.5.1 CPU, transformers 4.46, sentence-transformers, datasets (HF_HOME etc. on E:) |
 | `E:\dsa-scratch\dvvenv` | plotly 7.2, dash 4.5, dbc 2.0, kaleido 1.x (`BROWSER_PATH` = Playwright Chromium) |
+| `E:\dsa-scratch\dlvenv` | torch 2.14.1 CPU (newest for Python 3.10), transformers 5.x, ultralytics, peft, captum, optuna, onnxscript, PyG, gymnasium, gradio. PyTorch 2.9+ needs a newer VC++ runtime than this PC has (14.13): the venv-local `msvc-runtime` DLLs were copied into `torch\lib`. Prelude: `tools/curation/preludes/dl_prelude.py` |
 | `E:\dsa-scratch\azvenv` | Azure SDKs (azure-ai-ml, mldesigner, search, datafactory, cosmos, openai, purview-datamap), fairlearn |
 | Data | `E:\dsa-scratch\superstore_dl` (official Sample – Superstore), `gensim-data`, `hf`, `imdb-distilbert`, `sklearn` |
 | Microsoft Excel 2019 | drive with pywin32 on a copy of the workbook (charts via Chart.Export; formatted ranges via PDF + pymupdf) |
@@ -102,6 +103,9 @@ C: has little free space — keep environments and downloads on E:. Don't instal
 - Verify every claim in the tool itself (Excel numbers in Excel, SQL on Postgres, SDK calls against the installed SDK,
   prices from the Azure Retail Prices API) — several "obvious" figures were wrong.
 - Background web servers are blocked by the permission settings; previews render from file:// instead.
+- Run with current library versions (DL moved from nlpvenv's torch 2.5 to dlvenv): transformers 5 renamed `warmup_ratio` → `warmup_steps` (float), `torch_dtype` → `dtype`, and CLIP `get_*_features` now return an output object.
+- Wikimedia rate-limits scripted downloads (HTTP 429) — use PyTorch Hub, COCO or Ultralytics sample images.
+- `var(--fog)` is a TEXT colour in the portal theme — never a background (formula boxes use `var(--ink3)`).
 - Never commit `docs/private/` content or anything personal; the brand showcase PDF now lives in `docs/private/brand/`.
 
 ## 6. Other items waiting on the owner (not part of the curation)

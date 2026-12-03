@@ -21,4 +21,5 @@ Run from the repository root with the system Python unless a venv is named.
 | `doccheck.py <claims.py> [filter…]` | fetch official docs and show text around each claim (`claims_azure.py` example) |
 | `az_api_check.py` | offline checks of Azure SDK calls (azvenv) |
 | `az_prices.py <out.json>` | dump Azure Retail Prices API rows used by `tools/diagrams/azure_charts.py` |
-| `preludes/` | runner preludes: `dataviz_prelude.py` (Plotly→PNG, Dash test client, Superstore copy), `smoke_prelude.py` (caps training — never publish its outputs), `excel_prelude.py`, `tiny_prelude.py` |
+| `sq_to_tl.py <file.js>` | convert single-quoted `src:`/`solution:` strings to template literals (value-preserving) |
+| `preludes/` | runner preludes: `dataviz_prelude.py` (Plotly→PNG, Dash test client, Superstore copy), `smoke_prelude.py` (caps training — never publish its outputs), `excel_prelude.py`, `tiny_prelude.py`, `dl_prelude.py` (keeps datasets and models on E:) |
