@@ -1,6 +1,6 @@
 # Student-portal course curation — status and how to resume
 
-_Last updated: 3 Dec 2026. 15 of 18 courses done (Deep Learning, Computer Vision, R and Generative AI finished 3 Dec). Next: **Large Language Models**, then MLOps and RL._
+_Last updated: 3 Dec 2026. 16 of 18 courses done (Deep Learning, Computer Vision, R, Generative AI and Large Language Models finished 3 Dec). Next: **MLOps**, then RL._
 _This file is in `docs/`, which the website deploy does not publish (see `.github/workflows/deploy-pages.yml`)._
 
 ## 1. Where things stand
@@ -21,12 +21,12 @@ _This file is in `docs/`, which the website deploy does not publish (see `.githu
 | 12 | Deep Learning | `dl` | ✅ done | 3 Dec (see git log) | `dl-course.sql` | Colab notebooks |
 | 13 | Computer Vision | `cv` | ✅ done | 3 Dec (see git log) | `cv-course.sql` | Colab notebooks + sample-files script |
 | 14 | Generative AI | `genai` | ✅ done | 3 Dec (see git log) | `genai-course.sql` | Colab notebooks (T4 GPU for SD cells) |
-| 15 | Large Language Models | `llm` | ⏸ | — | — | — |
+| 15 | Large Language Models | `llm` | ✅ done | 3 Dec (see git log) | `llm-course.sql` | Colab notebooks (CPU; T4 GPU for `_colab.py` cells) |
 | 16 | MLOps | `mlops` | ⏸ | — | — | — |
 | 17 | R Programming | `r` | ✅ done | 3 Dec (see git log) | `r-course.sql` | Colab notebooks (R runtime) |
 | 18 | Reinforcement Learning | `rl` | ⏸ | — | — | — |
 
-All 13 finished courses are **live** on the site. The quiz SQL files live in `docs/private/sql/` (git-ignored).
+All 16 finished courses are **live** on the site. The quiz SQL files live in `docs/private/sql/` (git-ignored).
 **Owner decision (29 Nov):** nothing is run in Supabase until all 18 are done; then produce **one combined SQL file**
 (concatenate the 18 files in table order — each is a self-contained, re-runnable transaction) and the owner pastes it once.
 
@@ -110,6 +110,7 @@ C: has little free space — keep environments and downloads on E:. Don't instal
 - CV sample files: `tools/curation/preludes/cv_samples.py` builds every image/video from scikit-image's bundled public-domain/CC0 images (nothing redistributed); the same code is Lesson 1's first cell and every notebook's setup cell. `cv_prelude.py` runs it for the runner.
 - Windows torch 2.14 has only the onednn quantised engine: torchvision's INT8 models (fbgemm) cannot run here — they run on Colab/Linux. OpenCV 5's main package has no AKAZE.
 - GenAI: hosted image/video APIs change fast — gpt-image-1 was shut down 23 Oct 2026, DALL-E 12 May 2026, Sora Sep 2026; check the installed openai SDK's docstrings for current model names. invisible-watermark's `dwtDct` fails to decode on many photos — use `dwtDctSvd`. Cloning NVIDIA's StyleGAN repo + unpickling its model is blocked by the permission classifier (runs downloaded code) — keep such cells Colab-only (`# name.py` first line).
+- LLM (Dec 2026): OpenAI's gpt-4o / gpt-4.1 shut down 14 Jan 2027 and gpt-5 / gpt-5-mini on 11 Dec 2026 — lessons keep the model name in ONE constant (`MODEL = "gpt-6-luna"`) and use `max_completion_tokens`. Speech-API voices (tts-1, gpt-4o-mini-tts) end 6 Jan 2027; whisper-1 / gpt-4o-transcribe end Feb 2027 (→ gpt-transcribe). Runnable stand-ins without keys: Qwen2.5-0.5B-Instruct, all-MiniLM-L6-v2, ms-marco cross-encoder, chromadb's default embedding, MMS-TTS. LangChain 1.x moved chains/memory to `langchain_classic`; agents use `create_agent`. TRL 1.x: `processing_class=`, `SFTConfig(max_length, assistant_only_loss)`. ragas 0.4: `EvaluationDataset` + metric classes. In transformers 5, `tokenizer.apply_chat_template(...)` returns a dict (input_ids + attention_mask) — use `model.generate(**enc)` or `return_dict=False`.
 - Never commit `docs/private/` content or anything personal; the brand showcase PDF now lives in `docs/private/brand/`.
 
 ## 6. Other items waiting on the owner (not part of the curation)
