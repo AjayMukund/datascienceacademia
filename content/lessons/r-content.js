@@ -12,6 +12,7 @@ const L = window.DSA_LESSON_CONTENT;
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['r-w1-l1'] = {
+  colab: 'assets/notebooks/r/week-1.ipynb',
   duration_mins: 35,
   sections: [
     { type: 'text', body: `
@@ -30,6 +31,7 @@ L['r-w1-l1'] = {
 </ul>
 <p>Key shortcuts: <kbd>Ctrl+Enter</kbd> (run selected line), <kbd>Alt+-</kbd> (insert <code>&lt;-</code>), <kbd>Ctrl+Shift+M</kbd> (insert <code>%&gt;%</code> pipe). These three shortcuts alone will speed up your workflow dramatically.</p>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/rstudio-panes.svg`, alt:`RStudio's four panes: Source, Console, Environment/History and Files/Plots/Help`, caption:`Write in Source, run with Ctrl+Enter, and watch objects appear in the Environment pane.` },
     { type: 'code', lang: 'r', src: `# Your first R script — run each line with Ctrl+Enter
 print("Hello, Data Science Academia!")
 
@@ -48,9 +50,13 @@ enrolled <- TRUE
 cat("Student:", name, "| Score:", score, "\\n")
 cat("Enrolled:", enrolled, "\\n")`,
       out: `[1] "Hello, Data Science Academia!"
+[1] 5
+[1] 3.333333
+[1] 1024
 [1] 12
-Student: Priya Sharma | Score: 88.5
-Enrolled: TRUE` },
+[1] 42
+Student: Priya Sharma | Score: 88.5 
+Enrolled: TRUE ` },
     { type: 'text', body: `
 <h3>R vs Python: When to Use Each</h3>
 <table style="width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0">
@@ -76,13 +82,13 @@ Enrolled: TRUE` },
 <li>Stores your name, city, and current year in variables using <code>&lt;-</code></li>
 <li>Calculates your approximate age if born in 2002</li>
 <li>Stores a logical: <code>is_data_scientist &lt;- FALSE</code> (you're learning!)</li>
-<li>Uses <code>cat()</code> to print a formatted introduction: <em>"My name is Priya. I am from Chennai. I am 23 years old. Data scientist: FALSE"</em></li>
+<li>Uses <code>cat()</code> to print a formatted introduction: <em>"My name is Priya. I am from Chennai. I am 24 years old. Data scientist: FALSE"</em></li>
 <li>Uses <code>class()</code> and <code>typeof()</code> to inspect the type of each variable</li>
 </ol>`,
-      hint: `<code>cat()</code> pastes values together: <code>cat("Name:", name, "\\n")</code>. The <code>\\n</code> is a newline. Use <code>2025 - 2002</code> for the age calculation.`,
+      hint: `<code>cat()</code> pastes values together: <code>cat("Name:", name, "\\n")</code>. The <code>\\n</code> is a newline. Get the current year with <code>as.integer(format(Sys.Date(), "%Y"))</code> and subtract 2002.`,
       solution: `name <- "Priya"
 city <- "Chennai"
-year <- 2025
+year <- as.integer(format(Sys.Date(), "%Y"))   # the current year
 birth_year <- 2002
 age <- year - birth_year
 is_data_scientist <- FALSE
@@ -96,11 +102,14 @@ cat("Data scientist:", is_data_scientist, "\\n")
 cat("\\nTypes:\\n")
 cat("name    :", class(name), typeof(name), "\\n")
 cat("age     :", class(age),  typeof(age),  "\\n")
-cat("is_ds   :", class(is_data_scientist), "\\n")` }
+cat("is_ds   :", class(is_data_scientist), "\\n")` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Using setwd() in scripts`, wrong:`setwd("C:/Users/me/project")`, right:`an RStudio Project + relative paths`, why:`A hard-coded folder breaks on every other computer.` }, { title:`Saving the workspace`, wrong:`Save workspace image? → Yes`, right:`Tools → Global Options → never save .RData`, why:`Restoring old objects hides bugs; your script should rebuild everything.` }] },
+    { type:'resources', items:[{ title:`R for Data Science (2e) — Workflow: basics`, url:`https://r4ds.hadley.nz/workflow-basics.html`, kind:`Book` }, { title:`RStudio IDE User Guide`, url:`https://docs.posit.co/ide/user/`, kind:`Docs` }] }
   ]
 };
 
 L['r-w1-l2'] = {
+  colab: 'assets/notebooks/r/week-1.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -129,9 +138,13 @@ rep(c(1, 2), times = 3)       # 1 2 1 2 1 2
 # Vector length
 length(scores)   # 8
 length(cities)   # 5`,
-      out: `[1]  1  2  3  4  5  6  7  8  9 10
+      out: ` [1]  1  2  3  4  5  6  7  8  9 10
 [1] 0.00 0.25 0.50 0.75 1.00
-[1] 8` },
+[1] 10 20 30 40 50
+[1] 0 0 0 0 0
+[1] 1 2 1 2 1 2
+[1] 8
+[1] 5` },
     { type: 'text', body: `
 <h3>Vectorised Operations — R's Superpower</h3>
 <p>Operations on vectors apply element-by-element automatically. This is not a loop — it's a vectorised C operation under the hood, making it extremely fast even on millions of elements.</p>
@@ -152,19 +165,28 @@ mean(scores)   # 84.125
 sum(scores)    # 673
 max(scores)    # 95
 min(scores)    # 68
-sd(scores)     # standard deviation: 9.1
+sd(scores)     # standard deviation: 9.31
 var(scores)    # variance
 
 # Recycling — shorter vector repeats to match longer
 c(1,2,3,4,5,6) + c(10,20)   # c(11,22,13,24,15,26) — 10,20 recycles`,
-      out: `[1] TRUE FALSE FALSE TRUE TRUE FALSE TRUE FALSE
+      out: `[1]  93  97  81  90  96  73 100  83
+[1]  96.8 101.2  83.6  93.5 100.1  74.8 104.5  85.8
+[1]   3.875   7.875  -8.125   0.875   6.875 -16.125  10.875  -6.125
+[1]  TRUE  TRUE FALSE  TRUE  TRUE FALSE  TRUE FALSE
+[1] FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE
 [1] 84.125
+[1] 673
 [1] 95
-[1] 68` },
+[1] 68
+[1] 9.311092
+[1] 86.69643
+[1] 11 22 13 24 15 26` },
     { type: 'text', body: `
 <h3>Vector Indexing &amp; Subsetting</h3>
 <p>R uses <strong>1-based indexing</strong> (not 0-based like Python). You can index by position, logical vector, or name.</p>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/vector-indexing.svg`, alt:`A named vector of five scores and which elements four kinds of index keep`, caption:`Position, negative position, a TRUE/FALSE test or a name — and R counts from 1.` },
     { type: 'code', lang: 'r', src: `students <- c(priya=88, rajan=92, ananya=76, bala=85, chitra=91)
 
 # Positional indexing (1-based!)
@@ -184,12 +206,24 @@ students[c("priya","chitra")]  # 88 91
 # Modifying elements
 students["bala"] <- 90   # update Bala's score
 students`,
-      out: `priya
-   88
-priya ananya chitra
-   88     76     91
-priya  rajan   bala chitra
-   88     92     85     91` },
+      out: `priya 
+   88 
+ priya ananya chitra 
+    88     76     91 
+ priya ananya   bala chitra 
+    88     76     85     91 
+ rajan ananya   bala 
+    92     76     85 
+ priya  rajan   bala chitra 
+    88     92     85     91 
+ priya  rajan chitra 
+    88     92     91 
+ananya 
+    76 
+ priya chitra 
+    88     91 
+ priya  rajan ananya   bala chitra 
+    88     92     76     90     91 ` },
     { type: 'warn', body: `In R, <code>students[0]</code> returns an empty vector (not the first element). First element is <code>students[1]</code>. This is the single most common error for Python programmers switching to R.` },
     { type: 'exercise', title: 'Student Score Analysis',
       body: `<p>Given exam scores for 10 students: <code>c(85, 92, 67, 78, 95, 55, 88, 72, 91, 63)</code></p>
@@ -217,11 +251,14 @@ cat("Above avg:", sum(scores > mean(scores)), "students\\n")
 
 scaled <- (scores - min(scores)) / (max(scores) - min(scores)) * 100
 cat("\\nScaled scores:\\n")
-print(round(scaled, 1))` }
+print(round(scaled, 1))` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Indexing from 0`, wrong:`scores[0]`, right:`scores[1]`, why:`R counts from 1; scores[0] returns an empty vector, not an error.` }, { title:`Silent recycling`, wrong:`c(1, 2, 3) + c(10, 20)`, right:`make lengths match (or a multiple)`, why:`R recycles the shorter vector and only warns when lengths aren't multiples.` }] },
+    { type:'resources', items:[{ title:`Advanced R — Vectors`, url:`https://adv-r.hadley.nz/vectors-chap.html`, kind:`Book` }, { title:`Advanced R — Subsetting`, url:`https://adv-r.hadley.nz/subsetting.html`, kind:`Book` }] }
   ]
 };
 
 L['r-w1-l3'] = {
+  colab: 'assets/notebooks/r/week-1.ipynb',
   duration_mins: 35,
   sections: [
     { type: 'text', body: `
@@ -240,6 +277,7 @@ L['r-w1-l3'] = {
 <tr><td style="padding:.4rem .8rem"><code>complex</code></td><td style="padding:.4rem .8rem"><code>3+2i</code></td><td style="padding:.4rem .8rem">complex</td><td style="padding:.4rem .8rem">Rare in data science</td></tr>
 </tbody></table>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/type-coercion.svg`, alt:`Logical, integer, double and character in order, with examples of c() promoting mixed values`, caption:`Mixing types never fails silently in a way you can't predict: R always promotes upwards.` },
     { type: 'code', lang: 'r', src: `# Type coercion hierarchy: logical < integer < double < character
 # When you mix types, R promotes everything to the highest type
 c(TRUE, 1L, 3.14)          # all become double: 1.00 1.00 3.14
@@ -260,8 +298,17 @@ NA_character_  # character NA
 is.na(NA)      # TRUE
 is.na(42)      # FALSE`,
       out: `[1] 1.00 1.00 3.14
-[1] "TRUE" "1" "3.14" "hello"
+[1] "TRUE"  "1"     "3.14"  "hello"
+[1] 88.5
 [1] 3
+[1] "42"
+[1] FALSE
+[1] TRUE
+[1] TRUE
+[1] NA
+[1] NA
+[1] NA
+[1] TRUE
 [1] FALSE` },
     { type: 'text', body: `
 <h3>Factors — Categorical Data Done Right</h3>
@@ -288,10 +335,15 @@ levels(city)[1]  # "Mumbai" is now first
 # Converting factor to character or numeric
 as.character(city)[1:3]
 as.numeric(education)  # 2 3 4 2 1 3  (integer codes)`,
-      out: `city
-Bengaluru   Chennai     Delhi    Mumbai
-        1         1         2         3
-[1] TRUE` },
+      out: `[1] "Bengaluru" "Chennai"   "Delhi"     "Mumbai"   
+[1] 4
+city
+Bengaluru   Chennai     Delhi    Mumbai 
+        1         1         2         3 
+[1] TRUE
+[1] "Mumbai"
+[1] "Mumbai"    "Delhi"     "Bengaluru"
+[1] 2 3 4 2 1 3` },
     { type: 'tip', body: `Always use <code>stringsAsFactors = FALSE</code> (the default in R 4.0+) when reading CSV files. In older R, strings were automatically converted to factors — a major source of bugs. Check <code>R.version$major</code> to confirm you're on R 4+.` },
     { type: 'exercise', title: 'Categorical Data Analysis',
       body: `<p>You have survey data from 12 students:</p>
@@ -319,16 +371,19 @@ city <- factor(c("Mumbai","Delhi","Chennai","Mumbai","Bengaluru","Delhi",
 cat("Education distribution:\\n"); print(table(education))
 cat("\\nCity distribution:\\n");    print(table(city))
 cat("\\nMost common level:", names(which.max(table(education))), "\\n")
-cat("\\nCross-tabulation:\\n");    print(table(city, education))` }
+cat("\\nCross-tabulation:\\n");    print(table(city, education))` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Converting a factor of numbers`, wrong:`as.numeric(factor(c("10", "20")))`, right:`as.numeric(as.character(f))`, why:`as.numeric on a factor returns the level codes 1, 2 — not the values.` }, { title:`Testing for NA with ==`, wrong:`x == NA`, right:`is.na(x)`, why:`Any comparison with NA is NA, never TRUE.` }] },
+    { type:'resources', items:[{ title:`R for Data Science (2e) — Factors`, url:`https://r4ds.hadley.nz/factors.html`, kind:`Book` }, { title:`forcats — tools for factors`, url:`https://forcats.tidyverse.org/`, kind:`Docs` }] }
   ]
 };
 
 L['r-w1-l4'] = {
+  colab: 'assets/notebooks/r/week-1.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
 <h2>Control Flow — if/else, Loops &amp; Functions</h2>
-<p>R's control flow is similar to other languages, but there's one critical difference: in data analysis, you should use vectorised operations and the <code>apply</code> family instead of loops whenever possible. Loops in R are slower than C-level vectorised operations by 10–100x. Learn loops, then learn when NOT to use them.</p>
+<p>R's control flow is similar to other languages, but there's one critical difference: in data analysis, you should use vectorised operations and the <code>apply</code> family instead of loops whenever possible. A vectorised call runs one loop in compiled C code, so it is often 10–100× faster than the same work in an R <code>for</code> loop. Learn loops, then learn when NOT to use them.</p>
 <h3>if / else if / else</h3>
 ` },
     { type: 'code', lang: 'r', src: `# Standard if/else
@@ -355,9 +410,9 @@ letter_grade <- ifelse(scores >= 90, "A",
                 ifelse(scores >= 75, "B",
                 ifelse(scores >= 50, "C", "F")))
 cat(letter_grade, "\\n")   # B F A C B C B`,
-      out: `Grade: B
-Pass Fail Pass Fail Pass Fail Pass
-B F A C B C B` },
+      out: `Grade: B 
+Pass Fail Pass Fail Fail Fail Pass 
+B F A C C C B ` },
     { type: 'text', body: `<h3>for Loops and while Loops</h3><p>Use loops for sequential tasks where each step depends on the previous one. For applying a function to each element of a vector or list, use <code>sapply()</code> or <code>lapply()</code> instead — they're faster and more idiomatic R.</p>` },
     { type: 'code', lang: 'r', src: `# for loop — iterates over each element
 students <- c("Priya", "Rajan", "Ananya", "Bala")
@@ -386,12 +441,16 @@ for (i in 1:10) {
   cat(i, "")
 }
 # Output: 1 3 5 7`,
-      out: `Processing: Priya
-Processing: Rajan
-Priya scored 88 — PASS
-Rajan scored 72 — FAIL
-First n where n² >= 100: 10
-1 3 5 7` },
+      out: `Processing: Priya 
+Processing: Rajan 
+Processing: Ananya 
+Processing: Bala 
+Priya scored 88 — PASS 
+Rajan scored 72 — FAIL 
+Ananya scored 91 — PASS 
+Bala scored 65 — FAIL 
+First n where n² >= 100: 10 
+1 3 5 7 ` },
     { type: 'text', body: `<h3>Writing Functions in R</h3><p>Functions are first-class objects in R — you can pass them as arguments, return them from other functions, and store them in lists. The last expression evaluated in a function is its return value (the <code>return()</code> call is optional but recommended for clarity).</p>` },
     { type: 'code', lang: 'r', src: `# Basic function definition
 compute_grade <- function(score, max_score = 100) {
@@ -424,8 +483,9 @@ cat("N:", result$n, "| Mean:", result$mean, "| SD:", result$sd, "\\n")
 sapply(scores, compute_grade)   # vectorised application, returns vector`,
       out: `[1] "B"
 [1] "A"
-N: 6 | Mean: 79.67 | SD: 9.83
-[1] "B" "C" "A" "F" "B" "C"` },
+N: 6 | Mean: 79.67 | SD: 9.83 
+[1] "B" "C" "A" "C" "B" "B"` },
+    { type:'figure', src:`assets/lessons/r/diagrams/apply-family.svg`, alt:`for, ifelse, sapply, vapply and lapply compared by what they return`, caption:`Choose the iteration tool by the shape of the result you want back.` },
     { type: 'tip', body: `Prefer <code>sapply()</code> over for loops when applying a function to each element of a vector. <code>sapply()</code> tries to simplify the result to a vector/matrix; <code>lapply()</code> always returns a list. Use <code>vapply()</code> in production code — it requires you to specify the expected output type, making it safer.` },
     { type: 'exercise', title: 'BMI Calculator with Functions',
       body: `<p>Write two functions:</p>
@@ -456,11 +516,14 @@ result <- data.frame(
   weight = weights, height = heights,
   bmi = bmi_vals, category = categories
 )
-print(result)` }
+print(result)` },
+    { type:'mistakes', lang:`r`, items:[{ title:`1:length(x) on an empty vector`, wrong:`for (i in 1:length(x))`, right:`for (i in seq_along(x))`, why:`If x is empty, 1:0 loops over 1 and 0.` }, { title:`Growing a vector in a loop`, wrong:`out <- c(out, value)`, right:`out <- numeric(n); out[i] <- value  (or sapply)`, why:`Appending copies the vector every time — slow for big loops.` }] },
+    { type:'resources', items:[{ title:`R for Data Science (2e) — Functions`, url:`https://r4ds.hadley.nz/functions.html`, kind:`Book` }, { title:`Advanced R — Control flow`, url:`https://adv-r.hadley.nz/control-flow.html`, kind:`Book` }] }
   ]
 };
 
 L['r-w1-l5'] = {
+  colab: 'assets/notebooks/r/week-1.ipynb',
   duration_mins: 35,
   sections: [
     { type: 'text', body: `
@@ -485,17 +548,26 @@ paste(c("a","b","c"), collapse="-")  # "a-b-c"
 # Splitting and searching
 strsplit("Mumbai,Delhi,Chennai", ",")[[1]]  # "Mumbai" "Delhi" "Chennai"
 grepl("^[A-Z]", c("Mumbai","delhi","Chennai"))  # TRUE FALSE TRUE
-sub("Dr\\.", "Prof.", "Dr. Sharma")          # "Prof. Sharma"
+sub("Dr\\\\.", "Prof.", "Dr. Sharma")          # "Prof. Sharma"
 gsub("[aeiou]", "*", "banana")               # "b*n*n*"
 
 # sprintf — like Python f-strings but older
 sprintf("Name: %-15s | Score: %5.2f%%", "Priya", 88.5)`,
-      out: `[1] "score_1" "score_2" "score_3"
+      out: `[1] 16
+[1] 12
+[1] "HELLO"
+[1] "world"
+[1] "hello"
+[1] "Data Science"
+[1] "score_1" "score_2" "score_3"
 [1] "a-b-c"
-[1] "Mumbai" "Delhi" "Chennai"
+[1] "Mumbai"  "Delhi"   "Chennai"
+[1]  TRUE FALSE  TRUE
 [1] "Prof. Sharma"
-[1] "Name: Priya            | Score: 88.50%"` },
+[1] "b*n*n*"
+[1] "Name: Priya           | Score: 88.50%"` },
     { type: 'text', body: `<h3>stringr — The Tidyverse String Package</h3><p><code>stringr</code> provides a consistent interface: all functions start with <code>str_</code>, all take the string as the first argument (pipe-friendly), and all return predictable types.</p>` },
+    { type:'figure', src:`assets/lessons/r/diagrams/stringr-toolkit.svg`, alt:`stringr functions for cleaning, detecting, extracting, replacing and splitting, with base R equivalents`, caption:`Same jobs, two vocabularies — stringr's names are easier to remember.` },
     { type: 'code', lang: 'r', src: `library(stringr)
 
 emails <- c("priya@dsa.in", "RAJAN@dsa.in", "  ananya@dsa.in  ", "bala@DSA.IN")
@@ -504,20 +576,27 @@ emails <- c("priya@dsa.in", "RAJAN@dsa.in", "  ananya@dsa.in  ", "bala@DSA.IN")
 str_trim(emails)                       # remove whitespace
 str_to_lower(emails)                   # all lowercase
 str_length(emails)                     # character count
-str_detect(emails, "@dsa\\.in$")       # ends with @dsa.in?
+str_detect(emails, "@dsa\\\\.in$")       # ends with @dsa.in?
 str_extract(emails, "^[^@]+")          # extract username before @
-str_replace_all(emails, "DSA", "dsa")  # case-insensitive normalise
+str_replace_all(emails, "DSA", "dsa")  # fixes the upper-case "DSA" — but not "Dsa" (regex is case-sensitive)
 
 # Clean the email column in a pipeline (preview of Week 3)
 clean_emails <- emails |>
   str_trim() |>
   str_to_lower()
 print(clean_emails)`,
-      out: `[1] "priya@dsa.in"   "rajan@dsa.in"   "ananya@dsa.in"   "bala@dsa.in"
-[1] TRUE TRUE TRUE TRUE
-[1] "priya@dsa.in" "rajan@dsa.in" "ananya@dsa.in" "bala@dsa.in"` },
+      out: `[1] "priya@dsa.in"  "RAJAN@dsa.in"  "ananya@dsa.in" "bala@DSA.IN"  
+[1] "priya@dsa.in"      "rajan@dsa.in"      "  ananya@dsa.in  "
+[4] "bala@dsa.in"      
+[1] 12 12 17 11
+[1]  TRUE  TRUE FALSE FALSE
+[1] "priya"    "RAJAN"    "  ananya" "bala"    
+[1] "priya@dsa.in"      "RAJAN@dsa.in"      "  ananya@dsa.in  "
+[4] "bala@dsa.IN"      
+[1] "priya@dsa.in"  "rajan@dsa.in"  "ananya@dsa.in" "bala@dsa.in"  ` },
     { type: 'text', body: `<h3>Getting Help in R</h3><p>R's help system is comprehensive and always available offline. Knowing how to read documentation is a core skill.</p>` },
-    { type: 'code', lang: 'r', src: `# Help for a function
+    { type: 'code', lang: 'r', src: `# getting_help.R — run these lines one at a time in the RStudio console (they open help pages and browsers)
+# Help for a function
 ?mean              # opens help pane in RStudio
 help("lm")         # same
 help.search("correlation")    # search all installed packages
@@ -563,7 +642,9 @@ raw <- c("  DSA001 | PRIYA SHARMA | priya@dsa.in | 88  ",
 records <- lapply(raw, clean_record)
 for (r in records) {
   cat(sprintf("%-10s %-20s %-25s %d\\n", r$id, r$name, r$email, r$score))
-}` }
+}` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Single backslash in a regex`, wrong:`sub("Dr\\.", "Prof.", x)`, right:`sub("Dr\\\\.", "Prof.", x)`, why:`R strings need \\\\ to produce one backslash for the regex engine; \\. is a syntax error.` }, { title:`Assuming case-insensitive matching`, wrong:`str_detect(x, "dsa")`, right:`str_detect(x, regex("dsa", ignore_case = TRUE))`, why:`Regex matching is case-sensitive by default.` }] },
+    { type:'resources', items:[{ title:`R for Data Science (2e) — Strings`, url:`https://r4ds.hadley.nz/strings.html`, kind:`Book` }, { title:`stringr — regular expressions`, url:`https://stringr.tidyverse.org/articles/regular-expressions.html`, kind:`Docs` }] }
   ]
 };
 
@@ -572,6 +653,7 @@ for (r in records) {
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['r-w2-l1'] = {
+  colab: 'assets/notebooks/r/week-2.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -579,6 +661,7 @@ L['r-w2-l1'] = {
 <p>A matrix is a 2D vector — all elements must be the same type. Matrices are fundamental in statistical computing: linear algebra, covariance matrices, and model coefficients are all represented as matrices in R.</p>
 <h3>Creating Matrices</h3>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/matrix-fill.svg`, alt:`The numbers 1 to 12 filled into a 3×4 matrix column by column, and row by row with byrow = TRUE`, caption:`R fills matrices down the columns unless you say byrow = TRUE.` },
     { type: 'code', lang: 'r', src: `# Create a matrix — filled column by column by default
 m <- matrix(1:12, nrow = 3, ncol = 4)
 m
@@ -604,7 +687,19 @@ t(m)         # transpose: 4x3 matrix`,
       out: `     [,1] [,2] [,3] [,4]
 [1,]    1    4    7   10
 [2,]    2    5    8   11
-[3,]    3    6    9   12` },
+[3,]    3    6    9   12
+     [,1] [,2] [,3] [,4]
+[1,]    1    2    3    4
+[2,]    5    6    7    8
+[3,]    9   10   11   12
+[1] 3 4
+[1] 3
+[1] 4
+     [,1] [,2] [,3]
+[1,]    1    2    3
+[2,]    4    5    6
+[3,]    7    8    9
+[4,]   10   11   12` },
     { type: 'code', lang: 'r', src: `# Matrix arithmetic
 A <- matrix(c(1,2,3,4), nrow=2)
 B <- matrix(c(5,6,7,8), nrow=2)
@@ -629,12 +724,28 @@ exam_scores <- matrix(
 exam_scores["Midterm", "Rajan"]   # 92
 exam_scores["Final",  ]           # all final scores
 apply(exam_scores, 2, mean)        # mean per student (margin=2 = columns)`,
-      out: `     Priya Rajan Ananya
-Midterm    88    92     76
-Final      85    91     79
-
-Midterm Final
-  85.0  91.0  79.0` },
+      out: `     [,1] [,2]
+[1,]    6   10
+[2,]    8   12
+     [,1] [,2]
+[1,]    5   21
+[2,]   12   32
+     [,1] [,2]
+[1,]   23   31
+[2,]   34   46
+     [,1] [,2]
+[1,]    1    2
+[2,]    3    4
+[1] -2
+     [,1] [,2]
+[1,]   -2  1.5
+[2,]    1 -0.5
+[1] 1 4
+[1] 76
+ Priya  Rajan Ananya 
+    92     85     79 
+ Priya  Rajan Ananya 
+  90.0   80.5   85.0 ` },
     { type: 'tip', body: `The <code>apply(matrix, margin, function)</code> function applies a function across rows (margin=1) or columns (margin=2). This is the matrix equivalent of <code>sapply()</code> and is far faster than a for loop over rows or columns.` },
     { type: 'exercise', title: 'Marks Matrix Operations',
       body: `<p>Create a 4×5 marks matrix for 4 subjects (Maths, Python, Statistics, R) and 5 students (Arjun, Priya, Rajan, Ananya, Bala). Use these marks:</p>
@@ -664,11 +775,14 @@ subject_avg <- apply(marks, 1, mean)
 cat("Student averages:\\n"); print(round(student_avg, 1))
 cat("\\nSubject averages:\\n"); print(round(subject_avg, 1))
 cat("\\nBest student:", names(which.max(student_avg)), "\\n")
-cat("Hardest subject:", names(which.min(subject_avg)), "\\n")` }
+cat("Hardest subject:", names(which.min(subject_avg)), "\\n")` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Using * for matrix multiplication`, wrong:`A * B`, right:`A %*% B`, why:`* multiplies element by element.` }, { title:`Forgetting the fill order`, wrong:`matrix(1:6, nrow = 2)  # expecting rows 1 2 3`, right:`matrix(1:6, nrow = 2, byrow = TRUE)`, why:`Matrices fill column by column by default.` }] },
+    { type:'resources', items:[{ title:`An Introduction to R — Arrays and matrices`, url:`https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Arrays-and-matrices`, kind:`Docs` }, { title:`Advanced R — Vectors (attributes and dimensions)`, url:`https://adv-r.hadley.nz/vectors-chap.html#attributes`, kind:`Book` }] }
   ]
 };
 
 L['r-w2-l2'] = {
+  colab: 'assets/notebooks/r/week-2.ipynb',
   duration_mins: 35,
   sections: [
     { type: 'text', body: `
@@ -676,6 +790,7 @@ L['r-w2-l2'] = {
 <p>A list can hold any combination of types — a number, a character, a vector, another list, a function. Lists are R's equivalent of Python dictionaries and are the backbone of how R models return results: <code>lm()</code>, <code>t.test()</code>, and most model functions return complex lists.</p>
 <h3>Creating and Accessing Lists</h3>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/list-access.svg`, alt:`A student list and what single brackets, double brackets and the dollar sign return`, caption:`[ ] returns a smaller list; [[ ]] and $ return the element itself.` },
     { type: 'code', lang: 'r', src: `# A student record as a list
 student <- list(
   id      = "DSA001",
@@ -702,6 +817,10 @@ school$batch$year               # 2025
 school[["students"]][[1]]$name  # "Priya Sharma"`,
       out: `[1] "Priya Sharma"
 [1] 88 92 85 79
+$name
+[1] "Priya Sharma"
+
+[1] "Priya Sharma"
 [1] 2025
 [1] "Priya Sharma"` },
     { type: 'code', lang: 'r', src: `# Modifying lists
@@ -728,8 +847,16 @@ names_vec <- sapply(students, function(s) s$name)
 score_vec <- sapply(students, function(s) s$score)
 cat("Names:", names_vec, "\\n")
 cat("Scores:", score_vec, "\\n")`,
-      out: `Names: Priya Rajan Ananya
-Scores: 88 72 91` },
+      out: `[1] 5
+[1] "id"     "name"   "city"   "active" "phone" 
+List of 5
+ $ id    : chr "DSA001"
+ $ name  : chr "Priya Sharma"
+ $ city  : chr "Bengaluru"
+ $ active: logi TRUE
+ $ phone : chr "+91 99887 65432"
+Names: Priya Rajan Ananya 
+Scores: 88 72 91 ` },
     { type: 'exercise', title: 'Student Registry as Nested List',
       body: `<p>Create a list <code>registry</code> containing 3 student records. Each student should have: <code>id</code>, <code>name</code>, <code>courses</code> (a character vector of 2–3 courses), <code>scores</code> (named numeric vector), and <code>active</code> (logical).</p>
 <ol>
@@ -758,11 +885,14 @@ for (i in seq_along(registry)) {
   avg <- mean(registry[[i]]$scores)
   registry[[i]]$overall_grade <- if (avg >= 85) "A" else if (avg >= 70) "B" else "C"
 }
-sapply(registry, function(s) s$overall_grade)` }
+sapply(registry, function(s) s$overall_grade)` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Single brackets for an element`, wrong:`student["scores"] * 2`, right:`student[["scores"]] * 2`, why:`[ ] returns a list, and you can't do arithmetic on a list.` }, { title:`Partial matching with $`, wrong:`student$sc  # quietly returns scores`, right:`student[["scores"]]`, why:`$ on lists does partial name matching; [[ ]] requires the exact name.` }] },
+    { type:'resources', items:[{ title:`Advanced R — Lists`, url:`https://adv-r.hadley.nz/vectors-chap.html#lists`, kind:`Book` }, { title:`Advanced R — Selecting a single element`, url:`https://adv-r.hadley.nz/subsetting.html#subset-single`, kind:`Book` }] }
   ]
 };
 
 L['r-w2-l3'] = {
+  colab: 'assets/notebooks/r/week-2.ipynb',
   duration_mins: 45,
   sections: [
     { type: 'text', body: `
@@ -770,6 +900,7 @@ L['r-w2-l3'] = {
 <p>The data frame is R's central data structure for data analysis — a list of equal-length vectors, displayed as a table. Every column can be a different type. This maps directly to a spreadsheet, a SQL table, or a pandas DataFrame. The tidyverse's <strong>tibble</strong> is a modern, stricter data frame that prints more sensibly and never creates row names.</p>
 <h3>Creating Data Frames</h3>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/dataframe-anatomy.svg`, alt:`A data frame with four typed columns and three rows`, caption:`Columns are vectors of one type; rows are observations.` },
     { type: 'code', lang: 'r', src: `# Create a data frame
 students <- data.frame(
   id     = paste0("DSA00", 1:5),
@@ -788,10 +919,29 @@ str(students)        # compact structure display
 summary(students)    # summary statistics per column
 head(students, 3)    # first 3 rows
 tail(students, 2)    # last 2 rows`,
-      out: `'data.frame':	5 obs. of  5 variables:
+      out: `[1] 5
+[1] 5
+[1] 5 5
+'data.frame':	5 obs. of  5 variables:
  $ id    : chr  "DSA001" "DSA002" "DSA003" "DSA004" ...
  $ name  : chr  "Priya" "Rajan" "Ananya" "Bala" ...
- $ score : num  88 72 91 65 83` },
+ $ city  : chr  "Mumbai" "Delhi" "Bengaluru" "Chennai" ...
+ $ score : num  88 72 91 65 83
+ $ active: logi  TRUE TRUE FALSE TRUE TRUE
+         id           name          city       score        active       
+ Length   :5   Length   :5   Length   :5   Min.   :65.0   Mode :logical  
+ N.unique :5   N.unique :5   N.unique :5   1st Qu.:72.0   FALSE:1        
+ N.blank  :0   N.blank  :0   N.blank  :0   Median :83.0   TRUE :4        
+ Min.nchar:6   Min.nchar:4   Min.nchar:5   Mean   :79.8                  
+ Max.nchar:6   Max.nchar:6   Max.nchar:9   3rd Qu.:88.0                  
+                                           Max.   :91.0                  
+      id   name      city score active
+1 DSA001  Priya    Mumbai    88   TRUE
+2 DSA002  Rajan     Delhi    72   TRUE
+3 DSA003 Ananya Bengaluru    91  FALSE
+      id   name      city score active
+4 DSA004   Bala   Chennai    65   TRUE
+5 DSA005 Chitra Hyderabad    83   TRUE` },
     { type: 'code', lang: 'r', src: `# Accessing data frame elements
 students$name              # column as vector (most common)
 students[["score"]]        # same, by name
@@ -818,9 +968,33 @@ tb <- tibble(                # create directly
   y = x * 2,                 # can reference previous columns!
   z = sqrt(y)
 )`,
-      out: `     id   name       city score active grade scaled
-2 DSA002  Rajan      Delhi    72   TRUE  Fail   0.27
-4 DSA004   Bala    Chennai    65   TRUE  Fail   0.00` },
+      out: `[1] "Priya"  "Rajan"  "Ananya" "Bala"   "Chitra"
+[1] 88 72 91 65 83
+[1] "Mumbai"    "Delhi"     "Bengaluru" "Chennai"   "Hyderabad"
+      id  name   city score active
+1 DSA001 Priya Mumbai    88   TRUE
+      id   name      city score active
+1 DSA001  Priya    Mumbai    88   TRUE
+3 DSA003 Ananya Bengaluru    91  FALSE
+5 DSA005 Chitra Hyderabad    83   TRUE
+      id   name      city score active
+1 DSA001  Priya    Mumbai    88   TRUE
+3 DSA003 Ananya Bengaluru    91  FALSE
+5 DSA005 Chitra Hyderabad    83   TRUE
+[1] "Priya"
+    name score
+1  Priya    88
+2  Rajan    72
+4   Bala    65
+5 Chitra    83
+# A tibble: 5 × 7
+  id     name   city      score active grade scaled
+  <chr>  <chr>  <chr>     <dbl> <lgl>  <chr>  <dbl>
+1 DSA001 Priya  Mumbai       88 TRUE   Pass    0.88
+2 DSA002 Rajan  Delhi        72 TRUE   Fail    0.27
+3 DSA003 Ananya Bengaluru    91 FALSE  Pass    1   
+4 DSA004 Bala   Chennai      65 TRUE   Fail    0   
+5 DSA005 Chitra Hyderabad    83 TRUE   Pass    0.69` },
     { type: 'tip', body: `Use <code>tibble::glimpse(df)</code> instead of <code>str(df)</code> — it shows one variable per row with type annotations, truncates long values, and works with tibbles and data frames equally. Install once with <code>install.packages("tibble")</code>, then use freely.` },
     { type: 'exercise', title: 'Student Performance Data Frame',
       body: `<p>Create a data frame with 8 student records including: <code>name</code>, <code>batch</code> (A or B), <code>python_score</code>, <code>r_score</code>, <code>sql_score</code>.</p>
@@ -852,11 +1026,14 @@ cat("\\nSorted by average (desc):\\n")
 print(df[order(-df$average), c("name","batch","average","result")])
 
 cat("\\nResult counts:\\n"); print(table(df$result))
-cat("\\nAvg score by batch:\\n"); print(tapply(df$average, df$batch, mean))` }
+cat("\\nAvg score by batch:\\n"); print(tapply(df$average, df$batch, mean))` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Dropping to a vector by accident`, wrong:`df[, "score"]  # sometimes you wanted a data frame`, right:`df[, "score", drop = FALSE]`, why:`Selecting one column of a data.frame with [ , ] returns a vector.` }, { title:`Forgetting the comma when filtering rows`, wrong:`df[df$score > 80]`, right:`df[df$score > 80, ]`, why:`Without the comma R selects columns, not rows.` }] },
+    { type:'resources', items:[{ title:`tibble documentation`, url:`https://tibble.tidyverse.org/`, kind:`Docs` }, { title:`R for Data Science (2e) — Data transformation`, url:`https://r4ds.hadley.nz/data-transform.html`, kind:`Book` }] }
   ]
 };
 
 L['r-w2-l4'] = {
+  colab: 'assets/notebooks/r/week-2.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -864,19 +1041,27 @@ L['r-w2-l4'] = {
 <p>Real analysis starts with data that lives in files or databases. R has excellent support for every common data format. The rule of thumb: use <code>readr</code> for CSVs (faster than base R, better type inference), <code>readxl</code> for Excel, and <code>arrow</code> for Parquet/large files.</p>
 <h3>Reading CSV Files</h3>
 ` },
-    { type: 'code', lang: 'r', src: `library(readr)   # part of tidyverse
+    { type:'figure', src:`assets/lessons/r/diagrams/file-formats.svg`, alt:`Which R function reads CSV, Excel, RDS, very large files and databases`, caption:`Pick the reader by the file — and declare the column types for anything you will rerun.` },
+    { type: 'code', lang: 'r', src: `library(readr)   # part of the tidyverse
 
-# Base R — slower but always available
-students_base <- read.csv("students.csv", stringsAsFactors = FALSE)
+# A small CSV to practise on (in real work the file already exists)
+write_csv(data.frame(
+  id    = c("S001", "S002", "S003"),
+  name  = c("Priya", "Rajan", "Ananya"),
+  score = c(88, 72, 91),
+  date  = c("2025-01-06", "2025-01-07", "2025-01-08")
+), "students.csv")
+readLines("students.csv")   # see the raw text
 
-# readr — faster, better defaults, shows column types
-students <- read_csv("students.csv")
-# readr shows: "── Column specification ──────────────────────────
-# Delimiter: ","
-# chr (2): name, city
-# dbl (2): score, age
+# Base R — always available; reads dates as plain text
+students_base <- read.csv("students.csv")
+str(students_base)
 
-# Controlling types explicitly
+# readr — faster, better defaults, tells you the column types it guessed
+students <- read_csv("students.csv", show_col_types = FALSE)
+spec(students)
+
+# Controlling types explicitly (recommended for production code)
 students <- read_csv("students.csv",
   col_types = cols(
     id    = col_character(),
@@ -885,52 +1070,81 @@ students <- read_csv("students.csv",
     date  = col_date(format = "%Y-%m-%d")
   )
 )
+students
 
 # Writing CSV
-write_csv(students, "students_clean.csv")   # readr: no row numbers
-write.csv(students, "students_r.csv", row.names = FALSE)  # base R
-
-# Quick demo: create and re-read a file
-tmp <- data.frame(
-  name  = c("Priya","Rajan","Ananya"),
-  score = c(88, 72, 91)
+write_csv(students, "students_clean.csv")                 # readr: no row numbers
+write.csv(students, "students_r.csv", row.names = FALSE)  # base R`,
+      out: `[1] "id,name,score,date"        "S001,Priya,88,2025-01-06" 
+[3] "S002,Rajan,72,2025-01-07"  "S003,Ananya,91,2025-01-08"
+'data.frame':	3 obs. of  4 variables:
+ $ id   : chr  "S001" "S002" "S003"
+ $ name : chr  "Priya" "Rajan" "Ananya"
+ $ score: int  88 72 91
+ $ date : chr  "2025-01-06" "2025-01-07" "2025-01-08"
+cols(
+  id = col_character(),
+  name = col_character(),
+  score = col_double(),
+  date = col_date(format = "")
 )
-write_csv(tmp, "demo.csv")
-readLines("demo.csv")   # see the raw text`,
-      out: `[1] "name,score"
-[1] "Priya,88"
-[1] "Rajan,72"
-[1] "Ananya,91"` },
+# A tibble: 3 × 4
+  id    name   score date      
+  <chr> <chr>  <dbl> <date>    
+1 S001  Priya     88 2025-01-06
+2 S002  Rajan     72 2025-01-07
+3 S003  Ananya    91 2025-01-08` },
     { type: 'code', lang: 'r', src: `library(readxl)
 
-# Reading Excel — .xls and .xlsx
-students_xl <- read_excel("students.xlsx")
-students_xl <- read_excel("students.xlsx",
-  sheet = "Sheet1",    # or sheet number
-  range = "A1:E100",   # specific cell range
-  na    = c("", "N/A", "-")  # what counts as NA
+# Reading Excel — .xls and .xlsx. readxl ships an example workbook we can use:
+path <- readxl_example("datasets.xlsx")
+excel_sheets(path)                       # list all sheets
+
+quakes_xl <- read_excel(path, sheet = "quakes")
+head(quakes_xl, 3)
+
+read_excel(path,
+  sheet = "mtcars",                      # or a sheet number
+  range = "A1:D6",                       # a specific cell range
+  na    = c("", "N/A", "-")              # what counts as missing
 )
 
-# List all sheets
-excel_sheets("students.xlsx")
+# R's native binary format — fastest read/write, keeps every R attribute
+saveRDS(students, "students.rds")
+students2 <- readRDS("students.rds")
+identical(students, students2)
 
-# R's native binary format — fastest read/write
-saveRDS(students, "students.rds")    # save
-students2 <- readRDS("students.rds") # load — preserves all R attributes
+# Reading straight from a URL (public datasets)
+# sw <- read_csv("https://raw.githubusercontent.com/tidyverse/dplyr/main/data-raw/starwars.csv")
 
-# Reading from URL (for public datasets)
-library(readr)
-url <- "https://raw.githubusercontent.com/tidyverse/dplyr/main/data-raw/starwars.csv"
-# sw <- read_csv(url)   # read directly from internet
-
-# Useful for large files: skip rows, use only needed columns
-big <- read_csv("big_file.csv",
-  n_max   = 1000,          # only first 1000 rows
-  skip    = 5,             # skip 5 header rows
-  col_select = c(name, score, date)  # only these columns
+# Large files: read only what you need
+read_csv("students.csv",
+  n_max      = 2,                        # only the first 2 rows
+  col_select = c(name, score),           # only these columns
+  show_col_types = FALSE
 )`,
-      out: `[1] "Sheet1" "Sheet2" "Summary"` },
-    { type: 'warn', body: `When reading large CSVs with base R <code>read.csv()</code>, it reads the entire file into memory. For files &gt; 500 MB, use <code>data.table::fread()</code> (10x faster than <code>readr</code>) or <code>arrow::read_parquet()</code> for Parquet files. In the tidyverse era, always try <code>readr</code> first.` },
+      out: `[1] "mtcars"   "chickwts" "quakes"  
+# A tibble: 3 × 5
+    lat  long depth   mag stations
+  <dbl> <dbl> <dbl> <dbl>    <dbl>
+1 -20.4  182.   562   4.8       41
+2 -20.6  181.   650   4.2       15
+3 -26    184.    42   5.4       43
+# A tibble: 5 × 4
+    mpg   cyl  disp    hp
+  <dbl> <dbl> <dbl> <dbl>
+1  21       6   160   110
+2  21       6   160   110
+3  22.8     4   108    93
+4  21.4     6   258   110
+5  18.7     8   360   175
+[1] FALSE
+# A tibble: 2 × 2
+  name  score
+  <chr> <dbl>
+1 Priya    88
+2 Rajan    72` },
+    { type: 'warn', body: `When reading large CSVs with base R <code>read.csv()</code>, it reads the entire file into memory. For files &gt; 500 MB, use <code>data.table::fread()</code> or Parquet files with <code>arrow::read_parquet()</code> — both are built for very large data. <code>readr</code> (version 2+, built on vroom) is itself fast, so try it first.` },
     { type: 'exercise', title: 'Multi-Source Data Load',
       body: `<p>Write R code that:</p>
 <ol>
@@ -961,11 +1175,14 @@ df_rds <- readRDS("students.rds")
 cat("CSV rows:", nrow(df_csv), "\\n")
 cat("Complete cases:", sum(complete.cases(df_csv)), "\\n")
 cat("NAs per column:\\n"); print(colSums(is.na(df_csv)))
-cat("CSV == RDS:", isTRUE(all.equal(df_csv, df_rds)), "\\n")` }
+cat("CSV == RDS:", isTRUE(all.equal(df_csv, df_rds)), "\\n")` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Letting R guess types for production files`, wrong:`read_csv("sales.csv")`, right:`read_csv("sales.csv", col_types = cols(...))`, why:`Guesses change when the data change; declared types fail loudly instead.` }, { title:`Writing row numbers into CSVs`, wrong:`write.csv(df, "out.csv")`, right:`write.csv(df, "out.csv", row.names = FALSE)`, why:`Base R adds an unnamed index column that becomes '...1' on re-reading.` }] },
+    { type:'resources', items:[{ title:`R for Data Science (2e) — Data import`, url:`https://r4ds.hadley.nz/data-import.html`, kind:`Book` }, { title:`readxl documentation`, url:`https://readxl.tidyverse.org/`, kind:`Docs` }] }
   ]
 };
 
 L['r-w2-l5'] = {
+  colab: 'assets/notebooks/r/week-2.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -973,7 +1190,8 @@ L['r-w2-l5'] = {
 <p>Before any analysis, you must understand your data's shape, types, missingness, and distributions. This "first look" step prevents the most dangerous class of errors: running an analysis on data you misunderstood. R has excellent tools for this workflow.</p>
 <h3>The First-Look Workflow</h3>
 ` },
-    { type: 'code', lang: 'r', src: `# Load a real-ish dataset (using built-in iris as proxy)
+    { type:'figure', src:`assets/lessons/r/diagrams/data-audit.svg`, alt:`Five audit steps: shape, types, missing values, duplicates, distributions`, caption:`Five quick checks that prevent the most expensive analysis mistakes.` },
+    { type: 'code', lang: 'r', src: `# A built-in dataset with real missing values: New York air quality, May–September 1973
 df <- datasets::airquality   # 153 rows, 6 columns, has NAs
 
 # Step 1: Dimensions and structure
@@ -991,14 +1209,56 @@ summary(df)     # min/max/mean/quartiles for numeric, counts for factors
 # Step 4: Missing values audit
 any(is.na(df))           # TRUE — there are NAs
 colSums(is.na(df))       # NAs per column
-mean(is.na(df$Ozone))    # fraction missing in Ozone column: 0.163
+mean(is.na(df$Ozone))    # fraction missing in Ozone column: 0.242 (37 of 153)
 
 # Step 5: Complete cases
 complete_df <- df[complete.cases(df), ]   # keep only full rows
 cat("Complete rows:", nrow(complete_df), "/", nrow(df), "\\n")`,
-      out: `Ozone   Solar.R      Wind      Temp     Month       Day
-   37         7         0         0         0         0
-Complete rows: 111 / 153` },
+      out: `[1] 153   6
+'data.frame':	153 obs. of  6 variables:
+ $ Ozone  : int  41 36 12 18 NA 28 23 19 8 NA ...
+ $ Solar.R: int  190 118 149 313 NA NA 299 99 19 194 ...
+ $ Wind   : num  7.4 8 12.6 11.5 14.3 14.9 8.6 13.8 20.1 8.6 ...
+ $ Temp   : int  67 72 74 62 56 66 65 59 61 69 ...
+ $ Month  : int  5 5 5 5 5 5 5 5 5 5 ...
+ $ Day    : int  1 2 3 4 5 6 7 8 9 10 ...
+Rows: 153
+Columns: 6
+$ Ozone   <int> 41, 36, 12, 18, NA, 28, 23, 19, 8, NA, 7, 16, 11, 14, 18, 14, …
+$ Solar.R <int> 190, 118, 149, 313, NA, NA, 299, 99, 19, 194, NA, 256, 290, 27…
+$ Wind    <dbl> 7.4, 8.0, 12.6, 11.5, 14.3, 14.9, 8.6, 13.8, 20.1, 8.6, 6.9, 9…
+$ Temp    <int> 67, 72, 74, 62, 56, 66, 65, 59, 61, 69, 74, 69, 66, 68, 58, 64…
+$ Month   <int> 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,…
+$ Day     <int> 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,…
+  Ozone Solar.R Wind Temp Month Day
+1    41     190  7.4   67     5   1
+2    36     118  8.0   72     5   2
+3    12     149 12.6   74     5   3
+    Ozone Solar.R Wind Temp Month Day
+151    14     191 14.3   75     9  28
+152    18     131  8.0   76     9  29
+153    20     223 11.5   68     9  30
+     Ozone           Solar.R           Wind             Temp      
+ Min.   :  1.00   Min.   :  7.0   Min.   : 1.700   Min.   :56.00  
+ 1st Qu.: 18.00   1st Qu.:115.8   1st Qu.: 7.400   1st Qu.:72.00  
+ Median : 31.50   Median :205.0   Median : 9.700   Median :79.00  
+ Mean   : 42.13   Mean   :185.9   Mean   : 9.958   Mean   :77.88  
+ 3rd Qu.: 63.25   3rd Qu.:258.8   3rd Qu.:11.500   3rd Qu.:85.00  
+ Max.   :168.00   Max.   :334.0   Max.   :20.700   Max.   :97.00  
+ NAs    :37       NAs    :7                                       
+     Month            Day      
+ Min.   :5.000   Min.   : 1.0  
+ 1st Qu.:6.000   1st Qu.: 8.0  
+ Median :7.000   Median :16.0  
+ Mean   :6.993   Mean   :15.8  
+ 3rd Qu.:8.000   3rd Qu.:23.0  
+ Max.   :9.000   Max.   :31.0  
+                               
+[1] TRUE
+  Ozone Solar.R    Wind    Temp   Month     Day 
+     37       7       0       0       0       0 
+[1] 0.2418301
+Complete rows: 111 / 153 ` },
     { type: 'code', lang: 'r', src: `library(dplyr)
 
 # Step 6: Duplicate detection
@@ -1025,12 +1285,16 @@ cat("Outliers per column:\\n"); print(outlier_flags)
 df_clean <- df
 df_clean$Ozone[is.na(df_clean$Ozone)] <- median(df$Ozone, na.rm = TRUE)
 cat("NAs remaining:", sum(is.na(df_clean$Ozone)), "\\n")`,
-      out: `  5   6   7   8   9
- 31  30  31  31  30
+      out: `[1] 0
+
+ 5  6  7  8  9 
+31 30 31 31 30 
+   1%   25%   75%   99% 
+57.00 72.00 85.00 94.96 
 Outliers per column:
-  Ozone Solar.R    Wind    Temp
-      2       0       3       0
-NAs remaining: 0` },
+  Ozone Solar.R    Wind    Temp 
+      2       0       3       0 
+NAs remaining: 0 ` },
     { type: 'tip', body: `Install the <strong>skimr</strong> package: <code>install.packages("skimr")</code>, then <code>skimr::skim(df)</code>. It gives the most comprehensive single-function data summary in R — missing count, histogram, percentiles, and type information in one well-formatted output. It's the professional's replacement for <code>summary()</code>.` },
     { type: 'exercise', title: 'Full Data Audit Report',
       body: `<p>Generate a complete data audit for the built-in <code>mtcars</code> dataset:</p>
@@ -1064,7 +1328,9 @@ print(round(audit, 2))
 cat("\\nHighest CV column:", rownames(audit)[which.max(audit$cv)], "\\n")
 
 mpg_bins <- cut(mtcars$mpg, breaks=c(0,15,25,Inf), labels=c("Low","Mid","High"))
-cat("\\nMPG bins:\\n"); print(table(mpg_bins))` }
+cat("\\nMPG bins:\\n"); print(table(mpg_bins))` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Computing means with NAs present`, wrong:`mean(df$Ozone)`, right:`mean(df$Ozone, na.rm = TRUE)`, why:`Any NA makes the result NA.` }, { title:`Imputing before you look`, wrong:`replace every NA with the mean`, right:`check why values are missing first`, why:`Missing-not-at-random data biases a simple mean/median imputation.` }] },
+    { type:'resources', items:[{ title:`R for Data Science (2e) — Missing values`, url:`https://r4ds.hadley.nz/missing-values.html`, kind:`Book` }, { title:`skimr — compact data summaries`, url:`https://docs.ropensci.org/skimr/`, kind:`Docs` }] }
   ]
 };
 
@@ -1073,6 +1339,7 @@ cat("\\nMPG bins:\\n"); print(table(mpg_bins))` }
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['r-w3-l1'] = {
+  colab: 'assets/notebooks/r/week-3.ipynb',
   duration_mins: 45,
   sections: [
     { type: 'text', body: `
@@ -1080,6 +1347,7 @@ L['r-w3-l1'] = {
 <p>The tidyverse's <strong>pipe operator</strong> (<code>|&gt;</code> in base R 4.1+, <code>%&gt;%</code> from magrittr) is one of the most impactful additions to R. It passes the result of the left side as the first argument to the right side — eliminating deeply nested function calls and making code read as a sequence of operations: <em>take data, then filter, then select, then summarise.</em></p>
 <h3>The Pipe in Practice</h3>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/pipe-flow.svg`, alt:`Nested function calls compared with the same steps written as a pipe`, caption:`The pipe turns inside-out code into a top-to-bottom recipe.` },
     { type: 'code', lang: 'r', src: `library(dplyr)
 
 # Without pipe: nested, reads inside-out
@@ -1102,10 +1370,16 @@ print(result)
 # The pipe simply passes the LHS as the first argument:
 c(3,1,4,1,5,9) |> mean()   # 3.833...
 c(3,1,4,1,5,9) |> sort() |> rev()  # 9 5 4 3 1 1`,
-      out: `   mpg cyl  hp    wt
-   21   6 110 2.620
-   21   6 110 2.875
-...` },
+      out: `                mpg cyl  hp    wt
+Hornet 4 Drive 21.4   6 110 3.215
+Mazda RX4      21.0   6 110 2.620
+Mazda RX4 Wag  21.0   6 110 2.875
+Ferrari Dino   19.7   6 175 2.770
+Merc 280       19.2   6 123 3.440
+Valiant        18.1   6 105 3.460
+Merc 280C      17.8   6 123 3.440
+[1] 3.833333
+[1] 9 5 4 3 1 1` },
     { type: 'text', body: `<h3>filter() — Subsetting Rows</h3><p><code>filter()</code> keeps rows where the condition is TRUE. Multiple conditions use <code>&amp;</code> (AND), <code>|</code> (OR), and <code>!</code> (NOT). Use <code>%in%</code> for "is one of".</p>` },
     { type: 'code', lang: 'r', src: `library(dplyr); library(tibble)
 
@@ -1136,10 +1410,48 @@ students |> filter(between(python, 75, 90))  # 75 <= python <= 90
 # Filter with string matching (stringr)
 students |> filter(stringr::str_starts(name, "P"))`,
       out: `# A tibble: 3 × 5
-  name   batch python r_score city
-  Priya  A        88      82 Mumbai
-  Ananya A        91      88 Bengaluru
-  Esha   A        95      90 Delhi` },
+  name   batch python r_score city     
+  <chr>  <chr>  <dbl>   <dbl> <chr>    
+1 Priya  A         88      82 Mumbai   
+2 Ananya A         91      88 Bengaluru
+3 Esha   A         95      90 Delhi    
+# A tibble: 3 × 5
+  name   batch python r_score city     
+  <chr>  <chr>  <dbl>   <dbl> <chr>    
+1 Priya  A         88      82 Mumbai   
+2 Ananya A         91      88 Bengaluru
+3 Esha   A         95      90 Delhi    
+# A tibble: 4 × 5
+  name   batch python r_score city  
+  <chr>  <chr>  <dbl>   <dbl> <chr> 
+1 Priya  A         88      82 Mumbai
+2 Rajan  B         72      68 Delhi 
+3 Chitra A         83      77 Mumbai
+4 Esha   A         95      90 Delhi 
+# A tibble: 5 × 5
+  name   batch python r_score city   
+  <chr>  <chr>  <dbl>   <dbl> <chr>  
+1 Priya  A         88      82 Mumbai 
+2 Rajan  B         72      68 Delhi  
+3 Bala   B         65      70 Chennai
+4 Chitra A         83      77 Mumbai 
+5 Esha   A         95      90 Delhi  
+# A tibble: 3 × 5
+  name  batch python r_score city     
+  <chr> <chr>  <dbl>   <dbl> <chr>    
+1 Rajan B         72      68 Delhi    
+2 Bala  B         65      70 Chennai  
+3 Dev   B         79      75 Hyderabad
+# A tibble: 3 × 5
+  name   batch python r_score city     
+  <chr>  <chr>  <dbl>   <dbl> <chr>    
+1 Priya  A         88      82 Mumbai   
+2 Chitra A         83      77 Mumbai   
+3 Dev    B         79      75 Hyderabad
+# A tibble: 1 × 5
+  name  batch python r_score city  
+  <chr> <chr>  <dbl>   <dbl> <chr> 
+1 Priya A         88      82 Mumbai` },
     { type: 'text', body: `<h3>select() — Choosing Columns</h3><p><code>select()</code> chooses, reorders, or renames columns. It supports helper functions like <code>starts_with()</code>, <code>ends_with()</code>, <code>contains()</code>, and <code>where()</code>.</p>` },
     { type: 'code', lang: 'r', src: `# Basic column selection
 students |> select(name, python, r_score)
@@ -1157,9 +1469,85 @@ students |> select(student_name = name, py = python, r = r_score)
 # rename() — rename without dropping other columns
 students |> rename(r = r_score, py_score = python)`,
       out: `# A tibble: 7 × 3
+  name   python r_score
+  <chr>   <dbl>   <dbl>
+1 Priya      88      82
+2 Rajan      72      68
+3 Ananya     91      88
+4 Bala       65      70
+5 Chitra     83      77
+6 Dev        79      75
+7 Esha       95      90
+# A tibble: 7 × 4
+  name   batch python r_score
+  <chr>  <chr>  <dbl>   <dbl>
+1 Priya  A         88      82
+2 Rajan  B         72      68
+3 Ananya A         91      88
+4 Bala   B         65      70
+5 Chitra A         83      77
+6 Dev    B         79      75
+7 Esha   A         95      90
+# A tibble: 7 × 5
+  name   batch python r_score city     
+  <chr>  <chr>  <dbl>   <dbl> <chr>    
+1 Priya  A         88      82 Mumbai   
+2 Rajan  B         72      68 Delhi    
+3 Ananya A         91      88 Bengaluru
+4 Bala   B         65      70 Chennai  
+5 Chitra A         83      77 Mumbai   
+6 Dev    B         79      75 Hyderabad
+7 Esha   A         95      90 Delhi    
+# A tibble: 7 × 1
+  r_score
+    <dbl>
+1      82
+2      68
+3      88
+4      70
+5      77
+6      75
+7      90
+# A tibble: 7 × 2
+  r_score python
+    <dbl>  <dbl>
+1      82     88
+2      68     72
+3      88     91
+4      70     65
+5      77     83
+6      75     79
+7      90     95
+# A tibble: 7 × 2
+  python r_score
+   <dbl>   <dbl>
+1     88      82
+2     72      68
+3     91      88
+4     65      70
+5     83      77
+6     79      75
+7     95      90
+# A tibble: 7 × 3
   student_name    py     r
-  Priya           88    82
-  Rajan           72    68` },
+  <chr>        <dbl> <dbl>
+1 Priya           88    82
+2 Rajan           72    68
+3 Ananya          91    88
+4 Bala            65    70
+5 Chitra          83    77
+6 Dev             79    75
+7 Esha            95    90
+# A tibble: 7 × 5
+  name   batch py_score     r city     
+  <chr>  <chr>    <dbl> <dbl> <chr>    
+1 Priya  A           88    82 Mumbai   
+2 Rajan  B           72    68 Delhi    
+3 Ananya A           91    88 Bengaluru
+4 Bala   B           65    70 Chennai  
+5 Chitra A           83    77 Mumbai   
+6 Dev    B           79    75 Hyderabad
+7 Esha   A           95    90 Delhi    ` },
     { type: 'exercise', title: 'Flights Data Filtering',
       body: `<p>Use the <code>nycflights13::flights</code> dataset (install with <code>install.packages("nycflights13")</code>). This dataset has 336,776 flights from NYC airports in 2013.</p>
 <ol>
@@ -1192,11 +1580,14 @@ clean_flights <- flights |>
 glimpse(clean_flights)
 
 # 5. Top 5 destinations
-flights |> count(dest, sort = TRUE) |> head(5)` }
+flights |> count(dest, sort = TRUE) |> head(5)` },
+    { type:'mistakes', lang:`r`, items:[{ title:`= instead of == in filter`, wrong:`filter(df, cyl = 6)`, right:`filter(df, cyl == 6)`, why:`= is argument naming; dplyr errors (helpfully) to tell you to use ==.` }, { title:`Mixing the two pipes' placeholders`, wrong:`x |> f(y, .)`, right:`x %>% f(y, .)  or  x |> f(y, arg = _)`, why:`The native pipe uses _ (named argument only), magrittr uses .` }] },
+    { type:'resources', items:[{ title:`R for Data Science (2e) — The pipe`, url:`https://r4ds.hadley.nz/data-transform.html#sec-the-pipe`, kind:`Book` }, { title:`dplyr documentation`, url:`https://dplyr.tidyverse.org/`, kind:`Docs` }] }
   ]
 };
 
 L['r-w3-l2'] = {
+  colab: 'assets/notebooks/r/week-3.ipynb',
   duration_mins: 45,
   sections: [
     { type: 'text', body: `
@@ -1204,6 +1595,7 @@ L['r-w3-l2'] = {
 <p><code>mutate()</code> is the engine of feature engineering in R. It creates new columns or modifies existing ones without changing the number of rows. Crucially, you can reference newly created columns in the same <code>mutate()</code> call — something not possible with base R's <code>transform()</code>.</p>
 <h3>mutate() — Creating and Transforming Columns</h3>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/dplyr-verbs.svg`, alt:`The five core dplyr verbs and what each does to rows and columns`, caption:`filter, select, mutate, arrange and summarise — plus group_by for doing them per group.` },
     { type: 'code', lang: 'r', src: `library(dplyr); library(tibble)
 
 students <- tibble(
@@ -1226,8 +1618,13 @@ students |>
   )`,
       out: `# A tibble: 6 × 8
   name   python r_score   sql total average grade       percentile
-  Priya      88      82    85   255    85    Distinction       80
-  Rajan      72      68    76   216    72    Pass              20` },
+  <chr>   <dbl>   <dbl> <dbl> <dbl>   <dbl> <chr>            <dbl>
+1 Priya      88      82    85   255    85   Distinction         80
+2 Rajan      72      68    76   216    72   Pass                20
+3 Ananya     91      88    90   269    89.7 Distinction        100
+4 Bala       65      70    68   203    67.7 Fail                 0
+5 Chitra     83      77    80   240    80   Pass                60
+6 Dev        79      75    72   226    75.3 Pass                40` },
     { type: 'code', lang: 'r', src: `# case_when() — the tidyverse if/else for vectors
 # Much cleaner than nested ifelse()
 students |>
@@ -1250,9 +1647,33 @@ students |>
   mutate(
     bonus_score = if_else(python >= 85, python * 1.05, python)
   )`,
-      out: `# A tibble: 6 × 3
-  python_out_of_10 r_score_out_of_10 sql_out_of_10
-               8.8               8.2           8.5` },
+      out: `# A tibble: 6 × 5
+  name   python r_score   sql tier        
+  <chr>   <dbl>   <dbl> <dbl> <chr>       
+1 Priya      88      82    85 Advanced    
+2 Rajan      72      68    76 Intermediate
+3 Ananya     91      88    90 Elite       
+4 Bala       65      70    68 Intermediate
+5 Chitra     83      77    80 Advanced    
+6 Dev        79      75    72 Intermediate
+# A tibble: 6 × 7
+  name   python r_score   sql python_out_of_10 r_score_out_of_10 sql_out_of_10
+  <chr>   <dbl>   <dbl> <dbl>            <dbl>             <dbl>         <dbl>
+1 Priya      88      82    85              8.8               8.2           8.5
+2 Rajan      72      68    76              7.2               6.8           7.6
+3 Ananya     91      88    90              9.1               8.8           9  
+4 Bala       65      70    68              6.5               7             6.8
+5 Chitra     83      77    80              8.3               7.7           8  
+6 Dev        79      75    72              7.9               7.5           7.2
+# A tibble: 6 × 5
+  name   python r_score   sql bonus_score
+  <chr>   <dbl>   <dbl> <dbl>       <dbl>
+1 Priya      88      82    85        92.4
+2 Rajan      72      68    76        72  
+3 Ananya     91      88    90        95.6
+4 Bala       65      70    68        65  
+5 Chitra     83      77    80        83  
+6 Dev        79      75    72        79  ` },
     { type: 'text', body: `<h3>arrange() — Sorting Rows</h3><p><code>arrange()</code> sorts rows. Use <code>desc()</code> for descending order. Multiple columns create a secondary sort.</p>` },
     { type: 'code', lang: 'r', src: `students_graded <- students |>
   mutate(average = round((python + r_score + sql) / 3, 1))
@@ -1269,10 +1690,41 @@ students_graded |> arrange(desc(average), name)
 # NAs sort to the end by default (use na_last argument to control)
 tibble(x = c(3, NA, 1, NA, 2)) |>
   arrange(x)   # 1 2 3 NA NA`,
-      out: `# Arranged by desc(average):
+      out: `# A tibble: 6 × 5
   name   python r_score   sql average
-  Ananya     91      88    90    89.7
-  Priya      88      82    85    85.0` },
+  <chr>   <dbl>   <dbl> <dbl>   <dbl>
+1 Bala       65      70    68    67.7
+2 Rajan      72      68    76    72  
+3 Dev        79      75    72    75.3
+4 Chitra     83      77    80    80  
+5 Priya      88      82    85    85  
+6 Ananya     91      88    90    89.7
+# A tibble: 6 × 5
+  name   python r_score   sql average
+  <chr>   <dbl>   <dbl> <dbl>   <dbl>
+1 Ananya     91      88    90    89.7
+2 Priya      88      82    85    85  
+3 Chitra     83      77    80    80  
+4 Dev        79      75    72    75.3
+5 Rajan      72      68    76    72  
+6 Bala       65      70    68    67.7
+# A tibble: 6 × 5
+  name   python r_score   sql average
+  <chr>   <dbl>   <dbl> <dbl>   <dbl>
+1 Ananya     91      88    90    89.7
+2 Priya      88      82    85    85  
+3 Chitra     83      77    80    80  
+4 Dev        79      75    72    75.3
+5 Rajan      72      68    76    72  
+6 Bala       65      70    68    67.7
+# A tibble: 5 × 1
+      x
+  <dbl>
+1     1
+2     2
+3     3
+4    NA
+5    NA` },
     { type: 'exercise', title: 'Product Catalogue Analysis',
       body: `<p>Create a tibble of 10 e-commerce products with columns: <code>product_name</code>, <code>category</code> (Electronics/Books/Furniture), <code>price</code>, <code>rating</code> (1–5), <code>units_sold</code>.</p>
 <ol>
@@ -1302,11 +1754,14 @@ products |>
     rank          = min_rank(desc(revenue))
   ) |>
   arrange(category, desc(revenue)) |>
-  mutate(across(where(is.numeric), ~ round(.x, 2)))` }
+  mutate(across(where(is.numeric), ~ round(.x, 2)))` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Missing default in case_when`, wrong:`case_when(x >= 85 ~ "A", x >= 70 ~ "B")`, right:`add  .default = "C"`, why:`Unmatched rows become NA without a default.` }, { title:`ifelse with dates or factors`, wrong:`ifelse(test, date1, date2)`, right:`if_else(test, date1, date2)`, why:`Base ifelse drops attributes, turning dates into numbers; dplyr::if_else keeps the type.` }] },
+    { type:'resources', items:[{ title:`dplyr — case_when()`, url:`https://dplyr.tidyverse.org/reference/case_when.html`, kind:`Docs` }, { title:`dplyr — column-wise operations with across()`, url:`https://dplyr.tidyverse.org/articles/colwise.html`, kind:`Docs` }] }
   ]
 };
 
 L['r-w3-l3'] = {
+  colab: 'assets/notebooks/r/week-3.ipynb',
   duration_mins: 45,
   sections: [
     { type: 'text', body: `
@@ -1314,6 +1769,7 @@ L['r-w3-l3'] = {
 <p>The <code>group_by()</code> + <code>summarise()</code> combination is the most powerful data analysis pattern in R. It mirrors SQL's <code>GROUP BY</code> + aggregate functions — split data into groups, compute summaries for each group, combine results. This single pattern answers the majority of real business questions.</p>
 <h3>Basic Aggregation</h3>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/split-apply-combine.svg`, alt:`Sales rows split by region, summed per group and combined into a summary table`, caption:`group_by() splits, summarise() applies and combines.` },
     { type: 'code', lang: 'r', src: `library(dplyr); library(tibble)
 
 sales <- tibble(
@@ -1335,9 +1791,10 @@ sales |>
   )`,
       out: `# A tibble: 3 × 5
   region total_sales avg_sales n_months best_month
-  East           304     101.3        3        115
-  North          397     132.3        3        145
-  South          303     101.0        3        110` },
+  <chr>        <dbl>     <dbl>    <int>      <dbl>
+1 East           304      101.        3        115
+2 North          397      132.        3        145
+3 South          303      101         3        110` },
     { type: 'code', lang: 'r', src: `# Multiple grouping variables
 sales |>
   group_by(month, region) |>
@@ -1365,11 +1822,37 @@ sales |>
 sales |>
   group_by(month) |>
   slice_max(order_by = sales, n = 1)   # keep row with max sales per month`,
-      out: `# A tibble: 3 × 4
-  region   reps total_sales avg_units
-  East        3         304      13.0
-  North       3         397      16.7
-  South       3         303      13.0` },
+      out: `# A tibble: 9 × 3
+  month region total
+  <chr> <chr>  <dbl>
+1 Feb   East     102
+2 Feb   North    145
+3 Feb   South    110
+4 Jan   East      87
+5 Jan   North    120
+6 Jan   South     95
+7 Mar   East     115
+8 Mar   North    132
+9 Mar   South     98
+# A tibble: 3 × 4
+  region  reps total_sales avg_units
+  <chr>  <int>       <dbl>     <dbl>
+1 East       3         304      13  
+2 North      3         397      16.7
+3 South      3         303      13  
+# A tibble: 3 × 7
+  region sales_mean sales_sd sales_total units_mean units_sd units_total
+  <chr>       <dbl>    <dbl>       <dbl>      <dbl>    <dbl>       <dbl>
+1 East         101.    14.0          304       13       2             39
+2 North        132.    12.5          397       16.7     1.53          50
+3 South        101      7.94         303       13       1             39
+# A tibble: 3 × 5
+# Groups:   month [3]
+  month region rep_name sales units
+  <chr> <chr>  <chr>    <dbl> <dbl>
+1 Feb   North  Ananya     145    18
+2 Jan   North  Arjun      120    15
+3 Mar   North  Dev        132    17` },
     { type: 'tip', body: `Always add <code>.groups = "drop"</code> to <code>summarise()</code> when you don't need the grouping anymore. Without it, the resulting tibble stays grouped by the first variable, which causes confusing behaviour in subsequent operations. Or use <code>ungroup()</code> explicitly at the end of your pipeline.` },
     { type: 'exercise', title: 'Sales Dashboard with dplyr',
       body: `<p>Using the sales tibble above (or a similar one you create), answer these business questions with dplyr pipelines:</p>
@@ -1400,11 +1883,14 @@ sales |> group_by(month) |> filter(any(sales > 130)) |> distinct(month)
 sales |>
   group_by(region) |>
   summarise(total = sum(sales), .groups="drop") |>
-  mutate(pct = round(total / sum(total) * 100, 1))` }
+  mutate(pct = round(total / sum(total) * 100, 1))` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Leaving data grouped`, wrong:`summarise(df, total = sum(x))  # still grouped`, right:`summarise(..., .groups = "drop")`, why:`Later mutate() or filter() calls silently work per group.` }, { title:`n() outside a dplyr verb`, wrong:`n()  # error`, right:`summarise(count = n())`, why:`n() only works inside dplyr verbs.` }] },
+    { type:'resources', items:[{ title:`dplyr — grouped data`, url:`https://dplyr.tidyverse.org/articles/grouping.html`, kind:`Docs` }, { title:`R for Data Science (2e) — Groups`, url:`https://r4ds.hadley.nz/data-transform.html#groups`, kind:`Book` }] }
   ]
 };
 
 L['r-w3-l4'] = {
+  colab: 'assets/notebooks/r/week-3.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -1421,6 +1907,7 @@ L['r-w3-l4'] = {
 <tr><td style="padding:.4rem .8rem">Excel pivot tables naturally produce this</td><td style="padding:.4rem .8rem">dplyr group_by works naturally</td></tr>
 </tbody></table>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/pivot.svg`, alt:`A wide table of subject scores and the same data in long (tidy) form`, caption:`pivot_longer() for analysis and plotting; pivot_wider() for human-readable tables.` },
     { type: 'code', lang: 'r', src: `library(tidyr); library(dplyr); library(tibble)
 
 # WIDE format — one column per subject
@@ -1442,11 +1929,19 @@ scores_long <- scores_wide |>
 print(scores_long)`,
       out: `# A tibble: 12 × 3
    student subject score
-   Priya   Python     88
-   Priya   R          82
-   Priya   SQL        85
-   Rajan   Python     72
-   ...` },
+   <chr>   <chr>   <dbl>
+ 1 Priya   Python     88
+ 2 Priya   R          82
+ 3 Priya   SQL        85
+ 4 Rajan   Python     72
+ 5 Rajan   R          68
+ 6 Rajan   SQL        76
+ 7 Ananya  Python     91
+ 8 Ananya  R          88
+ 9 Ananya  SQL        90
+10 Bala    Python     65
+11 Bala    R          70
+12 Bala    SQL        68` },
     { type: 'code', lang: 'r', src: `# pivot_wider() — long to wide (spread)
 scores_long |>
   pivot_wider(
@@ -1472,11 +1967,30 @@ df |> separate(full_name, into = c("first","last"), sep = "_")
 
 df2 <- tibble(first = c("Priya","Rajan"), last = c("Sharma","Kumar"))
 df2 |> unite("full_name", first, last, sep = " ")`,
-      out: `# A tibble: 3 × 4
+      out: `# A tibble: 4 × 4
+  student Python     R   SQL
+  <chr>    <dbl> <dbl> <dbl>
+1 Priya       88    82    85
+2 Rajan       72    68    76
+3 Ananya      91    88    90
+4 Bala        65    70    68
+# A tibble: 3 × 4
   region   Jan   Feb   Mar
-  East      87   102   115
-  North    120   145   132
-  South     95   110    98` },
+  <chr>  <dbl> <dbl> <dbl>
+1 North    120   145   132
+2 South     95   110    98
+3 East      87   102   115
+# A tibble: 3 × 2
+  first  last  
+  <chr>  <chr> 
+1 Priya  Sharma
+2 Rajan  Kumar 
+3 Ananya Reddy 
+# A tibble: 2 × 1
+  full_name   
+  <chr>       
+1 Priya Sharma
+2 Rajan Kumar ` },
     { type: 'exercise', title: 'Reshape Student Exam Data',
       body: `<p>You receive exam data in wide format with one column per exam:</p>
 <pre style="background:rgba(255,255,255,.04);padding:.75rem;border-radius:6px;font-size:.82rem">exams_wide <- tibble(
@@ -1516,11 +2030,14 @@ print(improvement)
 
 # 4. Wide with final scores only
 long |> filter(exam=="final") |>
-  pivot_wider(names_from=subject, values_from=score)` }
+  pivot_wider(names_from=subject, values_from=score)` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Reaching for the old verbs`, wrong:`gather() / spread()`, right:`pivot_longer() / pivot_wider()`, why:`gather/spread are superseded; the pivot functions are clearer and handle more cases.` }, { title:`Non-unique keys when widening`, wrong:`pivot_wider() on duplicate rows`, right:`summarise or add an id column first`, why:`Duplicates produce list-columns and a warning.` }] },
+    { type:'resources', items:[{ title:`tidyr — pivoting`, url:`https://tidyr.tidyverse.org/articles/pivot.html`, kind:`Docs` }, { title:`tidyr — tidy data`, url:`https://tidyr.tidyverse.org/articles/tidy-data.html`, kind:`Docs` }] }
   ]
 };
 
 L['r-w3-l5'] = {
+  colab: 'assets/notebooks/r/week-3.ipynb',
   duration_mins: 45,
   sections: [
     { type: 'text', body: `
@@ -1538,6 +2055,7 @@ L['r-w3-l5'] = {
 <tr style="background:var(--fog2)"><td style="padding:.4rem .8rem"><code>full_join()</code></td><td style="padding:.4rem .8rem">All rows from both, NAs where no match</td><td style="padding:.4rem .8rem">FULL OUTER JOIN</td></tr>
 </tbody></table>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/joins.svg`, alt:`Venn-style pictures of inner, left, full and anti joins`, caption:`Choose the join by which unmatched rows you need to keep.` },
     { type: 'code', lang: 'r', src: `library(dplyr); library(tibble)
 
 students <- tibble(
@@ -1563,10 +2081,25 @@ left_join(students, batches, by = "batch_id")
 # anti_join — students with NO matching batch (useful for data quality)
 anti_join(students, batches, by = "batch_id")
 # Chitra — she's in a batch not yet registered`,
-      out: `# inner_join (4 rows):
-  id    name  batch_id batch_name      start_date
-  S001  Priya    B01  Python Cohort 1  2025-01-06
-  S002  Rajan    B01  Python Cohort 1  2025-01-06` },
+      out: `# A tibble: 4 × 5
+  id    name   batch_id batch_name      start_date
+  <chr> <chr>  <chr>    <chr>           <date>    
+1 S001  Priya  B01      Python Cohort 1 2025-01-06
+2 S002  Rajan  B01      Python Cohort 1 2025-01-06
+3 S003  Ananya B02      ML Cohort 1     2025-02-03
+4 S004  Bala   B02      ML Cohort 1     2025-02-03
+# A tibble: 5 × 5
+  id    name   batch_id batch_name      start_date
+  <chr> <chr>  <chr>    <chr>           <date>    
+1 S001  Priya  B01      Python Cohort 1 2025-01-06
+2 S002  Rajan  B01      Python Cohort 1 2025-01-06
+3 S003  Ananya B02      ML Cohort 1     2025-02-03
+4 S004  Bala   B02      ML Cohort 1     2025-02-03
+5 S005  Chitra B03      <NA>            NA        
+# A tibble: 1 × 3
+  id    name   batch_id
+  <chr> <chr>  <chr>   
+1 S005  Chitra B03     ` },
     { type: 'code', lang: 'r', src: `# Joining on different column names
 scores <- tibble(
   student_id = c("S001","S002","S003","S004"),
@@ -1594,11 +2127,27 @@ inner_join(sessions, attendance, by = c("id","month"))
 batch1 <- tibble(name=c("Priya","Rajan"), score=c(88,72), batch="A")
 batch2 <- tibble(name=c("Ananya","Bala"), score=c(91,65), batch="B")
 bind_rows(batch1, batch2)`,
-      out: `# A tibble: 3 × 4
+      out: `# A tibble: 5 × 5
+  id    name   batch_id python r_score
+  <chr> <chr>  <chr>     <dbl>   <dbl>
+1 S001  Priya  B01          88      82
+2 S002  Rajan  B01          72      68
+3 S003  Ananya B02          91      88
+4 S004  Bala   B02          65      70
+5 S005  Chitra B03          NA      NA
+# A tibble: 3 × 4
   id    month hours attended
-  S001      1    45       12
-  S001      2    52       14
-  S002      1    38       10` },
+  <chr> <int> <dbl>    <dbl>
+1 S001      1    45       12
+2 S001      2    52       14
+3 S002      1    38       10
+# A tibble: 4 × 3
+  name   score batch
+  <chr>  <dbl> <chr>
+1 Priya     88 A    
+2 Rajan     72 A    
+3 Ananya    91 B    
+4 Bala      65 B    ` },
     { type: 'warn', body: `<strong>Watch for row multiplication with joins.</strong> If the right table has multiple rows matching a single left-table key, you get duplicate rows in the output. Always check: <code>nrow(result) == nrow(left_table)</code> after a left_join. If it's larger, you have a many-to-many relationship that needs investigation.` },
     { type: 'exercise', title: 'Multi-Table Analysis',
       body: `<p>You have three tables:</p>
@@ -1648,7 +2197,9 @@ enrollments |> left_join(students,by=c("student_id"="id")) |>
 enrollments |> group_by(course) |> summarise(avg=mean(score)) |> slice_max(avg)
 
 # 5. Integrity
-anti_join(enrollments, students, by=c("student_id"="id"))` }
+anti_join(enrollments, students, by=c("student_id"="id"))` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Joining without by`, wrong:`left_join(a, b)`, right:`left_join(a, b, by = join_by(id))`, why:`An implicit join uses every shared column name — not always what you meant.` }, { title:`Ignoring row explosion`, wrong:`assume nrow stays the same`, right:`check nrow(result) against nrow(left)`, why:`Duplicate keys on the right multiply rows.` }] },
+    { type:'resources', items:[{ title:`R for Data Science (2e) — Joins`, url:`https://r4ds.hadley.nz/joins.html`, kind:`Book` }, { title:`dplyr — mutating joins`, url:`https://dplyr.tidyverse.org/reference/mutate-joins.html`, kind:`Docs` }] }
   ]
 };
 
@@ -1658,6 +2209,7 @@ anti_join(enrollments, students, by=c("student_id"="id"))` }
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['r-w4-l1'] = {
+  colab: 'assets/notebooks/r/week-4.ipynb',
   duration_mins: 45,
   sections: [
     { type: 'text', body: `
@@ -1703,8 +2255,9 @@ ggplot(students, aes(x = study_hours, y = score,
     size     = "Score"
   ) +
   theme_minimal(base_size = 13) +
-  theme(legend.position = "bottom")`,
-      out: `[Chart: scatter plot with blue/orange dots, regression line, student labels]` },
+  theme(legend.position = "bottom")` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l1-0.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l1-0-2.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'text', body: `
 <h3>Aesthetic Mappings vs Fixed Properties</h3>
 <p>This is the single most important distinction in ggplot2. If a property <em>depends on data</em>, it goes inside <code>aes()</code>. If it's a <em>fixed value</em>, it goes outside <code>aes()</code> as an argument to the geom.</p>
@@ -1719,8 +2272,9 @@ ggplot(students, aes(x = study_hours, y = score)) +
 
 # Common mistake — colour inside aes() with a literal value
 # DON'T: geom_point(aes(colour = "blue"))  ← maps "blue" as a factor, shows legend
-# DO:    geom_point(colour = "blue")        ← sets colour directly`,
-      out: `[Correct: all points steelblue | Incorrect: one weird legend entry]` },
+# DO:    geom_point(colour = "blue")        ← sets colour directly` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l1-1.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l1-1-2.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'tip', body: `Save your ggplot to a variable and reuse it: <code>p &lt;- ggplot(...) + geom_point()</code>. Then <code>p + theme_dark()</code> or <code>p + facet_wrap(~batch)</code> without redrawing from scratch. This makes exploration much faster.` },
     { type: 'exercise', title: 'Your First ggplot2 Chart',
       body: `<p>Using the built-in <code>mtcars</code> dataset:</p>
@@ -1749,11 +2303,14 @@ ggplot(diamonds, aes(x=carat, y=price, colour=cut)) +
   scale_colour_viridis_d() +
   labs(title="Diamond Carat vs Price by Cut",
        subtitle="alpha=0.1 reduces overplotting of 53,940 points") +
-  theme_minimal()` }
+  theme_minimal()` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Setting a fixed colour inside aes()`, wrong:`geom_point(aes(colour = "blue"))`, right:`geom_point(colour = "blue")`, why:`Inside aes() "blue" is treated as data: you get a red point and a legend saying 'blue'.` }, { title:`Using %>% or |> between layers`, wrong:`ggplot(df, aes(x, y)) |> geom_point()`, right:`ggplot(df, aes(x, y)) + geom_point()`, why:`ggplot2 layers are added with +.` }] },
+    { type:'resources', items:[{ title:`R for Data Science (2e) — Data visualisation`, url:`https://r4ds.hadley.nz/data-visualize.html`, kind:`Book` }, { title:`ggplot2: Elegant Graphics for Data Analysis (3e)`, url:`https://ggplot2-book.org/`, kind:`Book` }] }
   ]
 };
 
 L['r-w4-l2'] = {
+  colab: 'assets/notebooks/r/week-4.ipynb',
   duration_mins: 45,
   sections: [
     { type: 'text', body: `
@@ -1784,8 +2341,9 @@ ggplot(revenue, aes(x = reorder(course, -revenue), y = revenue, fill = course)) 
   geom_text(aes(label = paste0("₹", revenue, "K")), vjust = -0.4, size = 3.5) +
   scale_fill_viridis_d() +
   labs(title = "Revenue by Course (₹ Thousands)", x = NULL, y = "Revenue (₹K)") +
-  theme_minimal() + theme(legend.position = "none")`,
-      out: `[Bar chart with count labels | Revenue chart sorted by revenue descending]` },
+  theme_minimal() + theme(legend.position = "none")` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l2-0.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l2-0-2.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'code', lang: 'r', src: `# Line chart — time series
 library(lubridate)
 
@@ -1813,8 +2371,9 @@ ggplot(data.frame(score=scores), aes(x=score)) +
   annotate("text", x=mean(scores)+2, y=25, label=paste0("Mean: ",round(mean(scores),1)),
            colour="red", hjust=0) +
   labs(title="Score Distribution (n=200)", x="Score", y="Count") +
-  theme_classic()`,
-      out: `[Line chart with ribbon | Histogram with mean/median lines]` },
+  theme_classic()` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l2-1.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l2-1-2.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Sales Dashboard Plots',
       body: `<p>Using this sales data:</p>
 <pre style="background:rgba(255,255,255,.04);padding:.75rem;border-radius:6px;font-size:.82rem">sales <- data.frame(
@@ -1850,11 +2409,14 @@ ggplot(sales, aes(month,revenue,fill=region)) +
 # 4. Horizontal region totals
 sales |> dplyr::group_by(region) |> dplyr::summarise(total=sum(revenue)) |>
   ggplot(aes(reorder(region,total),total,fill=region)) +
-  geom_col() + coord_flip() + theme_minimal() + labs(x=NULL)` }
+  geom_col() + coord_flip() + theme_minimal() + labs(x=NULL)` },
+    { type:'mistakes', lang:`r`, items:[{ title:`geom_bar with pre-computed heights`, wrong:`geom_bar(aes(x, y))`, right:`geom_col(aes(x, y))`, why:`geom_bar counts rows; geom_col uses your y values.` }, { title:`Unordered bars`, wrong:`aes(x = course)`, right:`aes(x = reorder(course, -revenue))`, why:`Alphabetical order rarely tells the story; sort by the value.` }] },
+    { type:'resources', items:[{ title:`ggplot2 — geom_bar / geom_col`, url:`https://ggplot2.tidyverse.org/reference/geom_bar.html`, kind:`Docs` }, { title:`ggplot2 — histograms`, url:`https://ggplot2.tidyverse.org/reference/geom_histogram.html`, kind:`Docs` }] }
   ]
 };
 
 L['r-w4-l3'] = {
+  colab: 'assets/notebooks/r/week-4.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -1887,8 +2449,8 @@ ggplot(df, aes(x = reorder(subject, score, median), y = score, fill = subject)) 
        subtitle = "Diamond = mean; box = IQR; whiskers = 1.5×IQR; red × = outliers",
        x = NULL, y = "Score") +
   theme_minimal() + theme(legend.position = "none") +
-  coord_flip()`,
-      out: `[Horizontal boxplot, subjects ordered by median, mean diamonds visible]` },
+  coord_flip()` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l3-0.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'code', lang: 'r', src: `# Violin plot — shows full density, not just quartiles
 ggplot(df, aes(x = subject, y = score, fill = subject)) +
   geom_violin(trim = FALSE, alpha = 0.7) +
@@ -1906,8 +2468,9 @@ ggplot(df, aes(x = score, fill = subject, colour = subject)) +
   geom_vline(data = df |> group_by(subject) |> summarise(m=mean(score)),
              aes(xintercept = m, colour = subject), linetype = "dashed") +
   labs(title = "Score Density by Subject", x = "Score") +
-  theme_minimal()`,
-      out: `[Violin plot with inner boxplots | Overlapping density curves with mean lines]` },
+  theme_minimal()` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l3-1.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l3-1-2.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Distribution Comparison Dashboard',
       body: `<p>Using the <code>iris</code> dataset:</p>
 <ol>
@@ -1938,16 +2501,19 @@ ggplot(iris, aes(Sepal.Width, fill=Species, colour=Species)) +
 
 # 4. Pairs plot
 if (!requireNamespace("GGally", quietly=TRUE)) install.packages("GGally")
-GGally::ggpairs(iris, aes(colour=Species, alpha=0.7))` }
+GGally::ggpairs(iris, aes(colour=Species, alpha=0.7))` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Showing only means`, wrong:`a bar chart of group means`, right:`boxplot / violin + the points`, why:`Means hide spread, skew and outliers.` }, { title:`Hiding outliers twice`, wrong:`geom_boxplot() + geom_jitter()`, right:`geom_boxplot(outlier.shape = NA) + geom_jitter()`, why:`Otherwise outliers are drawn by both layers.` }] },
+    { type:'resources', items:[{ title:`ggplot2 — geom_boxplot`, url:`https://ggplot2.tidyverse.org/reference/geom_boxplot.html`, kind:`Docs` }, { title:`ggplot2 — geom_violin`, url:`https://ggplot2.tidyverse.org/reference/geom_violin.html`, kind:`Docs` }] }
   ]
 };
 
 L['r-w4-l4'] = {
+  colab: 'assets/notebooks/r/week-4.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
 <h2>Faceting, Themes &amp; Scales</h2>
-<p>Faceting creates small multiples — the same plot repeated for each value of a grouping variable. Edward Tufte called these "the most powerful tool in data visualisation" because they allow comparison across conditions without overlapping data. <code>facet_wrap()</code> wraps facets into a rectangle; <code>facet_grid()</code> creates a strict rows × columns grid.</p>
+<p>Faceting creates small multiples — the same plot repeated for each value of a grouping variable. Edward Tufte popularised small multiples as one of the clearest ways to compare conditions: every panel shares the same axes, so differences jump out without overlapping data. <code>facet_wrap()</code> wraps facets into a rectangle; <code>facet_grid()</code> creates a strict rows × columns grid.</p>
 ` },
     { type: 'code', lang: 'r', src: `library(ggplot2); library(dplyr)
 data(mpg)   # fuel economy data, built into ggplot2
@@ -1971,8 +2537,9 @@ ggplot(mpg |> filter(cyl %in% c(4,6,8)),
                drv = c("4"="4WD","f"="FWD","r"="RWD"),
                cyl = function(x) paste0(x," cyl")
              )) +
-  theme_bw()`,
-      out: `[7-panel facet grid by car class | 3x3 facet grid by drive type and cylinders]` },
+  theme_bw()` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l4-0.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l4-0-2.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'code', lang: 'r', src: `# Scales — control axis ranges, colours, sizes
 ggplot(mpg, aes(x=displ, y=hwy, colour=hwy, size=cty)) +
   geom_point(alpha=0.7) +
@@ -1984,10 +2551,12 @@ ggplot(mpg, aes(x=displ, y=hwy, colour=hwy, size=cty)) +
 
 # Themes — changing the overall look
 p <- ggplot(mpg, aes(x=class)) + geom_bar(fill="#2196F3")
-p + theme_minimal()    # clean, no background
-p + theme_classic()    # axes only, classic look
-p + theme_dark()       # dark background
-p + theme_bw()         # black and white, good for print
+library(patchwork)   # to show four themes side by side
+(p + theme_minimal() + ggtitle("theme_minimal(): clean, no background")) +
+  (p + theme_classic() + ggtitle("theme_classic(): axes only")) +
+  (p + theme_dark()    + ggtitle("theme_dark(): dark background")) +
+  (p + theme_bw()      + ggtitle("theme_bw(): good for print")) +
+  plot_layout(ncol = 2) & theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 # Custom theme modifications
 p + theme_minimal() +
@@ -1996,8 +2565,10 @@ p + theme_minimal() +
     axis.text.x      = element_text(angle=45, hjust=1),
     panel.grid.minor = element_blank(),
     plot.background  = element_rect(fill="#f8f9fa", colour=NA)
-  )`,
-      out: `[Coloured scatter with custom axes | Multiple theme variations]` },
+  )` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l4-1.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l4-1-2.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l4-1-3.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Faceted Analysis with Custom Theme',
       body: `<p>Using the <code>gapminder</code> data (install with <code>install.packages("gapminder")</code>):</p>
 <ol>
@@ -2029,11 +2600,14 @@ gapminder |>
        x="GDP per Capita (log scale)", y="Life Expectancy") +
   theme_minimal() +
   theme(plot.title=element_text(face="bold",size=14),
-        panel.grid.minor=element_blank())` }
+        panel.grid.minor=element_blank())` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Limits that drop data`, wrong:`scale_y_continuous(limits = c(10, 30))`, right:`coord_cartesian(ylim = c(10, 30))`, why:`Scale limits remove points outside the range (and change smooths); coord_cartesian only zooms.` }, { title:`Free scales without saying so`, wrong:`facet_wrap(~ class, scales = "free")`, right:`keep fixed scales, or label clearly`, why:`Free scales make panels look comparable when they are not.` }] },
+    { type:'resources', items:[{ title:`ggplot2 book — Faceting`, url:`https://ggplot2-book.org/facet.html`, kind:`Book` }, { title:`ggplot2 book — Themes`, url:`https://ggplot2-book.org/themes.html`, kind:`Book` }] }
   ]
 };
 
 L['r-w4-l5'] = {
+  colab: 'assets/notebooks/r/week-4.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -2045,7 +2619,8 @@ L['r-w4-l5'] = {
 
 # A complete, polished chart
 revenue <- data.frame(
-  quarter = c("Q1 2024","Q2 2024","Q3 2024","Q4 2024","Q1 2025","Q2 2025"),
+  quarter = factor(c("Q1 2024","Q2 2024","Q3 2024","Q4 2024","Q1 2025","Q2 2025"),
+                   levels = c("Q1 2024","Q2 2024","Q3 2024","Q4 2024","Q1 2025","Q2 2025")),  # keep time order
   revenue = c(12.5, 15.8, 18.2, 22.4, 25.1, 30.3),
   students= c(42, 58, 71, 89, 102, 128)
 )
@@ -2079,8 +2654,8 @@ p <- ggplot(revenue, aes(x = quarter, y = revenue, group = 1)) +
     axis.text.x      = element_text(angle=30, hjust=1, size=10),
     plot.margin      = margin(20,20,10,20)
   )
-print(p)`,
-      out: `[Polished line/area chart with value labels, clean grid, proper caption]` },
+print(p)` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l5-0.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'code', lang: 'r', src: `# ggsave — saving at the right resolution
 ggsave("dsa_revenue.png",
   plot   = p,
@@ -2100,13 +2675,14 @@ ggsave("dsa_revenue.svg",   # SVG for web embedding
 library(RColorBrewer)
 display.brewer.all(colorblindFriendly = TRUE)  # see all CB-safe palettes
 
-# Recommended palettes:
-scale_fill_brewer(palette = "Set2")        # 8 CB-safe qualitative colours
-scale_fill_viridis_d()                     # perceptually uniform, CB-safe
-scale_colour_manual(values = c(           # custom CB-safe palette
-  "#0073C2", "#EFC000", "#CD534C", "#868686"
-))`,
-      out: `[Files saved: dsa_revenue.png (300dpi), .pdf, .svg]` },
+# Recommended palettes (add one of these to a plot):
+#   + scale_fill_brewer(palette = "Set2")     8 colour-blind-safe qualitative colours
+#   + scale_fill_viridis_d()                  perceptually uniform, colour-blind-safe
+#   + scale_colour_manual(values = c("#0073C2", "#EFC000", "#CD534C", "#868686"))
+
+list.files(pattern = "^dsa_revenue")   # the three files ggsave wrote`,
+      out: `[1] "dsa_revenue.pdf" "dsa_revenue.png" "dsa_revenue.svg"` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w4-l5-1.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'tip', body: `Use the <strong>patchwork</strong> package to combine multiple ggplots into a single figure: <code>library(patchwork); p1 + p2</code> puts them side by side; <code>p1 / p2</code> stacks them. <code>(p1 | p2) / p3</code> creates complex layouts. This replaces the clunky <code>par(mfrow=c(1,2))</code> approach for base R.` },
     { type: 'exercise', title: 'Dashboard with patchwork',
       body: `<p>Create a 4-panel analytics dashboard for the <code>mpg</code> dataset using <strong>patchwork</strong>:</p>
@@ -2143,7 +2719,9 @@ dashboard + plot_annotation(
   title="Vehicle Fuel Efficiency Dashboard",
   theme=theme(plot.title=element_text(face="bold",size=16))
 )
-ggsave("mpg_dashboard.png", width=12, height=9, dpi=200, bg="white")` }
+ggsave("mpg_dashboard.png", width=12, height=9, dpi=200, bg="white")` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Saving a different plot than intended`, wrong:`ggsave("plot.png")  # saves the LAST plot`, right:`ggsave("plot.png", plot = p)`, why:`Without plot =, ggsave uses the last plot displayed.` }, { title:`Rainbow palettes`, wrong:`scale_colour_manual(values = rainbow(8))`, right:`scale_colour_viridis_d()  or  Brewer 'Set2'`, why:`Rainbow palettes aren't colour-blind safe and imply false order.` }] },
+    { type:'resources', items:[{ title:`patchwork documentation`, url:`https://patchwork.data-imaginist.com/`, kind:`Docs` }, { title:`ggplot2 — ggsave()`, url:`https://ggplot2.tidyverse.org/reference/ggsave.html`, kind:`Docs` }] }
   ]
 };
 
@@ -2152,6 +2730,7 @@ ggsave("mpg_dashboard.png", width=12, height=9, dpi=200, bg="white")` }
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['r-w5-l1'] = {
+  colab: 'assets/notebooks/r/week-5.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -2159,6 +2738,7 @@ L['r-w5-l1'] = {
 <p>Descriptive statistics describe what your data looks like without making inferences about a population. R's base functions are comprehensive, and the tidyverse provides clean pipelines for grouped summaries. Before fitting any model, you must understand your data's central tendency, spread, and shape.</p>
 <h3>Measures of Central Tendency and Spread</h3>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/descriptive-stats.svg`, alt:`Functions for the centre, spread and shape of a distribution`, caption:`Describe before you model.` },
     { type: 'code', lang: 'r', src: `# Built-in dataset: student exam scores
 set.seed(42)
 scores <- round(rnorm(50, mean=72, sd=14)) |> pmax(0) |> pmin(100)
@@ -2181,12 +2761,21 @@ quantile(scores, probs = c(0, 0.25, 0.5, 0.75, 1))
 quantile(scores, probs = seq(0, 1, 0.1))   # deciles
 
 # Comprehensive summary
-summary(scores)
-# Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
-# 35     62      73      71.8     83      98`,
-      out: `[1] 71.8    (mean)
-   0%  25%  50%  75% 100%
-   35   62   73   83   98` },
+summary(scores)`,
+      out: `[1] 71.42
+[1] 71
+[1] 68
+[1] 253.4731
+[1] 15.92084
+[1]  35 100
+[1] 65
+[1] 18
+  0%  25%  50%  75% 100% 
+  35   63   71   81  100 
+   0%   10%   20%   30%   40%   50%   60%   70%   80%   90%  100% 
+ 35.0  47.9  61.0  65.4  68.0  71.0  77.4  79.6  83.6  91.1 100.0 
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  35.00   63.00   71.00   71.42   81.00  100.00 ` },
     { type: 'code', lang: 'r', src: `library(dplyr); library(tibble)
 
 # Grouped descriptive statistics — the data analysis workflow
@@ -2214,10 +2803,14 @@ if (!requireNamespace("moments", quietly=TRUE)) install.packages("moments")
 library(moments)
 skewness(scores)   # > 0: right-skewed; < 0: left-skewed
 kurtosis(scores)   # > 3: heavy tails (leptokurtic)`,
-      out: `  batch     n  mean median    sd    cv    q1    q3   iqr
-  A        20  77.2     78  9.72  12.6  71.0  83.5  12.5
-  B        20  72.2     71 11.84  16.4  64.0  80.0  16.0
-  C        20  82.1     82  8.12   9.9  76.2  88.0  11.8` },
+      out: `# A tibble: 3 × 9
+  batch     n  mean median    sd    cv    q1    q3   iqr
+  <chr> <int> <dbl>  <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
+1 A        20  80.8     81  9.98  12.4  79    85.5   6.5
+2 B        20  72.2     72  9.34  12.9  64    79    15  
+3 C        20  82.6     83  7.78   9.4  76.5  87.8  11.2
+[1] -0.3152869
+[1] 2.743344` },
     { type: 'exercise', title: 'Comprehensive Descriptive Analysis',
       body: `<p>Use the built-in <code>mtcars</code> dataset:</p>
 <ol>
@@ -2246,11 +2839,14 @@ q <- quantile(mtcars$hp, c(.25,.75)); iqr <- q[2]-q[1]
 mtcars[mtcars$hp < q[1]-1.5*iqr | mtcars$hp > q[2]+1.5*iqr, ]
 
 # 4. Correlation matrix
-round(cor(mtcars[,c("mpg","hp","wt","disp")]), 2)` }
+round(cor(mtcars[,c("mpg","hp","wt","disp")]), 2)` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Reporting the mean for skewed data`, wrong:`mean(income)`, right:`median(income) + IQR`, why:`A few extreme values drag the mean far from the typical value.` }, { title:`sd() of a sample vs a population`, wrong:`assume sd() divides by n`, right:`sd() divides by n − 1`, why:`R's sd and var are sample estimates.` }] },
+    { type:'resources', items:[{ title:`OpenIntro Statistics (free textbook)`, url:`https://www.openintro.org/book/os/`, kind:`Book` }, { title:`R documentation — quantile()`, url:`https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html`, kind:`Docs` }] }
   ]
 };
 
 L['r-w5-l2'] = {
+  colab: 'assets/notebooks/r/week-5.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -2289,10 +2885,15 @@ rbinom(10, size=5, prob=0.6)    # binomial: 10 draws, 5 trials, P=0.6
 rpois(10, lambda=3)             # Poisson: avg 3 events
 runif(5, min=0, max=100)        # uniform: random numbers 0-100
 rexp(5, rate=0.5)               # exponential: avg waiting time = 1/rate`,
-      out: `[1] 0.3989
-[1] 0.975
-[1] 1.96
-[1]  2  3  3  5  2  3  4  3  3  4  (binomial)` },
+      out: `[1] 0.3989423
+[1] 0.9750021
+[1] 0.6179114
+[1] 1.959964
+[1] 88.44854
+ [1] 2 3 2 3 4 3 1 3 4 4
+ [1] 3 4 2 1 3 5 3 2 3 5
+[1] 48.99906 17.16321 54.30310 96.14677 31.36838
+[1] 1.282058 1.842730 3.739846 6.639371 2.993041` },
     { type: 'code', lang: 'r', src: `library(ggplot2)
 
 # Visualise the normal distribution
@@ -2314,8 +2915,8 @@ ggplot(df_norm, aes(x=x, y=y)) +
            size=5, fontface="bold", colour="#1565C0") +
   labs(title="Standard Normal Distribution — 95% Confidence Interval",
        x="Z-score", y="Density") +
-  theme_minimal()`,
-      out: `[Bell curve with blue 95% region and red tails highlighted]` },
+  theme_minimal()` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w5-l2-1.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Probability Calculations',
       body: `<p>An entrance exam has scores ~ N(mean=65, sd=12).</p>
 <ol>
@@ -2348,11 +2949,14 @@ ggplot(data.frame(x=sims), aes(x)) +
 
 # 5. Poisson
 set.seed(42); tickets <- rpois(50, lambda=4)
-cat("P(X>=6):", round(ppois(5,lambda=4,lower.tail=FALSE), 4), "\\n")` }
+cat("P(X>=6):", round(ppois(5,lambda=4,lower.tail=FALSE), 4), "\\n")` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Confusing p and q functions`, wrong:`qnorm(80, 65, 12)`, right:`pnorm(80, 65, 12)`, why:`p gives a probability for a value; q gives a value for a probability.` }, { title:`Forgetting set.seed`, wrong:`rnorm(100)  # differs every run`, right:`set.seed(42); rnorm(100)`, why:`Without a seed, results aren't reproducible.` }] },
+    { type:'resources', items:[{ title:`R documentation — Distributions in the stats package`, url:`https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html`, kind:`Docs` }, { title:`OpenIntro Statistics`, url:`https://www.openintro.org/book/os/`, kind:`Book` }] }
   ]
 };
 
 L['r-w5-l3'] = {
+  colab: 'assets/notebooks/r/week-5.ipynb',
   duration_mins: 45,
   sections: [
     { type: 'text', body: `
@@ -2361,6 +2965,7 @@ L['r-w5-l3'] = {
 <h3>One-Sample t-test</h3>
 <p>Tests whether a sample mean differs from a hypothesised population mean.</p>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/test-choice.svg`, alt:`Five research questions mapped to t.test, aov, chisq.test and cor.test`, caption:`Match the question and the data type to the test — then report the effect size.` },
     { type: 'code', lang: 'r', src: `# One-sample t-test: Is the mean score different from 70?
 set.seed(42)
 scores <- rnorm(30, mean=74, sd=10) |> round()
@@ -2368,10 +2973,6 @@ scores <- rnorm(30, mean=74, sd=10) |> round()
 result <- t.test(scores, mu = 70,    # test against this value
                  alternative = "two.sided")  # two-tailed
 print(result)
-# Output:
-# t = 2.18, df = 29, p-value = 0.037
-# 95 percent CI: [70.4, 77.9]
-# sample estimates: mean = 74.1
 
 cat("p-value:", result$p.value, "\\n")
 cat("95% CI: [", result$conf.int[1], ",", result$conf.int[2], "]\\n")
@@ -2384,9 +2985,32 @@ batch_b <- rnorm(25, mean=72, sd=10) |> round()
 t.test(batch_a, batch_b,
        var.equal = FALSE,     # Welch's t-test — safer default
        alternative = "greater")  # is batch_a > batch_b?`,
-      out: `t = 2.18, df = 29, p-value = 0.037
-95% CI: [70.4, 77.9]
-Reject H0: TRUE` },
+      out: `
+	One Sample t-test
+
+data:  scores
+t = 2.017, df = 29, p-value = 0.05304
+alternative hypothesis: true mean is not equal to 70
+95 percent confidence interval:
+ 69.93510 79.33157
+sample estimates:
+mean of x 
+ 74.63333 
+
+p-value: 0.05303977 
+95% CI: [ 69.9351 , 79.33157 ]
+Reject H0: FALSE 
+
+	Welch Two Sample t-test
+
+data:  batch_a and batch_b
+t = 1.647, df = 48, p-value = 0.05305
+alternative hypothesis: true difference in means is greater than 0
+95 percent confidence interval:
+ -0.08301569         Inf
+sample estimates:
+mean of x mean of y 
+    77.16     72.64 ` },
     { type: 'code', lang: 'r', src: `# Chi-Squared Test — for categorical data
 # Are gender and course preference independent?
 survey <- matrix(
@@ -2417,12 +3041,28 @@ summary(anova_result)
 
 # Post-hoc: which pairs are different? (Tukey's HSD)
 TukeyHSD(anova_result)`,
-      out: `Chi-squared: 3.12   p-value: 0.21   Independent: TRUE
+      out: `Chi-squared: 5.755128 
+p-value: 0.05627166 
+Independent? TRUE 
+        Course
+Gender     Python        R     SQL
+  Male   40.97561 32.78049 38.2439
+  Female 34.02439 27.21951 31.7561
+            Df Sum Sq Mean Sq F value Pr(>F)  
+batch        2    671   335.5   3.403 0.0402 *
+Residuals   57   5619    98.6                 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
 
-ANOVA:
-          Df Sum Sq Mean Sq F value  Pr(>F)
-batch      2   1283     641    5.92 0.0037 **
-Residuals 57   6170     108` },
+Fit: aov(formula = score ~ batch, data = batch_data)
+
+$batch
+          diff          lwr       upr     p adj
+B-A -6.6355063 -14.19121369  0.920201 0.0960894
+C-A  0.8415444  -6.71416297  8.397252 0.9612008
+C-B  7.4770507  -0.07865662 15.032758 0.0530092` },
     { type: 'warn', body: `A p-value of 0.05 is not a magic threshold — it's an arbitrary convention. A result can be statistically significant but practically irrelevant (huge sample size + tiny effect). Always report <strong>effect sizes</strong> (Cohen's d, eta-squared) alongside p-values. Use <code>effectsize::cohens_d()</code> for t-tests and <code>effectsize::eta_squared()</code> for ANOVA.` },
     { type: 'exercise', title: 'A/B Test Analysis',
       body: `<p>DSA ran an A/B test on two teaching methods:</p>
@@ -2461,11 +3101,14 @@ df <- data.frame(score=c(A,B), method=rep(c("A","B"),each=25))
 ggplot(df, aes(method,score,fill=method)) + geom_boxplot() +
   annotate("text",x=1.5,y=max(c(A,B))+3,
            label=paste0("p=",round(res$p.value,3)),size=4,fontface="bold") +
-  theme_minimal() + labs(title="A/B Test: Teaching Methods")` }
+  theme_minimal() + labs(title="A/B Test: Teaching Methods")` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Student's t-test by default`, wrong:`t.test(a, b, var.equal = TRUE)`, right:`t.test(a, b)  # Welch`, why:`Welch's test is safe whether or not variances are equal.` }, { title:`Reading p < 0.05 as 'important'`, wrong:`p = 0.01, so the effect is big`, right:`report the effect size and its CI`, why:`With large samples, tiny effects become 'significant'.` }] },
+    { type:'resources', items:[{ title:`ASA statement on p-values`, url:`https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf`, kind:`Article` }, { title:`effectsize package`, url:`https://easystats.github.io/effectsize/`, kind:`Docs` }] }
   ]
 };
 
 L['r-w5-l4'] = {
+  colab: 'assets/notebooks/r/week-5.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -2506,13 +3149,30 @@ print(round(cor_matrix, 3))
 # Pairwise p-values
 library(Hmisc)
 rcorr(as.matrix(study))$P   # p-value matrix`,
-      out: `[1] 0.821
-[1] 0.808
+      out: `[1] 0.6764373
+[1] 0.6461945
 
-Pearson's product-moment correlation
-t = 10.1, df = 48, p-value < 2.2e-16
-95% CI [0.724, 0.892]
-sample estimates: r = 0.821` },
+	Pearson's product-moment correlation
+
+data:  study$study_hours and study$score
+t = 6.3632, df = 48, p-value = 6.972e-08
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.4904301 0.8034985
+sample estimates:
+      cor 
+0.6764373 
+
+            study_hours sleep_hours attendance score
+study_hours       1.000       0.057      0.019 0.676
+sleep_hours       0.057       1.000      0.104 0.365
+attendance        0.019       0.104      1.000 0.345
+score             0.676       0.365      0.345 1.000
+             study_hours sleep_hours attendance        score
+study_hours           NA 0.692710813 0.89672476 6.972020e-08
+sleep_hours 6.927108e-01          NA 0.47396297 9.168951e-03
+attendance  8.967248e-01 0.473962969         NA 1.417709e-02
+score       6.972020e-08 0.009168951 0.01417709           NA` },
     { type: 'code', lang: 'r', src: `# Correlation heatmap with ggplot2
 library(ggplot2); library(reshape2)
 
@@ -2533,8 +3193,9 @@ ggplot(cor_df, aes(Var1, Var2, fill = value)) +
 # Or use corrplot package (much easier)
 if (!requireNamespace("corrplot", quietly=TRUE)) install.packages("corrplot")
 corrplot::corrplot(cor_matrix, method="color", type="upper",
-                   addCoef.col="black", tl.srt=45)`,
-      out: `[Heatmap with blue=positive, red=negative correlations and r values inside]` },
+                   addCoef.col="black", tl.srt=45)` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w5-l4-1.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/r/charts/r-w5-l4-1-2.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Correlation Study with mtcars',
       body: `<p>Using the <code>mtcars</code> dataset:</p>
 <ol>
@@ -2565,11 +3226,14 @@ cat("\\n95% CI: [", round(test_p$conf.int[1],3), ",", round(test_p$conf.int[2],3
 
 # 5. Pearson vs Spearman
 cat("Pearson:", round(cor(mtcars$hp, mtcars$mpg),3), "\\n")
-cat("Spearman:", round(cor(mtcars$hp, mtcars$mpg, method="spearman"),3), "\\n")` }
+cat("Spearman:", round(cor(mtcars$hp, mtcars$mpg, method="spearman"),3), "\\n")` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Pearson on curved or outlier-heavy data`, wrong:`cor(x, y)`, right:`plot first; consider method = "spearman"`, why:`Pearson measures straight-line association and is sensitive to outliers.` }, { title:`Correlation as causation`, wrong:`ice-cream sales cause drowning`, right:`look for confounders (temperature)`, why:`Correlation only shows that two variables move together.` }] },
+    { type:'resources', items:[{ title:`corrplot — introduction`, url:`https://cran.r-project.org/web/packages/corrplot/vignettes/corrplot-intro.html`, kind:`Docs` }, { title:`R documentation — cor.test()`, url:`https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.test.html`, kind:`Docs` }] }
   ]
 };
 
 L['r-w5-l5'] = {
+  colab: 'assets/notebooks/r/week-5.ipynb',
   duration_mins: 45,
   sections: [
     { type: 'text', body: `
@@ -2590,22 +3254,38 @@ df$score <- pmin(pmax(df$score, 0), 100)
 model <- lm(score ~ study_hours, data = df)
 
 summary(model)
-# Call: lm(formula = score ~ study_hours, data = df)
-# Coefficients:
-#              Estimate Std. Error t value Pr(>|t|)
-# (Intercept)   45.123      2.341   19.28  < 2e-16 ***
-# study_hours    6.089      0.467   13.04  < 2e-16 ***
-# Residual standard error: 7.94 on 98 degrees of freedom
-# Multiple R-squared: 0.634,  Adjusted R-squared: 0.630
-# F-statistic: 170 on 1 and 98 DF,  p-value: < 2.2e-16
 
 coef(model)          # intercept and slope
-fitted(model)        # predicted values
-residuals(model)     # actual - predicted
+head(fitted(model))      # predicted values (first 6 of 100)
+head(residuals(model))   # actual - predicted
 predict(model, newdata = data.frame(study_hours = 5))  # predict new`,
-      out: `(Intercept) study_hours
-     45.123       6.089
-[1] 75.57   (predicted score for 5h study)` },
+      out: `
+Call:
+lm(formula = score ~ study_hours, data = df)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-24.0329  -3.9391   0.4443   4.7604  14.3108 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  42.6524     1.7490   24.39   <2e-16 ***
+study_hours   6.4350     0.3414   18.85   <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 7.18 on 98 degrees of freedom
+Multiple R-squared:  0.7838,	Adjusted R-squared:  0.7816 
+F-statistic: 355.3 on 1 and 98 DF,  p-value: < 2.2e-16
+
+(Intercept) study_hours 
+   42.65237     6.43505 
+       1        2        3        4        5        6 
+90.29518 91.29831 61.97667 86.49522 77.99507 72.47028 
+         1          2          3          4          5          6 
+ 1.7020807 -7.2118509 13.6470080  4.5267739  0.6763285  2.5441601 
+       1 
+74.82762 ` },
     { type: 'code', lang: 'r', src: `# Multiple linear regression
 df$sleep  <- runif(n, 5, 9)
 df$attend <- runif(n, 60, 100)
@@ -2633,13 +3313,35 @@ aic_simple <- AIC(model)
 aic_multi  <- AIC(multi_model)
 cat("Simple AIC:", round(aic_simple, 1), "\\n")
 cat("Multi AIC: ", round(aic_multi,  1), "\\n")  # lower is better`,
-      out: `(Intercept)  study_hours        sleep       attend
-     20.045        4.987        2.981        0.208
-Multiple R-squared: 0.812
+      out: `
+Call:
+lm(formula = score ~ study_hours + sleep + attend, data = df)
 
-           fit    lwr    upr
-confidence 82.4   79.1  85.7
-prediction 82.4   65.8  99.0` },
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-21.7271  -4.6202  -0.0778   5.4562  20.9515 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  9.29515    7.53817   1.233    0.221    
+study_hours  5.22637    0.36194  14.440  < 2e-16 ***
+sleep        3.42306    0.63698   5.374 5.39e-07 ***
+attend       0.28063    0.06559   4.278 4.45e-05 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 7.473 on 96 degrees of freedom
+Multiple R-squared:  0.7195,	Adjusted R-squared:  0.7107 
+F-statistic: 82.09 on 3 and 96 DF,  p-value: < 2.2e-16
+
+       fit      lwr      upr
+1 88.46849 86.43171 90.50527
+       fit      lwr     upr
+1 88.46849 73.49598 103.441
+Simple AIC: 682 
+Multi AIC:  692 ` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w5-l5-1.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
+    { type:'figure', src:'assets/lessons/r/charts/r-w5-l5-1-2.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'exercise', title: 'Full Regression Analysis',
       body: `<p>Using the <code>mtcars</code> dataset, build a regression model to predict <code>mpg</code>:</p>
 <ol>
@@ -2673,7 +3375,9 @@ print(AIC(m1, m2, m3))
 # 5. Prediction
 new <- data.frame(wt=3.0, hp=150, cyl=6)
 pred <- predict(m2, newdata=new, interval="prediction")
-cat("Predicted mpg:", round(pred[1],1), "95% PI: [", round(pred[2],1), ",", round(pred[3],1), "]\\n")` }
+cat("Predicted mpg:", round(pred[1],1), "95% PI: [", round(pred[2],1), ",", round(pred[3],1), "]\\n")` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Skipping diagnostics`, wrong:`summary(model) only`, right:`plot(model) / check residuals`, why:`A high R² can hide curved patterns, outliers and unequal variance.` }, { title:`Comparing R² across different outcomes`, wrong:`R² of log(y) vs R² of y`, right:`compare models of the same outcome (AIC)`, why:`R² depends on the outcome's variance.` }] },
+    { type:'resources', items:[{ title:`An Introduction to Statistical Learning (ISLR)`, url:`https://www.statlearning.com/`, kind:`Book` }, { title:`R documentation — lm()`, url:`https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html`, kind:`Docs` }] }
   ]
 };
 
@@ -2682,6 +3386,7 @@ cat("Predicted mpg:", round(pred[1],1), "95% PI: [", round(pred[2],1), ",", roun
 ══════════════════════════════════════════════════════════════════════════ */
 
 L['r-w6-l1'] = {
+  colab: 'assets/notebooks/r/week-6.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -2694,6 +3399,7 @@ L['r-w6-l1'] = {
 <li><strong>Code chunks</strong>: R code between <code>\`\`\`{r}</code> and <code>\`\`\`</code> that runs and embeds its output</li>
 </ol>
 ` },
+    { type:'figure', src:`assets/lessons/r/diagrams/rmd-anatomy.svg`, alt:`An R Markdown file's YAML, text, chunks and inline code rendering to HTML, Word, PDF or slides`, caption:`One source file, many output formats.` },
     { type: 'code', lang: 'r', src: `# ── A complete .Rmd file structure ──────────────────────────────────────
 # Save this as report.Rmd and click "Knit" in RStudio
 
@@ -2730,41 +3436,61 @@ L['r-w6-l1'] = {
 # include=FALSE  — run silently, show nothing
 # fig.width=8, fig.height=5  — figure dimensions
 # cache=TRUE     — cache chunk output (speeds up slow chunks)
-# results="hide" — run but suppress all output`,
-      out: `[.Rmd → HTML/PDF/Word with embedded code output and formatted text]` },
-    { type: 'code', lang: 'r', src: `# Rendering an R Markdown document programmatically
+# results="hide" — run but suppress all output` },
+    { type: 'code', lang: 'r', src: `# Rendering an R Markdown document from R (needs pandoc — RStudio includes it)
 library(rmarkdown)
 
-# Render to HTML
-render("report.Rmd", output_format = "html_document")
+# Write a small report.Rmd so the example is self-contained
+writeLines(c(
+  "---",
+  "title: \\"Student Performance Analysis\\"",
+  "output: html_document",
+  "params:",
+  "  batch: \\"A\\"",
+  "---",
+  "",
+  "\`\`\`{r setup, include=FALSE}",
+  "knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)",
+  "\`\`\`",
+  "",
+  "## Batch \`r params$batch\`",
+  "",
+  "\`\`\`{r}",
+  "scores <- c(88, 72, 91, 65, 83, 79)",
+  "summary(scores)",
+  "\`\`\`",
+  "",
+  "The mean score was \`r round(mean(scores), 1)\` out of 100.",
+  "",
+  "\`\`\`{r, fig.width=6, fig.height=3.5}",
+  "hist(scores, col = \\"steelblue\\", border = \\"white\\", main = \\"Scores\\")",
+  "\`\`\`"
+), "report.Rmd")
 
-# Render to PDF (requires LaTeX: install.packages("tinytex"); tinytex::install_tinytex())
-render("report.Rmd", output_format = "pdf_document")
+render("report.Rmd", output_format = "html_document", quiet = TRUE)   # → report.html
+render("report.Rmd", output_format = "word_document", quiet = TRUE)   # → report.docx
+# PDF needs LaTeX once: install.packages("tinytex"); tinytex::install_tinytex()
+# render("report.Rmd", output_format = "pdf_document")
 
-# Render to Word
-render("report.Rmd", output_format = "word_document")
+# Parametrised reports — the same template for different data
+render("report.Rmd", params = list(batch = "B"), output_file = "report_batch_B.html", quiet = TRUE)
+file.exists(c("report.html", "report.docx", "report_batch_B.html"))
 
-# Parametrised reports — render the same template for different data
-render("report.Rmd",
-  params = list(batch = "A", year = 2025),
-  output_file = "report_batch_A.html"
-)
-
-# In the Rmd YAML:
-# params:
-#   batch: "A"
-#   year: 2025
-# In the Rmd text: Results for Batch \`r params$batch\`, \`r params$year\`
-
-# knitr::kable — nice tables in R Markdown
+# knitr::kable — clean tables inside R Markdown
 library(knitr)
-students <- data.frame(name=c("Priya","Rajan"), score=c(88,72))
-kable(students, caption="Student Scores", digits=1, align="lc")`,
-      out: `| name  | score |
-|-------|-------|
-| Priya |    88 |
-| Rajan |    72 |` },
+students <- data.frame(name = c("Priya", "Rajan"), score = c(88, 72))
+kable(students, caption = "Student Scores", digits = 1, align = "lc")`,
+      out: `[1] TRUE TRUE TRUE
+
+
+Table: Student Scores
+
+|name  | score |
+|:-----|:-----:|
+|Priya |  88   |
+|Rajan |  72   |` },
     { type: 'tip', body: `Use <code>knitr::opts_chunk$set(echo=TRUE, warning=FALSE, message=FALSE)</code> in your first setup chunk to globally suppress warnings and messages. Without this, your rendered HTML will be cluttered with package loading messages. Add <code>cache=TRUE</code> for chunks that take more than 30 seconds to run.` },
+    { type:'figure', src:`assets/lessons/r/charts/rmd-report.webp`, alt:`The HTML report rendered by the code above: a title, the batch heading, the code with its summary output, a sentence with the inline mean and a histogram`, caption:`The real report.html produced by render() — code, output and text in one document.` },
     { type: 'exercise', title: 'Create Your First R Markdown Report',
       body: `<p>Create a file called <code>student_analysis.Rmd</code> with:</p>
 <ol>
@@ -2802,11 +3528,14 @@ kable(students, caption="Student Scores", digits=1, align="lc")`,
 # \`\`\`{r, fig.width=8, fig.height=5, echo=FALSE}
 # ggplot(mtcars, aes(wt, mpg, colour=factor(cyl))) +
 #   geom_point(size=3) + theme_minimal() + labs(colour="Cyl")
-# \`\`\`` }
+# \`\`\`` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Hard-coded numbers in the text`, wrong:`"The mean was 72.4"`, right:`"The mean was \`r round(mean(x), 1)\`"`, why:`Inline code keeps the text in sync when the data change.` }, { title:`Messages cluttering the report`, wrong:`library(dplyr) prints messages`, right:`knitr::opts_chunk$set(message = FALSE, warning = FALSE)`, why:`Set chunk options once in a setup chunk.` }] },
+    { type:'resources', items:[{ title:`R Markdown: The Definitive Guide`, url:`https://pkg.yihui.org/rmarkdown-book/`, kind:`Book` }, { title:`R Markdown documentation`, url:`https://rmarkdown.rstudio.com/`, kind:`Docs` }] }
   ]
 };
 
 L['r-w6-l2'] = {
+  colab: 'assets/notebooks/r/week-6.ipynb',
   duration_mins: 35,
   sections: [
     { type: 'text', body: `
@@ -2814,7 +3543,7 @@ L['r-w6-l2'] = {
 <p>R Markdown is powerful, but <strong>Quarto</strong> (Posit's next-generation publishing system, 2022) takes it further: multilingual (R, Python, Julia, Observable), better defaults, unified CLI, and native support for dashboards, books, websites, and presentations from the same source format.</p>
 <h3>Tables with gt and kableExtra</h3>
 ` },
-    { type: 'code', lang: 'r', src: `# kableExtra — enhanced kable tables
+    { type: 'code', lang: 'r', src: `# kableExtra — enhanced kable tables (HTML output)
 library(knitr); library(kableExtra)
 
 summary_table <- data.frame(
@@ -2825,25 +3554,26 @@ summary_table <- data.frame(
   Pass   = c("90%","77%","94%")
 )
 
-kable(summary_table, align=c("l","c","c","c","c"),
-      caption="Student Performance by Batch") |>
-  kable_styling(bootstrap_options=c("striped","hover"),
-                full_width=FALSE) |>
-  row_spec(3, bold=TRUE, background="#E8F5E9") |>  # highlight best batch
-  add_header_above(c(" "=1, "Statistics"=4)) |>
-  footnote(general="Pass rate = score ≥ 70")
+kbl <- kable(summary_table, align = c("l","c","c","c","c"),
+             caption = "Student Performance by Batch") |>
+  kable_styling(bootstrap_options = c("striped","hover"), full_width = FALSE) |>
+  row_spec(3, bold = TRUE, background = "#E8F5E9") |>   # highlight the best batch
+  add_header_above(c(" " = 1, "Statistics" = 4)) |>
+  footnote(general = "Pass rate = score ≥ 70")
+save_kable(kbl, "batch_table.html")        # in R Markdown, just print kbl
 
-# gt package — more flexible, modern table styling
+# gt — a more flexible, modern table package
 library(gt)
-summary_table |>
+gt_tbl <- summary_table |>
   gt() |>
-  tab_header(title="Student Performance by Batch",
-             subtitle="Academic Year 2025") |>
-  data_color(columns=Mean,
-             palette=c("#FFF3E0","#FF6F00")) |>  # colour cells by value
-  cols_align(align="center", columns=c(N,Mean,SD,Pass)) |>
-  tab_source_note("Source: DSA Student Database")`,
-      out: `[Styled HTML table with coloured cells, header spans, and footer notes]` },
+  tab_header(title = "Student Performance by Batch",
+             subtitle = "Academic Year 2025") |>
+  data_color(columns = Mean, palette = c("#FFF3E0", "#FF6F00")) |>   # colour cells by value
+  cols_align(align = "center", columns = c(N, Mean, SD, Pass)) |>
+  tab_source_note("Source: DSA Student Database")
+gtsave(gt_tbl, "batch_table_gt.html")      # also .png, .docx, .rtf
+file.exists(c("batch_table.html", "batch_table_gt.html"))`,
+      out: `[1] TRUE TRUE` },
     { type: 'code', lang: 'r', src: `# Quarto document basics (.qmd file)
 # Very similar to R Markdown but uses --- for YAML and #| for chunk options
 
@@ -2872,10 +3602,13 @@ summary_table |>
 # Render a Quarto document
 # In terminal: quarto render report.qmd
 # Or in R:
-if (system.file(package="quarto") != "") {
-  quarto::quarto_render("report.qmd", output_format="html")
+if (nzchar(Sys.which("quarto"))) {
+  quarto::quarto_render("report.qmd", output_format = "html")
+} else {
+  cat("Quarto CLI not found — install it from quarto.org (RStudio 2022.07+ includes it)\\n")
 }`,
-      out: `[Quarto renders: HTML with collapsible code blocks, figure captions, cross-references]` },
+      out: `Quarto CLI not found — install it from quarto.org (RStudio 2022.07+ includes it)` },
+    { type:'figure', src:`assets/lessons/r/charts/gt-table.webp`, alt:`The styled gt table produced by the code above with a title, subtitle, coloured Mean cells and a source note`, caption:`The real table saved by gtsave().` },
     { type: 'exercise', title: 'Parametrised Report',
       body: `<p>Create a parametrised R Markdown report that can generate a performance summary for any batch:</p>
 <ol>
@@ -2915,11 +3648,14 @@ for (b in c("A","B")) {
   render("report_template.Rmd",
     params=list(batch=b, min_score=70),
     output_file=paste0("report_batch_",b,".html"))
-}` }
+}` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Expecting Quarto from an R package alone`, wrong:`install.packages("quarto") then render`, right:`install the Quarto CLI (or use a recent RStudio)`, why:`The R package only calls the Quarto command-line tool.` }, { title:`Forgetting #| chunk options`, wrong:`\`\`\`{r fig.width=8}  in a .qmd`, right:`#| fig-width: 8`, why:`Quarto prefers YAML-style #| options inside the chunk.` }] },
+    { type:'resources', items:[{ title:`Quarto — get started`, url:`https://quarto.org/docs/get-started/`, kind:`Docs` }, { title:`gt — tables in R`, url:`https://gt.rstudio.com/`, kind:`Docs` }] }
   ]
 };
 
 L['r-w6-l3'] = {
+  colab: 'assets/notebooks/r/week-6.ipynb',
   duration_mins: 40,
   sections: [
     { type: 'text', body: `
@@ -2927,7 +3663,9 @@ L['r-w6-l3'] = {
 <p>Shiny turns R code into interactive web applications with no web development knowledge required. A Shiny app has two parts: the <strong>UI</strong> (what the user sees) and the <strong>server</strong> (the R logic that responds to user input). The reactive system connects them — when an input changes, all outputs that depend on it automatically update.</p>
 <h3>A Minimal Shiny App</h3>
 ` },
-    { type: 'code', lang: 'r', src: `# Install and load shiny
+    { type:'figure', src:`assets/lessons/r/diagrams/shiny-reactive.svg`, alt:`Shiny inputs feeding a reactive expression that feeds three outputs`, caption:`Shiny re-runs only what depends on the input you changed.` },
+    { type: 'code', lang: 'r', src: `# app.R — save as app.R and start it with shiny::runApp() (it opens in your browser)
+# Install and load shiny
 # install.packages("shiny")
 library(shiny)
 
@@ -2987,8 +3725,7 @@ server <- function(input, output, session) {
   })
 }
 
-shinyApp(ui, server)`,
-      out: `[Shiny app launches in browser: histogram updates live when sliders move]` },
+shinyApp(ui, server)` },
     { type: 'tip', body: `Deploy Shiny apps for free at <strong>shinyapps.io</strong> (Posit's hosted service). Use <code>rsconnect::deployApp()</code> after registering. For internal use, <strong>Shiny Server</strong> (open-source) runs on any Linux server. For production with authentication and scaling, use <strong>Posit Connect</strong>.` },
     { type: 'exercise', title: 'Shiny EDA Dashboard',
       body: `<p>Build a Shiny app with a sidebar and two tabs:</p>
@@ -3038,11 +3775,14 @@ server <- function(input,output,session) {
     content=function(f) ggsave(f,current_plot(),width=8,height=5,dpi=150)
   )
 }
-shinyApp(ui,server)` }
+shinyApp(ui,server)` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Calling a reactive without ()`, wrong:`hist(scores)`, right:`hist(scores())`, why:`A reactive expression is a function — call it to get its value.` }, { title:`Doing expensive work in every render`, wrong:`rnorm() inside each render*()`, right:`compute once in reactive() and reuse`, why:`Reactives cache their result until an input changes.` }] },
+    { type:'resources', items:[{ title:`Mastering Shiny`, url:`https://mastering-shiny.org/`, kind:`Book` }, { title:`Shiny for R — get started`, url:`https://shiny.posit.co/r/getstarted/`, kind:`Docs` }] }
   ]
 };
 
 L['r-w6-l4'] = {
+  colab: 'assets/notebooks/r/week-6.ipynb',
   duration_mins: 55,
   sections: [
     { type: 'text', body: `
@@ -3081,8 +3821,15 @@ aqi_data <- bind_rows(lapply(names(cities_aqi), function(city) {
 cat("Rows:", nrow(aqi_data), "| Cols:", ncol(aqi_data), "\\n")
 cat("Date range:", as.character(min(aqi_data$date)), "to", as.character(max(aqi_data$date)), "\\n")
 glimpse(aqi_data)`,
-      out: `Rows: 3650 | Cols: 5
-Date range: 2023-01-01 to 2024-12-31` },
+      out: `Rows: 3655 | Cols: 5 
+Date range: 2023-01-01 to 2024-12-31 
+Rows: 3,655
+Columns: 5
+$ date <date> 2023-01-01, 2023-01-02, 2023-01-03, 2023-01-04, 2023-01-05, 2023…
+$ city <chr> "Delhi", "Delhi", "Delhi", "Delhi", "Delhi", "Delhi", "Delhi", "D…
+$ aqi  <dbl> 272, 156, 212, 228, 214, 184, 281, 184, 311, 186, 268, 327, 107, …
+$ pm25 <dbl> 71.9, 78.6, 60.2, 65.2, 85.3, 70.2, 60.2, 89.5, 72.2, 55.5, 102.8…
+$ pm10 <dbl> 126.8, 74.5, 110.9, 116.9, 166.4, 118.3, 110.3, 106.1, 139.4, 116…` },
     { type: 'code', lang: 'r', src: `# ── STEP 1: DATA CLEANING & FEATURE ENGINEERING ─────────────────────
 aqi_clean <- aqi_data |>
   mutate(
@@ -3114,12 +3861,14 @@ city_summary <- aqi_clean |>
   arrange(desc(mean_aqi))
 
 print(city_summary)`,
-      out: `  city      mean_aqi median_aqi max_aqi pct_good
-  Delhi        188.3        186     378     8.5
-  Mumbai       126.7        124     280    43.2
-  Hyderabad    112.4        110     248    58.9
-  Chennai      102.1        100     225    64.1
-  Bengaluru     85.3         84     191    82.7` },
+      out: `# A tibble: 5 × 5
+  city      mean_aqi median_aqi max_aqi pct_good
+  <chr>        <dbl>      <dbl>   <dbl>    <dbl>
+1 Delhi        178.         176     375     10.8
+2 Mumbai       121.         121     279     31.6
+3 Hyderabad    104.         105     230     47.3
+4 Chennai       94.9         94     204     59.4
+5 Bengaluru     80.4         79     175     74.7` },
     { type: 'code', lang: 'r', src: `# ── STEP 3: VISUALISATIONS ─────────────────────────────────────────
 # City comparison boxplot
 p1 <- ggplot(aqi_clean, aes(reorder(city, aqi, median), aqi, fill=city)) +
@@ -3143,8 +3892,8 @@ p2 <- aqi_clean |>
   theme_minimal()
 
 library(patchwork)
-p1 / p2`,
-      out: `[Horizontal boxplot showing Delhi highest AQI | Line chart showing seasonal trend]` },
+p1 / p2` },
+    { type:'figure', src:'assets/lessons/r/charts/r-w6-l4-2.webp', alt:'Chart produced by the R code above', caption:'What you should see when you run the code above.' },
     { type: 'code', lang: 'r', src: `# ── STEP 4: STATISTICAL TESTING ─────────────────────────────────────
 # Is weekend AQI different from weekday AQI?
 delhi <- aqi_clean |> filter(city=="Delhi")
@@ -3168,12 +3917,15 @@ tukey <- TukeyHSD(anova_result)
 sig_pairs <- as.data.frame(tukey$city) |>
   filter(\`p adj\` > 0.05)
 cat("Non-significant city pairs:\\n"); print(sig_pairs)`,
-      out: `Delhi weekday mean: 190.1
-Delhi weekend mean: 183.5
-p-value: 0.0312
-Significant difference? TRUE
+      out: `Delhi weekday mean: 177.4 
+Delhi weekend mean: 179.1 
+p-value: 0.717 
+Significant difference? FALSE 
 
-ANOVA p-value: < 2.2e-16` },
+ANOVA p-value: 0 
+Non-significant city pairs:
+[1] diff  lwr   upr   p adj
+<0 rows> (or 0-length row.names)` },
     { type: 'exercise', title: 'Extend the AQI Analysis',
       body: `<p>Using the <code>aqi_clean</code> dataset from this lesson:</p>
 <ol>
@@ -3211,11 +3963,14 @@ aqi_clean |> group_by(city, month) |>
 for (poll in c("pm25","pm10")) {
   res <- cor.test(aqi_clean$aqi, aqi_clean[[poll]])
   cat(poll, "r =", round(res$estimate,3), "p <", signif(res$p.value,3), "\\n")
-}` }
+}` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Simulated data presented as real`, wrong:`publish the AQI numbers`, right:`label simulated data clearly`, why:`This lesson's AQI data is simulated to mirror the structure of real data.` }, { title:`Many tests, no correction`, wrong:`dozens of t-tests at 0.05`, right:`adjust p-values (TukeyHSD, p.adjust)`, why:`Each extra test raises the chance of a false positive.` }] },
+    { type:'resources', items:[{ title:`R for Data Science (2e) — whole game`, url:`https://r4ds.hadley.nz/whole-game.html`, kind:`Book` }, { title:`Exploratory Data Analysis (R4DS 2e)`, url:`https://r4ds.hadley.nz/EDA.html`, kind:`Book` }] }
   ]
 };
 
 L['r-w6-l5'] = {
+  colab: 'assets/notebooks/r/week-6.ipynb',
   duration_mins: 45,
   sections: [
     { type: 'text', body: `
@@ -3224,42 +3979,51 @@ L['r-w6-l5'] = {
 <h3>tidymodels — Machine Learning in R</h3>
 <p><code>tidymodels</code> is the tidyverse's answer to scikit-learn: a collection of packages with a unified interface for ML in R. The workflow mirrors Python's pipelines but uses R's formula interface and dplyr-style syntax.</p>
 ` },
-    { type: 'code', lang: 'r', src: `# Install once: install.packages("tidymodels")
+    { type:'figure', src:`assets/lessons/r/diagrams/tidymodels-flow.svg`, alt:`rsample, recipes, parsnip, workflows and yardstick in order`, caption:`One package per step of the modelling workflow.` },
+    { type: 'code', lang: 'r', src: `# Install once: install.packages(c("tidymodels", "ranger"))
 library(tidymodels)
 
-# Complete ML pipeline in tidymodels
-data(ames, package="modeldata")   # house prices dataset
+# House prices from Ames, Iowa (modeldata ships with tidymodels)
+data(ames, package = "modeldata")
+ames <- ames |> mutate(Sale_Price = log10(Sale_Price))   # model the log price
 
-# Step 1: Split data
+# Step 1: Split the data (stratified on the outcome)
 set.seed(42)
-ames_split <- initial_split(ames, prop=0.8, strata=Sale_Price)
+ames_split <- initial_split(ames, prop = 0.8, strata = Sale_Price)
 ames_train <- training(ames_split)
 ames_test  <- testing(ames_split)
 
-# Step 2: Recipe (preprocessing)
-ames_recipe <- recipe(Sale_Price ~ ., data=ames_train) |>
-  step_log(Sale_Price, base=10) |>         # log-transform target
-  step_impute_median(all_numeric_predictors()) |>
-  step_dummy(all_nominal_predictors()) |>  # one-hot encode
-  step_normalize(all_numeric_predictors()) |>
-  step_nzv(all_predictors())               # remove near-zero variance
+# Step 2: Recipe (preprocessing, learned from the training data only)
+ames_recipe <- recipe(Sale_Price ~ Gr_Liv_Area + Year_Built + Overall_Cond + Neighborhood +
+                        Lot_Area + Total_Bsmt_SF + Garage_Cars, data = ames_train) |>
+  step_other(Neighborhood, threshold = 0.02) |>   # lump rare neighbourhoods together
+  step_dummy(all_nominal_predictors())             # one-hot encode
 
 # Step 3: Model specification
-rf_spec <- rand_forest(trees=200, mtry=tune(), min_n=tune()) |>
+rf_spec <- rand_forest(trees = 200, mtry = 4, min_n = 5) |>
   set_engine("ranger") |>
   set_mode("regression")
 
-# Step 4: Workflow
-ames_wf <- workflow() |>
-  add_recipe(ames_recipe) |>
-  add_model(rf_spec)
+# Step 4: Workflow = recipe + model, then fit
+ames_wf  <- workflow() |> add_recipe(ames_recipe) |> add_model(rf_spec)
+ames_fit <- fit(ames_wf, data = ames_train)
 
-# Step 5: Cross-validation and tuning
-cv_folds <- vfold_cv(ames_train, v=5, strata=Sale_Price)
-# tune_result <- tune_grid(ames_wf, resamples=cv_folds, grid=20)
-# best_params <- select_best(tune_result, metric="rmse")
-cat("tidymodels workflow defined — 5-fold CV ready for tuning\\n")`,
-      out: `tidymodels workflow defined — 5-fold CV ready for tuning` },
+# Step 5: Evaluate on the untouched test set
+predict(ames_fit, ames_test) |>
+  bind_cols(ames_test |> select(Sale_Price)) |>
+  metrics(truth = Sale_Price, estimate = .pred)
+
+# Tuning: mark parameters with tune() and search with cross-validation
+# rf_spec <- rand_forest(trees = 200, mtry = tune(), min_n = tune()) |> set_engine("ranger") |> set_mode("regression")
+# cv_folds <- vfold_cv(ames_train, v = 5, strata = Sale_Price)
+# tune_result <- tune_grid(workflow(ames_recipe, rf_spec), resamples = cv_folds, grid = 20)
+# select_best(tune_result, metric = "rmse")`,
+      out: `# A tibble: 3 × 3
+  .metric .estimator .estimate
+  <chr>   <chr>          <dbl>
+1 rmse    standard      0.0632
+2 rsq     standard      0.869 
+3 mae     standard      0.0454` },
     { type: 'text', body: `
 <h3>The Broader R Ecosystem</h3>
 <table style="width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0">
@@ -3307,13 +4071,13 @@ career_paths <- data.frame(
   Python_importance= c("Low","Medium","Low","Essential","High")
 )
 print(career_paths)`,
-      out: `                  Role R_importance Python_importance
-1  Academic Researcher    Essential               Low
-2         Data Analyst         High            Medium
-3      Biostatistician    Essential               Low
-4         ML Engineer          Low         Essential
-5 Data Scientist (Gen)       Medium              High` },
-    { type: 'tip', body: `The fastest way to deepen your R skills: read <strong>R for Data Science (2nd edition)</strong> by Hadley Wickham — free online at r4ds.hadley.nz. Then <strong>Advanced R</strong> for language internals. For statistical modelling: <strong>Statistical Learning with R</strong> (ISLR) has a free companion R package with all datasets and exercises built in.` },
+      out: `                         Role R_importance Python_importance
+1         Academic Researcher    Essential               Low
+2                Data Analyst         High            Medium
+3             Biostatistician    Essential               Low
+4                 ML Engineer          Low         Essential
+5 Data Scientist (Generalist)       Medium              High` },
+    { type: 'tip', body: `The fastest way to deepen your R skills: read <strong>R for Data Science (2nd edition)</strong> by Hadley Wickham — free online at r4ds.hadley.nz. Then <strong>Advanced R</strong> for language internals. For statistical modelling: <strong>An Introduction to Statistical Learning</strong> (ISLR, free at statlearning.com) has a companion R package, <code>ISLR2</code>, with every dataset.` },
     { type: 'exercise', title: 'Capstone: Full Analysis Pipeline',
       body: `<p>Conduct a complete end-to-end analysis on the <code>gapminder</code> dataset:</p>
 <ol>
@@ -3355,7 +4119,9 @@ cat("\\nTukey HSD:\\n"); print(TukeyHSD(anova_res))
 # 4. Linear model
 model <- lm(lifeExp ~ log(gdpPercap) + year, data=gapminder)
 cat("\\nModel summary:\\n"); print(summary(model)$coefficients)
-cat("R-squared:", round(summary(model)$r.squared, 3), "\\n")` }
+cat("R-squared:", round(summary(model)$r.squared, 3), "\\n")` },
+    { type:'mistakes', lang:`r`, items:[{ title:`Preprocessing before the split`, wrong:`normalise all data, then split`, right:`put steps in a recipe, fit on training data`, why:`Using test data in preprocessing leaks information into the model.` }, { title:`Evaluating on the training set`, wrong:`metrics on ames_train`, right:`metrics on ames_test (or CV)`, why:`Training-set scores are optimistic.` }] },
+    { type:'resources', items:[{ title:`tidymodels — get started`, url:`https://www.tidymodels.org/start/`, kind:`Docs` }, { title:`Tidy Modeling with R`, url:`https://www.tmwr.org/`, kind:`Book` }] }
   ]
 };
 

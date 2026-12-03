@@ -129,11 +129,13 @@ def sql_text(s: str | None) -> str:
     return "'" + s.replace("'", "''") + "'"
 
 
-def notebook(cells: list[tuple[str, str]], title: str) -> str:
+def notebook(cells: list[tuple[str, str]], title: str, kernel: str = "python") -> str:
+    """kernel='r' makes Colab open the notebook with its R runtime (IRkernel)."""
+    spec = ({"name": "ir", "display_name": "R", "language": "R"}, {"name": "R"}) if kernel == "r" else \
+           ({"name": "python3", "display_name": "Python 3", "language": "python"}, {"name": "python"})
     nb = {
         "nbformat": 4, "nbformat_minor": 5,
-        "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
-                     "language_info": {"name": "python"}, "colab": {"provenance": [], "toc_visible": True}},
+        "metadata": {"kernelspec": spec[0], "language_info": spec[1], "colab": {"provenance": [], "toc_visible": True}},
         "cells": [],
     }
     for i, (kind, src) in enumerate(cells):

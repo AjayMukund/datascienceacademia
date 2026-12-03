@@ -272,7 +272,7 @@ html, body { height: 100%; overflow: hidden; }
 <script src="../assets/js/script.js"></script>
 <script src="../content/lessons/lesson-content.js?v=f97cf75f"></script>
 <script src="../content/lessons/sql-content.js?v=a2d2002d"></script>
-<script src="../content/lessons/r-content.js?v=6d2cf9b3"></script>
+<script src="../content/lessons/r-content.js?v=f6f36f7d"></script>
 <script src="../content/lessons/ml-content.js?v=f11d4b25"></script>
 <script src="../content/lessons/dl-content.js?v=65e89325"></script>
 <script src="../content/lessons/fe-content.js?v=001b1d52"></script>
@@ -285,7 +285,7 @@ html, body { height: 100%; overflow: hidden; }
 <script src="../content/lessons/azure-content.js?v=87a036a3"></script>
 <script src="../content/lessons/dataviz-content.js?v=3785ac12"></script>
 <script src="../content/lessons/llm-content.js?v=6ba77875"></script>
-<script src="../content/lessons/genai-content.js?v=2b2c0d8d"></script>
+<script src="../content/lessons/genai-content.js?v=d660b912"></script>
 <script src="../content/lessons/rl-content.js?v=662ce223"></script>
 <script src="../content/lessons/mlops-content.js?v=0801875b"></script>
 <script>
@@ -395,6 +395,9 @@ const HL={
   calc:{kw:new Set('if then elseif else end case when and or not in fixed include exclude true false null'.split(' ')),
       bi:new Set('sum avg min max count countd attr median percentile stdev var datediff datetrunc datepart datename dateadd dateparse makedate today now year quarter month week day zn ifnull isnull iif lookup running_sum running_avg rank rank_dense index first last size total window_sum window_avg window_max window_min window_percentile str int float left right mid len contains startswith endswith find replace upper lower proper trim split round abs sqrt log ln power div username'.split(' ')),
       re:/(\/\/[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g, ci:true},
+  r:{kw:new Set('if else repeat while function for in next break return TRUE FALSE NULL Inf NaN NA NA_integer_ NA_real_ NA_character_ library require'.split(' ')),
+      bi:new Set('c print cat paste paste0 sprintf length mean median sd var sum min max range round seq seq_along rep data.frame list matrix factor levels apply sapply lapply vapply mapply ifelse is.na which names table nrow ncol dim head tail summary str class typeof as.numeric as.integer as.character unique sort order rev set.seed rnorm runif rbinom rpois pnorm qnorm dnorm t.test chisq.test aov lm cor cor.test predict tibble filter select mutate arrange summarise summarize group_by ungroup case_when if_else across n left_join inner_join full_join anti_join pivot_longer pivot_wider ggplot aes geom_point geom_line geom_col geom_bar geom_histogram geom_boxplot geom_violin geom_density labs theme facet_wrap facet_grid ggsave read_csv write_csv readRDS saveRDS'.split(' ')),
+      re:/(#[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?L?\b)|([A-Za-z_.][A-Za-z0-9_.]*)/g},
   text:{kw:new Set(),bi:new Set(),re:/(?!)/g},
   excel:{kw:new Set('true false'.split(' ')),
       bi:new Set('sum sumif sumifs count counta countblank countif countifs average averageif averageifs median min max if ifs iferror ifna and or not switch vlookup hlookup xlookup index match xmatch filter sort sortby unique sequence take vstack hstack let textjoin concat concatenate left right mid len find search trim clean upper lower proper substitute replace text value date year month day weekday weeknum isoweeknum today now datedif edate eomonth networkdays workday round roundup rounddown sumproduct offset indirect isblank isnumber istext iserror getpivotdata'.split(' ')),

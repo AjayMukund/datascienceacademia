@@ -1,6 +1,6 @@
 # Student-portal course curation — status and how to resume
 
-_Last updated: 3 Dec 2026. 13 of 18 courses done (Deep Learning and Computer Vision finished 3 Dec). Next: **Generative AI**._
+_Last updated: 3 Dec 2026. 14 of 18 courses done (Deep Learning, Computer Vision and R finished 3 Dec). In progress: **Generative AI**; then LLM, MLOps, RL._
 _This file is in `docs/`, which the website deploy does not publish (see `.github/workflows/deploy-pages.yml`)._
 
 ## 1. Where things stand
@@ -23,7 +23,7 @@ _This file is in `docs/`, which the website deploy does not publish (see `.githu
 | 14 | Generative AI | `genai` | ⏸ next | — | — | — |
 | 15 | Large Language Models | `llm` | ⏸ | — | — | — |
 | 16 | MLOps | `mlops` | ⏸ | — | — | — |
-| 17 | R Programming | `r` | ⏸ | — | — | — |
+| 17 | R Programming | `r` | ✅ done | 3 Dec (see git log) | `r-course.sql` | Colab notebooks (R runtime) |
 | 18 | Reinforcement Learning | `rl` | ⏸ | — | — | — |
 
 All 13 finished courses are **live** on the site. The quiz SQL files live in `docs/private/sql/` (git-ignored).
@@ -91,7 +91,7 @@ Model-heavy courses (dl, cv, genai, llm) are slow on CPU; budget the time.
 | `E:\dsa-scratch\azvenv` | Azure SDKs (azure-ai-ml, mldesigner, search, datafactory, cosmos, openai, purview-datamap), fairlearn |
 | Data | `E:\dsa-scratch\superstore_dl` (official Sample – Superstore), `gensim-data`, `hf`, `imdb-distilbert`, `sklearn` |
 | Microsoft Excel 2019 | drive with pywin32 on a copy of the workbook (charts via Chart.Export; formatted ranges via PDF + pymupdf) |
-| R 4.6.2 | `C:\Program Files\R\R-4.6.2` |
+| R 4.6.2 | `C:\Program Files\R\R-4.6.2`; extra packages in `E:\dsa-scratchlib` (set `R_LIBS`, not `R_LIBS_USER`, so the user library with the tidyverse stays visible); portable pandoc 3.14 in `E:\dsa-scratch\pandoc` (`RSTUDIO_PANDOC`). Runner: `tools/r_lesson_runner.py` (one Rscript per lesson, console-style output, ggplot/base charts → WebP, removes placeholder outputs); solutions: `tools/curation/r_run_solutions.py`; rendered-HTML screenshots: `tools/diagrams/r_screens.py` |
 
 C: has little free space — keep environments and downloads on E:. Don't install system-wide software without asking.
 
