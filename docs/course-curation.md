@@ -1,6 +1,6 @@
 # Student-portal course curation — status and how to resume
 
-_Last updated: 3 Dec 2026. 12 of 18 courses done (Deep Learning finished 3 Dec). Next: **Computer Vision**._
+_Last updated: 3 Dec 2026. 13 of 18 courses done (Deep Learning and Computer Vision finished 3 Dec). Next: **Generative AI**._
 _This file is in `docs/`, which the website deploy does not publish (see `.github/workflows/deploy-pages.yml`)._
 
 ## 1. Where things stand
@@ -19,14 +19,14 @@ _This file is in `docs/`, which the website deploy does not publish (see `.githu
 | 10 | Data Visualization | `dataviz` | ✅ done | 5e0e246 | `dataviz-course.sql` | Colab notebooks |
 | 11 | Azure for Data Science | `azure` | ✅ done | 1d5740d | `azure-course.sql` | — (needs an Azure account) |
 | 12 | Deep Learning | `dl` | ✅ done | 3 Dec (see git log) | `dl-course.sql` | Colab notebooks |
-| 13 | Computer Vision | `cv` | ⏸ next | — | — | — |
-| 14 | Generative AI | `genai` | ⏸ | — | — | — |
+| 13 | Computer Vision | `cv` | ✅ done | 3 Dec (see git log) | `cv-course.sql` | Colab notebooks + sample-files script |
+| 14 | Generative AI | `genai` | ⏸ next | — | — | — |
 | 15 | Large Language Models | `llm` | ⏸ | — | — | — |
 | 16 | MLOps | `mlops` | ⏸ | — | — | — |
 | 17 | R Programming | `r` | ⏸ | — | — | — |
 | 18 | Reinforcement Learning | `rl` | ⏸ | — | — | — |
 
-All 12 finished courses are **live** on the site. The quiz SQL files live in `docs/private/sql/` (git-ignored).
+All 13 finished courses are **live** on the site. The quiz SQL files live in `docs/private/sql/` (git-ignored).
 **Owner decision (29 Nov):** nothing is run in Supabase until all 18 are done; then produce **one combined SQL file**
 (concatenate the 18 files in table order — each is a self-contained, re-runnable transaction) and the owner pastes it once.
 
@@ -106,6 +106,8 @@ C: has little free space — keep environments and downloads on E:. Don't instal
 - Run with current library versions (DL moved from nlpvenv's torch 2.5 to dlvenv): transformers 5 renamed `warmup_ratio` → `warmup_steps` (float), `torch_dtype` → `dtype`, and CLIP `get_*_features` now return an output object.
 - Wikimedia rate-limits scripted downloads (HTTP 429) — use PyTorch Hub, COCO or Ultralytics sample images.
 - `var(--fog)` is a TEXT colour in the portal theme — never a background (formula boxes use `var(--ink3)`).
+- CV sample files: `tools/curation/preludes/cv_samples.py` builds every image/video from scikit-image's bundled public-domain/CC0 images (nothing redistributed); the same code is Lesson 1's first cell and every notebook's setup cell. `cv_prelude.py` runs it for the runner.
+- Windows torch 2.14 has only the onednn quantised engine: torchvision's INT8 models (fbgemm) cannot run here — they run on Colab/Linux. OpenCV 5's main package has no AKAZE.
 - Never commit `docs/private/` content or anything personal; the brand showcase PDF now lives in `docs/private/brand/`.
 
 ## 6. Other items waiting on the owner (not part of the curation)
