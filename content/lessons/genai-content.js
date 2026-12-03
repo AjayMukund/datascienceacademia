@@ -240,7 +240,7 @@ L['genai-w1-l5'] = {
   { type:'text', body:`<h2>The Generative AI Landscape (2026)</h2><p>Generative AI is no longer a research curiosity — it's a production technology reshaping industries. Knowing the landscape helps you see where the techniques in this course are used. Product names change fast, so treat the examples as a snapshot of late 2026, not a buying guide.</p>` },
   { type:'figure', src:`assets/lessons/genai/diagrams/genai-landscape.svg`, alt:`Five columns — text and code, images, video and 3D, audio and music, science — with example products and the model family behind each`, caption:`The same handful of model families now power every kind of generated media.` },
     { type:'text', body:`<h3>Image &amp; Video</h3><ul><li><strong>Text-to-image:</strong> OpenAI GPT Image, Google's Gemini/Imagen image models, FLUX, Stable Diffusion 3.5, Midjourney, Ideogram — marketing assets, concept art, product mockups</li><li><strong>Image editing:</strong> Adobe Firefly, and instruction-based editing in GPT Image and Gemini ("remove the car, make it dusk")</li><li><strong>Video generation:</strong> Google Veo, Runway Gen-4.5, Kling and the open Wan models — advertising, short films, animation. OpenAI shut down Sora in 2026: a reminder that a hosted model can disappear, so keep your pipeline able to switch providers.</li><li><strong>3D generation:</strong> Microsoft TRELLIS, Tencent Hunyuan3D, Stability's Stable Fast 3D, TripoSR — game assets, product visualisation</li></ul>` },
-  { type:'text', body:`<h3>Audio &amp; Music</h3><ul><li><strong>Text-to-speech:</strong> ElevenLabs, OpenAI's gpt-4o-mini-tts, Google's Gemini TTS, and open models such as Kokoro and XTTS-v2 — podcasts, audiobooks, accessibility</li><li><strong>Voice cloning:</strong> a few seconds of reference audio is enough to imitate a voice — which is exactly why consent and disclosure matter</li><li><strong>Music generation:</strong> Suno, Udio, Stable Audio, Meta's MusicGen — background music, jingles</li><li><strong>Sound effects:</strong> AudioGen, Stable Audio — foley, sound design, game audio</li></ul>` },
+  { type:'text', body:`<h3>Audio &amp; Music</h3><ul><li><strong>Text-to-speech:</strong> ElevenLabs, Google's Gemini TTS, OpenAI's Realtime voice models, and open models such as Kokoro, MMS-TTS and XTTS-v2 — podcasts, audiobooks, accessibility</li><li><strong>Voice cloning:</strong> a few seconds of reference audio is enough to imitate a voice — which is exactly why consent and disclosure matter</li><li><strong>Music generation:</strong> Suno, Udio, Stable Audio, Meta's MusicGen — background music, jingles</li><li><strong>Sound effects:</strong> AudioGen, Stable Audio — foley, sound design, game audio</li></ul>` },
   { type:'text', body:`<h3>Code, Text &amp; Multimodal</h3><ul><li><strong>Code generation:</strong> GitHub Copilot, Cursor, Claude Code, OpenAI Codex — completion, refactoring, test generation, whole-task coding agents</li><li><strong>Document generation:</strong> legal drafts, report summaries, marketing copy at scale (always with human review)</li><li><strong>Multimodal understanding:</strong> the GPT, Claude and Gemini model families read images, charts, screenshots and PDFs natively; open models such as Qwen-VL and Gemma run on your own hardware</li><li><strong>Science:</strong> AlphaFold 3 and RFdiffusion generate protein structures and binders for drug discovery</li></ul>` },
   { type:'text', body:`<h3>Responsible Generative AI</h3><p>The same technology that enables creative applications also enables harms:</p><ul><li><strong>Deepfakes:</strong> Realistic but fake videos of real people — misinformation, fraud</li><li><strong>Copyright:</strong> Models trained on copyrighted images; generated content may infringe</li><li><strong>Bias:</strong> Models reflect biases in training data — representation, stereotyping</li><li><strong>Synthetic media:</strong> AI-generated images indistinguishable from photos — erodes trust</li></ul><p>Mitigation: C2PA content provenance standard (watermarking), SafetyChecker in Stable Diffusion, NSFW filters, usage policies.</p>` },
   { type:'exercise', title:`Identify a Generative AI Application`, body:`<p>Pick one industry (healthcare, education, entertainment, e-commerce, or gaming) and identify: (1) three specific tasks where generative AI is currently used or could be used, (2) which model family (GAN, diffusion, autoregressive, etc.) would be most appropriate for each, and (3) what the main risks are for each application.</p>`, hint:`Think about what the input and output of each task is. Text input → image output suggests diffusion or autoregressive image models. Audio → audio suggests WaveNet-style or diffusion audio models. Be specific about the risk: patient data privacy for healthcare, age-appropriate content for education.`, solution:`Example — Education:
@@ -1386,7 +1386,7 @@ L['genai-w4-l4'] = {
   { type:'text', body:`<h3>The Style-Based Generator</h3><p>Standard GAN generators feed z directly into the network. StyleGAN introduces a separate <strong>mapping network</strong> that maps z to an intermediate latent space W: f: Z → W. The W space is designed to be more disentangled than Z. Style vectors from W are injected at each resolution level of the synthesis network via <strong>Adaptive Instance Normalisation (AdaIN)</strong>:</p><pre><code>AdaIN(x, y) = y_s · (x − μ(x))/σ(x) + y_b</code></pre><p>where y_s and y_b (scale and bias) come from learned linear projections of the W vector. This means: different levels of the network are controlled by different aspects of the W vector, naturally separating coarse structure (early layers) from fine details (later layers).</p>` },
   { type:'figure', src:`assets/lessons/genai/diagrams/stylegan.svg`, alt:`z passes through an 8-layer mapping network to w, which sets the style of coarse, middle and fine synthesis layers`, caption:`Separating the mapping from the synthesis is what makes styles controllable and mixable.` },
     { type:'text', body:`<h3>Key Features</h3><ul><li><strong>Style mixing:</strong> Use w₁ for coarse layers (pose, shape) and w₂ for fine layers (colour, texture) — combine style from two images</li><li><strong>Stochastic variation:</strong> Add noise at each layer for fine-grained stochastic details (hair wisps, skin pores) without affecting overall style</li><li><strong>Progressive growing (StyleGAN 1 only):</strong> train at 4×4, then 8×8, 16×16… up to 1024×1024, inherited from ProGAN. StyleGAN2 dropped it in favour of skip and residual connections that train at full resolution from the start.</li><li><strong>Truncation trick:</strong> At inference, truncate W toward the mean W̄: w' = W̄ + ψ(w−W̄). ψ&lt;1 reduces diversity but improves average quality</li></ul>` },
-  { type:'code', lang:'python', src:`# stylegan2_faces.py — run in Colab with a GPU. It clones NVIDIA's official repo for its network loader;
+  { type:'code', lang:'python', src:`# stylegan2_faces_colab.py — run in Colab with a GPU. It clones NVIDIA's official repo for its network loader;
 # the .pkl contains code as well as weights, so only load pickles from sources you trust (here: NVIDIA).
 import os, subprocess, sys
 import torch
@@ -2660,21 +2660,28 @@ for q, truth in checks:
 
 L['genai-w7-l5'] = {
   colab: 'assets/notebooks/genai/week-7.ipynb', duration_mins: 22, sections: [
-  { type:'text', body:`<h2>Audio Generation: TTS, MusicGen & AudioCraft</h2><p>Generative AI has extended beyond images and text to audio — speech synthesis, music generation, and sound effect creation are now possible from text prompts or reference audio.</p><h3>Text-to-Speech (TTS)</h3><p>Modern TTS systems are near-indistinguishable from human speech in quality. Key models:</p><ul><li><strong>XTTS-v2 (Coqui):</strong> zero-shot voice cloning from about 6 seconds of reference audio, 17 languages. Coqui the company closed in early 2024; the weights remain on Hugging Face under a non-commercial licence.</li><li><strong>OpenAI TTS:</strong> production API — gpt-4o-mini-tts takes style <em>instructions</em> ("speak calmly"), plus the older tts-1 / tts-1-hd; 13 built-in voices</li><li><strong>Open models:</strong> Kokoro (82M parameters, Apache-2.0) runs fast even on a CPU</li><li><strong>ElevenLabs:</strong> Best quality voice cloning, emotion control, multi-speaker dialogue. Commercial.</li><li><strong>Bark (Suno):</strong> Generates speech with non-verbal sounds (laughter, sighs), different languages, even simple singing</li></ul>` },
-  { type:'code', lang:'python', src:`# OpenAI text-to-speech (needs OPENAI_API_KEY)
-from openai import OpenAI
-from pathlib import Path
+  { type:'text', body:`<h2>Audio Generation: TTS, MusicGen & AudioCraft</h2><p>Generative AI has extended beyond images and text to audio — speech synthesis, music generation, and sound effect creation are now possible from text prompts or reference audio.</p><h3>Text-to-Speech (TTS)</h3><p>Modern TTS systems are near-indistinguishable from human speech in quality. Key models:</p><ul><li><strong>XTTS-v2 (Coqui):</strong> zero-shot voice cloning from about 6 seconds of reference audio, 17 languages. Coqui the company closed in early 2024; the weights remain on Hugging Face under a non-commercial licence.</li><li><strong>OpenAI:</strong> its Speech-API voices (tts-1, tts-1-hd, gpt-4o-mini-tts) shut down on 6 January 2027; speech now goes through the Realtime API (gpt-realtime models) — more powerful, but a streaming WebSocket API rather than one HTTP call</li><li><strong>MMS-TTS (Meta):</strong> small open VITS models for 1,100+ languages that run on a CPU — used in the example below (non-commercial licence)</li><li><strong>Open models:</strong> Kokoro (82M parameters, Apache-2.0) runs fast even on a CPU</li><li><strong>ElevenLabs:</strong> Best quality voice cloning, emotion control, multi-speaker dialogue. Commercial.</li><li><strong>Bark (Suno):</strong> Generates speech with non-verbal sounds (laughter, sighs), different languages, even simple singing</li></ul>` },
+  { type:'code', lang:'python', src:`# Text-to-speech with an open model that runs on a CPU — Meta's MMS-TTS (English voice)
+import numpy as np
+import torch
+import matplotlib.pyplot as plt
+import scipy.io.wavfile as wav
+from transformers import pipeline
 
-client = OpenAI()
-speech = client.audio.speech.create(
-    model="gpt-4o-mini-tts",   # steerable with \`instructions\`; tts-1 / tts-1-hd are the older, fixed-style models
-    voice="coral",             # 13 built-in voices: alloy, ash, ballad, coral, echo, fable, nova, onyx, sage, shimmer, verse, marin, cedar
-    input="Welcome to Data Science Academia. Today we'll explore neural networks.",
-    instructions="Warm, clear and unhurried, like a friendly teacher.",
-    response_format="mp3",
-)
-Path("lecture_intro.mp3").write_bytes(speech.content)
-print("Saved lecture_intro.mp3 — tell listeners the voice is AI-generated")`},
+tts = pipeline("text-to-speech", model="facebook/mms-tts-eng")     # licence: CC-BY-NC-4.0 (non-commercial)
+torch.manual_seed(0)                                                 # VITS adds random variation; fix it for repeatability
+speech = tts("Welcome to Data Science Academia. Today we'll explore neural networks.")
+audio, rate = np.squeeze(speech["audio"]), speech["sampling_rate"]
+wav.write("lecture_intro.wav", rate, audio)
+print(f"{len(audio) / rate:.1f} seconds at {rate:,} Hz → lecture_intro.wav (tell listeners the voice is AI-generated)")
+
+t = np.arange(len(audio)) / rate
+plt.figure(figsize=(9, 2.8))
+plt.plot(t, audio, lw=0.5, color="#10263D")
+plt.xlabel("seconds"); plt.yticks([]); plt.title("Waveform of the generated sentence: one burst per word or phrase")
+plt.show()
+# Commercial use: Kokoro (Apache-2.0) is a strong small open TTS; hosted options are ElevenLabs, Google and OpenAI's Realtime API.`, out: `5.0 seconds at 16,000 Hz → lecture_intro.wav (tell listeners the voice is AI-generated)`},
+    { type:'figure', src:'assets/lessons/genai/charts/genai-w7-l5-0.webp', alt:'Chart: Waveform of the generated sentence: one burst per word or phrase', caption:'What you should see when you run the code above.' },
   { type:'code', lang:`python`, src:`# Text-to-music with Meta's MusicGen — the small model runs on a CPU
 import numpy as np
 import torch
@@ -2697,7 +2704,7 @@ plt.title("Spectrogram of the generated clip: drum hits are vertical lines, pian
 plt.colorbar(label="dB"); plt.show()`, out: `5.1 seconds of audio at 32,000 Hz → background_music.wav` },
     { type:'figure', src:'assets/lessons/genai/charts/genai-w7-l5-1.webp', alt:'Chart: Spectrogram of the generated clip: drum hits are vertical lines, piano notes horizontal bands', caption:'What you should see when you run the code above.' },
     { type:'text', body:`<h3>AudioCraft & Sound FX Generation</h3><p>Meta's <strong>AudioCraft</strong> framework (2023) includes:</p><ul><li><strong>MusicGen:</strong> Text-to-music with melody conditioning (hum or reference audio → stylistically similar music)</li><li><strong>AudioGen:</strong> Text-to-sound-effects ("footsteps on gravel", "thunderstorm with rain")</li><li><strong>EnCodec:</strong> Neural audio codec — compress audio at 24kHz into discrete tokens at 1.5 kbps (key for using audio in LLMs)</li></ul><p><strong>Suno AI</strong> and <strong>Udio</strong> (2024) take music generation further — full songs with lyrics, vocals, and professional mastering from a text prompt. Their architectures are not public; open research systems use either autoregressive Transformers over audio tokens (MusicGen) or latent diffusion (Stable Audio).</p>` },
-  { type:'text', body:`<h3>Speech-to-Text: Whisper</h3><p>The reverse direction — transcribing speech to text — is solved by OpenAI's <strong>Whisper</strong>. Trained on 680,000 hours of multilingual audio, it transcribes about 100 languages (accuracy is excellent for English and widely used languages, weaker for low-resource ones) and copes well with accents and background noise. It is open source (run it locally, or with the faster faster-whisper library) and available through the OpenAI API alongside the newer gpt-4o-transcribe models.</p>` },
+  { type:'text', body:`<h3>Speech-to-Text: Whisper</h3><p>The reverse direction — transcribing speech to text — is solved by OpenAI's <strong>Whisper</strong>. Trained on 680,000 hours of multilingual audio, it transcribes about 100 languages (accuracy is excellent for English and widely used languages, weaker for low-resource ones) and copes well with accents and background noise. It is open source — run it locally, or with the faster <code>faster-whisper</code> library. In OpenAI's API, whisper-1 and the gpt-4o-transcribe models shut down in February 2027 in favour of gpt-transcribe; the open-source model is unaffected.</p>` },
   { type:'tip', body:`For a data science course platform: auto-generate TTS narrations for lessons (priced per character or per minute — check the current price list and estimate a whole course before you start), use Whisper to transcribe uploaded video lectures for searchable captions, generate background music for focus timers with MusicGen. These integrations are practical and cost-effective at small scale.` },
     { type:'exercise', title:`Analyse an audio clip with NumPy`, body:`Synthesise a 2-second C-major chord (C4, E4, G4) at 32 kHz with a fade-out. Report the duration, the loudness in dBFS (20·log10 of the RMS) and the three strongest frequencies from an FFT.`, hint:`Start from the lesson's code above — the solution reuses the same building blocks. Compare your printed numbers with the solution's.`, solution:`import numpy as np
 from scipy.signal import find_peaks
@@ -3041,11 +3048,15 @@ from pathlib import Path
 
 import anthropic
 import gradio as gr
+import numpy
 import openai
+import scipy.io.wavfile
 from pydantic import BaseModel
+from transformers import pipeline
 
 claude = anthropic.Anthropic()
 oai = openai.OpenAI()
+tts = pipeline("text-to-speech", model="facebook/mms-tts-eng")   # local narration (non-commercial licence)
 OUT = Path(tempfile.mkdtemp())
 
 class Story(BaseModel):
@@ -3070,10 +3081,10 @@ def generate_story(theme: str, style_desc: str, num_paragraphs: int = 3):
                                   size="1024x1024", quality="medium")
         image_path = OUT / f"p{i}.png"
         image_path.write_bytes(base64.b64decode(img.data[0].b64_json))
-        # 3. Narration
-        audio = oai.audio.speech.create(model="gpt-4o-mini-tts", voice="coral", input=para)
-        audio_path = OUT / f"p{i}.mp3"
-        audio_path.write_bytes(audio.content)
+        # 3. Narration with a local open TTS model (OpenAI's Speech-API voices shut down on 6 Jan 2027)
+        speech = tts(para)
+        audio_path = OUT / f"p{i}.wav"
+        scipy.io.wavfile.write(audio_path, speech["sampling_rate"], numpy.squeeze(speech["audio"]))
         # 4. Cost tracking: count what you bill, multiply by the current price list
         usage["images"] += 1
         usage["tts_characters"] += len(para)

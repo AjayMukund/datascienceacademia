@@ -1518,6 +1518,9 @@ def update_seed() -> list[str]:
 
 
 DB_TITLES = None
+NB_TIP = ("> Tip: **File → Save a copy in Drive** first, and choose a **T4 GPU** runtime "
+          "(*Runtime → Change runtime type*) — the diffusion and Stable Diffusion cells need it. "
+          "Cells that call OpenAI, Anthropic or Stability AI need your own API key in Colab's *Secrets* panel.")
 
 
 def lesson_title(key: str) -> str:
@@ -1547,16 +1550,15 @@ def build_notebooks() -> list[str]:
         cells = [("markdown", f"# {COURSE} — Week {wk}: {WEEK_NAMES[wk]}\n"
                               "**Data Science Academia** · practice notebook\n\n"
                               "Run each cell with **Shift + Enter**, top to bottom. Datasets and models download automatically on first use.\n\n"
-                              "> Tip: **File → Save a copy in Drive** first, and choose a **T4 GPU** runtime "
-                              "(*Runtime → Change runtime type*) — the diffusion and Stable Diffusion cells need it. "
-                              "Cells that call OpenAI, Anthropic or Stability AI need your own API key in Colab's *Secrets* panel.")]
+                              + NB_TIP)]
         if wk in INSTALLS:
             cells.append(("code", "# Run once per session\n" + INSTALLS[wk]))
         for key in keys:
             cells.append(("markdown", f"## {lesson_title(key)}\n*Lesson `{key}` in the student portal — read it alongside this notebook.*"))
             for src in code_by_key.get(key, []):
                 fm = re.match(r"#\s*([\w-]+\.py)\b", src)
-                cells.append(("code", f"%%writefile {fm.group(1)}\n{src}" if fm else src))
+                colab_cell = fm and fm.group(1).endswith("_colab.py")        # GPU-only cells: run them as-is in Colab
+                cells.append(("code", f"%%writefile {fm.group(1)}\n{src}" if fm and not colab_cell else src))
             for et, body, hint in ex_re.findall(LessonFile(FILE).body(key)):
                 desc = js_value(body) if body else ""
                 cells.append(("markdown", f"### ✏️ Exercise: {js_value(et)}\n{desc}\n\n*Hint:* {js_value(hint)}\n\n*A full solution is in the portal lesson.*"))
