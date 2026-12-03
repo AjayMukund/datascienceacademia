@@ -29,6 +29,9 @@ _This file is in `docs/`, which the website deploy does not publish (see `.githu
 All 18 courses are **live** on the site. The quiz SQL files live in `docs/private/sql/` (git-ignored).
 **Owner decision (29 Nov):** nothing is run in Supabase until all 18 are done; then produce **one combined SQL file**
 (concatenate the 18 files in table order — each is a self-contained, re-runnable transaction) and the owner pastes it once.
+**Done 4 Dec:** `docs/private/sql/all-courses-combined.sql` (18 transactions, 1,240 questions; every referenced lesson checked
+against the live database). Not run yet — the owner pastes it into Supabase → SQL Editor once. Re-seeding a course from its
+`admin/seed-*` page would restore the old quizzes, so run the combined file again after any re-seed.
 
 "Done" means every course got: content/title fixes; every code example and exercise solution run with real output;
 real charts + brand SVG diagrams (coverage like the first four courses); "Common mistakes" boxes; "Go deeper" links
