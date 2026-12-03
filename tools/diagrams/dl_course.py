@@ -404,10 +404,222 @@ def message_passing():
     return svg(W, H, b, "Message passing: node v aggregates messages from neighbours a, b, c and d")
 
 
+# ── 18. dropout ────────────────────────────────────────────────────────────────
+def dropout():
+    W, H = 760, 300
+    b = heading(W, "Dropout: a different thinned network on every training step", "p = 0.5 here; at test time every unit is used")
+    import random
+    for panel, (x0, title, drop) in enumerate([(40, "training step 1", {(1, 0), (1, 3), (2, 1)}),
+                                                (290, "training step 2", {(1, 1), (1, 2), (2, 2)}),
+                                                (540, "test (model.eval())", set())]):
+        cols = [[(x0 + 20, 110 + i * 46) for i in range(4)], [(x0 + 95, 98 + i * 40) for i in range(5)],
+                [(x0 + 170, 110 + i * 46) for i in range(4)]]
+        cols[1] = cols[1][:4]
+        for li in range(2):
+            for i, (xa, ya) in enumerate(cols[li]):
+                for j, (xb, yb) in enumerate(cols[li + 1]):
+                    off = (li, i) in drop or (li + 1, j) in drop
+                    if not off:
+                        b += f'<line x1="{xa}" y1="{ya}" x2="{xb}" y2="{yb}" stroke="#C9CED4" stroke-width="1.2"/>'
+        for li, col in enumerate(cols):
+            for i, (x, y) in enumerate(col):
+                off = (li, i) in drop
+                b += circle(x, y, 12, "#fff" if off else (TEAL_BG if li != 1 else NAVY_BG), GRID if off else (TEAL if li != 1 else NAVY))
+                if off:
+                    b += t(x, y + 5, "×", 15, RED, 800)
+        b += t(x0 + 95, 290, title, 13, NAVY, 700)
+    b += t(380, 82, "", 1)
+    return svg(W, H, b, "Dropout removes different random units on each training step; all units are used at test time")
+
+
+# ── 19. debugging ladder ───────────────────────────────────────────────────────
+def debug_ladder():
+    W, H = 760, 300
+    b = heading(W, "Debug a network from the bottom up", "fix each step before moving to the next — most bugs are found in the first two")
+    steps = [("1  Look at the data", "plot a batch with its labels · check shapes, ranges, normalisation"),
+             ("2  Overfit one batch", "8 examples, 300 steps → loss must reach ~0"),
+             ("3  Check gradient flow", "no zero, NaN or tiny gradients in any layer"),
+             ("4  Check activations", "no dead ReLU layers, no saturated sigmoids"),
+             ("5  Train on the full data", "now tune learning rate, regularisation, schedule")]
+    for i, (name, what) in enumerate(steps):
+        y = 78 + i * 42
+        b += box(60 + i * 18, y, 230, 34, GOLD_BG if i < 2 else NAVY_BG, GOLD if i < 2 else NAVY, 8)
+        b += t(72 + i * 18, y + 22, name, 13, NAVY, 700, "start")
+        b += t(310 + i * 18, y + 22, what, 12.5, MUTED, 400, "start")
+    return svg(W, H, b, "Five debugging steps from checking the data to full training")
+
+
+# ── 20. BERT pre-train then fine-tune ──────────────────────────────────────────
+def bert_mlm():
+    W, H = 760, 320
+    b = heading(W, "BERT: pre-train once on unlabelled text, fine-tune per task", "masked language modelling teaches context from both sides")
+    toks = ["[CLS]", "data", "science", "is", "[MASK]", "fun", "[SEP]"]
+    for i, tok in enumerate(toks):
+        x = 40 + i * 62
+        m = tok == "[MASK]"
+        b += box(x, 92, 56, 30, GOLD_BG if m else TEAL_BG, GOLD if m else TEAL, 6) + t(x + 28, 112, tok, 11.5, NAVY, 700, mono=True)
+    b += box(40, 140, 428, 44, NAVY_BG, NAVY, 10) + t(254, 167, "12 transformer encoder layers (BERT-base, 110M)", 13, NAVY, 700)
+    b += line(254, 124, 254, 138) + line(316, 186, 316, 214)
+    b += pill(256, 216, 120, 30, "→ \"really\"", GOLD_BG, GOLD, 12)
+    b += t(254, 270, "step 1 · pre-train: predict the 15% masked tokens", 12.5, NAVY, 700)
+    b += line(490, 162, 540, 162)
+    b += box(542, 92, 190, 160, "#fff", NAVY, 12)
+    b += t(637, 118, "step 2 · fine-tune", 13, NAVY, 800)
+    for i, (task, head) in enumerate([("sentiment", "[CLS] → 2 classes"), ("NER", "each token → tag"), ("aspects", "[CLS] → 5 sigmoids")]):
+        b += t(560, 150 + i * 32, task, 12.5, TEAL, 700, "start") + t(714, 150 + i * 32, head, 11.5, MUTED, 400, "end")
+    b += t(637, 274, "small labelled set · lr 2e-5 to 5e-5", 11.5, MUTED)
+    return svg(W, H, b, "BERT pre-training with masked tokens, then fine-tuning with a small task head")
+
+
+# ── 21. SimCLR ─────────────────────────────────────────────────────────────────
+def simclr():
+    W, H = 760, 300
+    b = heading(W, "SimCLR: two random views of one image should agree", "no labels — the other images in the batch are the negatives")
+    b += box(40, 130, 70, 70, NAVY_BG, NAVY, 8) + t(75, 170, "image", 12.5, NAVY, 700)
+    for k, y in enumerate([90, 200]):
+        b += line(112, 165, 158, y + 22)
+        b += box(160, y, 120, 44, GOLD_BG, GOLD, 8) + lines(220, y + 18, f"augment {k + 1}\ncrop · colour · blur", 11)
+        b += line(282, y + 22, 318, y + 22)
+        b += box(320, y, 110, 44, NAVY_BG, NAVY, 8) + lines(375, y + 18, "encoder f\n(ResNet)", 11.5)
+        b += line(432, y + 22, 468, y + 22)
+        b += box(470, y, 100, 44, NAVY_BG, NAVY, 8) + lines(520, y + 18, "projector g\n(MLP)", 11.5)
+        b += line(572, y + 22, 610, 155 if k == 0 else 175)
+    b += box(612, 136, 120, 58, TEAL_BG, TEAL, 10) + lines(672, 160, "NT-Xent loss\npull z₁, z₂ together", 11.5)
+    b += t(380, 280, "after training, throw g away and use f's features for your task", 12.5, MUTED)
+    return svg(W, H, b, "SimCLR: two augmentations pass through a shared encoder and projector into a contrastive loss")
+
+
+# ── 22. distillation ───────────────────────────────────────────────────────────
+def distillation():
+    W, H = 760, 290
+    b = heading(W, "Knowledge distillation: a small student learns from a big teacher", "soft targets say how similar the classes are, not just which one is right")
+    b += pill(30, 140, 70, 40, "x", TEAL_BG, TEAL, 15, mono=True)
+    b += path("M102 160 C 130 160, 140 110, 170 110") + path("M102 160 C 130 160, 140 210, 170 210")
+    b += box(172, 84, 150, 52, NAVY_BG, NAVY, 10) + lines(247, 106, "teacher\nResNet-50 · frozen", 12)
+    b += box(172, 184, 150, 52, GOLD_BG, GOLD, 10) + lines(247, 206, "student\nsmall CNN · trains", 12)
+    b += line(324, 110, 372, 110) + line(324, 210, 372, 210)
+    b += box(374, 88, 150, 44, NAVY_BG, NAVY, 8) + lines(449, 106, "softmax(z / T)\ncat .70 · fox .20 …", 11)
+    b += box(374, 188, 150, 44, GOLD_BG, GOLD, 8) + lines(449, 206, "softmax(z / T)\nstudent's guess", 11)
+    b += line(526, 110, 578, 140) + line(526, 210, 578, 180)
+    b += box(580, 130, 150, 60, TEAL_BG, TEAL, 10) + lines(655, 152, "α · KL · T²\n+ (1−α) · CE(labels)", 11.5)
+    b += t(380, 270, "T = 4 softens the teacher's probabilities; T² keeps the gradient size comparable", 12, MUTED)
+    return svg(W, H, b, "Knowledge distillation: a frozen teacher's softened outputs train a smaller student")
+
+
+# ── 23. three-pass paper reading ───────────────────────────────────────────────
+def three_pass():
+    W, H = 760, 260
+    b = heading(W, "Read a paper in three passes", "stop after any pass if the paper is not useful to you")
+    passes = [("Pass 1 · 5 min", "title, abstract, intro,\nheadings, conclusion", "What is new? Does it matter to me?"),
+              ("Pass 2 · 15 min", "figures, tables, captions,\nthe method at a high level", "Do I understand the main result?"),
+              ("Pass 3 · hours", "the details — or\nthe official code", "Could I re-implement it?")]
+    for i, (name, read, ask) in enumerate(passes):
+        x = 40 + i * 240
+        b += box(x, 80, 210, 140, [TEAL_BG, NAVY_BG, GOLD_BG][i], [TEAL, NAVY, GOLD][i], 12)
+        b += t(x + 105, 106, name, 14, NAVY, 800) + lines(x + 105, 136, read, 12, NAVY, 400, 16)
+        b += t(x + 105, 198, ask, 11.5, MUTED, 700)
+        if i < 2:
+            b += line(x + 212, 150, x + 238, 150)
+    return svg(W, H, b, "Three-pass method for reading research papers")
+
+
+# ── 24. capstone timeline ──────────────────────────────────────────────────────
+def capstone_plan():
+    W, H = 760, 270
+    b = heading(W, "A four-week capstone plan", "decide the metric and the baseline before you train anything")
+    weeks = [("Week 1", "charter · data · splits", "metric, baseline, EDA,\ngroup-aware split"),
+             ("Week 2", "baseline → transfer", "frozen backbone + head,\nthen fine-tune"),
+             ("Week 3", "improve + analyse", "augmentation, tuning,\nconfusion matrix, Grad-CAM"),
+             ("Week 4", "ship + write up", "test set once, demo,\nREADME, limitations")]
+    for i, (w, what, detail) in enumerate(weeks):
+        x = 30 + i * 180
+        b += box(x, 86, 166, 140, GOLD_BG if i in (0, 3) else NAVY_BG, GOLD if i in (0, 3) else NAVY, 12)
+        b += t(x + 83, 112, w, 14, NAVY, 800) + t(x + 83, 138, what, 12.5, NAVY, 700)
+        b += lines(x + 83, 172, detail, 11.5, MUTED, 400, 16)
+    b += t(380, 252, "the test set stays closed until week 4", 12.5, RED, 700)
+    return svg(W, H, b, "Four-week capstone plan from charter to write-up")
+
+
+# ── 25. plant disease pipeline ─────────────────────────────────────────────────
+def plant_pipeline():
+    W, H = 760, 250
+    b = heading(W, "The plant-disease pipeline in four parts", "the same four parts appear in almost every image project")
+    steps = [("Part 1 · data", "ImageFolder\ntrain / val / test", TEAL_BG, TEAL), ("Part 2 · model", "EfficientNetV2-S\nnew 38-class head", NAVY_BG, NAVY),
+             ("Part 3 · train", "AdamW · cosine LR\nAMP · best checkpoint", NAVY_BG, NAVY), ("Part 4 · evaluate", "report · confusion\nmatrix · errors", GOLD_BG, GOLD)]
+    w, gap = 160, 26
+    x0 = (W - (4 * w + 3 * gap)) / 2
+    for i, (n, d, fill, st) in enumerate(steps):
+        x = x0 + i * (w + gap)
+        b += box(x, 84, w, 90, fill, st, 12) + t(x + w / 2, 110, n, 13.5, NAVY, 800) + lines(x + w / 2, 138, d, 11.5, MUTED, 400, 16)
+        if i < 3:
+            b += line(x + w + 2, 129, x + w + gap - 2, 129)
+    b += t(380, 214, "then: export to ONNX and wrap it in a Gradio demo (Week 8, Lesson 4)", 12.5, NAVY, 700)
+    return svg(W, H, b, "Plant disease pipeline: data, model, training, evaluation")
+
+
+# ── 26. multi-label head ───────────────────────────────────────────────────────
+def multilabel():
+    W, H = 760, 280
+    b = heading(W, "Multi-label: one sigmoid per aspect, not one softmax", "\"Arrived late and the box was crushed\" → delivery ✓ packaging ✓")
+    b += box(30, 110, 150, 64, TEAL_BG, TEAL, 10) + lines(105, 136, "review text\n→ tokeniser", 12.5)
+    b += line(182, 142, 212, 142)
+    b += box(214, 110, 150, 64, NAVY_BG, NAVY, 10) + lines(289, 136, "BERT\n[CLS] vector (768)", 12.5)
+    b += line(366, 142, 396, 142)
+    b += box(398, 110, 100, 64, NAVY_BG, NAVY, 10) + lines(448, 136, "head\n768 → 5", 12.5)
+    aspects = [("quality", 0.08), ("delivery", 0.91), ("price", 0.12), ("service", 0.30), ("packaging", 0.87)]
+    for i, (a, p) in enumerate(aspects):
+        y = 72 + i * 38
+        on = p >= 0.5
+        b += line(500, 142, 538, y + 14, NAVY, 1.2)
+        b += box(540, y, 190, 28, GOLD_BG if on else "#fff", GOLD if on else GRID, 6)
+        b += t(552, y + 19, f"σ → {a}", 12, NAVY, 700, "start") + t(720, y + 19, f"{p:.2f}", 12, GOLD if on else MUTED, 800, "end", mono=True)
+    b += t(270, 236, "BCEWithLogitsLoss · each threshold tuned on validation", 12.5, MUTED)
+    return svg(W, H, b, "Multi-label classifier: BERT CLS vector, a 5-output head and a sigmoid per aspect")
+
+
+# ── 27. portfolio repo ─────────────────────────────────────────────────────────
+def portfolio_repo():
+    W, H = 760, 300
+    b = heading(W, "What a reviewer opens first in your project repo", "readable in three minutes, runnable with one command")
+    files = [("README.md", "problem · results table · demo link · limitations", GOLD_BG, GOLD),
+             ("configs/train.yaml", "every hyperparameter in one place", NAVY_BG, NAVY),
+             ("src/train.py", "python src/train.py --config configs/train.yaml", NAVY_BG, NAVY),
+             ("notebooks/evaluate.ipynb", "confusion matrix · Grad-CAM · failure cases", NAVY_BG, NAVY),
+             ("app.py + requirements.txt", "the Gradio demo on Hugging Face Spaces", TEAL_BG, TEAL),
+             ("weights on the Hub / Releases", "nobody wants to retrain to see a prediction", TEAL_BG, TEAL)]
+    for i, (f, what, fill, st) in enumerate(files):
+        y = 74 + i * 36
+        b += box(60, y, 250, 28, fill, st, 6) + t(72, y + 19, f, 12.5, NAVY, 700, "start", mono=True)
+        b += t(330, y + 19, what, 12.5, MUTED, 400, "start")
+    return svg(W, H, b, "Portfolio repository layout: README, config, training script, evaluation notebook, demo and weights")
+
+
+# ── 28. course map ─────────────────────────────────────────────────────────────
+def course_map():
+    W, H = 760, 300
+    b = heading(W, "What you built in eight weeks", "foundations → architectures → practice → a shipped project")
+    weeks = [("1", "Foundations", "MLP · backprop"), ("2", "Training", "init · BN · schedules"), ("3", "CNNs", "ResNet · YOLO · U-Net"),
+             ("4", "Sequences", "LSTM · transformer · BERT"), ("5", "Modern", "ViT · diffusion · CLIP"), ("6", "Practice", "Grad-CAM · ONNX"),
+             ("7", "Advanced", "RL · GNN · LoRA"), ("8", "Capstone", "pipeline · demo")]
+    for i, (n, name, what) in enumerate(weeks):
+        r, c = divmod(i, 4)
+        x, y = 30 + c * 180, 80 + r * 100
+        fill, st = [(TEAL_BG, TEAL), (NAVY_BG, NAVY), (NAVY_BG, NAVY), (GOLD_BG, GOLD)][min(i // 2, 3)]
+        b += box(x, y, 166, 80, fill, st, 12) + t(x + 20, y + 30, n, 20, st, 800)
+        b += t(x + 42, y + 30, name, 14, NAVY, 800, "start") + t(x + 83, y + 58, what, 11.5, MUTED)
+        if c < 3:
+            b += line(x + 168, y + 40, x + 178, y + 40)
+    b += t(380, 288, "next: Computer Vision · NLP / LLMs · Generative AI · MLOps · Reinforcement Learning", 12.5, NAVY, 700)
+    return svg(W, H, b, "Course map of the eight weeks of the Deep Learning course")
+
+
 DIAGRAMS = {"neuron": neuron, "training-step": training_step, "convolution": convolution, "residual-block": residual_block,
             "transfer-learning": transfer_learning, "unet": unet, "lstm-cell": lstm_cell, "attention": attention,
             "transformer-block": transformer_block, "vit-patches": vit_patches, "vae-gan": vae_gan, "diffusion": diffusion,
-            "clip-matrix": clip_matrix, "lora": lora, "rl-loop": rl_loop, "deploy-path": deploy_path, "message-passing": message_passing}
+            "clip-matrix": clip_matrix, "lora": lora, "rl-loop": rl_loop, "deploy-path": deploy_path, "message-passing": message_passing,
+            "dropout": dropout, "debug-ladder": debug_ladder, "bert-mlm": bert_mlm, "simclr": simclr, "distillation": distillation,
+            "three-pass": three_pass, "capstone-plan": capstone_plan, "plant-pipeline": plant_pipeline, "multilabel": multilabel,
+            "portfolio-repo": portfolio_repo, "course-map": course_map}
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)

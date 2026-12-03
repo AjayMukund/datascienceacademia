@@ -640,6 +640,7 @@ L['dl-w2-l2'] = {
   sections: [
     { type: 'text', body: '<h2>Regularisation — Dropout, Weight Decay & Data Augmentation</h2><p>Deep networks are overparameterised — a 10-million-parameter model trained on 50,000 examples has far more parameters than data. Without regularisation, it memorises training examples instead of learning patterns. Three complementary techniques address this.</p>' },
     { type: 'text', body: '<h3>Dropout</h3><p>Proposed by Srivastava et al. (2014): during training, randomly zero out each neuron\'s activation with probability p (typically 0.1–0.5). This prevents co-adaptation — neurons cannot rely on specific other neurons, forcing more redundant, robust representations. At test time dropout is switched off. PyTorch uses <em>inverted dropout</em>: during training the surviving activations are scaled up by 1/(1−p), so nothing needs rescaling at test time.</p><p>Intuitively: training with dropout is like training an ensemble of 2ⁿ subnetworks (n = number of droppable neurons) that share weights.</p>' },
+    { type:'figure', src:`assets/lessons/dl/diagrams/dropout.svg`, alt:`Three small networks: two training steps with different units crossed out, and the full network at test time`, caption:`Each step trains a different random sub-network; the test-time network uses them all.` },
     { type: 'code', lang: 'python', src: `import torch
 import torch.nn as nn
 
@@ -847,7 +848,8 @@ def load_checkpoint(model, optimiser, checkpoint_path, device="cpu"):
     return start_epoch, val_loss` },
     { type: 'tip', title: 'Clip gradients for RNNs and transformers', body: 'clip_grad_norm_(parameters, max_norm=1.0) caps the size of each update and prevents exploding gradients — standard practice for RNNs, transformers and any model trained with a high learning rate. One huge gradient step can throw the weights somewhere the network never recovers from.' }
 ,
-    { type: 'exercise', title: 'Add Early Stopping', hint: 'Implement an EarlyStopping class with patience=5. It should track best val_loss and return True when patience is exceeded. Test it in a training loop and verify it stops early and restores best weights.', solution: `import copy, torch, torch.nn as nn
+    { type:'figure', src:`assets/lessons/dl/charts/early-stopping.webp`, alt:`Training loss falling for 600 epochs while validation loss bottoms out at epoch 39 and then rises`, caption:`The exercise below on real numbers: patience 20 stops at epoch 59 and restores epoch 39's weights.` },
+    { type: 'exercise', title: 'Add Early Stopping', hint: 'Implement an EarlyStopping class with a patience setting. It should track best val_loss and return True when patience is exceeded. Test it in a training loop and verify it stops early and restores best weights.', solution: `import copy, torch, torch.nn as nn
 torch.manual_seed(0)
 
 class EarlyStopping:
@@ -863,13 +865,13 @@ class EarlyStopping:
     def restore(self, model):
         model.load_state_dict(self.best_state)
 
-# A small regression task with only 40 training rows, so a big model soon overfits
-X = torch.randn(200, 20); w = torch.randn(20, 1); y = X @ w + 0.5 * torch.randn(200, 1)
-Xtr, ytr, Xva, yva = X[:40], y[:40], X[40:], y[40:]
-model = nn.Sequential(nn.Linear(20, 256), nn.ReLU(), nn.Linear(256, 1))
+# 25 noisy points of a sine curve and a big network: it will soon start fitting the noise
+x = torch.rand(225, 1) * 6 - 3; y = torch.sin(x) + 0.5 * torch.randn_like(x)
+Xtr, ytr, Xva, yva = x[:25], y[:25], x[25:], y[25:]
+model = nn.Sequential(nn.Linear(1, 128), nn.ReLU(), nn.Linear(128, 128), nn.ReLU(), nn.Linear(128, 1))
 opt = torch.optim.Adam(model.parameters(), lr=1e-2); loss_fn = nn.MSELoss()
-es = EarlyStopping(patience=5)
-for ep in range(500):
+es = EarlyStopping(patience=20)    # validation loss is noisy: give it 20 epochs to improve
+for ep in range(600):
     model.train(); opt.zero_grad(); loss_fn(model(Xtr), ytr).backward(); opt.step()
     model.eval()
     with torch.no_grad():
@@ -892,6 +894,7 @@ L['dl-w2-l4'] = {
   sections: [
     { type: 'text', body: '<h2>Debugging Neural Networks</h2><p>Training a deep network and seeing "loss not decreasing" or "NaN after epoch 3" provides almost no information. Systematic debugging — checking data, gradients, weights, and predictions at each stage — is the skill that separates practitioners who ship models from those who abandon them.</p>' },
     { type: 'text', body: '<h3>The Debugging Hierarchy</h3><ol><li><strong>Overfit one batch first</strong>: the most powerful sanity check. Train on 1-8 samples for many epochs — loss should go to near zero. If it does not, your model has a bug, not a generalisation problem.</li><li><strong>Check gradient flow</strong>: if gradients are zero or NaN, the network cannot learn.</li><li><strong>Check weight distributions</strong>: dead layers (all zeros), saturated activations (all ±1), or exploding weights all indicate problems.</li><li><strong>Check data pipeline</strong>: visualise a batch before training. Ensure normalisation is correct and labels align with inputs.</li></ol>' },
+    { type:'figure', src:`assets/lessons/dl/diagrams/debug-ladder.svg`, alt:`Five steps: look at the data, overfit one batch, check gradient flow, check activations, train on the full data`, caption:`Climb in order — the first two steps catch most bugs.` },
     { type: 'code', lang: 'python', src: `import torch
 import torch.nn as nn
 import matplotlib.pyplot as plt
@@ -1992,6 +1995,7 @@ L['dl-w4-l4'] = {
   sections: [
     { type: 'text', body: '<h2>BERT — Pre-training & Fine-Tuning Transformers</h2><p>BERT (Devlin et al., 2019) applied the transformer encoder to NLP with a critical insight: train on massive unlabelled text using self-supervised objectives, then fine-tune on labelled downstream tasks with comparatively small datasets. This two-phase paradigm — <strong>pretrain then fine-tune</strong> — became the dominant approach in NLP and later in vision, audio, and multimodal AI.</p>' },
     { type: 'text', body: '<h3>BERT Pre-training Objectives</h3><p><strong>Masked Language Modelling (MLM)</strong>: randomly mask 15% of tokens; predict the masked tokens using surrounding context. Forces the model to understand bidirectional context — unlike GPT which only sees left context.</p><p><strong>Next Sentence Prediction (NSP)</strong>: given two sentences A and B, predict if B follows A in the document. RoBERTa (2019) found that dropping NSP matched or slightly improved results, and later models removed it.</p><p>BERT-base: 12 transformer layers, 12 attention heads, d_model=768, 110M parameters. BERT-large: 24 layers, 16 heads, d_model=1024, 340M parameters.</p>' },
+    { type:'figure', src:`assets/lessons/dl/diagrams/bert-mlm.svg`, alt:`A sentence with one masked token going through 12 encoder layers to predict the word, then small task heads for fine-tuning`, caption:`Pre-training is done once by Google; you only do step 2.` },
     { type: 'code', lang: 'python', src: `# Fine-tune BERT for sentiment classification with Hugging Face transformers
 from transformers import AutoTokenizer, AutoModelForSequenceClassification, Trainer, TrainingArguments
 from datasets import Dataset
@@ -2549,6 +2553,7 @@ L['dl-w5-l4'] = {
   sections: [
     { type: 'text', body: '<h2>Self-Supervised Learning & Contrastive Methods</h2><p>Labels are expensive. Self-supervised learning (SSL) extracts supervision from the data itself — no human annotation required. Modern SSL methods have produced representations that match or exceed supervised baselines on many benchmarks, using only unlabelled data for pretraining.</p>' },
     { type: 'text', body: '<h3>Contrastive Learning — SimCLR & MoCo</h3><p>The core idea: views of the same image (different crops, flips, colour jitter) should have similar representations; views from different images should be dissimilar. The model learns by maximising agreement between positive pairs (same image, different augmentation) vs. negative pairs (different images).</p><p><strong>SimCLR</strong>: take two augmented views of each image in a batch; maximise cosine similarity between positive pairs, minimise against all negatives in the batch (NT-Xent loss). It works best with very large batches (its best results used 4,096).</p><p><strong>MoCo</strong>: maintains a momentum encoder and a memory queue of negatives — decouples batch size from negative count. Works with much smaller batches (256).</p>' },
+    { type:'figure', src:`assets/lessons/dl/diagrams/simclr.svg`, alt:`One image, two augmentations, a shared encoder and projector, and a contrastive loss pulling the two embeddings together`, caption:`The encoder learns what stays the same under crops and colour changes.` },
     { type: 'code', lang: 'python', src: `import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -2800,6 +2805,7 @@ def evaluate_imbalanced(model, loader, device="cpu"):
     return best_thresh` },
     { type: 'tip', title: 'Use PR-AUC not ROC-AUC for severe imbalance', body: 'ROC-AUC can look excellent while the model still finds few of the rare positives, because the huge number of true negatives keeps the false-positive rate low. PR-AUC (average precision) is built from precision, which counts only positive predictions — its no-skill baseline is the positive rate itself (0.01 for a 1% class). When positive rate < 5%, always report PR-AUC as the primary metric.' }
 ,
+    { type:'figure', src:`assets/lessons/dl/charts/imbalance-sampler.webp`, alt:`Bar chart: the plain loader gets recall 0.13 and precision 0.93 on the rare class; the weighted sampler gets recall 0.98 and precision 0.43`, caption:`The exercise below on real numbers. Accuracy barely moves (0.91 → 0.87) while recall jumps — accuracy hides the trade-off.` },
     { type: 'exercise', title: 'WeightedRandomSampler for Class Imbalance', hint: `Create a 90/10 imbalanced dataset where class 1 is shifted (so it is learnable but rare). Train the same small network twice — with a plain shuffled DataLoader and with a WeightedRandomSampler — and compare recall on class 1 after 10 epochs.`, solution: `import torch, torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset, WeightedRandomSampler
 torch.manual_seed(42)
@@ -3010,6 +3016,7 @@ def benchmark(model, x, n=100):
 # print(f"INT8: {benchmark(quantised, x):.2f} ms")`, out: `FP32 model: 6.70 MB
 INT8 model: 5.53 MB  (the embedding table stays FP32)` },
     { type: 'text', body: '<h3>Knowledge Distillation</h3><p>Train a small <strong>student</strong> model to mimic a large <strong>teacher</strong> model. The student learns from soft teacher outputs (class probability distributions) rather than hard labels — soft outputs contain more information ("this looks 70% like a cat, 20% like a fox") and serve as richer supervision. Temperature T softens the distribution: softmax(logits/T).</p>' },
+    { type:'figure', src:`assets/lessons/dl/diagrams/distillation.svg`, alt:`A frozen teacher and a trainable student see the same input; softened outputs of both feed a combined KL and cross-entropy loss`, caption:`The code below implements the loss in the green box.` },
     { type: 'code', lang: 'python', src: `import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -3126,6 +3133,7 @@ print("Best params:", {k: (round(v, 5) if isinstance(v, float) else v) for k, v 
 print(f"Best val_loss: {study.best_value:.4f}   (pruned {pruned} of {len(study.trials)} trials)")
 # Interactive charts (Plotly): optuna.visualization.plot_param_importances(study).show()`, out: `Best params: {'lr': 0.06109, 'weight_decay': 0.00044, 'dropout': 0.21352, 'hidden_dim': 64, 'n_layers': 1}
 Best val_loss: 0.0825   (pruned 16 of 30 trials)` },
+    { type:'figure', src:`assets/lessons/dl/charts/optuna-trials.webp`, alt:`Validation-loss curves of 30 trials: 16 pruned after about ten epochs, the best reaching 0.083`, caption:`The search above, plotted: the pruner stops hopeless trials early and saves over a third of the compute.` },
     { type: 'code', lang: 'python', src: `# LR Finder — sweep the learning rate over ~100 steps
 def lr_finder(model, train_loader, start_lr=1e-7, end_lr=10, n_iters=100):
     model.train()
@@ -3650,6 +3658,7 @@ B   606.0    0.7888     0.4545  0.7658  0.2061  0.8570
 
 Max TPR gap: 0.1631  (Equalized Odds requires ~0)
 Max FPR gap: 0.1186` },
+    { type:'figure', src:`assets/lessons/dl/charts/fairness-rates.webp`, alt:`Group A has a true-positive rate of 0.929 and a false-positive rate of 0.087; group B has 0.766 and 0.206`, caption:`The audit above, plotted: one threshold for everyone, but group B gets fewer correct positives and twice the false alarms.` },
     { type: 'text', body: '<h3>Fairness Metrics</h3><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th style="border:1px solid #444;padding:6px">Metric</th><th style="border:1px solid #444;padding:6px">Definition</th><th style="border:1px solid #444;padding:6px">When to use</th></tr></thead><tbody><tr><td style="border:1px solid #444;padding:6px">Demographic Parity</td><td style="border:1px solid #444;padding:6px">Equal prediction rate across groups</td><td style="border:1px solid #444;padding:6px">When base rates are similar</td></tr><tr><td style="border:1px solid #444;padding:6px">Equal Opportunity</td><td style="border:1px solid #444;padding:6px">Equal True Positive Rate (recall) across groups</td><td style="border:1px solid #444;padding:6px">When false negatives are most harmful</td></tr><tr><td style="border:1px solid #444;padding:6px">Equalized Odds</td><td style="border:1px solid #444;padding:6px">Equal TPR AND FPR across groups</td><td style="border:1px solid #444;padding:6px">When both FN and FP are harmful</td></tr><tr><td style="border:1px solid #444;padding:6px">Calibration</td><td style="border:1px solid #444;padding:6px">Predicted probabilities match true rates per group</td><td style="border:1px solid #444;padding:6px">When probability scores are used for decisions</td></tr></tbody></table>' },
     { type: 'tip', title: 'Fairness and accuracy tradeoffs are real', body: 'Fairness constraints often cost some overall accuracy, and when groups have different base rates no classifier can be calibrated and have equal error rates for every group at once (Kleinberg et al., 2016; Chouldechova, 2017). The practitioner\'s job is to make this tradeoff explicit and intentional rather than hiding it. Document who bears the cost of errors, who benefits from the model, and which stakeholders reviewed the fairness audit before deployment.' }
 ,
@@ -3680,6 +3689,7 @@ L['dl-w7-l5'] = {
     { type: 'text', body: '<h2>DL Research & Staying Current</h2><p>Deep learning moves faster than any other engineering field. A technique published in January can be state-of-art, widespread, and superseded all within the same year. This lesson covers how to navigate the research landscape efficiently and build practices that keep you current without spending your entire working life reading papers.</p>' },
     { type: 'text', body: '<h3>Primary Research Sources</h3><ul><li><strong>arXiv.org</strong> (cs.LG, cs.CV, cs.CL): the primary preprint server. Top papers appear here before peer review. Follow new work through arXiv e-mail alerts, Hugging Face Papers or researchers you trust on X and Bluesky.</li><li><strong>Conference proceedings</strong>: NeurIPS, ICML, ICLR (theory/methods); CVPR, ECCV, ICCV (vision); ACL, EMNLP (NLP). All proceedings freely available.</li><li><strong>Hugging Face Papers</strong> (huggingface.co/papers): trending papers each day, linked to their code, models and datasets. (Papers with Code shut down in July 2025; its address now redirects here.)</li><li><strong>Hugging Face</strong>: model hub, datasets, spaces — the fastest way to run any published model.</li></ul>' },
     { type: 'text', body: '<h3>How to Read a DL Paper Efficiently</h3><p>Most papers can be assessed in 20 minutes using the three-pass method:</p><ol><li><strong>Pass 1 (5 min)</strong>: read title, abstract, introduction, section headings, conclusion. Answer: What problem? What\'s new? Does it matter to me?</li><li><strong>Pass 2 (10 min)</strong>: read figures, tables, and captions carefully. Understand the main result without following every derivation.</li><li><strong>Pass 3 (as needed)</strong>: deep read of methodology if you want to implement it. Code first — reading code is often faster than reading math.</li></ol>' },
+    { type:'figure', src:`assets/lessons/dl/diagrams/three-pass.svg`, alt:`Three boxes: a five-minute first pass, a fifteen-minute second pass and a detailed third pass`, caption:`Most papers stop after pass 1 — that is the point.` },
     { type: 'code', lang: 'python', src: `# Tools for staying current
 import requests
 from huggingface_hub import list_models
@@ -3803,6 +3813,7 @@ Imbalance ratio: 10.0x (manageable)
 
 Splits: train=178 val=26 test=52` },
     { type: 'text', body: '<h3>Project Charter</h3><p>Write your charter before training. It should include: problem statement, success metric, dataset description and split, baseline model (e.g., majority class classifier or sklearn model), deep learning approach, compute budget, and a timeline. This document forces clarity and is the first section of your project README.</p>' },
+    { type:'figure', src:`assets/lessons/dl/diagrams/capstone-plan.svg`, alt:`Four weekly boxes from charter and splits, through baseline and improvement, to shipping and the write-up`, caption:`Adjust the weeks to your project; keep the order.` },
     { type: 'tip', title: 'Start with transfer learning, always', body: 'Unless you have a very unusual input type (non-image, non-text, non-audio), a pretrained backbone (EfficientNet, BERT, wav2vec 2.0) fine-tuned on your data will outperform anything trained from scratch, given typical dataset sizes. The baseline experiment is: freeze backbone, train head, measure accuracy. Beat this before trying anything fancier.' }
 ,
     { type: 'exercise', title: 'Dataset Quality Audit', hint: 'Write a function that checks an image classification dataset for: class imbalance ratio, train/val/test split sizes, and missing labels. Print a quality report with PASS/FAIL for each criterion.', solution: `import numpy as np
@@ -3828,6 +3839,7 @@ L['dl-w8-l2'] = {
   duration_mins: 55,
   sections: [
     { type: 'text', body: '<h2>Capstone — Plant Disease Detection (Full Pipeline)</h2><p>We will build a complete plant disease detection system using the PlantVillage dataset: 38 disease classes across 14 crop species, ~54,000 images. This is a production-grade computer vision project covering the full lifecycle: data loading, augmentation, transfer learning, evaluation, error analysis, and export.</p>' },
+    { type:'figure', src:`assets/lessons/dl/diagrams/plant-pipeline.svg`, alt:`Four parts: data with ImageFolder, EfficientNetV2-S model, training with AdamW and AMP, evaluation`, caption:`The four code blocks below are these four parts.` },
     { type: 'code', lang: 'python', src: `# plant_disease.py — part 1: data pipeline (run on Colab with the dataset downloaded)
 import torch
 import torch.nn as nn
@@ -3992,6 +4004,7 @@ L['dl-w8-l3'] = {
   duration_mins: 50,
   sections: [
     { type: 'text', body: '<h2>Capstone — Text Classification with BERT Fine-Tuning</h2><p>Build a multi-label product review classifier: given a review text, predict which product aspects it talks about (quality, delivery, price, service, packaging). Adding a sentiment for each aspect is a natural next step. This is a practical NLP task used by e-commerce companies for customer intelligence.</p>' },
+    { type:'figure', src:`assets/lessons/dl/diagrams/multilabel.svg`, alt:`Review text goes through BERT to a five-output head with a sigmoid per aspect; delivery and packaging are above 0.5`, caption:`Each aspect is its own yes/no question.` },
     { type: 'code', lang: 'python', src: `# Multi-label text classification with BERT
 from transformers import AutoTokenizer, AutoModel
 import torch
@@ -4113,6 +4126,7 @@ L['dl-w8-l4'] = {
   sections: [
     { type: 'text', body: '<h2>Building Your Deep Learning Portfolio</h2><p>A GitHub portfolio with 2-3 well-executed deep learning projects is more powerful than a degree or certification alone. It demonstrates you can actually build things — not just answer interview questions. This lesson covers what makes a DL portfolio compelling and how to present your capstone work.</p>' },
     { type: 'text', body: '<h3>Anatomy of a Great DL Project on GitHub</h3><ol><li><strong>README.md</strong>: Problem statement, approach, key results (with numbers), architecture diagram, sample predictions, how to run. Should be readable in 3 minutes.</li><li><strong>Reproducible training script</strong>: one command to train from scratch. Config file (YAML or argparse) for all hyperparameters — no magic numbers in code.</li><li><strong>Evaluation notebook</strong>: load pretrained weights, run evaluation, show confusion matrix, Grad-CAM visualisations, failure analysis. Interactive — anyone can clone and run.</li><li><strong>Pretrained weights</strong>: upload to Hugging Face Hub or GitHub Releases. Reviewers want to see predictions without training.</li><li><strong>Demo</strong>: Gradio or Streamlit app deployed to Hugging Face Spaces. Free hosting, zero infrastructure. A live demo converts a code review to a product demo.</li></ol>' },
+    { type:'figure', src:`assets/lessons/dl/diagrams/portfolio-repo.svg`, alt:`Six files and folders: README, config, training script, evaluation notebook, Gradio app and published weights`, caption:`Copy this layout for your capstone repository.` },
     { type: 'code', lang: 'python', src: `# app.py — Gradio demo for the plant disease classifier
 # pip install gradio
 import gradio as gr
@@ -4188,6 +4202,7 @@ L['dl-w8-l5'] = {
   sections: [
     { type: 'text', body: '<h2>Capstone Synthesis — What You Have Built</h2><p>Over eight weeks, you have built a complete deep learning toolkit. This final lesson synthesises the curriculum, consolidates your project portfolio, and maps your path forward into specialised domains of deep learning.</p>' },
     { type: 'text', body: '<h3>Course Achievement Summary</h3><ol><li><strong>Week 1 — Foundations</strong>: Perceptrons, backpropagation, activation functions, optimisers. Built an MNIST classifier from scratch.</li><li><strong>Week 2 — Training</strong>: Initialisation, BatchNorm, dropout, augmentation, production training loop with AMP and early stopping.</li><li><strong>Week 3 — CNNs</strong>: Convolution, ResNets, transfer learning, object detection (YOLO26), semantic segmentation (U-Net).</li><li><strong>Week 4 — Sequences</strong>: LSTMs, GRUs, seq2seq attention, the Transformer architecture, BERT fine-tuning, time series forecasting.</li><li><strong>Week 5 — Modern Architectures</strong>: Vision Transformers, VAEs, GANs, Stable Diffusion, self-supervised learning (SimCLR), CLIP, LLaVA.</li><li><strong>Week 6 — Practical DL</strong>: Imbalanced datasets, Grad-CAM interpretability, quantisation, knowledge distillation, hyperparameter tuning, ONNX deployment.</li><li><strong>Week 7 — Advanced Topics</strong>: Deep RL, Graph Neural Networks, LoRA/QLoRA, responsible AI and fairness metrics, research navigation.</li><li><strong>Week 8 — Capstone</strong>: End-to-end plant disease classifier and multi-label NLP classifier, Gradio demo deployment.</li></ol>' },
+    { type:'figure', src:`assets/lessons/dl/diagrams/course-map.svg`, alt:`Eight boxes for the eight weeks with their main topics, and the specialisation paths that follow`, caption:`Eight weeks, one toolkit.` },
     { type: 'text', body: '<h3>Specialisation Paths from Here</h3><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th style="border:1px solid #444;padding:6px">Path</th><th style="border:1px solid #444;padding:6px">Focus</th><th style="border:1px solid #444;padding:6px">Key resources</th></tr></thead><tbody><tr><td style="border:1px solid #444;padding:6px">Computer Vision</td><td style="border:1px solid #444;padding:6px">Detection, segmentation, 3D vision, medical imaging</td><td style="border:1px solid #444;padding:6px">CVPR proceedings, ultralytics, SAM</td></tr><tr><td style="border:1px solid #444;padding:6px">NLP / LLMs</td><td style="border:1px solid #444;padding:6px">Fine-tuning, RAG, agents, RLHF, prompt engineering</td><td style="border:1px solid #444;padding:6px">Hugging Face course, LangChain, LlamaIndex</td></tr><tr><td style="border:1px solid #444;padding:6px">Generative AI</td><td style="border:1px solid #444;padding:6px">Diffusion models, text-to-image, music, video</td><td style="border:1px solid #444;padding:6px">diffusers, ComfyUI, video-generation papers</td></tr><tr><td style="border:1px solid #444;padding:6px">MLOps</td><td style="border:1px solid #444;padding:6px">Training infrastructure, serving, monitoring, CI/CD for ML</td><td style="border:1px solid #444;padding:6px">MLflow, Weights & Biases, Triton, Kubeflow</td></tr><tr><td style="border:1px solid #444;padding:6px">Deep RL</td><td style="border:1px solid #444;padding:6px">Games, robotics, LLM alignment (RLHF)</td><td style="border:1px solid #444;padding:6px">Spinning Up, SB3, CleanRL</td></tr></tbody></table>' },
     { type: 'code', lang: 'python', src: `# Final checklist: is your DL project portfolio-ready?
 

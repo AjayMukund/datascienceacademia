@@ -27,6 +27,7 @@ FILE = "dl-content.js"
 COURSE = "Deep Learning"
 PREFIX = "dl"
 D = "assets/lessons/dl/diagrams/"
+C = "assets/lessons/dl/charts/"
 
 # (lesson, src, alt, caption, position) — position = section index to insert after. Within a lesson list later positions first.
 FIGURES = [
@@ -62,6 +63,36 @@ FIGURES = [
      "Everything in RL — DQN, PPO, RLHF — is a way of improving the agent inside this loop.", 1),
     ("dl-w7-l2", D + "message-passing.svg", "Node v receives messages from neighbours a, b, c and d",
      "Two GCN layers = every node sees its neighbours' neighbours.", 1),
+    ("dl-w2-l2", D + "dropout.svg", "Three small networks: two training steps with different units crossed out, and the full network at test time",
+     "Each step trains a different random sub-network; the test-time network uses them all.", 1),
+    ("dl-w2-l3", C + "early-stopping.webp", "Training loss falling for 600 epochs while validation loss bottoms out at epoch 39 and then rises",
+     "The exercise below on real numbers: patience 20 stops at epoch 59 and restores epoch 39's weights.", "ex"),
+    ("dl-w2-l4", D + "debug-ladder.svg", "Five steps: look at the data, overfit one batch, check gradient flow, check activations, train on the full data",
+     "Climb in order — the first two steps catch most bugs.", 1),
+    ("dl-w4-l4", D + "bert-mlm.svg", "A sentence with one masked token going through 12 encoder layers to predict the word, then small task heads for fine-tuning",
+     "Pre-training is done once by Google; you only do step 2.", 1),
+    ("dl-w5-l4", D + "simclr.svg", "One image, two augmentations, a shared encoder and projector, and a contrastive loss pulling the two embeddings together",
+     "The encoder learns what stays the same under crops and colour changes.", 1),
+    ("dl-w6-l1", C + "imbalance-sampler.webp", "Bar chart: the plain loader gets recall 0.13 and precision 0.93 on the rare class; the weighted sampler gets recall 0.98 and precision 0.43",
+     "The exercise below on real numbers. Accuracy barely moves (0.91 → 0.87) while recall jumps — accuracy hides the trade-off.", "ex"),
+    ("dl-w6-l3", D + "distillation.svg", "A frozen teacher and a trainable student see the same input; softened outputs of both feed a combined KL and cross-entropy loss",
+     "The code below implements the loss in the green box.", 3),
+    ("dl-w6-l4", C + "optuna-trials.webp", "Validation-loss curves of 30 trials: 16 pruned after about ten epochs, the best reaching 0.083",
+     "The search above, plotted: the pruner stops hopeless trials early and saves over a third of the compute.", 2),
+    ("dl-w7-l4", C + "fairness-rates.webp", "Group A has a true-positive rate of 0.929 and a false-positive rate of 0.087; group B has 0.766 and 0.206",
+     "The audit above, plotted: one threshold for everyone, but group B gets fewer correct positives and twice the false alarms.", 2),
+    ("dl-w7-l5", D + "three-pass.svg", "Three boxes: a five-minute first pass, a fifteen-minute second pass and a detailed third pass",
+     "Most papers stop after pass 1 — that is the point.", 2),
+    ("dl-w8-l1", D + "capstone-plan.svg", "Four weekly boxes from charter and splits, through baseline and improvement, to shipping and the write-up",
+     "Adjust the weeks to your project; keep the order.", 3),
+    ("dl-w8-l2", D + "plant-pipeline.svg", "Four parts: data with ImageFolder, EfficientNetV2-S model, training with AdamW and AMP, evaluation",
+     "The four code blocks below are these four parts.", 0),
+    ("dl-w8-l3", D + "multilabel.svg", "Review text goes through BERT to a five-output head with a sigmoid per aspect; delivery and packaging are above 0.5",
+     "Each aspect is its own yes/no question.", 0),
+    ("dl-w8-l4", D + "portfolio-repo.svg", "Six files and folders: README, config, training script, evaluation notebook, Gradio app and published weights",
+     "Copy this layout for your capstone repository.", 1),
+    ("dl-w8-l5", D + "course-map.svg", "Eight boxes for the eight weeks with their main topics, and the specialisation paths that follow",
+     "Eight weeks, one toolkit.", 1),
     ("dl-w7-l3", D + "lora.svg", "The input goes through the frozen weight W and, in parallel, through trainable matrices A and B; the results are added",
      "At the end you can merge BA into W, so inference costs nothing extra.", 1),
 ]
