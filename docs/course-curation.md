@@ -1,6 +1,6 @@
 # Student-portal course curation — status and how to resume
 
-_Last updated: 3 Dec 2026. 14 of 18 courses done (Deep Learning, Computer Vision and R finished 3 Dec). In progress: **Generative AI**; then LLM, MLOps, RL._
+_Last updated: 3 Dec 2026. 15 of 18 courses done (Deep Learning, Computer Vision, R and Generative AI finished 3 Dec). Next: **Large Language Models**, then MLOps and RL._
 _This file is in `docs/`, which the website deploy does not publish (see `.github/workflows/deploy-pages.yml`)._
 
 ## 1. Where things stand
@@ -20,7 +20,7 @@ _This file is in `docs/`, which the website deploy does not publish (see `.githu
 | 11 | Azure for Data Science | `azure` | ✅ done | 1d5740d | `azure-course.sql` | — (needs an Azure account) |
 | 12 | Deep Learning | `dl` | ✅ done | 3 Dec (see git log) | `dl-course.sql` | Colab notebooks |
 | 13 | Computer Vision | `cv` | ✅ done | 3 Dec (see git log) | `cv-course.sql` | Colab notebooks + sample-files script |
-| 14 | Generative AI | `genai` | ⏸ next | — | — | — |
+| 14 | Generative AI | `genai` | ✅ done | 3 Dec (see git log) | `genai-course.sql` | Colab notebooks (T4 GPU for SD cells) |
 | 15 | Large Language Models | `llm` | ⏸ | — | — | — |
 | 16 | MLOps | `mlops` | ⏸ | — | — | — |
 | 17 | R Programming | `r` | ✅ done | 3 Dec (see git log) | `r-course.sql` | Colab notebooks (R runtime) |
@@ -91,7 +91,8 @@ Model-heavy courses (dl, cv, genai, llm) are slow on CPU; budget the time.
 | `E:\dsa-scratch\azvenv` | Azure SDKs (azure-ai-ml, mldesigner, search, datafactory, cosmos, openai, purview-datamap), fairlearn |
 | Data | `E:\dsa-scratch\superstore_dl` (official Sample – Superstore), `gensim-data`, `hf`, `imdb-distilbert`, `sklearn` |
 | Microsoft Excel 2019 | drive with pywin32 on a copy of the workbook (charts via Chart.Export; formatted ranges via PDF + pymupdf) |
-| R 4.6.2 | `C:\Program Files\R\R-4.6.2`; extra packages in `E:\dsa-scratchlib` (set `R_LIBS`, not `R_LIBS_USER`, so the user library with the tidyverse stays visible); portable pandoc 3.14 in `E:\dsa-scratch\pandoc` (`RSTUDIO_PANDOC`). Runner: `tools/r_lesson_runner.py` (one Rscript per lesson, console-style output, ggplot/base charts → WebP, removes placeholder outputs); solutions: `tools/curation/r_run_solutions.py`; rendered-HTML screenshots: `tools/diagrams/r_screens.py` |
+| R 4.6.2 | `C:\Program Files\R\R-4.6.2`; extra packages in `E:\dsa-scratch
+lib` (set `R_LIBS`, not `R_LIBS_USER`, so the user library with the tidyverse stays visible); portable pandoc 3.14 in `E:\dsa-scratch\pandoc` (`RSTUDIO_PANDOC`). Runner: `tools/r_lesson_runner.py` (one Rscript per lesson, console-style output, ggplot/base charts → WebP, removes placeholder outputs); solutions: `tools/curation/r_run_solutions.py`; rendered-HTML screenshots: `tools/diagrams/r_screens.py` |
 
 C: has little free space — keep environments and downloads on E:. Don't install system-wide software without asking.
 
@@ -108,6 +109,7 @@ C: has little free space — keep environments and downloads on E:. Don't instal
 - `var(--fog)` is a TEXT colour in the portal theme — never a background (formula boxes use `var(--ink3)`).
 - CV sample files: `tools/curation/preludes/cv_samples.py` builds every image/video from scikit-image's bundled public-domain/CC0 images (nothing redistributed); the same code is Lesson 1's first cell and every notebook's setup cell. `cv_prelude.py` runs it for the runner.
 - Windows torch 2.14 has only the onednn quantised engine: torchvision's INT8 models (fbgemm) cannot run here — they run on Colab/Linux. OpenCV 5's main package has no AKAZE.
+- GenAI: hosted image/video APIs change fast — gpt-image-1 was shut down 23 Oct 2026, DALL-E 12 May 2026, Sora Sep 2026; check the installed openai SDK's docstrings for current model names. invisible-watermark's `dwtDct` fails to decode on many photos — use `dwtDctSvd`. Cloning NVIDIA's StyleGAN repo + unpickling its model is blocked by the permission classifier (runs downloaded code) — keep such cells Colab-only (`# name.py` first line).
 - Never commit `docs/private/` content or anything personal; the brand showcase PDF now lives in `docs/private/brand/`.
 
 ## 6. Other items waiting on the owner (not part of the curation)
