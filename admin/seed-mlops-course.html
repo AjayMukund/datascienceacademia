@@ -78,6 +78,8 @@
 <script src="../assets/js/portal.js"></script>
 <script src="../assets/js/script.js"></script>
 <script>
+  // NOTE: quizzes for this course were replaced by docs/private/sql/mlops-course.sql (80 questions with explanations).
+  // Re-seeding from this page would restore the old quizzes — run that SQL again afterwards.
 function toast(m,t='success'){const el=document.createElement('div');el.className=`toast-item ${t}`;el.textContent=m;document.getElementById('toast').appendChild(el);setTimeout(()=>el.remove(),3500);}
 function log(msg,type=''){const area=document.getElementById('status-area');const line=document.createElement('div');line.style.color=type==='error'?'var(--red)':type==='ok'?'var(--teal)':'var(--fog2)';line.textContent=msg;area.appendChild(line);area.scrollTop=area.scrollHeight;}
 

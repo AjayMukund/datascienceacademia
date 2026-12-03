@@ -287,7 +287,7 @@ html, body { height: 100%; overflow: hidden; }
 <script src="../content/lessons/llm-content.js?v=97d658ef"></script>
 <script src="../content/lessons/genai-content.js?v=2215014e"></script>
 <script src="../content/lessons/rl-content.js?v=662ce223"></script>
-<script src="../content/lessons/mlops-content.js?v=0801875b"></script>
+<script src="../content/lessons/mlops-content.js?v=e6dedb01"></script>
 <script>
 const params    = new URLSearchParams(location.search);
 const lessonId  = params.get('id');
@@ -399,13 +399,16 @@ const HL={
       bi:new Set('c print cat paste paste0 sprintf length mean median sd var sum min max range round seq seq_along rep data.frame list matrix factor levels apply sapply lapply vapply mapply ifelse is.na which names table nrow ncol dim head tail summary str class typeof as.numeric as.integer as.character unique sort order rev set.seed rnorm runif rbinom rpois pnorm qnorm dnorm t.test chisq.test aov lm cor cor.test predict tibble filter select mutate arrange summarise summarize group_by ungroup case_when if_else across n left_join inner_join full_join anti_join pivot_longer pivot_wider ggplot aes geom_point geom_line geom_col geom_bar geom_histogram geom_boxplot geom_violin geom_density labs theme facet_wrap facet_grid ggsave read_csv write_csv readRDS saveRDS'.split(' ')),
       re:/(#[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?L?\b)|([A-Za-z_.][A-Za-z0-9_.]*)/g},
   text:{kw:new Set(),bi:new Set(),re:/(?!)/g},
+  conf:{kw:new Set('FROM RUN COPY ADD CMD ENTRYPOINT ENV ARG WORKDIR EXPOSE USER HEALTHCHECK LABEL VOLUME AS if then else elif fi for do done in case esac export function resource variable output provider module data locals terraform true false null'.split(' ')),
+      bi:new Set('pip python git dvc docker kubectl curl uv uvicorn pytest mlflow terraform helm vllm echo cd mkdir'.split(' ')),
+      re:/(#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_-]*)/g},
   excel:{kw:new Set('true false'.split(' ')),
       bi:new Set('sum sumif sumifs count counta countblank countif countifs average averageif averageifs median min max if ifs iferror ifna and or not switch vlookup hlookup xlookup index match xmatch filter sort sortby unique sequence take vstack hstack let textjoin concat concatenate left right mid len find search trim clean upper lower proper substitute replace text value date year month day weekday weeknum isoweeknum today now datedif edate eomonth networkdays workday round roundup rounddown sumproduct offset indirect isblank isnumber istext iserror getpivotdata'.split(' ')),
       re:/(\$?[A-Z]{1,3}\$?\d+(?=\b))|("(?:""|[^"])*")|(\b\d+(?:\.\d+)?%?)|([A-Za-z_][A-Za-z0-9_.]*)/g, ci:true}
 };
 function highlight(c, lang){
   const raw=c.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');   // callers pass escaped text
-  const g=HL[lang]||HL.py;
+  const g=HL[lang]||(/^(yaml|yml|bash|sh|shell|toml|dockerfile|hcl|ini)$/.test(lang)?HL.conf:HL.py);
   let out='',last=0,m;g.re.lastIndex=0;
   while((m=g.re.exec(raw))){
     out+=escHtml(raw.slice(last,m.index));

@@ -70,6 +70,7 @@ def run_file(name: str, charts: Path | None, skip: set[str]) -> dict:
     import matplotlib.pyplot as plt
     text = (LESSONS / name).read_text(encoding="utf-8")
     os.chdir(tempfile.mkdtemp(prefix="lessonrun_"))
+    sys.path.insert(0, os.getcwd())   # like a notebook: files saved by '# x.py' blocks are importable
     builtins.input = lambda prompt="": (print(prompt, end=""), "42")[1]
     plt.show = lambda *a, **k: None
     prelude = Path(os.environ["LESSON_PRELUDE"]).read_text(encoding="utf-8") if os.environ.get("LESSON_PRELUDE") else ""
@@ -82,11 +83,21 @@ def run_file(name: str, charts: Path | None, skip: set[str]) -> dict:
             sys.modules["__main__"] = mod
             ns, cur = mod.__dict__, key
             plt.close("all")
+            here = os.path.normcase(os.getcwd())   # forget modules imported from saved files of the previous lesson
+            for name, m in list(sys.modules.items()):
+                f = getattr(m, "__file__", None)
+                if f and os.path.normcase(os.path.dirname(os.path.abspath(f))) == here:
+                    del sys.modules[name]
+            os.chdir(tempfile.mkdtemp(prefix="lessonrun_"))   # a clean folder per lesson (no mlflow.db / model files leak)
+            sys.path[0] = os.getcwd()
         buf, err, figs = io.StringIO(), None, []
         if key not in skip:
             try:
                 code = compile(src, f"{key}#{n}", "exec")
-                if not FILE_BLOCK.match(src):   # '# serve.py …' blocks are files to save, not cells to run
+                fm = FILE_BLOCK.match(src)
+                if fm:   # '# serve.py …' blocks are files to save (like %%writefile in the notebooks), not cells to run
+                    Path(fm.group(1)).write_text(src, encoding="utf-8")
+                else:
                     with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
                         exec(code, ns)
             except SystemExit:
@@ -149,6 +160,8 @@ def main() -> None:
     for key, n, src, ospan, shown, close in blocks(text):
         b1, b2 = r1.get(f"{key}#{n}"), r2.get(f"{key}#{n}")
         if not b1 or key in skip:
+            continue
+        if FILE_BLOCK.match(src) and not b1["err"]:   # saved, not run: its shown output (if any) is an explanation
             continue
         stable = b1["got"] == b2["got"] and not b1["err"]
         if b1["err"]:
