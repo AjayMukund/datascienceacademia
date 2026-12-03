@@ -1,6 +1,6 @@
 # Student-portal course curation — status and how to resume
 
-_Last updated: 3 Dec 2026. 17 of 18 courses done (Deep Learning, Computer Vision, R, Generative AI, Large Language Models and MLOps finished 3 Dec). Next: **Reinforcement Learning**._
+_Last updated: 4 Dec 2026. **All 18 courses done** (Reinforcement Learning finished 4 Dec). Next: the owner runs one combined quiz SQL file (see below)._
 _This file is in `docs/`, which the website deploy does not publish (see `.github/workflows/deploy-pages.yml`)._
 
 ## 1. Where things stand
@@ -24,9 +24,9 @@ _This file is in `docs/`, which the website deploy does not publish (see `.githu
 | 15 | Large Language Models | `llm` | ✅ done | 3 Dec (see git log) | `llm-course.sql` | Colab notebooks (CPU; T4 GPU for `_colab.py` cells) |
 | 16 | MLOps | `mlops` | ✅ done | 3 Dec (see git log) | `mlops-course.sql` | Colab notebooks (CPU; cloud/GPU pieces saved as files) |
 | 17 | R Programming | `r` | ✅ done | 3 Dec (see git log) | `r-course.sql` | Colab notebooks (R runtime) |
-| 18 | Reinforcement Learning | `rl` | ⏸ | — | — | — |
+| 18 | Reinforcement Learning | `rl` | ✅ done | 4 Dec (see git log) | `rl-course.sql` | Colab notebooks (CPU; seeded training cells) |
 
-All 17 finished courses are **live** on the site. The quiz SQL files live in `docs/private/sql/` (git-ignored).
+All 18 courses are **live** on the site. The quiz SQL files live in `docs/private/sql/` (git-ignored).
 **Owner decision (29 Nov):** nothing is run in Supabase until all 18 are done; then produce **one combined SQL file**
 (concatenate the 18 files in table order — each is a self-contained, re-runnable transaction) and the owner pastes it once.
 
@@ -113,6 +113,7 @@ C: has little free space — keep environments and downloads on E:. Don't instal
 - GenAI: hosted image/video APIs change fast — gpt-image-1 was shut down 23 Oct 2026, DALL-E 12 May 2026, Sora Sep 2026; check the installed openai SDK's docstrings for current model names. invisible-watermark's `dwtDct` fails to decode on many photos — use `dwtDctSvd`. Cloning NVIDIA's StyleGAN repo + unpickling its model is blocked by the permission classifier (runs downloaded code) — keep such cells Colab-only (`# name.py` first line).
 - LLM (Dec 2026): OpenAI's gpt-4o / gpt-4.1 shut down 14 Jan 2027 and gpt-5 / gpt-5-mini on 11 Dec 2026 — lessons keep the model name in ONE constant (`MODEL = "gpt-6-luna"`) and use `max_completion_tokens`. Speech-API voices (tts-1, gpt-4o-mini-tts) end 6 Jan 2027; whisper-1 / gpt-4o-transcribe end Feb 2027 (→ gpt-transcribe). Runnable stand-ins without keys: Qwen2.5-0.5B-Instruct, all-MiniLM-L6-v2, ms-marco cross-encoder, chromadb's default embedding, MMS-TTS. LangChain 1.x moved chains/memory to `langchain_classic`; agents use `create_agent`. TRL 1.x: `processing_class=`, `SFTConfig(max_length, assistant_only_loss)`. ragas 0.4: `EvaluationDataset` + metric classes. In transformers 5, `tokenizer.apply_chat_template(...)` returns a dict (input_ids + attention_mask) — use `model.generate(**enc)` or `return_dict=False`.
 - MLOps (Dec 2026): MLflow 3.18 saves scikit-learn models with skops — tree models need `skops_trusted_types=["sklearn.tree._tree.Tree"]`; MLflow caches its store per tracking-URI string, so give each lesson its own `sqlite:///<name>.db`. Removed APIs: Prefect 2 `Deployment.build_from_flow` (→ `flow.serve`), Great Expectations 0.x fluent API (→ `context.data_sources` / `batch.validate`), Evidently `evidently.report` (→ `from evidently import Report`), Airflow 2 `schedule_interval` (→ `@dag(schedule=...)`), SageMaker SDK v2 estimators (→ `ModelTrainer`/`ModelBuilder`). TGI is in maintenance mode and AutoAWQ is archived (→ vLLM/SGLang, llm-compressor). Cloud/GPU-only Python blocks start with `# name.py` so notebooks `%%writefile` them and the runner only compiles them (the runner now also saves those files, gives each lesson a clean folder, and never overwrites their explanatory output).
+- RL (Dec 2026): Gymnasium 1.4 (CliffWalking-v1, no `env.reward_range`, `terminated`/`truncated`), Stable-Baselines3 2.9 in `E:\dsa-scratch\mlops313`. Every training cell is seeded (env, action space, torch, numpy) and evaluation envs are seeded with `reset(seed=…)` before `evaluate_policy`, or the runner sees different outputs on its two runs. Use textbook experiments whose answers are known (Blackjack, random walk, CliffWalking, maximisation bias, Dyna maze). Definition-only blocks must not have an `out` — the runner replaces it with an empty one; put explanations in code comments.
 - Never commit `docs/private/` content or anything personal; the brand showcase PDF now lives in `docs/private/brand/`.
 
 ## 6. Other items waiting on the owner (not part of the curation)
