@@ -75,8 +75,8 @@ def course_faqs(c: dict, rel: str) -> list[dict]:
                  "a": f"{_e(c['duration'].capitalize())} with {_e(c['hours'])} of live, instructor-led sessions — "
                       f"about {per_week} hours of class a week, plus practice on your own."})
 
-    faqs.append({"q": f"Can I take {t} online, or only in Chennai?",
-                 "a": "Both. Classes run live in our Chennai classroom at Rajakilpakkam, near Tambaram, and online for "
+    faqs.append({"q": f"Do you offer {t} training in Chennai, or online?",
+                 "a": "Both. Training runs live in our Chennai classroom at Rajakilpakkam, near Tambaram, and online for "
                       "learners anywhere in India. Every session is recorded so enrolled students can replay it."})
 
     faqs.append({"q": "Will I receive a certificate?",

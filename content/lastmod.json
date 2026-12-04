@@ -1,7 +1,7 @@
 {
  "": {
-  "hash": "16ed08f864377d81",
-  "date": "2026-12-03"
+  "hash": "a0d05c2f7f1b7b6b",
+  "date": "2026-12-04"
  },
  "about.html": {
   "hash": "6089c531b99cf0c9",
@@ -100,76 +100,76 @@
   "date": "2026-11-26"
  },
  "courses/aws.html": {
-  "hash": "84f17b209fc58493",
-  "date": "2026-11-24"
+  "hash": "4137f4a9a4d923aa",
+  "date": "2026-12-04"
  },
  "courses/azure.html": {
-  "hash": "f10dc8f9d9dcd626",
-  "date": "2026-11-24"
+  "hash": "397155bd9acabeb1",
+  "date": "2026-12-04"
  },
  "courses/computer-vision.html": {
-  "hash": "445befbb4663d539",
-  "date": "2026-11-24"
+  "hash": "607f4cdc0a9b15c3",
+  "date": "2026-12-04"
  },
  "courses/data-visualization.html": {
-  "hash": "7521bb59a75155e9",
-  "date": "2026-11-24"
+  "hash": "7a29926f4c6c9f57",
+  "date": "2026-12-04"
  },
  "courses/deep-learning.html": {
-  "hash": "9c5638ee262284ee",
-  "date": "2026-11-24"
+  "hash": "ee3e4c93b9cf8579",
+  "date": "2026-12-04"
  },
  "courses/excel.html": {
-  "hash": "1535c2ad79003fb0",
-  "date": "2026-11-24"
+  "hash": "72779edca45566d1",
+  "date": "2026-12-04"
  },
  "courses/feature-engineering.html": {
-  "hash": "5e37ea6319c08272",
-  "date": "2026-11-24"
+  "hash": "1e5e70b95edadf69",
+  "date": "2026-12-04"
  },
  "courses/generative-ai.html": {
-  "hash": "4e3d4e8b163c2dcc",
-  "date": "2026-11-24"
+  "hash": "f303d2fa5540a041",
+  "date": "2026-12-04"
  },
  "courses/llm.html": {
-  "hash": "673968112d851ae5",
-  "date": "2026-11-24"
+  "hash": "a789c89c71c28fff",
+  "date": "2026-12-04"
  },
  "courses/machine-learning.html": {
-  "hash": "f68db6a3cb2d9759",
-  "date": "2026-12-03"
+  "hash": "6bf2e3cb52e9e56e",
+  "date": "2026-12-04"
  },
  "courses/mlops.html": {
-  "hash": "7ebc5b527c6bd71e",
-  "date": "2026-11-24"
+  "hash": "6eed8457bf2b69e9",
+  "date": "2026-12-04"
  },
  "courses/nlp.html": {
-  "hash": "45b0886b749fc55a",
-  "date": "2026-11-24"
+  "hash": "1838b74b5bbcfa5b",
+  "date": "2026-12-04"
  },
  "courses/power-bi.html": {
-  "hash": "e4b1129f16d3fd5b",
-  "date": "2026-11-24"
+  "hash": "1bef29a8f3cdd548",
+  "date": "2026-12-04"
  },
  "courses/python.html": {
-  "hash": "09fd0d171c255b13",
-  "date": "2026-11-24"
+  "hash": "a6c6eb2249c967f7",
+  "date": "2026-12-04"
  },
  "courses/r-programming.html": {
-  "hash": "a34cd58c1d975f14",
-  "date": "2026-11-24"
+  "hash": "7d423bc461a211b4",
+  "date": "2026-12-04"
  },
  "courses/reinforcement-learning.html": {
-  "hash": "8d741932692d1384",
-  "date": "2026-11-24"
+  "hash": "e2a2ba972936ef90",
+  "date": "2026-12-04"
  },
  "courses/sql.html": {
-  "hash": "9cec681c72b12f8e",
-  "date": "2026-11-24"
+  "hash": "018e06b791c71419",
+  "date": "2026-12-04"
  },
  "courses/tableau.html": {
-  "hash": "3a71567640870432",
-  "date": "2026-11-24"
+  "hash": "50a51b9e302aa8fa",
+  "date": "2026-12-04"
  },
  "ml-internship.html": {
   "hash": "37d452af0731e178",
