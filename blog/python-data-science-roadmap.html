@@ -551,6 +551,7 @@ dialog.dsa-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)
 @media (max-width:640px){.dialog-body{padding:1.5rem}}
 .js [data-r]{opacity:0;transform:translateY(20px);transition:opacity .75s var(--ease),transform .75s var(--ease);animation:reveal-safety 0s 3s forwards}
 @keyframes reveal-safety{to{opacity:1;transform:none}}
+.js .page-hero [data-r]{opacity:1;transform:none;transition:none;animation:none}
 .js [data-r].vis{opacity:1;transform:none}
 .js [data-r="1"]{transition-delay:.08s}.js [data-r="2"]{transition-delay:.16s}.js [data-r="3"]{transition-delay:.24s}.js [data-r="4"]{transition-delay:.32s}.js [data-r="5"]{transition-delay:.4s}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.35)}}
@@ -602,6 +603,7 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.025em;line-height:1.1}
 .quote-card::before{color:rgba(201,169,112,.35)}
 .badge,.badge-gold,.badge-intermediate{color:var(--badge-fg);border-color:rgba(201,169,112,.55);background:rgba(201,169,112,.16)}
 .badge-teal,.badge-beginner{color:var(--teal);border-color:rgba(73,154,145,.4);background:rgba(73,154,145,.12)}
+html:not([data-theme="dark"]) .badge-teal,html:not([data-theme="dark"]) .badge-beginner{color:var(--teal2)}
 .badge-violet,.badge-advanced{color:var(--cream);border-color:rgba(16,38,61,.3);background:rgba(16,38,61,.07)}
 [data-theme="dark"] .badge-violet,[data-theme="dark"] .badge-advanced{border-color:rgba(246,243,236,.3);background:rgba(246,243,236,.08)}
 .card-img .badge{background:rgba(255,255,255,.92);backdrop-filter:none}
@@ -738,8 +740,8 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="nav-brand" href="../" aria-label="Data Science Academia — home">
-      <img class="brand-logo brand-logo-light" src="../assets/brand/logo-h-light-48.webp" srcset="../assets/brand/logo-h-light-48.webp 1x, ../assets/brand/logo-h-light-96.webp 2x, ../assets/brand/logo-h-light-144.webp 3x" width="259" height="48" alt="Data Science Academia" decoding="async">
-      <img class="brand-logo brand-logo-dark" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x, ../assets/brand/logo-h-dark-144.webp 3x" width="259" height="48" alt="Data Science Academia" decoding="async">
+      <img class="brand-logo brand-logo-light" src="../assets/brand/logo-h-light-48.webp" srcset="../assets/brand/logo-h-light-48.webp 1x, ../assets/brand/logo-h-light-96.webp 2x" width="259" height="48" alt="Data Science Academia" fetchpriority="high">
+      <img class="brand-logo brand-logo-dark" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x" width="259" height="48" alt="Data Science Academia" loading="lazy" decoding="async">
     </a>
     <nav class="nav-menu" id="nav-menu" aria-label="Primary">
       <ul class="nav-links">
@@ -992,7 +994,7 @@ print(classification_report(y_test, pipe.predict(X_test)))</code></pre>
     <div class="footer-grid">
       <div class="footer-main">
         <div class="footer-brand">
-          <img class="brand-logo brand-logo-dark" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x, ../assets/brand/logo-h-dark-144.webp 3x" width="259" height="48" alt="Data Science Academia" loading="lazy" decoding="async">
+          <img class="brand-logo brand-logo-dark" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x" width="259" height="48" alt="Data Science Academia" loading="lazy" decoding="async">
           <span class="nav-sub">Chennai · Est. 2019</span>
         </div>
         <p class="footer-about">Ph.D.-led, industry⁠-⁠grounded education in Data Science and Artificial Intelligence — 18 specialised courses, project⁠-⁠based internships, Microsoft certification pathways and a 12⁠-⁠month AI Mastery Track, delivered live in Chennai and online across India.</p>

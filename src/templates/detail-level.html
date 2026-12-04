@@ -359,7 +359,7 @@
         <span class="info-label">All four levels</span>
         <nav class="lv-levels" aria-label="Code Champs levels">
           {% for lv in levels_list %}
-          <a href="{{ rel }}{{ lv.url }}"{% if lv.id == level.id %} aria-current="page"{% endif %} aria-label="{{ lv.name }} — {{ lv.badge }}, {{ lv.grade }}" title="{{ lv.name }} — {{ lv.grade }}"><span class="ic" aria-hidden="true">{{ lv.icon }}</span>{{ lv.badge|replace('Level ', 'L') }}</a>
+          <a href="{{ rel }}{{ lv.url }}"{% if lv.id == level.id %} aria-current="page"{% endif %} aria-label="{{ lv.badge|replace('Level ', 'L') }}: {{ lv.name }}, {{ lv.grade }}" title="{{ lv.name }} — {{ lv.grade }}"><span class="ic" aria-hidden="true">{{ lv.icon }}</span>{{ lv.badge|replace('Level ', 'L') }}</a>
           {% endfor %}
         </nav>
         <p class="info-note mt-1">Free trial session first — no commitment. Parents receive progress updates after each session.</p>

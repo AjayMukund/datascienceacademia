@@ -62,7 +62,7 @@ a{text-decoration:none;color:inherit;}
 .auth-error{background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.3);border-radius:6px;padding:.75rem 1rem;font-family:var(--fb);font-size:.82rem;color:var(--red);margin-bottom:1rem;display:none;}
 .auth-success{background:rgba(73,154,145,.08);border:1px solid rgba(73,154,145,.25);border-radius:6px;padding:.75rem 1rem;font-family:var(--fb);font-size:.82rem;color:var(--teal);margin-bottom:1rem;display:none;}
 .auth-switch{text-align:center;font-family:var(--fb);font-size:.82rem;color:var(--fog);margin-top:1.5rem;}
-.auth-link{color:var(--champ2);transition:color .2s;}
+.auth-link{color:var(--champ2);text-decoration:underline;text-underline-offset:2px;transition:color .2s;}
 .auth-link:hover{color:var(--champ3);}
 .auth-forgot{display:block;text-align:right;font-family:var(--fb);font-size:.75rem;color:var(--fog2);margin-top:5px;transition:color .2s;}
 .auth-forgot:hover{color:var(--champ2);}

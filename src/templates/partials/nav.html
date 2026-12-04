@@ -1,8 +1,8 @@
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="nav-brand" href="{{ rel or "./" }}" aria-label="{{ site.name }} — home">
-      <img class="brand-logo brand-logo-light" src="{{ rel }}assets/brand/logo-h-light-48.webp" srcset="{{ rel }}assets/brand/logo-h-light-48.webp 1x, {{ rel }}assets/brand/logo-h-light-96.webp 2x, {{ rel }}assets/brand/logo-h-light-144.webp 3x" width="259" height="48" alt="Data Science Academia" decoding="async">
-      <img class="brand-logo brand-logo-dark" src="{{ rel }}assets/brand/logo-h-dark-48.webp" srcset="{{ rel }}assets/brand/logo-h-dark-48.webp 1x, {{ rel }}assets/brand/logo-h-dark-96.webp 2x, {{ rel }}assets/brand/logo-h-dark-144.webp 3x" width="259" height="48" alt="Data Science Academia" decoding="async">
+      <img class="brand-logo brand-logo-light" src="{{ rel }}assets/brand/logo-h-light-48.webp" srcset="{{ rel }}assets/brand/logo-h-light-48.webp 1x, {{ rel }}assets/brand/logo-h-light-96.webp 2x" width="259" height="48" alt="Data Science Academia" fetchpriority="high">
+      <img class="brand-logo brand-logo-dark" src="{{ rel }}assets/brand/logo-h-dark-48.webp" srcset="{{ rel }}assets/brand/logo-h-dark-48.webp 1x, {{ rel }}assets/brand/logo-h-dark-96.webp 2x" width="259" height="48" alt="Data Science Academia" loading="lazy" decoding="async">
     </a>
     <nav class="nav-menu" id="nav-menu" aria-label="Primary">
       <ul class="nav-links">
