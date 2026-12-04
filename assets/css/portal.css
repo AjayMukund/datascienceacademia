@@ -432,3 +432,16 @@ select.fi{cursor:pointer;}
 .modal-body .field-group{margin-bottom:1rem;}
 .modal-body select.fi,.modal-body input.fi{width:100%;}
 .modal-footer{display:flex;gap:.75rem;justify-content:flex-end;padding:0 1.6rem 1.4rem;}
+
+/* Student dashboard: attendance check-in prompt */
+.att-banner{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 1.5rem;padding:1rem 1.25rem;border-radius:14px;background:rgba(73,154,145,.1);border:1px solid rgba(73,154,145,.4);color:var(--cream);text-decoration:none;font-family:var(--fb);font-size:.9rem;line-height:1.45;}
+.att-banner strong{font-weight:600;}
+a.att-banner>span:nth-child(2){flex:1;min-width:12rem;}
+.att-banner-sub{color:var(--fog);font-size:.82rem;}
+.att-banner-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);flex-shrink:0;box-shadow:0 0 0 4px rgba(73,154,145,.2);animation:att-pulse 1.6s ease-in-out infinite;}
+@keyframes att-pulse{50%{box-shadow:0 0 0 8px rgba(73,154,145,0);}}
+.att-banner-go{margin-left:auto;font-weight:600;color:var(--teal);white-space:nowrap;}
+a.att-banner:hover{border-color:var(--teal);}
+.att-banner-done{background:var(--glass2);border-color:var(--border);color:var(--fog);font-size:.85rem;padding:.75rem 1.1rem;}
+.att-banner-done a{margin-left:auto;color:var(--teal);font-weight:600;text-decoration:none;}
+@media (prefers-reduced-motion:reduce){.att-banner-dot{animation:none;}}

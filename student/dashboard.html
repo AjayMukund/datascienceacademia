@@ -61,6 +61,9 @@
       <button class="portal-mob-tog" id="mob-tog" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
     </div>
 
+    <!-- Attendance check-in prompt (filled in by script when a session is open) -->
+    <div id="att-banner"></div>
+
     <!-- Stats -->
     <div class="stat-grid">
       <div class="stat-card">
@@ -106,6 +109,7 @@
 <script>
 document.addEventListener('portal:ready', async function () {
   const uid = window._user.id;
+  attendanceBanner();
   const [{data:enrollments},{data:progress}] = await Promise.all([
     supa.from('enrollments').select('courses(*,modules(*,lessons(id)))').eq('user_id',uid),
     supa.from('progress').select('lesson_id').eq('user_id',uid)
@@ -119,8 +123,8 @@ document.addEventListener('portal:ready', async function () {
 
   const {data:anns}=await supa.from('announcements').select('*').order('created_at',{ascending:false}).limit(5);
   const annSec=document.getElementById('announcements-section');
-  if(!anns?.length){annSec.innerHTML=`<div class="empty-state"><div class="empty-icon">📢</div><div class="empty-title">Nothing new</div><div class="empty-sub">Announcements from your instructors will appear here.</div></div>`;return;}
-  annSec.innerHTML=anns.map(a=>`<div class="editor-card" style="margin-bottom:.85rem;"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;"><div style="font-family:var(--fd);font-size:1.1rem;font-weight:600;color:var(--cream);">${a.title}</div><div style="font-family:var(--fb);font-size:.7rem;color:var(--fog2);">${new Date(a.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div></div><div style="font-family:var(--fb);font-size:.85rem;color:var(--fog);line-height:1.7;">${a.body.replace(/\n/g,'<br>')}</div></div>`).join('');
+  if(!anns?.length){annSec.innerHTML=`<div class="empty-state"><div class="empty-icon">📢</div><div class="empty-title">Nothing new</div><div class="empty-sub">Announcements from your instructors will appear here.</div></div>`;}
+  else annSec.innerHTML=anns.map(a=>`<div class="editor-card" style="margin-bottom:.85rem;"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;"><div style="font-family:var(--fd);font-size:1.1rem;font-weight:600;color:var(--cream);">${a.title}</div><div style="font-family:var(--fb);font-size:.7rem;color:var(--fog2);">${new Date(a.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div></div><div style="font-family:var(--fb);font-size:.85rem;color:var(--fog);line-height:1.7;">${a.body.replace(/\n/g,'<br>')}</div></div>`).join('');
 
   if(!courses.length) return;
   const sec = document.getElementById('courses-section');
@@ -138,6 +142,23 @@ document.addEventListener('portal:ready', async function () {
     </div>`;
   }).join('')}</div>`;
 });
+
+// Live-session prompt: shown while today's check-in is open and the student hasn't marked yet
+async function attendanceBanner(){
+  const {data,error}=await supa.rpc('my_attendance');
+  if(error||!data) return;
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}), now=Date.now();
+  const t=data.filter(r=>r.day===today);
+  const open=t.find(r=>!r.present&&now>=+new Date(r.open_from)&&now<=+new Date(r.open_until));
+  const done=t.find(r=>r.present);
+  const el=document.getElementById('att-banner');
+  if(open){
+    const until=new Date(open.open_until).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});
+    el.innerHTML=`<a href="attendance.html" class="att-banner"><span class="att-banner-dot" aria-hidden="true"></span><span><strong>Check-in is open for ${open.batch_name.replace(/[<>&]/g,'')}</strong><br><span class="att-banner-sub">Enter today's class code before ${until}</span></span><span class="att-banner-go">Mark attendance &rarr;</span></a>`;
+  } else if(done){
+    el.innerHTML=`<div class="att-banner att-banner-done"><span>You're marked present for today's session.</span><a href="attendance.html">View attendance</a></div>`;
+  }
+}
 </script>
 </body>
 </html>
