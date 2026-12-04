@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Certificates — Data Science Academia</title>
 <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
-<link rel="stylesheet" href="../assets/css/portal.css?v=20a56178">
+<link rel="stylesheet" href="../assets/css/portal.css?v=65973c2a">
 </head>
 <body>
 <div class="cur" id="cur"></div><canvas id="fluid-canvas"></canvas>
@@ -14,13 +14,13 @@
   <div class="sidebar-brand"><a href="../"><img class="sidebar-logo" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x" width="216" height="40" alt="Data Science Academia" decoding="async"><div class="sidebar-brand-sub">Student Portal</div></a></div>
   <nav class="portal-nav">
     <div class="portal-nav-section">My Learning</div>
-    <a href="dashboard.html"><span class="nav-icon">⊞</span> Dashboard</a>
-    <a href="courses.html"><span class="nav-icon">📚</span> My Courses</a>
-    <a href="attendance.html"><span class="nav-icon">🗓️</span> Attendance</a>
-    <a href="certificates.html" class="active"><span class="nav-icon">🏅</span> Certificates</a>
+    <a href="dashboard.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> Dashboard</a>
+    <a href="courses.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> My Courses</a>
+    <a href="attendance.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span> Attendance</a>
+    <a href="certificates.html" class="active"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span> Certificates</a>
     <div class="portal-nav-section">Account</div>
-    <a href="notifications.html"><span class="nav-icon">🔔</span> Notifications <span class="notif-badge" style="margin-left:auto;"></span></a>
-    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="notifications.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span> Notifications <span class="notif-badge" style="margin-left:auto;"></span></a>
+    <a href="profile.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Profile</a>
   </nav>
   <div class="sidebar-user">
     <div class="sidebar-user-info"><div class="sidebar-avatar portal-avatar">A</div><div><div class="sidebar-user-name portal-username">Loading…</div><div class="sidebar-user-role portal-role">Student</div></div></div>
@@ -41,7 +41,7 @@
 <div id="cert-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;justify-content:center;overflow-y:auto;">
   <div style="max-width:1060px;width:100%;padding:0 1.5rem 2rem;">
     <div style="position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;gap:.75rem;padding:.85rem 0;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);margin-bottom:1rem;">
-      <button class="portal-btn" onclick="window.print()">🖨 Print / Save PDF</button>
+      <button class="portal-btn" onclick="window.print()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / Save PDF</button>
       <button class="portal-btn-ghost" onclick="document.getElementById('cert-overlay').style.display='none'">Close</button>
     </div>
     <div id="cert-card" class="cert-card-enhanced">
@@ -194,12 +194,12 @@ document.addEventListener('portal:ready', async()=>{
   const {data:certs}=await supa.from('certificates').select('*,courses(title)').eq('user_id',window._user.id).order('issued_at',{ascending:false});
   const grid=document.getElementById('certs-grid');
   if(!certs?.length){
-    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🏅</div><div class="empty-title">No certificates yet</div><div class="empty-sub">Complete all lessons in a course to earn your certificate.</div><a href="courses.html" class="portal-btn">Go to My Courses →</a></div>`;
+    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></div><div class="empty-title">No certificates yet</div><div class="empty-sub">Complete all lessons in a course to earn your certificate.</div><a href="courses.html" class="portal-btn">Go to My Courses →</a></div>`;
     return;
   }
   grid.innerHTML=certs.map(c=>`
     <div class="course-card">
-      <div class="course-thumb" style="background:linear-gradient(135deg,rgba(201,169,112,.18),rgba(16,38,61,.08));font-size:3rem;">🏅</div>
+      <div class="course-thumb" style="background:linear-gradient(135deg,rgba(201,169,112,.18),rgba(16,38,61,.08));font-size:3rem;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></div>
       <div class="course-body">
         <div class="course-title">${c.courses?.title||'Course'}</div>
         <div style="font-family:var(--fb);font-size:.75rem;color:var(--fog2);margin-top:.4rem;">Issued ${new Date(c.issued_at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</div>

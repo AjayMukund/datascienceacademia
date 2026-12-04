@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Course — Data Science Academia</title>
 <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
-<link rel="stylesheet" href="../assets/css/portal.css?v=20a56178">
+<link rel="stylesheet" href="../assets/css/portal.css?v=65973c2a">
 </head>
 <body>
 <div class="cur" id="cur"></div><canvas id="fluid-canvas"></canvas>
@@ -14,13 +14,13 @@
   <div class="sidebar-brand"><a href="../"><img class="sidebar-logo" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x" width="216" height="40" alt="Data Science Academia" decoding="async"><div class="sidebar-brand-sub">Student Portal</div></a></div>
   <nav class="portal-nav">
     <div class="portal-nav-section">My Learning</div>
-    <a href="dashboard.html"><span class="nav-icon">⊞</span> Dashboard</a>
-    <a href="courses.html" class="active"><span class="nav-icon">📚</span> My Courses</a>
-    <a href="attendance.html"><span class="nav-icon">🗓️</span> Attendance</a>
-    <a href="certificates.html"><span class="nav-icon">🏅</span> Certificates</a>
+    <a href="dashboard.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> Dashboard</a>
+    <a href="courses.html" class="active"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> My Courses</a>
+    <a href="attendance.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span> Attendance</a>
+    <a href="certificates.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span> Certificates</a>
     <div class="portal-nav-section">Account</div>
-    <a href="notifications.html"><span class="nav-icon">🔔</span> Notifications <span class="notif-badge" style="margin-left:auto;"></span></a>
-    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+    <a href="notifications.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span> Notifications <span class="notif-badge" style="margin-left:auto;"></span></a>
+    <a href="profile.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Profile</a>
   </nav>
   <div class="sidebar-user">
     <div class="sidebar-user-info"><div class="sidebar-avatar portal-avatar">A</div><div><div class="sidebar-user-name portal-username">Loading…</div><div class="sidebar-user-role portal-role">Student</div></div></div>
@@ -30,7 +30,7 @@
 
 <main class="portal-main">
   <div id="admin-preview-bar" style="display:none;background:rgba(201,169,112,.12);border:1px solid rgba(201,169,112,.3);border-radius:8px;padding:8px 14px;margin-bottom:1rem;font-family:var(--fb);font-size:.78rem;color:var(--champ2);display:flex;align-items:center;gap:1rem;">
-    <span>👁 Admin preview — <a href="../admin/courses.html" style="color:var(--champ);text-decoration:underline;">← Back to Admin</a></span>
+    <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> Admin preview — <a href="../admin/courses.html" style="color:var(--champ);text-decoration:underline;">← Back to Admin</a></span>
   </div>
   <div class="portal-topbar" style="margin-bottom:1rem;">
     <div>
@@ -57,7 +57,7 @@
 <script src="../assets/js/script.js"></script>
 <script>
 const courseId = new URLSearchParams(location.search).get('id');
-const LT = {video:{icon:'🎬',cls:'lt-video'},pdf:{icon:'📄',cls:'lt-pdf'},quiz:{icon:'📝',cls:'lt-quiz'},live:{icon:'🔴',cls:'lt-live'},text:{icon:'📖',cls:'lt-text'}};
+const LT = {video:{icon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>',cls:'lt-video'},pdf:{icon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>',cls:'lt-pdf'},quiz:{icon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',cls:'lt-quiz'},live:{icon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>',cls:'lt-live'},text:{icon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',cls:'lt-text'}};
 
 document.addEventListener('portal:ready', async()=>{
   const isAdmin = window._profile?.role === 'admin';
@@ -73,7 +73,7 @@ document.addEventListener('portal:ready', async()=>{
   const enr   = isAdmin ? {data:{id:'admin'}} : results.shift();
   const [{data:course},{data:progress}] = results;
 
-  if(!isAdmin && !enr.data){document.getElementById('course-header').innerHTML='<div class="empty-state"><div class="empty-icon">🔒</div><div class="empty-title">Access Restricted</div><div class="empty-sub">You are not enrolled in this course.</div></div>';return;}
+  if(!isAdmin && !enr.data){document.getElementById('course-header').innerHTML='<div class="empty-state"><div class="empty-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="empty-title">Access Restricted</div><div class="empty-sub">You are not enrolled in this course.</div></div>';return;}
 
   const done = new Set((progress||[]).map(p=>p.lesson_id));
   document.title = `${course.title} — Data Science Academia`;
@@ -100,7 +100,7 @@ document.addEventListener('portal:ready', async()=>{
       ${lessons.map(l=>{
         const isDone=done.has(l.id);
         return `<a href="lesson.html?id=${l.id}&course=${courseId}${isAdmin?'&preview=1':''}" class="lesson-row" style="text-decoration:none;">
-          <div class="lt-icon ${LT[l.type]?.cls||'lt-video'}">${isDone?'✅':LT[l.type]?.icon||'🎬'}</div>
+          <div class="lt-icon ${LT[l.type]?.cls||'lt-video'}">${isDone?'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>':LT[l.type]?.icon||'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>'}</div>
           <span class="lesson-row-title" style="${isDone?'color:var(--fog2);text-decoration:line-through;':''}">${l.title}</span>
           ${l.duration_mins?`<span class="lesson-row-dur">${l.duration_mins}min</span>`:''}
           <span style="font-family:var(--fb);font-size:.72rem;color:var(--champ2);">▶</span>

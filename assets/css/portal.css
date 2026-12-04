@@ -452,3 +452,16 @@ a.att-banner:hover{border-color:var(--teal);}
 .tl-wrap table{display:block;max-width:100%;overflow-x:auto;}
 .tl-exercise pre,.tl-tip pre,.tl-warn pre,.tl-wrap p+pre{max-width:100%;overflow-x:auto;}
 .tl-exercise,.tl-tip,.tl-warn{min-width:0;max-width:100%;}
+
+/* Outline icons (replaced the emoji, Dec 2026): navy on light surfaces, ivory/gold on the navy sidebar via currentColor */
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex-shrink:0;}
+.portal-nav a .nav-icon{display:inline-flex;align-items:center;justify-content:center;opacity:.85;}
+.portal-nav a.active .nav-icon,.portal-nav a:hover .nav-icon{opacity:1;}
+.stat-icon,.empty-icon,.upload-zone-icon,.notif-icon,.course-thumb{color:var(--cream);}
+.stat-icon .ico{width:1.5rem;height:1.5rem;stroke-width:1.6;color:var(--champ);}
+.empty-icon .ico,.course-thumb .ico,.upload-zone-icon .ico{stroke-width:1.4;opacity:.75;}
+.lt-icon .ico{width:14px;height:14px;}
+.lsb-lesson.done .lt-icon .ico,.lesson-row.done .lt-icon .ico{color:var(--teal);}
+.tl-tip strong .ico,.tl-warn strong .ico,.tl-exercise-label .ico{margin-right:.2rem;}
+.portal-btn .ico,.portal-btn-ghost .ico{margin-right:.15rem;}
+.tl-meta-dur{white-space:nowrap;display:inline-flex;align-items:center;gap:.3rem;}

@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lesson — Data Science Academia</title>
 <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
-<link rel="stylesheet" href="../assets/css/portal.css?v=20a56178">
+<link rel="stylesheet" href="../assets/css/portal.css?v=65973c2a">
 <style>
 /* ── Full-screen lesson layout (overrides portal-body grid) ── */
 html, body { height: 100%; overflow: hidden; }
@@ -289,12 +289,13 @@ html, body { height: 100%; overflow: hidden; }
 <script src="../content/lessons/rl-content.js?v=20eb5735"></script>
 <script src="../content/lessons/mlops-content.js?v=e6dedb01"></script>
 <script>
+const ICO_DONE='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
 const params    = new URLSearchParams(location.search);
 const lessonId  = params.get('id');
 const courseId  = params.get('course');
 const isPreview = params.has('preview');
 const previewSuffix = isPreview ? '&preview=1' : '';
-const LT = {video:{icon:'🎬',cls:'lt-video'},pdf:{icon:'📄',cls:'lt-pdf'},quiz:{icon:'📝',cls:'lt-quiz'},live:{icon:'🔴',cls:'lt-live'},text:{icon:'📖',cls:'lt-text'}};
+const LT = {video:{icon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>',cls:'lt-video'},pdf:{icon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>',cls:'lt-pdf'},quiz:{icon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',cls:'lt-quiz'},live:{icon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>',cls:'lt-live'},text:{icon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',cls:'lt-text'}};
 let allLessons=[], currentIdx=0;
 
 function toast(m,t='success'){const el=document.createElement('div');el.className=`toast-item ${t}`;el.textContent=m;document.getElementById('toast').appendChild(el);setTimeout(()=>el.remove(),3500);}
@@ -327,14 +328,14 @@ function buildEmbed(lesson){
   embed.classList.remove('text-mode');
   embed.style.background='#000';
   const url=lesson.content_url||'';
-  if(!url)return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:1rem;color:var(--fog2);font-family:var(--fb);"><div style="font-size:2.5rem;">${LT[lesson.type]?.icon||'📄'}</div><div>No content URL provided.</div></div>`;
+  if(!url)return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:1rem;color:var(--fog2);font-family:var(--fb);"><div style="font-size:2.5rem;">${LT[lesson.type]?.icon||'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>'}</div><div>No content URL provided.</div></div>`;
   const yt=ytEmbed(url);
   if(yt)return `<iframe src="${yt}" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" style="width:100%;height:100%;border:none;"></iframe>`;
   const vm=vimeoEmbed(url);
   if(vm)return `<iframe src="${vm}" allowfullscreen style="width:100%;height:100%;border:none;"></iframe>`;
   if(lesson.type==='pdf')return `<iframe src="${url}" style="width:100%;height:100%;border:none;"></iframe>`;
   if(lesson.type==='video')return `<video controls style="width:100%;height:100%;background:#000;"><source src="${url}">Your browser does not support video.</video>`;
-  return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:1rem;color:var(--fog2);font-family:var(--fb);"><div style="font-size:2.5rem;">${LT[lesson.type]?.icon||'🔗'}</div><a href="${url}" target="_blank" class="portal-btn">Open Content →</a></div>`;
+  return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:1rem;color:var(--fog2);font-family:var(--fb);"><div style="font-size:2.5rem;">${LT[lesson.type]?.icon||'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'}</div><a href="${url}" target="_blank" class="portal-btn">Open Content →</a></div>`;
 }
 
 /* ── Text lesson renderer ──────────────────────────────────────────────── */
@@ -345,9 +346,9 @@ function buildTextLesson(key, lesson){
   // practice notebook: content.colab = repo path of the .ipynb (opens in Google Colab straight from GitHub)
   const colab = content.colab ? `<a class="tl-colab" href="https://colab.research.google.com/github/AjayMukund/datascienceacademia/blob/main/${content.colab}" target="_blank" rel="noopener">▶ Practise in Google Colab</a>` : '';
   // practice files: content.practice = site path of a download (e.g. the Power BI practice zip)
-  const practice = content.practice ? `<a class="tl-colab" href="../${content.practice}" download>⬇ Practice files</a>` : '';
+  const practice = content.practice ? `<a class="tl-colab" href="../${content.practice}" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Practice files</a>` : '';
   return `<div class="tl-wrap">
-    <div class="tl-meta">${weekLabel}${(content.duration_mins||lesson.duration_mins)?`<span class="tl-meta-dur">⏱ ${content.duration_mins||lesson.duration_mins} min</span>`:''}${colab}${practice}</div>
+    <div class="tl-meta">${weekLabel}${(content.duration_mins||lesson.duration_mins)?`<span class="tl-meta-dur"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> ${content.duration_mins||lesson.duration_mins} min</span>`:''}${colab}${practice}</div>
     ${(content.sections||[]).map(renderTLSection).join('')}
   </div>`;
 }
@@ -362,8 +363,8 @@ function renderTLSection(s){
   if(s.type==='resources'){ // "Go deeper": items = [{title, url, kind}]
     return `<div class="tl-resources"><div class="tl-resources-label">Go deeper</div><ul>${(s.items||[]).map(r=>`<li><a href="${r.url}" target="_blank" rel="noopener">${r.title}</a>${r.kind?`<span class="tl-res-kind">${r.kind}</span>`:''}${r.note?`<div class="tl-res-note">${r.note}</div>`:''}</li>`).join('')}</ul></div>`;
   }
-  if(s.type==='tip')  return `<div class="tl-tip"><strong>💡 Tip &nbsp;</strong>${s.body}</div>`;
-  if(s.type==='warn') return `<div class="tl-warn"><strong>⚠ Watch out &nbsp;</strong>${s.body}</div>`;
+  if(s.type==='tip')  return `<div class="tl-tip"><strong><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg> Tip &nbsp;</strong>${s.body}</div>`;
+  if(s.type==='warn') return `<div class="tl-warn"><strong><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4M12 17h.01"/></svg> Watch out &nbsp;</strong>${s.body}</div>`;
   if(s.type==='code'){
     const id='c'+Math.random().toString(36).slice(2,7);
     const lang=s.lang||'python';
@@ -380,7 +381,7 @@ function renderTLSection(s){
     const hint=s.body?(s.hint||''):'';
     const taskHtml=task?(/^\s*</.test(task)?task:`<p class="tl-exercise-task">${task}</p>`):'';
     const hintBtn=hint?`<button class="tl-hint-toggle" onclick="var el=document.getElementById('${hid}');el.classList.toggle('open');this.textContent=el.classList.contains('open')?'Hide Hint':'Show Hint'">Show Hint</button>`:'';
-    return `<div class="tl-exercise"><div class="tl-exercise-label">✏ Exercise</div><div class="tl-exercise-title">${s.title||'Practice'}</div>${taskHtml}<div class="tl-exercise-hint">${hintBtn}${sol}<div class="tl-hint-body" id="${hid}">${hint}</div></div></div>`;
+    return `<div class="tl-exercise"><div class="tl-exercise-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg> Exercise</div><div class="tl-exercise-title">${s.title||'Practice'}</div>${taskHtml}<div class="tl-exercise-hint">${hintBtn}${sol}<div class="tl-hint-body" id="${hid}">${hint}</div></div></div>`;
   }
   return '';
 }
@@ -462,7 +463,7 @@ document.addEventListener('portal:ready', async()=>{
           ${(m.lessons||[]).sort((a,b)=>a.order_index-b.order_index).map(l=>`
             <a href="lesson.html?id=${l.id}&course=${courseId}${previewSuffix}"
                class="lsb-lesson ${l.id===lessonId?'active':''} ${done.has(l.id)?'done':''}">
-              <div class="lt-icon ${LT[l.type]?.cls||'lt-video'}">${done.has(l.id)?'✅':LT[l.type]?.icon||'🎬'}</div>
+              <div class="lt-icon ${LT[l.type]?.cls||'lt-video'}">${done.has(l.id)?'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>':LT[l.type]?.icon||'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>'}</div>
               <span class="lsb-lesson-title">${l.title}</span>
             </a>`).join('')}
         </div>
@@ -483,7 +484,7 @@ function loadLesson(idx, done){
   // scroll content area to top
   document.getElementById('lesson-content-area').scrollTop = 0;
   const doneBtn = document.getElementById('done-btn');
-  if(done?.has(l.id)){doneBtn.textContent='✅ Completed';doneBtn.style.opacity='.6';doneBtn.disabled=true;}
+  if(done?.has(l.id)){doneBtn.textContent='✓ Completed';doneBtn.style.opacity='.6';doneBtn.disabled=true;}
   else{doneBtn.textContent='✓ Mark Complete';doneBtn.style.opacity='1';doneBtn.disabled=false;}
   document.getElementById('prev-btn').disabled = idx===0;
   document.getElementById('next-btn').disabled = idx===allLessons.length-1;
@@ -495,17 +496,17 @@ async function markDone(){
   const l = allLessons[currentIdx];
   const {error}=await supa.from('progress').upsert({user_id:window._user.id,lesson_id:l.id},{onConflict:'user_id,lesson_id'});
   if(error){toast(error.message,'error');return;}
-  toast('Lesson marked as complete ✅');
+  toast('Lesson marked as complete');
   const btn=document.getElementById('done-btn');
-  btn.textContent='✅ Completed';btn.style.opacity='.6';btn.disabled=true;
+  btn.textContent='✓ Completed';btn.style.opacity='.6';btn.disabled=true;
   const sideLink=document.querySelector(`.lsb-lesson[href="lesson.html?id=${l.id}&course=${courseId}${previewSuffix}"] .lt-icon`);
-  if(sideLink)sideLink.textContent='✅';
+  if(sideLink)sideLink.innerHTML=ICO_DONE;
 
   const {data:prog}=await supa.from('progress').select('lesson_id').eq('user_id',window._user.id);
   const doneNow=new Set(prog.map(p=>p.lesson_id));
   if(allLessons.every(ls=>doneNow.has(ls.id))){
     await supa.from('certificates').upsert({user_id:window._user.id,course_id:courseId},{onConflict:'user_id,course_id'});
-    toast('🏅 Course complete! Certificate issued — check your Certificates page.');
+    toast('Course complete! Certificate issued — check your Certificates page.');
     setTimeout(()=>{ location.href='certificates.html'; },2500);
     return;
   }
@@ -518,7 +519,7 @@ async function markDone(){
 async function loadQuiz(lesson){
   const {data:questions}=await supa.from('quiz_questions').select('*').eq('lesson_id',lesson.id).order('order_index');
   if(!questions?.length){
-    document.getElementById('player-embed').innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:320px;gap:1rem;color:var(--fog2);font-family:var(--fb);"><div style="font-size:2.5rem;">📝</div><div>No questions added yet for this quiz.</div></div>`;
+    document.getElementById('player-embed').innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:320px;gap:1rem;color:var(--fog2);font-family:var(--fb);"><div style="font-size:2.5rem;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div>No questions added yet for this quiz.</div></div>`;
     return;
   }
   document.getElementById('player-embed').innerHTML=`
@@ -535,7 +536,7 @@ async function loadQuiz(lesson){
             </label>`).join('')}
         </div>`).join('')}
       <div id="quiz-result" style="display:none;background:rgba(73,154,145,.08);border:1px solid rgba(73,154,145,.25);border-radius:10px;padding:1.25rem;text-align:center;margin-top:1rem;">
-        <div style="font-size:1.5rem;margin-bottom:.5rem;">🎉</div>
+        <div style="font-size:1.5rem;margin-bottom:.5rem;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg></div>
         <div id="quiz-score" style="font-family:var(--fd);font-size:1.4rem;color:var(--teal);"></div>
       </div>
     </div>`;
