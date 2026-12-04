@@ -475,8 +475,14 @@ def build_details() -> None:
     for i, post in enumerate(POSTS):
         if not have("detail-post.html"):
             break
-        related = [p for p in POSTS if p["slug"] != post["slug"] and p["category"] == post["category"]]
-        related += [p for p in POSTS if p["slug"] != post["slug"] and p not in related]
+        live = [p for p in POSTS if not p.get("supersededBy")]
+        related = [p for p in live if p["slug"] != post["slug"] and p["category"] == post["category"]]
+        related += [p for p in live if p["slug"] != post["slug"] and p not in related]
+        if post.get("supersededBy"):
+            # an older edition of a newer post: page stays up for old links, but Google is pointed at the new one
+            render("detail-post.html", post["url"], None, post=post, related=related[:2], nav_active="blog",
+                   canonical=absolute(f"blog/{post['supersededBy']}.html"))
+            continue
         render("detail-post.html", post["url"], "monthly", "0.7", post=post, related=related[:2], nav_active="blog")
     for post in DRAFTS:
         if not have("detail-post.html"):

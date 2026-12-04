@@ -34,7 +34,9 @@
     </div>
 
     <!-- No ID: lookup form (what search engines and visitors without a link see) -->
-    <div id="state-form" style="display:none;">
+    <!-- visible by default so the page has content even before (or without) scripts; hidden at once when a link carries an ID -->
+    <div id="state-form">
+    <script>if(/[?&](id|letter)=/.test(location.search))document.getElementById('state-form').style.display='none'</script>
       <div class="auth-title" style="font-size:1.35rem;margin-bottom:.4rem;">Verify a certificate or letter</div>
       <p class="auth-sub" style="margin-bottom:1.2rem;">Every certificate and internship offer letter issued by Data Science Academia carries a unique ID and a QR code. Scan the QR code, or paste the ID or verification link below, to confirm that the document is genuine and see who it was issued to.</p>
       <form id="verify-form" style="display:flex;flex-direction:column;gap:.7rem;text-align:left;">

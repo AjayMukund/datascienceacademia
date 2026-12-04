@@ -6,6 +6,7 @@
 {% set seo_title = post.get('seoTitle') or post.title %}{# optional shorter <title> for long headlines #}
 {% set full_title = seo_title ~ ' | Data Science Academia' %}
 {% set share_text = post.title ~ ' — ' ~ site.name %}
+{% set page_url = site.url ~ "/" ~ out_path %}
 {% set li_share = 'https://www.linkedin.com/sharing/share-offsite/?url=' ~ (canonical | urlencode) %}
 {% set wa_share = 'https://wa.me/?text=' ~ ((post.title ~ ' — ' ~ canonical) | urlencode) %}
 {% set x_share = 'https://twitter.com/intent/tweet?url=' ~ (canonical | urlencode) ~ '&text=' ~ (share_text | urlencode) %}
@@ -72,7 +73,7 @@
 {{ jsonld({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "@id": canonical ~ "#article",
+  "@id": page_url ~ "#article",
   "headline": post.title,
   "description": post.excerpt | meta_desc(158),
   "image": absolute(img_url(post.cover, 1600)[(rel | length):]),
@@ -80,8 +81,8 @@
   "dateModified": post.date,
   "author": {"@type": "Person", "name": site.author.name, "jobTitle": author_job, "worksFor": {"@id": site.url ~ "/#organization"}},
   "publisher": {"@id": site.url ~ "/#organization"},
-  "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
-  "url": canonical,
+  "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
+  "url": page_url,
   "isPartOf": {"@type": "Blog", "@id": absolute('blog.html') ~ "#blog", "name": "Data Science Academia Blog"},
   "articleSection": post.catLabel,
   "wordCount": words,

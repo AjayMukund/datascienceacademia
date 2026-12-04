@@ -909,6 +909,7 @@ result = qa_chain.run("What is our refund policy?")</code></pre>
   /* ── 4 ──────────────────────────────────────────────── */
   {
     slug: 'data-science-career-india-2025',
+    supersededBy: 'data-science-career-india-2026',   // 2026 edition replaces it: canonical points there, not in sitemap
     courses: ['p:ai-mastery', 'p:internship'],   // shown as 'Put it into practice'; course pages list this post back
     cover: 'Website Images/Blog - Data Science Career in India 2025.jpeg',
     title: 'Building a Data Science Career in India: A 2025 Roadmap',
