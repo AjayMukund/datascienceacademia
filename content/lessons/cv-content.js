@@ -482,7 +482,7 @@ l_clahe = clahe.apply(l)
 lab_eq = cv2.merge([l_clahe, a, b])
 result  = cv2.cvtColor(lab_eq, cv2.COLOR_LAB2BGR)` },
     { type: 'tip', body: `Apply CLAHE in <strong>LAB colour space</strong> (on the L channel only) rather than directly on BGR. This boosts local contrast while leaving hue and saturation unchanged, preventing colour distortion.` },
-    { type: 'exercise', title: 'Compare equalisation methods on a dark image', hint: 'Load a dark image, apply globalHE and CLAHE, display side-by-side histograms', solution: `import cv2, numpy as np, matplotlib.pyplot as plt
+    { type: 'exercise', title: 'Compare equalisation methods on a dark image', hint: 'Load a dark image, apply global histogram equalisation and CLAHE, display side-by-side histograms', solution: `import cv2, numpy as np, matplotlib.pyplot as plt
 img  = cv2.imread('dark.jpg')
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 eq   = cv2.equalizeHist(gray)
