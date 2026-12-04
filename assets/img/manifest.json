@@ -2888,17 +2888,5 @@
     "h": 1093
    }
   }
- },
- "logo-mark": {
-  "src": "assets/icons/icon-512.png",
-  "w": 256,
-  "h": 256,
-  "variants": {
-   "256": {
-    "file": "assets/img/logo-mark-256.png",
-    "w": 256,
-    "h": 256
-   }
-  }
  }
 }

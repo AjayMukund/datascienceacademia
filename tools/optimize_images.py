@@ -68,49 +68,6 @@ def convert(src: Path, subdir: str, widths: tuple[int, ...], manifest: dict) -> 
     manifest[key] = entry
 
 
-def make_logo(manifest: dict) -> None:
-    """Champagne-tinted, transparent logo mark from the yellow-on-black PWA icon."""
-    src = ICONS / "icon-512.png"
-    im = Image.open(src).convert("RGBA")
-    px = im.load()
-    w, h = im.size
-    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    opx = out.load()
-    for y in range(h):
-        for x in range(w):
-            r, g, b, a = px[x, y]
-            lum = max(r, g)                      # yellow → luminance mask
-            if lum > 40 and b < 140:
-                opx[x, y] = (223, 192, 138, int(a * min(1.0, lum / 230)))
-    bbox = out.getbbox()
-    out = out.crop(bbox)
-    # square canvas with small padding
-    side = max(out.size) + 24
-    canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
-    canvas.paste(out, ((side - out.width) // 2, (side - out.height) // 2), out)
-    for size in (64, 128, 256):
-        f = OUT / f"logo-mark-{size}.png"
-        small = canvas.resize((size, size), Image.LANCZOS)
-        small.quantize(colors=48, method=Image.Quantize.FASTOCTREE).save(f, "PNG", optimize=True)  # two-tone mark → tiny palette PNG
-    canvas.resize((256, 256), Image.LANCZOS).save(OUT / "logo-mark-256.webp", "WEBP", quality=90, method=6)
-    manifest["logo-mark"] = {"src": "assets/icons/icon-512.png", "w": 256, "h": 256, "variants": {"256": {"file": "assets/img/logo-mark-256.png", "w": 256, "h": 256}}}
-
-    # Favicons (champagne mark on ink background) + apple touch icon
-    def on_ink(size: int, pad_ratio: float = 0.12) -> Image.Image:
-        bg = Image.new("RGBA", (size, size), (11, 12, 14, 255))
-        inner = int(size * (1 - 2 * pad_ratio))
-        mark = canvas.resize((inner, inner), Image.LANCZOS)
-        bg.paste(mark, ((size - inner) // 2, (size - inner) // 2), mark)
-        return bg
-
-    q = lambda im: im.convert("RGB").quantize(colors=48, method=Image.Quantize.FASTOCTREE)
-    q(on_ink(180, 0.1)).save(ICONS / "apple-touch-icon.png", "PNG", optimize=True)
-    q(on_ink(32, 0.06)).save(ICONS / "favicon-32.png", "PNG", optimize=True)
-    q(on_ink(192, 0.1)).save(ICONS / "favicon-192.png", "PNG", optimize=True)
-    on_ink(48, 0.06).save(ROOT / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
-    print("  logo mark + favicons written")
-
-
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     manifest: dict = {}
@@ -118,7 +75,7 @@ def main() -> None:
         for src in sorted(SRC_IMG.glob(pattern)):
             print(src.name)
             convert(src, subdir, widths, manifest)
-    make_logo(manifest)
+    # logo, favicons and app icons are made by tools/brand_assets.py (designer artwork) — not here
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     total = sum(f.stat().st_size for f in OUT.rglob("*.webp"))
     print(f"\n{len(manifest)} images -> {total / 1024 / 1024:.1f} MB of WebP variants in assets/img/")

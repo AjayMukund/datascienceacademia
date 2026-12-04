@@ -81,7 +81,7 @@
       <div class="auth-error" id="d-err" style="display:none;margin-bottom:.75rem;"></div>
       <div class="table-wrap" style="max-height:320px;overflow-y:auto;">
         <table class="data-table">
-          <thead><tr><th>Student</th><th>Enrolled</th><th></th></tr></thead>
+          <thead><tr><th>Student</th><th>Joined</th><th></th></tr></thead>
           <tbody id="members-tbody"></tbody>
         </table>
       </div>
@@ -140,6 +140,7 @@ function renderBatches(){
         <div class="batch-count">${count} members</div>
       </div>
       <div class="batch-meta">${course?course.title:'No course linked'}</div>
+      ${b.join_code?`<div class="batch-dates">Join code: <strong style="font-family:var(--fm);letter-spacing:.08em">${b.join_code}</strong></div>`:''}
       ${b.start_date?`<div class="batch-dates">${fmtDate(b.start_date)} — ${b.end_date?fmtDate(b.end_date):'ongoing'}</div>`:''}
       <button class="portal-btn-ghost" style="margin-top:.75rem;width:100%;font-size:.8rem;" onclick="openDetail('${b.id}')">Manage Members</button>
     </div>`;

@@ -1,7 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Privacy Policy | Data Science Academia{% endblock %}
-{% block description %}How Data Science Academia, Chennai, collects, uses and protects your information: enquiry form, website analytics (Microsoft Clarity), chat assistant, student portal and certificate verification.{% endblock %}
+{% block description %}How Data Science Academia, Chennai, collects, uses and protects your information: enquiry form, analytics, chat assistant, student portal and certificates.{% endblock %}
 {% block body_class %}page-privacy{% endblock %}
+
+{% block jsonld %}
+{{ jsonld(breadcrumb_ld([('Home',''),('Privacy Policy',None)])) }}
+{{ jsonld({"@context": "https://schema.org", "@type": "WebPage", "@id": canonical ~ "#webpage", "url": canonical,
+           "name": "Privacy Policy", "inLanguage": "en-IN",
+           "isPartOf": {"@id": site.url ~ "/#website"}, "about": {"@id": site.url ~ "/#organization"}}) }}
+{% endblock %}
 
 {% block head_extra %}
 <style>

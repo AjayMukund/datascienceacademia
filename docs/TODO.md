@@ -1,8 +1,32 @@
 # Data Science Academia — website follow-ups
 
-_Status on 2026-08-27 (commit `2aa6285`): site rebuilt and live at
-https://datascienceacademia.in/ — PageSpeed 100 / 100 / 100 / 100 on desktop
-and mobile; 46 pages, 0 checker errors. This file tracks what is still worth doing._
+_Status on 2026-12-05: live at https://datascienceacademia.in/ — PageSpeed (pagespeed.web.dev, mobile) 100 / 100 / 100 / 100
+on the homepage and the ML course page; Search Console: 56 pages indexed, sitemap 57 URLs "Success"; 57 pages, 0 checker
+errors. This file tracks what is still worth doing._
+
+### Done since the last update (Nov–Dec 2026)
+
+- ☑ Designer's logo everywhere (site, portal, certificates, offer letters, brochure, OG images); Code Champs in brand colours.
+- ☑ Speed + accessibility pass; Lighthouse SEO / Best practices / Accessibility 100 on every page type.
+- ☑ Search Console review (2026-12-04): 2025 career post now defers to the 2026 edition (canonical); verify.html soft-404 fixed;
+  "… in Chennai" in the homepage and course-page H1s. Baseline: homepage position ~7.8 for "data science course in chennai",
+  Power BI page ~92 for "power bi training in chennai" → reviews + citations are the lever.
+- ☑ All 18 portal courses curated (743 lessons, 1,240 quiz questions); browser check of every lesson 2026-12-05.
+- ☑ Portal attendance (join code + daily class code, 70% certificate rule), dashboard check-in banner, internship offer letters
+  with QR verification and DSC signatures (18 issued).
+- ☑ Google review card + message (`marketing/reviews/make_review_card.py` → `exports/review-card/`).
+
+### Open — needs you
+
+- ☐ **Supabase custom SMTP** (Authentication → Emails → SMTP, using the Zoho mailbox) → then turn *Confirm email* back on.
+- ☐ **Supabase reset-password email template** — re-paste `admin/email-template-reset.html` (new logo).
+- ☐ **Review drive** — send the review card to past students now; interns around 18–19 Dec 2026.
+- ☐ **Student app** — rebuild `apps/dsa_app` after the logo update and publish.
+
+### Open — Claude
+
+- ☐ 149 of 617 text lessons have no figure (mostly Python, NLP, Excel, SQL, FE, Power BI, Tableau) — add diagrams course by course.
+- ☐ Portal icons: emoji → brand outline SVG icons.
 
 Legend: **You** = needs your account/decision · **Claude** = ask and it gets done · ☐ open · ☑ done
 
@@ -45,7 +69,7 @@ Legend: **You** = needs your account/decision · **Claude** = ask and it gets do
   on every push and deploys the output (Pages source switches from "branch" to "GitHub Actions").
   Removes the "remember to run build.py" step and lets you edit `*-data.js` in the GitHub web UI.
   Requires your OK to change Settings → Pages → Source.
-- ☐ **Claude · Periodic checks** — (last: 2026-11-23, CLS fix + analytics on interaction) re-run PageSpeed monthly; run `python tools/check_site.py` after
+- ☐ **Claude · Periodic checks** — (last: 2026-12-04, PageSpeed 100 mobile; full lesson check 2026-12-05) re-run PageSpeed monthly; run `python tools/check_site.py` after
   every content change (0 errors expected).
 
 ## 3. Custom domain — datascienceacademia.in
@@ -101,7 +125,8 @@ Bought 2026-11-10 at Hostinger (`.in` + `.com`, owner Ajay Mukund S, expire 2029
 
 ```bash
 pip install -r tools/requirements.txt        # once
-python tools/optimize_images.py              # when images change (source: source-images/ …)
+python tools/optimize_images.py              # when photos change (source: source-images/ …)
+python tools/brand_assets.py                 # when the designer's logo files change (icons, favicons, brand kit)
 python tools/make_og.py                      # when titles/images change
 python tools/build.py                        # ALWAYS after editing src/ or content/*-data.js
 python tools/check_site.py                   # must report 0 errors
