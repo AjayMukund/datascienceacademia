@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance — Admin — Data Science Academia</title>
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
+<link rel="stylesheet" href="../assets/css/portal.css">
+<style>
+.att-row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:flex-end}
+.att-row .field-group{margin:0}
+.att-code{font-family:var(--fm);font-size:3rem;font-weight:700;letter-spacing:.3em;color:var(--cream);line-height:1;margin:.2rem 0 .6rem}
+.att-meta{font-family:var(--fb);font-size:.85rem;color:var(--fog2);line-height:1.6}
+.att-live{display:inline-block;font-family:var(--fm);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .5rem;border-radius:5px;margin-left:.5rem;vertical-align:middle}
+.att-live.on{background:rgba(73,154,145,.14);color:var(--teal)} .att-live.off{background:var(--border);color:var(--fog2)}
+.att-grid td,.att-grid th{white-space:nowrap;text-align:center}
+.att-grid td:first-child,.att-grid th:first-child{text-align:left;position:sticky;left:0;background:var(--bg,var(--glass2));z-index:1}
+.att-cell{width:30px;height:26px;border-radius:6px;border:1px solid var(--border);background:transparent;cursor:pointer;font-weight:700;color:var(--fog3)}
+.att-cell.p{background:rgba(73,154,145,.14);border-color:rgba(73,154,145,.45);color:var(--teal)}
+.att-cell.m{border-style:dashed}
+.att-cell:disabled{opacity:.5;cursor:wait}
+.att-grid td.att-ok{color:var(--teal);font-weight:600} .att-grid td.att-low{color:var(--red);font-weight:600}
+.att-help{font-family:var(--fb);font-size:.78rem;color:var(--fog2);line-height:1.6;margin-top:.8rem}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div><canvas id="fluid-canvas"></canvas>
+<div class="portal-body">
+<aside class="portal-sidebar" id="sidebar">
+  <div class="sidebar-brand"><a href="../"><img class="sidebar-logo" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x" width="216" height="40" alt="Data Science Academia" decoding="async"><div class="sidebar-brand-sub">Admin Panel</div></a></div>
+  <nav class="portal-nav">
+    <div class="portal-nav-section">Overview</div>
+    <a href="dashboard.html"><span class="nav-icon">⊞</span> Dashboard</a>
+    <a href="analytics.html"><span class="nav-icon">📊</span> Analytics</a>
+    <div class="portal-nav-section">Management</div>
+    <a href="students.html"><span class="nav-icon">👥</span> Students</a>
+    <a href="courses.html"><span class="nav-icon">📚</span> Courses</a>
+    <a href="batches.html"><span class="nav-icon">🗂️</span> Batches</a>
+    <a href="attendance.html" class="active"><span class="nav-icon">🗓️</span> Attendance</a>
+    <a href="content.html"><span class="nav-icon">⬆</span> Upload Content</a>
+    <div class="portal-nav-section">Communication</div>
+    <a href="announcements.html"><span class="nav-icon">📢</span> Announcements</a>
+    <a href="certificates.html"><span class="nav-icon">🏅</span> Certificates</a>
+    <div class="portal-nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon">👤</span> My Profile</a>
+    <div class="portal-nav-section">Site</div>
+    <a href="../" target="_blank"><span class="nav-icon">🌐</span> View Website</a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="sidebar-user-info"><div class="sidebar-avatar portal-avatar">A</div><div><div class="sidebar-user-name portal-username">Loading…</div><div class="sidebar-user-role portal-role">Administrator</div></div></div>
+    <button class="portal-logout">→ Sign Out</button>
+  </div>
+</aside>
+<main class="portal-main">
+  <div class="portal-topbar">
+    <div><div class="portal-page-title">Attendance</div><div class="portal-page-sub">Run daily check-ins and track the certificate attendance rule</div></div>
+    <div style="display:flex;gap:.75rem;align-items:center;">
+      <select class="fi" id="sel-batch" style="min-width:220px" aria-label="Batch"></select>
+      <button class="portal-mob-tog" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+
+  <div id="no-batch" class="editor-card" style="display:none">
+    <div class="editor-card-title">No batches yet</div>
+    <p class="att-meta">Create a batch first on the <a class="auth-link" href="batches.html">Batches</a> page (for the internship: name it, e.g. “ML Internship — Dec 2026”, and link the Machine Learning course). Then come back here to set its join code.</p>
+  </div>
+
+  <div id="main" style="display:none">
+    <section class="editor-card" id="card-today">
+      <div class="editor-card-title">Today's session <span id="today-date"></span></div>
+      <div id="today-body"></div>
+      <div class="auth-error" id="today-err"></div>
+    </section>
+
+    <section class="editor-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap">
+        <div class="editor-card-title">Register</div>
+        <button class="portal-btn-ghost" id="btn-csv" style="font-size:.75rem;padding:.35rem .8rem">Download CSV</button>
+      </div>
+      <div class="table-wrap" style="overflow-x:auto">
+        <table class="data-table att-grid"><thead id="grid-head"></thead><tbody id="grid-body"></tbody></table>
+      </div>
+      <p class="att-help">Click a box to mark or unmark a student by hand (dashed = marked by an admin). The percentage counts sessions held since the student joined the batch; a session counts once its check-in has closed.</p>
+    </section>
+
+    <section class="editor-card">
+      <div class="editor-card-title">Batch settings</div>
+      <div class="att-row">
+        <div class="field-group"><label class="flbl" for="in-join">Join code (students enter it once)</label><input class="fi" id="in-join" maxlength="24" placeholder="e.g. MLDEC26" style="text-transform:uppercase"></div>
+        <div class="field-group"><label class="flbl" for="in-min">Certificate minimum (%)</label><input class="fi" id="in-min" type="number" min="0" max="100" style="width:110px"></div>
+        <button class="portal-btn" id="btn-save-settings">Save</button>
+      </div>
+      <div class="auth-error" id="set-err" style="margin-top:.8rem"></div>
+      <div class="auth-success" id="set-ok" style="margin-top:.8rem"></div>
+      <p class="att-help">Joining with the code adds the student to this batch and enrols them in its course. Members can also be added on the Batches page.</p>
+    </section>
+  </div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/supabase-client.js"></script>
+<script src="../assets/js/auth-guard.js"></script>
+<script src="../assets/js/portal.js"></script>
+<script src="../assets/js/script.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayIST = () => new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Kolkata'});
+const istDay = d => new Date(d).toLocaleDateString('en-CA', {timeZone: 'Asia/Kolkata'});
+const istTime = d => new Date(d).toLocaleTimeString('en-IN', {timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit'});
+const fmtDay = d => new Date(d + 'T12:00:00+05:30').toLocaleDateString('en-IN', {day: 'numeric', month: 'short'});
+const at = (day, hhmm) => new Date(`${day}T${hhmm}:00+05:30`).toISOString();
+const newCode = () => { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; const r = crypto.getRandomValues(new Uint32Array(4)); return [...r].map(x => A[x % A.length]).join(''); };
+const show = (id, msg) => { const el = $(id); el.textContent = msg; el.style.display = msg ? 'block' : 'none'; };
+
+let batches = [], batch = null, members = [], names = {}, sessions = [], marks = [];
+
+document.addEventListener('portal:ready', async () => {
+  const { data } = await supa.from('batches').select('*').order('created_at', { ascending: false });
+  batches = data || [];
+  if (!batches.length) { $('no-batch').style.display = ''; $('sel-batch').style.display = 'none'; return; }
+  $('sel-batch').innerHTML = batches.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
+  let saved = null; try { saved = localStorage.getItem('dsa-att-batch'); } catch (e) {}
+  if (saved && batches.some(b => b.id === saved)) $('sel-batch').value = saved;
+  $('main').style.display = '';
+  await pick();
+  setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 30000);   // live count during class
+});
+$('sel-batch').onchange = pick;
+
+async function pick() {
+  batch = batches.find(b => b.id === $('sel-batch').value);
+  try { localStorage.setItem('dsa-att-batch', batch.id); } catch (e) {}
+  $('in-join').value = batch.join_code || '';
+  $('in-min').value = batch.min_attendance ?? 70;
+  show('set-err', ''); show('set-ok', '');
+  await refresh();
+}
+
+async function refresh() {
+  const [{ data: m }, { data: s }] = await Promise.all([
+    supa.from('batch_members').select('user_id,joined_at').eq('batch_id', batch.id),
+    supa.from('attendance_sessions').select('*').eq('batch_id', batch.id).order('day'),
+  ]);
+  members = m || []; sessions = s || [];
+  const ids = members.map(x => x.user_id);
+  const [{ data: p }, { data: a }] = await Promise.all([
+    ids.length ? supa.from('profiles').select('id,name').in('id', ids) : Promise.resolve({ data: [] }),
+    sessions.length ? supa.from('attendance').select('session_id,user_id,method').in('session_id', sessions.map(x => x.id)) : Promise.resolve({ data: [] }),
+  ]);
+  names = Object.fromEntries((p || []).map(x => [x.id, x.name || '(no name)']));
+  members.sort((x, y) => (names[x.user_id] || '').localeCompare(names[y.user_id] || ''));
+  marks = a || [];
+  renderToday(); renderGrid();
+}
+
+/* ── today ── */
+function renderToday() {
+  const day = todayIST();
+  $('today-date').textContent = '· ' + new Date().toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short' });
+  const s = sessions.find(x => x.day === day);
+  if (!s) {
+    $('today-body').innerHTML = `<div class="att-row">
+        <div class="field-group"><label class="flbl" for="t-from">Check-in opens</label><input class="fi" type="time" id="t-from" value="19:30"></div>
+        <div class="field-group"><label class="flbl" for="t-until">Check-in closes</label><input class="fi" type="time" id="t-until" value="20:45"></div>
+        <button class="portal-btn" id="btn-start">Start today's session</button>
+      </div>
+      <p class="att-help">Starting creates today's code. Say it aloud during class (best after the first 15–20 minutes, so only those present get it).</p>`;
+    $('btn-start').onclick = startSession;
+    return;
+  }
+  const now = Date.now(), open = now >= +new Date(s.open_from) && now <= +new Date(s.open_until);
+  const present = marks.filter(x => x.session_id === s.id).length;
+  $('today-body').innerHTML = `
+    <div class="att-code" id="code">${esc(s.code)}</div>
+    <div class="att-meta">Check-in ${istTime(s.open_from)} – ${istTime(s.open_until)}<span class="att-live ${open ? 'on' : 'off'}">${open ? 'Open' : now < +new Date(s.open_from) ? 'Not yet open' : 'Closed'}</span></div>
+    <div class="att-meta" style="margin-top:.3rem"><strong style="color:var(--cream)">${present}</strong> of ${members.length} marked present · updates every 30 s</div>
+    <div class="att-row" style="margin-top:1rem">
+      <button class="portal-btn-ghost" id="btn-open-now">Open now</button>
+      <button class="portal-btn-ghost" id="btn-extend">+15 min</button>
+      <button class="portal-btn-ghost" id="btn-close">Close now</button>
+      <button class="portal-btn-ghost" id="btn-recode">New code</button>
+    </div>`;
+  const upd = async patch => { show('today-err', ''); const { error } = await supa.from('attendance_sessions').update(patch).eq('id', s.id); if (error) show('today-err', error.message); await refresh(); };
+  $('btn-open-now').onclick = () => upd({ open_from: new Date().toISOString(), open_until: new Date(Math.max(+new Date(s.open_until), now + 30 * 60000)).toISOString() });
+  $('btn-extend').onclick = () => upd({ open_until: new Date(Math.max(+new Date(s.open_until), now) + 15 * 60000).toISOString() });
+  $('btn-close').onclick = () => upd({ open_until: new Date().toISOString() });
+  $('btn-recode').onclick = () => confirm('Make a new code? The old one stops working.') && upd({ code: newCode() });
+}
+
+async function startSession() {
+  const day = todayIST(), from = $('t-from').value || '19:30', until = $('t-until').value || '20:45';
+  if (until <= from) { show('today-err', 'Closing time must be after opening time.'); return; }
+  show('today-err', '');
+  const { error } = await supa.from('attendance_sessions').insert({ batch_id: batch.id, day, code: newCode(), open_from: at(day, from), open_until: at(day, until) });
+  if (error) show('today-err', error.message);
+  await refresh();
+}
+
+/* ── register grid ── */
+function stats(uid, joined) {
+  const jd = istDay(joined), now = Date.now();
+  const mine = new Set(marks.filter(x => x.user_id === uid).map(x => x.session_id));
+  const counted = sessions.filter(s => mine.has(s.id) || (s.day >= jd && +new Date(s.open_until) < now));
+  const present = counted.filter(s => mine.has(s.id)).length;
+  return { present, held: counted.length, pct: counted.length ? Math.round(present * 100 / counted.length) : null };
+}
+
+function renderGrid() {
+  const min = batch.min_attendance ?? 70;
+  $('grid-head').innerHTML = `<tr><th>Student</th>${sessions.map(s => `<th>${fmtDay(s.day)}</th>`).join('')}<th>Attendance</th><th>Certificate</th></tr>`;
+  if (!members.length) { $('grid-body').innerHTML = `<tr><td colspan="${sessions.length + 3}" style="color:var(--fog2);padding:1.5rem;text-align:left">No students in this batch yet. Share the join code (below) with them.</td></tr>`; return; }
+  $('grid-body').innerHTML = members.map(m => {
+    const st = stats(m.user_id, m.joined_at);
+    const cells = sessions.map(s => {
+      const mk = marks.find(x => x.session_id === s.id && x.user_id === m.user_id);
+      return `<td><button class="att-cell ${mk ? 'p' : ''} ${mk?.method === 'manual' ? 'm' : ''}" data-s="${s.id}" data-u="${m.user_id}" title="${mk ? (mk.method === 'manual' ? 'Marked by admin' : 'Checked in') + ' (click to unmark)' : 'Absent (click to mark present)'}" aria-label="${esc(names[m.user_id])}, ${fmtDay(s.day)}: ${mk ? 'present' : 'absent'}">${mk ? '✓' : ''}</button></td>`;
+    }).join('');
+    const ok = st.pct === null || st.pct >= min;
+    return `<tr><td>${esc(names[m.user_id] || m.user_id.slice(0, 8))}</td>${cells}
+      <td class="${ok ? 'att-ok' : 'att-low'}">${st.pct === null ? '—' : st.pct + '%'} <span style="color:var(--fog2);font-weight:400">(${st.present}/${st.held})</span></td>
+      <td class="${ok ? 'att-ok' : 'att-low'}">${st.pct === null ? '—' : ok ? 'Eligible' : 'Below ' + min + '%'}</td></tr>`;
+  }).join('');
+  document.querySelectorAll('.att-cell').forEach(b => b.onclick = () => toggle(b));
+}
+
+async function toggle(btn) {
+  const sid = btn.dataset.s, uid = btn.dataset.u, has = btn.classList.contains('p');
+  btn.disabled = true;
+  const q = has
+    ? supa.from('attendance').delete().eq('session_id', sid).eq('user_id', uid)
+    : supa.from('attendance').insert({ session_id: sid, user_id: uid, method: 'manual', marked_by: window._user.id });
+  const { error } = await q;
+  if (error) alert(error.message);
+  await refresh();
+}
+
+$('btn-csv').onclick = () => {
+  const min = batch.min_attendance ?? 70;
+  const rows = [['Student', ...sessions.map(s => s.day), 'Present', 'Sessions', 'Attendance %', `Eligible (>=${min}%)`]];
+  members.forEach(m => {
+    const st = stats(m.user_id, m.joined_at);
+    rows.push([names[m.user_id] || m.user_id, ...sessions.map(s => marks.some(x => x.session_id === s.id && x.user_id === m.user_id) ? 'P' : 'A'),
+               st.present, st.held, st.pct ?? '', st.pct === null ? '' : st.pct >= min ? 'Yes' : 'No']);
+  });
+  const csv = '﻿' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = `attendance-${batch.name.replace(/[^\w]+/g, '-')}-${todayIST()}.csv`;
+  a.click(); URL.revokeObjectURL(a.href);
+};
+
+/* ── settings ── */
+$('btn-save-settings').onclick = async () => {
+  show('set-err', ''); show('set-ok', '');
+  const join_code = $('in-join').value.trim().toUpperCase() || null;
+  const min_attendance = Math.max(0, Math.min(100, parseInt($('in-min').value, 10) || 70));
+  const { error } = await supa.from('batches').update({ join_code, min_attendance }).eq('id', batch.id);
+  if (error) { show('set-err', /duplicate|unique/i.test(error.message) ? 'Another batch already uses that join code.' : error.message); return; }
+  Object.assign(batch, { join_code, min_attendance });
+  show('set-ok', 'Saved.');
+  renderGrid();
+};
+</script>
+</body></html>

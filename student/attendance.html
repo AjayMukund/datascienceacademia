@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance — Data Science Academia</title>
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
+<link rel="stylesheet" href="../assets/css/portal.css">
+<style>
+.att-wrap{max-width:760px;display:flex;flex-direction:column;gap:1.25rem}
+.att-checkin{display:flex;gap:.7rem;flex-wrap:wrap}
+.att-checkin .fi{flex:1;min-width:160px;font-family:var(--fm);font-size:1.15rem;letter-spacing:.25em;text-transform:uppercase}
+.att-note{font-family:var(--fb);font-size:.8rem;color:var(--fog2);line-height:1.6;margin-top:.7rem}
+.att-msg{margin:.9rem 0 0}
+.att-batch-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.att-batch-name{font-family:var(--fd);font-size:1.15rem;font-weight:600;color:var(--cream)}
+.att-pct{font-family:var(--fd);font-size:2rem;font-weight:700;line-height:1}
+.att-pct small{font-size:.8rem;font-weight:500;color:var(--fog2);margin-left:.35rem}
+.att-ok{color:var(--teal)} .att-low{color:var(--red)}
+.att-bar{height:8px;border-radius:99px;background:var(--border);position:relative;overflow:visible;margin:.4rem 0 1.1rem}
+.att-bar>i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.att-bar>i.low{background:var(--red)}
+.att-bar>b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--cream);opacity:.55}
+.att-days{display:flex;flex-wrap:wrap;gap:.4rem}
+.att-day{font-family:var(--fm);font-size:.68rem;padding:.3rem .55rem;border-radius:6px;border:1px solid var(--border);color:var(--fog2)}
+.att-day.p{border-color:rgba(73,154,145,.45);background:rgba(73,154,145,.1);color:var(--teal)}
+.att-day.a{border-color:rgba(179,38,30,.3);background:rgba(179,38,30,.06);color:var(--red)}
+.att-day.o{border-style:dashed}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div><canvas id="fluid-canvas"></canvas>
+<div class="portal-body">
+<aside class="portal-sidebar" id="sidebar">
+  <div class="sidebar-brand"><a href="../"><img class="sidebar-logo" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x" width="216" height="40" alt="Data Science Academia" decoding="async"><div class="sidebar-brand-sub">Student Portal</div></a></div>
+  <nav class="portal-nav">
+    <div class="portal-nav-section">My Learning</div>
+    <a href="dashboard.html"><span class="nav-icon">⊞</span> Dashboard</a>
+    <a href="courses.html"><span class="nav-icon">📚</span> My Courses</a>
+    <a href="attendance.html" class="active"><span class="nav-icon">🗓️</span> Attendance</a>
+    <a href="certificates.html"><span class="nav-icon">🏅</span> Certificates</a>
+    <div class="portal-nav-section">Account</div>
+    <a href="notifications.html"><span class="nav-icon">🔔</span> Notifications <span class="notif-badge" style="margin-left:auto;"></span></a>
+    <a href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="sidebar-user-info"><div class="sidebar-avatar portal-avatar">S</div><div><div class="sidebar-user-name portal-username">Loading…</div><div class="sidebar-user-role portal-role">Student</div></div></div>
+    <button class="portal-logout">→ Sign Out</button>
+  </div>
+</aside>
+<main class="portal-main">
+  <div class="portal-topbar">
+    <div><div class="portal-page-title">Attendance</div><div class="portal-page-sub">Mark yourself present in each live session</div></div>
+    <button class="portal-mob-tog" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+  </div>
+
+  <div class="att-wrap">
+    <!-- shown once a student is in a batch -->
+    <section class="editor-card" id="card-checkin" style="display:none">
+      <div class="editor-card-title">Today's check-in</div>
+      <form class="att-checkin" id="form-checkin" autocomplete="off">
+        <label for="in-code" class="sr-only" style="position:absolute;left:-9999px">Class code</label>
+        <input class="fi" id="in-code" maxlength="8" placeholder="CODE" inputmode="text" autocapitalize="characters" spellcheck="false" required>
+        <button class="portal-btn" type="submit" id="btn-checkin">Mark me present</button>
+      </form>
+      <div class="auth-error att-msg" id="msg-checkin-err" role="alert"></div>
+      <div class="auth-success att-msg" id="msg-checkin-ok" role="status"></div>
+      <p class="att-note">Your trainer announces a short code during each live session. Enter it while check-in is open (usually 7:30 – 8:45 PM). Missed it but attended? Message your trainer and they can mark you.</p>
+    </section>
+
+    <div id="batches"></div>
+
+    <!-- join a batch -->
+    <section class="editor-card" id="card-join" style="display:none">
+      <div class="editor-card-title" id="join-title">Join your batch</div>
+      <form class="att-checkin" id="form-join" autocomplete="off">
+        <label for="in-join" style="position:absolute;left:-9999px">Batch join code</label>
+        <input class="fi" id="in-join" maxlength="24" placeholder="JOIN CODE" spellcheck="false" required>
+        <button class="portal-btn" type="submit" id="btn-join">Join batch</button>
+      </form>
+      <div class="auth-error att-msg" id="msg-join-err" role="alert"></div>
+      <div class="auth-success att-msg" id="msg-join-ok" role="status"></div>
+      <p class="att-note">Enter the join code from your welcome message. You only need to do this once; it also unlocks your course materials.</p>
+    </section>
+  </div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/supabase-client.js"></script>
+<script src="../assets/js/auth-guard.js"></script>
+<script src="../assets/js/portal.js"></script>
+<script src="../assets/js/script.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const istDay = d => new Date(d).toLocaleDateString('en-CA', {timeZone: 'Asia/Kolkata'});   // YYYY-MM-DD
+const fmtDay = d => new Date(d + 'T12:00:00+05:30').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', weekday: 'short'});
+
+function say(okEl, errEl, res) {
+  $(okEl).style.display = 'none'; $(errEl).style.display = 'none';
+  const el = $(res.ok ? okEl : errEl); el.textContent = res.msg; el.style.display = 'block';
+}
+
+document.addEventListener('portal:ready', load);
+
+async function load() {
+  const { data, error } = await supa.rpc('my_attendance');
+  if (error) { $('batches').innerHTML = `<div class="auth-error" style="display:block">Couldn't load attendance: ${esc(error.message)}</div>`; return; }
+  const rows = data || [];
+  const byBatch = {};
+  rows.forEach(r => { (byBatch[r.batch_id] ||= { name: r.batch_name, min: r.min_attendance, joined: r.joined_at, sessions: [] }); if (r.day) byBatch[r.batch_id].sessions.push(r); });
+  const batches = Object.values(byBatch);
+  $('card-checkin').style.display = batches.length ? '' : 'none';
+  $('card-join').style.display = '';
+  $('join-title').textContent = batches.length ? 'Join another batch' : 'Join your batch';
+  const now = Date.now();
+  $('batches').innerHTML = batches.map(b => {
+    const joinedDay = istDay(b.joined);
+    // a session counts once it has closed (or once you're marked), and only from the day you joined
+    const counted = b.sessions.filter(s => s.present || (s.day >= joinedDay && new Date(s.open_until).getTime() < now));
+    const present = counted.filter(s => s.present).length;
+    const pct = counted.length ? Math.round(present * 100 / counted.length) : null;
+    const ok = pct === null || pct >= b.min;
+    const days = b.sessions.filter(s => s.present || s.day >= joinedDay).map(s => {
+      const open = !s.present && new Date(s.open_until).getTime() >= now;
+      return `<span class="att-day ${s.present ? 'p' : open ? 'o' : 'a'}" title="${s.present ? 'Present' : open ? 'Open now' : 'Absent'}">${fmtDay(s.day)} · ${s.present ? 'Present' : open ? 'Open' : 'Absent'}</span>`;
+    }).join('');
+    return `<section class="editor-card">
+      <div class="att-batch-head">
+        <div><div class="editor-card-title" style="margin-bottom:.35rem">Your batch</div><div class="att-batch-name">${esc(b.name)}</div></div>
+        <div class="att-pct ${ok ? 'att-ok' : 'att-low'}">${pct === null ? '—' : pct + '%'}<small>${present} of ${counted.length} sessions</small></div>
+      </div>
+      <div class="att-bar" aria-hidden="true"><i class="${ok ? '' : 'low'}" style="width:${pct ?? 0}%"></i><b style="left:${b.min}%"></b></div>
+      <p class="att-note" style="margin:0 0 1rem">You need at least <strong>${b.min}%</strong> attendance to receive your certificate.${pct !== null && !ok ? ' You are below it right now: attend the next sessions to catch up.' : ''}</p>
+      <div class="att-days">${days || '<span class="att-note" style="margin:0">No sessions yet. Your first check-in appears here after the first live class.</span>'}</div>
+    </section>`;
+  }).join('');
+}
+
+$('form-checkin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('btn-checkin'); btn.disabled = true;
+  const { data, error } = await supa.rpc('mark_attendance', { p_code: $('in-code').value });
+  btn.disabled = false;
+  say('msg-checkin-ok', 'msg-checkin-err', error ? { ok: false, msg: error.message } : data);
+  if (data?.ok) { $('in-code').value = ''; load(); }
+});
+
+$('form-join').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('btn-join'); btn.disabled = true;
+  const { data, error } = await supa.rpc('join_batch', { p_code: $('in-join').value });
+  btn.disabled = false;
+  say('msg-join-ok', 'msg-join-err', error ? { ok: false, msg: error.message } : data);
+  if (data?.ok) { $('in-join').value = ''; load(); }
+});
+</script>
+</body></html>
