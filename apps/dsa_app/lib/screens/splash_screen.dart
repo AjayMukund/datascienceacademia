@@ -84,24 +84,23 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     child: ScaleTransition(
                       scale: _scale,
                       child: Container(
-                        width: 84,
-                        height: 84,
+                        width: 96,
+                        height: 96,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(22),
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFFD4B47A), Color(0xFF8A6A3A)],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
+                          borderRadius: BorderRadius.circular(24),
                           boxShadow: [
                             BoxShadow(
-                              color: AppTheme.gold.withOpacity(0.35),
+                              color: AppTheme.gold.withOpacity(0.30),
                               blurRadius: 32,
                               offset: const Offset(0, 10),
                             ),
                           ],
                         ),
-                        child: const Icon(Icons.school_rounded, color: Colors.white, size: 42),
+                        // designer's DSA app icon (navy tile, same as the website's app icon)
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(24),
+                          child: Image.asset('assets/dsa_icon.png', fit: BoxFit.cover),
+                        ),
                       ),
                     ),
                   ),

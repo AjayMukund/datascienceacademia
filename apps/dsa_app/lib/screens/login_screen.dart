@@ -56,18 +56,9 @@ class _LoginScreenState extends State<LoginScreen> {
               // Brand
               Row(
                 children: [
-                  Container(
-                    width: 42,
-                    height: 42,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(11),
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFFD4B47A), Color(0xFF8A6A3A)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                    ),
-                    child: const Icon(Icons.school_rounded, color: Colors.white, size: 22),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(11),
+                    child: Image.asset('assets/dsa_icon.png', width: 42, height: 42, fit: BoxFit.cover),
                   ),
                   const SizedBox(width: 12),
                   Column(
