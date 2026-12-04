@@ -24,7 +24,7 @@
   --champ:#29716A;--champ2:#256A63;--champ3:#10263D;
   --cream:#10263D;--text:#282D30;--fog:#3F4549;--fog2:#555B60;--fog3:#6B7176;
   --em:#3E8C83;
-  --teal:#29716A;--teal2:#256A63;--blue:#2F4F8C;--violet:#6B4A9E;--gold:#7A5C24;
+  --teal:#29716A;--teal2:#256A63;--blue:#2F4F8C;--violet:#6B4A9E;--deep:#1F5662;--gold:#7A5C24;
   --coral:#A8431A;--green:#1F7A3E;--pink:#A8285E;--red:#B3261E;--wa:#0E7340;
   --border:rgba(16,38,61,.10);--border2:rgba(16,38,61,.18);--border3:rgba(16,38,61,.32);
   --glass:rgba(246,243,236,.88);--glass2:rgba(255,255,255,.8);
@@ -44,7 +44,7 @@
   --champ:#C9A970;--champ2:#D8BE8C;--champ3:#EAD9B5;
   --cream:#F6F3EC;--text:#E9E5DC;--fog:#B9C2CC;--fog2:#93A0AD;--fog3:#8796A5;
   --em:#6FC2B8;
-  --teal:#6FC2B8;--teal2:#499A91;--blue:#8FB0F0;--violet:#C3A6EC;--gold:#D8BE8C;
+  --teal:#6FC2B8;--teal2:#499A91;--blue:#8FB0F0;--violet:#C3A6EC;--deep:#8CC3C9;--gold:#D8BE8C;
   --coral:#EBA486;--green:#7CD69A;--pink:#F08BBF;--red:#FF8A80;--wa:#3DDC84;
   --border:rgba(201,169,112,.16);--border2:rgba(201,169,112,.28);--border3:rgba(201,169,112,.45);
   --glass:rgba(11,27,44,.86);--glass2:rgba(16,38,61,.78);
@@ -744,3 +744,13 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 @media (min-width:769px){.faq-a{text-wrap:balance}}
 .avatar-photo{object-fit:cover;padding:0;background:var(--ink3);border:2px solid var(--b-gold);flex-shrink:0}
 @media (max-width:520px){.btn{white-space:normal;text-align:center}.badge{white-space:normal;max-width:100%;line-height:1.35;text-align:left}}
+
+/* Designer logo (Nov 2026): one image per theme; footer is always navy → dark version */
+.brand-logo{display:block;height:48px;width:auto;flex-shrink:0}
+.brand-logo-dark{display:none}
+[data-theme="dark"] .nav .brand-logo-light{display:none}
+[data-theme="dark"] .nav .brand-logo-dark{display:block}
+.footer .brand-logo-dark{display:block;height:52px}
+.footer-brand{flex-direction:column;align-items:flex-start;gap:.7rem}
+@media (max-width:1100px){.nav .brand-logo{height:42px}}
+@media (max-width:520px){.nav .brand-logo{height:36px}}

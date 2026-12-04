@@ -414,3 +414,9 @@ select.fi{cursor:pointer;}
 /* <pre> blocks written inside text, tip and warn sections (DAX, M, config files): one dark block, not per-line chips */
 .tl-wrap>pre,.tl-tip pre,.tl-warn pre{background:#0E2236;color:#c8d3e8;border:1px solid var(--border2);border-radius:12px;margin:1rem 0 1.4rem;padding:1rem 1.25rem;overflow-x:auto;font-family:var(--fm);font-size:.83rem;line-height:1.65;white-space:pre;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 .tl-wrap>pre code,.tl-tip pre code,.tl-warn pre code{background:none;border:0;padding:0;border-radius:0;color:inherit;font-size:inherit}
+
+/* Designer logo (Dec 2026): sidebar is always navy → dark logo; auth cards are light */
+.sidebar-logo{display:block;width:100%;max-width:212px;height:auto}
+.sidebar-brand .sidebar-brand-sub{margin-top:.7rem}
+.auth-logo{display:block;margin:0 auto;width:auto;height:44px;max-width:100%}
+.auth-brand .auth-brand-sub{margin-top:.8rem}

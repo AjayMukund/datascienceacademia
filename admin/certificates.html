@@ -11,7 +11,7 @@
 <div class="portal-body">
 
 <aside class="portal-sidebar" id="sidebar">
-  <div class="sidebar-brand"><a href="../"><div class="sidebar-brand-name">Data Science Academia</div><div class="sidebar-brand-sub">Admin Panel</div></a></div>
+  <div class="sidebar-brand"><a href="../"><img class="sidebar-logo" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x, ../assets/brand/logo-h-dark-144.webp 3x" width="216" height="40" alt="Data Science Academia" decoding="async"><div class="sidebar-brand-sub">Admin Panel</div></a></div>
   <nav class="portal-nav">
     <div class="portal-nav-section">Overview</div>
     <a href="dashboard.html"><span class="nav-icon">⊞</span> Dashboard</a>
@@ -82,7 +82,7 @@
     <div id="cert-card" class="cert-card-enhanced">
       <div class="cert-bg-glow-t"></div><div class="cert-bg-glow-c"></div><div class="cert-bg-glow-tl"></div><div class="cert-bg-glow-br"></div>
       <div class="cert-bg-grid"></div><div class="cert-bg-diag"></div>
-      <div class="cert-watermark">DSA</div>
+      <div class="cert-watermark"><img src="../assets/brand/emblem-light-600.png" alt=""></div>
       <div class="cert-inner-frame"></div>
       <div class="cert-corner cert-corner-tl"></div><div class="cert-corner cert-corner-tr"></div>
       <div class="cert-corner cert-corner-bl"></div><div class="cert-corner cert-corner-br"></div>
@@ -94,8 +94,8 @@
       <div class="cert-side cert-side-r"><div class="cert-side-dot"></div><div class="cert-side-bar"></div><div class="cert-side-gem">◆</div><div class="cert-side-bar"></div><div class="cert-side-dot"></div></div>
       <div class="cert-content">
         <div class="cert-hd">
-          <div class="cert-hd-name">Data Science Academia</div>
-          <div class="cert-hd-sub">Chennai, Tamil Nadu &nbsp;·&nbsp; AICTE-aligned &nbsp;·&nbsp; MSME Registered</div>
+          <img class="cert-hd-logo" src="../assets/brand/logo-full-light-master.png" width="1297" height="240" alt="Data Science Academia">
+          <div class="cert-hd-sub">Chennai, Tamil Nadu &nbsp;·&nbsp; NEP 2020-aligned &nbsp;·&nbsp; MSME Registered</div>
         </div>
         <div class="cert-rule"><div class="cert-rl"></div><div class="cert-ro">✦&thinsp;◆&thinsp;✦</div><div class="cert-rl cert-rl-r"></div></div>
         <div class="cert-type">Certificate of Completion</div>
@@ -115,7 +115,7 @@
           </div>
           <div class="cert-fc">
             <div class="cert-seal"><div class="cert-seal-r1"><div class="cert-seal-r2"><div class="cert-seal-r3">
-              <span class="cert-seal-ico">🎓</span>
+              <img class="cert-seal-ico" src="../assets/brand/mark-light-512.png" alt="">
               <span class="cert-seal-lbl">DSA · OFFICIAL</span>
             </div></div></div></div>
             <div class="cert-fl">Official Seal</div>
@@ -149,7 +149,9 @@
 .cert-bg-glow-br{position:absolute;bottom:0;right:0;width:40%;height:50%;background:radial-gradient(ellipse at bottom right,rgba(201,169,112,.08),transparent 60%);pointer-events:none;}
 .cert-bg-grid{position:absolute;inset:0;pointer-events:none;opacity:.03;background-image:linear-gradient(rgba(201,169,112,1) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,112,1) 1px,transparent 1px);background-size:22px 22px;}
 .cert-bg-diag{position:absolute;inset:0;pointer-events:none;opacity:.015;background-image:repeating-linear-gradient(-45deg,rgba(201,169,112,1) 0,rgba(201,169,112,1) 1px,transparent 1px,transparent 36px);}
-.cert-watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.03;font-family:'Cormorant Garamond',serif;font-size:14rem;font-weight:700;color:#10263D;transform:rotate(-22deg);user-select:none;letter-spacing:.2em;}
+.cert-watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.035;user-select:none;}
+.cert-watermark img{width:62%;height:auto;filter:grayscale(1)}
+.cert-hd-logo{display:block;margin:0 auto .45rem;height:56px;width:auto;max-width:80%}
 .cert-inner-frame{position:absolute;inset:14px;border:1px solid rgba(201,169,112,.2);border-radius:2px;pointer-events:none;}
 .cert-corner{position:absolute;width:54px;height:54px;}
 .cert-corner-tl{top:8px;left:8px;border-top:2.5px solid rgba(201,169,112,.92);border-left:2.5px solid rgba(201,169,112,.92);}
@@ -193,7 +195,7 @@
 .cert-seal-r1{width:82px;height:82px;border-radius:50%;border:2px solid rgba(201,169,112,.62);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(201,169,112,.1),transparent);box-shadow:0 0 22px rgba(201,169,112,.12);}
 .cert-seal-r2{width:66px;height:66px;border-radius:50%;border:1px dashed rgba(201,169,112,.36);display:flex;align-items:center;justify-content:center;}
 .cert-seal-r3{text-align:center;}
-.cert-seal-ico{font-size:1.6rem;line-height:1;display:block;}
+.cert-seal-ico{display:block;width:44px;height:auto;margin:0 auto;}
 .cert-seal-lbl{font-family:'Fira Code',monospace;font-size:.34rem;letter-spacing:.12em;color:#7A5C24;text-transform:uppercase;display:block;margin-top:2px;}
 .cert-sig{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-style:italic;color:#7A5C24;margin-bottom:.18rem;}
 .cert-deg{font-family:'Fira Code',monospace;font-size:.42rem;color:#7A5C24;letter-spacing:.04em;line-height:1.55;margin-bottom:.22rem;}

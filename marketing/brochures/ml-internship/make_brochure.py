@@ -103,7 +103,8 @@ TOOLS = ["Python", "NumPy", "pandas", "Matplotlib", "Seaborn", "scikit-learn", "
 def page_html() -> str:
     fonts = ROOT / "assets" / "fonts"
     img = ROOT / "assets" / "img" / "internship-programme-960.webp"
-    logo = ROOT / "assets" / "img" / "logo-mark-256.png"
+    logo = ROOT / "assets" / "brand" / "logo-h-dark-master.png"      # navy cover
+    mark = ROOT / "assets" / "brand" / "mark-light-512.png"          # small mark on the light pages
     def wcol(label: str, cls: str, rows) -> str:
         return (f'<div class="wcol {cls}"><div class="wk-split">{label}</div>'
                 + "".join(f'<div class="wk"><span class="wk-n">{n}</span><b>{t}</b><span>{d}</span></div>' for n, t, d in rows)
@@ -134,7 +135,7 @@ h2 em{{font-style:normal;color:var(--teal-d)}}
 .cover::before{{content:'';position:absolute;right:-60mm;top:-40mm;width:170mm;height:170mm;border-radius:50%;background:radial-gradient(circle,rgba(73,154,145,.28),transparent 65%)}}
 .cover::after{{content:'';position:absolute;right:-78mm;top:46mm;width:120mm;height:120mm;border-radius:50%;border:2px solid rgba(201,169,112,.18)}}
 .brand{{display:flex;align-items:center;gap:10px;position:relative;z-index:1}}
-.brand img{{width:40px;height:40px}}
+.brand img{{height:46px;width:auto}}
 .wm1{{font-weight:700;font-size:13pt;letter-spacing:.02em;line-height:1}}
 .wm2{{font-weight:600;font-size:8pt;letter-spacing:.42em;color:var(--gold);margin-top:3px}}
 .brand-r{{margin-left:auto;font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,243,236,.65)}}
@@ -167,7 +168,7 @@ h2 em{{font-style:normal;color:var(--teal-d)}}
 /* inner pages */
 .inner{{padding:14mm 16mm 0}}
 .top{{display:flex;align-items:center;gap:8px;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--fog);padding-bottom:5mm;border-bottom:1px solid var(--line);margin-bottom:8mm}}
-.top img{{width:20px;height:20px}}
+.top img{{height:16px;width:auto}}
 .top span:last-child{{margin-left:auto}}
 .months{{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-bottom:7mm}}
 .month{{background:#fff;border:1px solid var(--line);border-radius:12px;padding:5mm 5.5mm;border-top:3px solid var(--teal)}}
@@ -232,7 +233,7 @@ h2 em{{font-style:normal;color:var(--teal-d)}}
 </style></head><body>
 
 <section class="page cover">
-  <div class="brand"><img src="{uri(logo)}" alt=""><div><div class="wm1">DATA SCIENCE</div><div class="wm2">ACADEMIA</div></div>
+  <div class="brand"><img src="{uri(logo)}" alt="Data Science Academia">
     <div class="brand-r">Chennai · Est. {SITE["founded"]}</div></div>
   <div class="cv-pill"><b>New batch</b>{B["months_display"]}</div>
   <h1 class="cv-h">Machine Learning<br><em>Internship</em></h1>
@@ -261,7 +262,7 @@ h2 em{{font-style:normal;color:var(--teal-d)}}
 </section>
 
 <section class="page inner">
-  <div class="top"><img src="{uri(logo)}" alt=""><span>Data Science Academia · Machine Learning Internship</span><span>{B["months_display"]}</span></div>
+  <div class="top"><img src="{uri(mark)}" alt=""><span>Data Science Academia · Machine Learning Internship</span><span>{B["months_display"]}</span></div>
   <div class="eyebrow">The programme</div>
   <h2>How the <em>two months</em> work</h2>
   <div class="months">
@@ -280,7 +281,7 @@ h2 em{{font-style:normal;color:var(--teal-d)}}
 </section>
 
 <section class="page inner">
-  <div class="top"><img src="{uri(logo)}" alt=""><span>Data Science Academia · Machine Learning Internship</span><span>{B["months_display"]}</span></div>
+  <div class="top"><img src="{uri(mark)}" alt=""><span>Data Science Academia · Machine Learning Internship</span><span>{B["months_display"]}</span></div>
   <div class="cols">
     <div><div class="eyebrow">Month 2</div><h2>Example <em>projects</em></h2><div class="projs">{projects}</div>
       <p class="note">Final topics are assigned to each group by the Internship Supervisor.</p></div>

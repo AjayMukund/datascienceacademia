@@ -15,11 +15,11 @@
     'desc':"Ignite your child's interest in real programming. Students transition from visual blocks to text-based Python — building working apps, chatbots, and data tools. Introduction to AI concepts through hands-on mini-projects that feel like play.",
     'project':"Build a Python chatbot or calculator app",
     'topics':['Python basics','Turtle graphics','Functions & loops','Simple chatbots','Intro to AI','Mini-games']},
-  'innovators': {'tone':'c-violet','badge':'badge-violet','tools':'Python · ML · OpenCV',
+  'innovators': {'tone':'c-deep','badge':'badge-deep','tools':'Python · ML · OpenCV',
     'desc':"Students make the leap from coding to creating intelligent systems. Python intermediate, real data science, machine learning concepts, and introductory computer vision — all through projects that solve real-world problems.",
     'project':"Train a simple image classifier",
     'topics':['Python intermediate','Data science basics','ML introduction','Computer vision','IoT projects','OOP concepts']},
-  'pioneers': {'tone':'c-gold','badge':'badge-yellow','tools':'TensorFlow · YOLO · Flask',
+  'pioneers': {'tone':'c-gold','badge':'badge-gold','tools':'TensorFlow · YOLO · Flask',
     'desc':"The most advanced track — students master Python deeply, build machine learning models, explore deep learning and computer vision, and deploy real AI applications. A launchpad for engineering college and AI research careers.",
     'project':"Build and deploy a real-world AI application",
     'topics':['Advanced Python','Machine learning','Deep learning','Computer vision (OpenCV)','NLP basics','AI project deployment']}
@@ -28,16 +28,18 @@
 
 {% block head_extra %}
 <style>
-.page-codechamps .page-hero-glow{background:radial-gradient(ellipse at top,rgba(199,146,234,.16),rgba(122,159,255,.06) 45%,transparent 70%)}
-.page-codechamps .sh em,.page-codechamps .cta-title em{color:var(--violet)}
+.page-codechamps .page-hero-glow{background:radial-gradient(ellipse at top,rgba(73,154,145,.16),rgba(201,169,112,.07) 45%,transparent 70%)}
+.page-codechamps .sh em,.page-codechamps .cta-title em{color:var(--teal)}
+.c-deep{--c:var(--deep);--glow:var(--deep)}
+.badge-deep{color:var(--deep);border-color:rgba(46,110,122,.4);background:rgba(46,110,122,.1)}
 .cc-hero .two-col{grid-template-columns:1.05fr .95fr;align-items:center}
 .cc-hero h1{font-size:clamp(2.3rem,4.4vw,3.6rem)}
 .cc-hero .hero-visual{position:relative}
 .cc-hero .float-badge{bottom:-1rem;left:auto;right:1rem}
-.insight{display:flex;gap:.85rem;align-items:center;margin-top:1.75rem;padding:.85rem 1.25rem;border-radius:12px;border:1px solid rgba(199,146,234,.22);background:rgba(199,146,234,.06);font-size:.8rem;color:var(--fog);line-height:1.55;max-width:600px}
+.insight{display:flex;gap:.85rem;align-items:center;margin-top:1.75rem;padding:.85rem 1.25rem;border-radius:12px;border:1px solid rgba(73,154,145,.3);background:rgba(73,154,145,.07);font-size:.8rem;color:var(--fog);line-height:1.55;max-width:600px}
 .insight span:first-child{font-size:1.4rem;flex-shrink:0}
-.insight strong{color:var(--violet);font-weight:600}
-.cc-stats .stat-n{background:linear-gradient(135deg,var(--violet),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.insight strong{color:var(--teal);font-weight:600}
+.cc-stats .stat-n{color:var(--teal)}
 .level-card .card-body{gap:.75rem}
 .level-card .card-text{font-size:.86rem}
 .level-lines{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;color:var(--fog);line-height:1.5}
@@ -45,7 +47,7 @@
 .level-lines strong{color:var(--c);font-weight:600}
 .tech-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.75rem}
 .tech{display:flex;flex-direction:column;align-items:center;gap:.55rem;padding:1.1rem .6rem;text-align:center;border:1px solid var(--border);border-radius:14px;background:var(--card);font-size:.78rem;font-weight:600;color:var(--cream);line-height:1.3;transition:border-color .3s,transform .35s var(--ease)}
-.tech:hover{border-color:rgba(199,146,234,.4);transform:translateY(-3px)}
+.tech:hover{border-color:rgba(201,169,112,.55);transform:translateY(-3px)}
 .tech .ic{font-size:1.6rem;line-height:1}
 .collage img{max-height:520px;object-fit:cover;width:100%}
 .proj-list{display:flex;flex-direction:column;gap:.55rem;font-size:.82rem;color:var(--fog);line-height:1.45}
@@ -267,7 +269,7 @@
     </div>
     <div class="grid grid-3">
       {% set whys = [
-        ('violet','🚀','Future-ready skills','AI, ML, Python and robotics are not the future — they are the present. We give children the skills the 21st-century workforce demands, starting before their peers even begin.'),
+        ('gold','🚀','Future-ready skills','AI, ML, Python and robotics are not the future — they are the present. We give children the skills the 21st-century workforce demands, starting before their peers even begin.'),
         ('blue','🧠','Sharper problem solvers','Coding builds structured thinking, logical reasoning and creative problem-solving — skills that improve performance across every subject, from mathematics to the sciences.'),
         ('teal','🎯','100% project-based','Children learn by building — games, apps, AI chatbots and data projects. Every session ends with something real they can show their parents and friends.'),
         ('yellow','🏫','School-ready programme','Fully managed — DSA brings the trainers, materials and curriculum to your school. No preparation required from teachers. Fits into any school timetable.'),
@@ -288,12 +290,12 @@
 <section class="section section-tint" aria-labelledby="aud-title">
   <div class="container">
     <div class="section-head">
-      <div class="eyebrow violet" data-r>Who we work with</div>
+      <div class="eyebrow teal" data-r>Who we work with</div>
       <h2 class="sh" id="aud-title" data-r="1">For <em>schools</em> &amp; for <em>parents</em></h2>
     </div>
     <div class="grid grid-2">
-      <div class="card tinted static c-violet aud-card" data-r>
-        <span class="icon-box violet" aria-hidden="true">🏫</span>
+      <div class="card tinted static c-teal aud-card" data-r>
+        <span class="icon-box teal" aria-hidden="true">🏫</span>
         <div class="card-cat mt-1">School partnerships</div>
         <h3 class="card-title">The schools that teach AI today will lead tomorrow</h3>
         <p class="card-text">Artificial Intelligence is no longer optional — it is fundamental. Schools that adopt AI aren't just modern — they are prestigious. DSA Code Champs is a complete, plug-and-play solution.</p>
@@ -307,7 +309,7 @@
           <li>Aligned with the NEP 2020 computational thinking framework</li>
           <li>Improve your institution's reputation as a future-ready school</li>
         </ul>
-        <a class="btn btn-violet" href="{{ trial_url }}">Partner with DSA Code Champs <span class="arr">&rarr;</span></a>
+        <a class="btn btn-primary" href="{{ trial_url }}">Partner with DSA Code Champs <span class="arr">&rarr;</span></a>
       </div>
       <div class="card tinted static c-blue aud-card" data-r="1">
         <span class="icon-box blue" aria-hidden="true">👨‍👩‍👧</span>

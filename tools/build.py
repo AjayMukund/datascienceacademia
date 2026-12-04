@@ -195,7 +195,7 @@ def org_ld():
                 "name": SITE["legal"],
                 "alternateName": [n for n in ("Data Science Academia", "DSA", "DSA Chennai") if n != SITE["legal"]],
                 "url": u + "/",
-                "logo": {"@type": "ImageObject", "url": u + "/assets/icons/favicon-192.png", "width": 192, "height": 192},
+                "logo": {"@type": "ImageObject", "url": u + "/assets/brand/emblem-light-600.png", "width": 600, "height": 230},
                 "image": u + "/assets/og/default.jpg",
                 "description": SITE["description"],
                 "slogan": SITE["tagline"],
@@ -324,7 +324,9 @@ env.filters["cat_slug"] = lambda cat: CATEGORY_SLUG.get(cat, slugify(cat))
 # Brand accent hex values used in the *-data.js files → theme-aware CSS tokens
 # (the light theme swaps each token for a darker, AA-contrast variant).
 ACCENT_TOKENS = {"#3ecfb2": "var(--teal)", "#7a9fff": "var(--blue)", "#c792ea": "var(--violet)", "#f0c040": "var(--gold)",
-                 "#c8a96e": "var(--champ)", "#e8a080": "var(--coral)", "#e8956e": "var(--coral)", "#ff79c6": "var(--pink)"}
+                 "#c8a96e": "var(--champ)", "#e8a080": "var(--coral)", "#e8956e": "var(--coral)", "#ff79c6": "var(--pink)",
+                 # brand palette (Code Champs levels): teal, navy (ivory in dark), deep teal, gold
+                 "#499a91": "var(--teal)", "#10263d": "var(--cream)", "#1f5662": "var(--deep)", "#c9a970": "var(--gold)"}
 env.filters["accent"] = lambda hexval: ACCENT_TOKENS.get((hexval or "").lower(), hexval)
 env.globals.update(site=SITE, nav_items=NAV_ITEMS, jsonld=jsonld, breadcrumb_ld=breadcrumb_ld, absolute=absolute,
                    og_for=og_for, today=TODAY, site_jsonld=jsonld(org_ld()), level_badge=LEVEL_BADGE, category_slug=CATEGORY_SLUG)
