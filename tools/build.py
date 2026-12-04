@@ -590,6 +590,21 @@ def stamp_portal_assets() -> None:
         if new != html:
             p.write_text(new, encoding="utf-8", newline="")
             print("stamped", page)
+    # every hand-written portal/auth page links portal.css: version it the same way
+    css_v = file_hash("assets/css/portal.css")
+    pages = sorted(ROOT.glob("student/*.html")) + sorted(ROOT.glob("admin/*.html")) + \
+        [ROOT / f for f in ("login.html", "register.html", "forgot-password.html", "reset-password.html", "verify.html")]
+    n = 0
+    for p in pages:
+        if not p.exists():
+            continue
+        html = p.read_text(encoding="utf-8")
+        new = re.sub(r'href="((?:\.\./)?assets/css/portal\.css)(?:\?v=\w+)?"', lambda m: f'href="{m.group(1)}?v={css_v}"', html)
+        if new != html:
+            p.write_text(new, encoding="utf-8", newline="")
+            n += 1
+    if n:
+        print(f"stamped portal.css in {n} pages")
 
 
 def main() -> None:

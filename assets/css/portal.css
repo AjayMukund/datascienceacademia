@@ -445,3 +445,10 @@ a.att-banner:hover{border-color:var(--teal);}
 .att-banner-done{background:var(--glass2);border-color:var(--border);color:var(--fog);font-size:.85rem;padding:.75rem 1.1rem;}
 .att-banner-done a{margin-left:auto;color:var(--teal);font-weight:600;text-decoration:none;}
 @media (prefers-reduced-motion:reduce){.att-banner-dot{animation:none;}}
+
+/* Lessons on phones: long unbroken strings (JSON, file paths, URLs) in prose wrap instead of widening the column */
+.tl-wrap p,.tl-wrap li,.tl-wrap td,.tl-wrap th,.tl-exercise,.tl-tip,.tl-warn,.tl-mistake p,.tl-resources li{overflow-wrap:anywhere;}
+.tl-wrap :not(pre)>code{overflow-wrap:anywhere;word-break:break-word;}
+.tl-wrap table{display:block;max-width:100%;overflow-x:auto;}
+.tl-exercise pre,.tl-tip pre,.tl-warn pre,.tl-wrap p+pre{max-width:100%;overflow-x:auto;}
+.tl-exercise,.tl-tip,.tl-warn{min-width:0;max-width:100%;}
