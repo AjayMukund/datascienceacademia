@@ -107,7 +107,7 @@ def canvas(w: int, h: int, bg=(0, 0, 0, 0), art: Image.Image | None = None, frac
 def save(im: Image.Image, path: Path, webp: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if webp:
-        im.save(path, "WEBP", quality=92, method=6)
+        im.save(path, "WEBP", quality=80, alpha_quality=80, method=6)
     elif path.suffix == ".jpg":
         im.convert("RGB").save(path, "JPEG", quality=92, optimize=True)
     else:
