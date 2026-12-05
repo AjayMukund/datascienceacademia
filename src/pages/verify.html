@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Verify a Certificate | Data Science Academia{% endblock %}
+{% block description %}Verify the authenticity of a Data Science Academia certificate or internship offer letter by its ID.{% endblock %}
+{% block body_class %}page-verify{% endblock %}
+
+{% block head_extra %}
+<style>
+.vf-card{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2rem 2rem 1.6rem;box-shadow:var(--sd)}
+.vf-state{display:none}
+.vf-state.on{display:block}
+.vf-form{display:flex;flex-direction:column;gap:.7rem;margin-top:1.1rem}
+.vf-label{font-family:var(--fm);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--fog2)}
+.vf-input{width:100%;font:inherit;font-size:1rem;padding:.85rem 1rem;border-radius:10px;border:1px solid var(--border2);background:var(--input-bg);color:var(--text)}
+.vf-input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.vf-note{font-size:.85rem;color:var(--fog2);line-height:1.7;margin-top:1.1rem}
+.vf-note a{color:var(--teal);text-decoration:underline;text-underline-offset:2px}
+.vf-badge{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.vf-badge svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vf-ok .vf-badge{color:var(--teal);background:rgba(73,154,145,.12);border:2px solid rgba(73,154,145,.45)}
+.vf-bad .vf-badge{color:var(--red);background:rgba(179,38,30,.07);border:2px solid rgba(179,38,30,.3)}
+.vf-title{font-family:var(--fd);font-size:1.5rem;font-weight:700;color:var(--cream);text-align:center}
+.vf-ok .vf-title{color:var(--teal)}
+.vf-sub{text-align:center;color:var(--fog);margin:.4rem 0 1.3rem}
+.vf-facts{display:grid;gap:1rem;background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.4rem}
+.vf-k{font-family:var(--fm);font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--fog2);margin-bottom:.2rem}
+.vf-v{color:var(--cream);font-weight:600}
+.vf-name{font-family:var(--fd);font-size:1.35rem}
+.vf-row{display:flex;gap:2rem;flex-wrap:wrap}
+.vf-issuer{text-align:center;font-size:.82rem;color:var(--fog2);line-height:1.7;margin-top:1.1rem}
+.vf-foot{margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;font-size:.85rem}
+.vf-foot a{color:var(--teal);text-decoration:underline;text-underline-offset:2px}
+.vf-spin{width:36px;height:36px;margin:1.5rem auto 1rem;border-radius:50%;border:3px solid var(--border2);border-top-color:var(--teal);animation:vf-spin .9s linear infinite}
+@keyframes vf-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vf-spin{animation:none}}
+@media (max-width:640px){.vf-card{padding:1.5rem 1.2rem 1.2rem}}
+</style>
+{% endblock %}
+
+{% block jsonld %}
+{{ jsonld(breadcrumb_ld([('Home',''),('Verify a certificate',None)])) }}
+{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="{{ rel or "./" }}">Home</a></li>
+        <li aria-current="page">Verify a certificate</li>
+      </ol>
+    </nav>
+    <div class="eyebrow" data-r>Certificate verification</div>
+    <h1 class="sh sh-lg" id="page-title" data-r="1">Verify a <em>certificate</em> or letter</h1>
+    <p class="page-hero-sub" data-r="2">Every certificate and internship offer letter issued by Data Science Academia carries a unique ID and a QR code. Scan the QR code, or paste the ID or link below, to confirm the document is genuine and see who it was issued to.</p>
+  </div>
+</section>
+
+<section class="section-sm" aria-label="Verification">
+  <div class="container">
+    <div class="vf-card" aria-live="polite">
+
+      <!-- No ID in the link: lookup form (visible without JavaScript; hidden at once when a link carries an ID) -->
+      <div class="vf-state on" id="state-form">
+        <script>if(/[?&](id|letter)=/.test(location.search))document.getElementById('state-form').classList.remove('on')</script>
+        <h2 class="vf-title" style="text-align:left;font-size:1.25rem">Enter a certificate or letter ID</h2>
+        <form class="vf-form" id="verify-form" autocomplete="off">
+          <label class="vf-label" for="cert-input">Certificate / letter ID or verification link</label>
+          <input class="vf-input" id="cert-input" type="text" spellcheck="false" placeholder="e.g. 3f2a9c1e-…" required>
+          <button type="submit" class="btn btn-primary">Verify</button>
+        </form>
+        <p class="vf-note">Employers and colleges can use this page at any time. For help, call Data Science Academia, Chennai on {{ site.phone }} or use the <a href="contact.html">contact page</a>.</p>
+      </div>
+
+      <div class="vf-state" id="state-loading">
+        <div class="vf-spin" aria-hidden="true"></div>
+        <div class="vf-title">Checking our records…</div>
+      </div>
+
+      <div class="vf-state vf-ok" id="state-valid">
+        <div class="vf-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="vf-title" id="v-title">Certificate verified</div>
+        <p class="vf-sub" id="v-sub">This is a genuine certificate issued by Data Science Academia.</p>
+        <div class="vf-facts">
+          <div><div class="vf-k">Recipient</div><div class="vf-v vf-name" id="v-name"></div></div>
+          <div><div class="vf-k" id="v-course-label">Course completed</div><div class="vf-v" id="v-course"></div></div>
+          <div class="vf-row">
+            <div><div class="vf-k">Date issued</div><div class="vf-v" id="v-date"></div></div>
+            <div><div class="vf-k" id="v-id-label">Certificate ID</div><div class="vf-v" id="v-id" style="font-family:var(--fm)"></div></div>
+          </div>
+        </div>
+        <p class="vf-issuer">Issued by <strong>Data Science Academia</strong>, Chennai · NEP 2020-aligned · MSME registered</p>
+      </div>
+
+      <div class="vf-state vf-bad" id="state-invalid">
+        <div class="vf-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+        <div class="vf-title">Not found</div>
+        <p class="vf-sub" id="v-err">This certificate ID is invalid or does not exist in our records.</p>
+        <p class="vf-issuer">If you believe this is an error, contact Data Science Academia, Chennai on {{ site.phone }}.</p>
+      </div>
+
+      <div class="vf-foot"><a href="verify.html">Check another certificate</a><a href="./">datascienceacademia.in</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script>
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const letterId = params.get('letter');           // internship offer letters (QR on the letter)
+  const certId = params.get('id') || letterId;
+  const $ = id => document.getElementById(id);
+  const show = s => ['form', 'loading', 'valid', 'invalid'].forEach(x => $('state-' + x).classList.toggle('on', x === s));
+  const uuidFind = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+
+  if (!certId) {
+    show('form');
+    $('verify-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = $('cert-input').value.trim();
+      const m = v.match(uuidFind);
+      location.href = 'verify.html?id=' + encodeURIComponent(m ? m[0] : v);
+    });
+    return;
+  }
+  // result pages are per-visitor lookups, not content to index
+  const nr = document.querySelector('meta[name="robots"]'); if (nr) nr.content = 'noindex, follow';
+  show('loading');
+
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(certId)) {
+    $('v-err').textContent = 'The ID format is invalid.';
+    show('invalid'); return;
+  }
+  const fmtDate = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  const [cert] = await Promise.all([
+    letterId ? Promise.resolve({ data: null }) : supa.rpc('verify_certificate', { cert_id: certId }),
+    new Promise(r => setTimeout(r, 1200)),
+  ]);
+  const data = cert && !cert.error ? cert.data : null;
+
+  if (!data) {
+    // an ID typed into the form may belong to an offer letter rather than a certificate
+    const { data: letter, error } = await supa.rpc('verify_offer_letter', { letter_id: certId });
+    if (error || !letter) {
+      if (letterId) $('v-err').textContent = 'This offer letter ID is invalid or does not exist in our records.';
+      show('invalid'); return;
+    }
+    document.title = 'Offer Letter Verified | Data Science Academia';
+    $('v-title').textContent = 'Offer letter verified';
+    $('v-sub').textContent = 'This is a genuine internship offer letter issued by Data Science Academia.';
+    $('v-course-label').textContent = 'Internship';
+    $('v-id-label').textContent = 'Letter reference';
+    $('v-name').textContent = letter.intern_name;
+    $('v-course').textContent = letter.programme + ' · ' + letter.period;
+    $('v-date').textContent = fmtDate(letter.issued_on);
+    $('v-id').textContent = letter.ref;
+    show('valid'); return;
+  }
+  document.title = 'Certificate Verified | Data Science Academia';
+  $('v-name').textContent = data.student_name;
+  $('v-course').textContent = data.course_title;
+  $('v-date').textContent = fmtDate(data.issued_at);
+  $('v-id').textContent = data.cert_id.slice(0, 8).toUpperCase();
+  show('valid');
+})();
+</script>
+{% endblock %}

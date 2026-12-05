@@ -435,7 +435,7 @@ def render(template: str, out_rel: str, changefreq: str | None = "monthly", prio
 
 def build_pages() -> None:
     print("Root pages")
-    freq = {"index.html": ("weekly", "1.0"), "courses.html": ("weekly", "0.9"), "programmes.html": ("monthly", "0.9"),
+    freq = {"index.html": ("weekly", "1.0"), "verify.html": ("yearly", "0.3"), "courses.html": ("weekly", "0.9"), "programmes.html": ("monthly", "0.9"),
             "codechamps.html": ("monthly", "0.8"), "about.html": ("monthly", "0.8"), "contact.html": ("monthly", "0.7"),
             "projects.html": ("monthly", "0.7"), "testimonials.html": ("monthly", "0.7"), "blog.html": ("weekly", "0.8"),
             "privacy.html": ("yearly", "0.3"), "ml-internship.html": ("weekly", "0.8")}
@@ -511,7 +511,7 @@ def build_redirects() -> None:
 
 def build_sitemap_robots() -> None:
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for path, cf, pr in SITEMAP + [("verify.html", "yearly", "0.3")]:
+    for path, cf, pr in SITEMAP:
         loc = absolute(path)
         f = path.lstrip("/") or "index.html"
         mod = page_lastmod(loc[len(SITE["url"]) + 1:], (ROOT / f).read_text(encoding="utf-8"))   # date main text last changed
