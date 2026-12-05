@@ -25,8 +25,8 @@ errors. This file tracks what is still worth doing._
 
 ### Open — Claude
 
-- ☐ 149 of 617 text lessons have no figure (mostly Python, NLP, Excel, SQL, FE, Power BI, Tableau) — add diagrams course by course.
-- ☐ Portal icons: emoji → brand outline SVG icons.
+- ☑ Every text lesson has a teaching figure (149 added 2026-12-05 via `tools/diagrams/figkit.py` + `figspecs/<course>.py`; tap to enlarge in the portal).
+- ☑ Portal icons: emoji → brand outline SVG icons (2026-12-05).
 
 Legend: **You** = needs your account/decision · **Claude** = ask and it gets done · ☐ open · ☑ done
 
