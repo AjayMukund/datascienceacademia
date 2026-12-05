@@ -146,23 +146,19 @@ class _LessonScreenState extends State<LessonScreen>
     final doneIds =
         (prog as List).map((e) => e['lesson_id'] as String).toSet();
 
-    if (_allLessons.every((l) => doneIds.contains(l.id))) {
-      await supabase.from('certificates').upsert(
-        {'user_id': uid, 'course_id': widget.courseId},
-        onConflict: 'user_id,course_id',
-      );
-      _showSnack('🏅 Course complete! Certificate issued.');
-      await Future.delayed(const Duration(seconds: 2));
-      if (mounted) context.go('/certificates');
-      return;
-    }
-
     setState(() {
       _isCompleted = true;
       _markingDone = false;
       _completedIds = doneIds;
     });
-    _showSnack('Lesson marked as complete ✅');
+
+    // Certificates are issued by an admin (database rule) after attendance and the project are confirmed —
+    // the app must not claim one was issued.
+    if (_allLessons.every((l) => doneIds.contains(l.id))) {
+      _showSnack('Course complete! Your trainer will issue your certificate once attendance and the project are confirmed.');
+      return;
+    }
+    _showSnack('Lesson marked as complete');
 
     if (_idx < _allLessons.length - 1) {
       await Future.delayed(const Duration(milliseconds: 900));

@@ -111,7 +111,7 @@ class CertificatesScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            'Complete a course to earn your certificate.',
+                            'Finish every lesson; your trainer then issues the certificate.',
                             style: GoogleFonts.outfit(
                                 color: AppTheme.fog2, fontSize: 13),
                           ),

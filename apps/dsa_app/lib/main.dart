@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/supabase.dart';
 import 'core/theme.dart';
 import 'screens/splash_screen.dart';
+import 'screens/attendance_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/explore_screen.dart';
@@ -57,7 +58,7 @@ final _router = GoRouter(
     GoRoute(path: '/splash', builder: (_, __) => const SplashScreen()),
     GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
 
-    // Main shell — 4 tabs
+    // Main shell — 5 tabs
     StatefulShellRoute.indexedStack(
       builder: (ctx, state, shell) => AppShell(navigationShell: shell),
       branches: [
@@ -70,6 +71,11 @@ final _router = GoRouter(
           GoRoute(
               path: '/explore',
               builder: (_, __) => const ExploreScreen()),
+        ]),
+        StatefulShellBranch(routes: [
+          GoRoute(
+              path: '/attendance',
+              builder: (_, __) => const AttendanceScreen()),
         ]),
         StatefulShellBranch(routes: [
           GoRoute(

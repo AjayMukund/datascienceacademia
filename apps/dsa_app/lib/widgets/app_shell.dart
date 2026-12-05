@@ -112,6 +112,11 @@ class AppShell extends StatelessWidget {
                   label: 'Explore',
                 ),
                 NavigationDestination(
+                  icon: Icon(Icons.event_available_outlined),
+                  selectedIcon: Icon(Icons.event_available_rounded),
+                  label: 'Attendance',
+                ),
+                NavigationDestination(
                   icon: Icon(Icons.workspace_premium_outlined),
                   selectedIcon: Icon(Icons.workspace_premium_rounded),
                   label: 'Certificates',
