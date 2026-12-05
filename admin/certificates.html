@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Certificates — Admin — Data Science Academia</title>
 <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
-<link rel="stylesheet" href="../assets/css/portal.css?v=d36b0193">
+<link rel="stylesheet" href="../assets/css/portal.css?v=7c31615e">
 </head>
 <body>
 <div class="cur" id="cur"></div><canvas id="fluid-canvas"></canvas>
@@ -65,6 +65,7 @@
     <div class="field-group"><label class="flbl">Course</label>
       <select class="fi" id="m-course"></select>
     </div>
+    <div id="m-check" class="cert-check" style="display:none"></div>
     <div id="m-error" class="auth-error"></div>
     <div class="modal-actions">
       <button class="portal-btn-ghost" onclick="closeIssueModal()">Cancel</button>
@@ -276,7 +277,47 @@ function renderTable() {
   }).join('');
 }
 
-function openIssueModal()  { document.getElementById('issue-modal').style.display = 'flex'; }
+function openIssueModal()  { document.getElementById('issue-modal').style.display = 'flex'; checkEligibility(); }
+
+/* Certificate rule: lesson progress + attendance in any batch linked to this course (min_attendance, default 70%). */
+let _elig = null;
+document.addEventListener('change', e => { if (e.target.id === 'm-student' || e.target.id === 'm-course') checkEligibility(); });
+async function checkEligibility() {
+  const uid = document.getElementById('m-student').value, cid = document.getElementById('m-course').value;
+  const box = document.getElementById('m-check');
+  _elig = null;
+  if (!uid || !cid) { box.style.display = 'none'; return; }
+  box.style.display = 'block'; box.className = 'cert-check'; box.textContent = 'Checking progress and attendance…';
+  const [{ data: mods }, { data: prog }, { data: mem }] = await Promise.all([
+    supa.from('modules').select('lessons(id)').eq('course_id', cid),
+    supa.from('progress').select('lesson_id').eq('user_id', uid),
+    supa.from('batch_members').select('joined_at, batches!inner(id, name, course_id, min_attendance)').eq('user_id', uid).eq('batches.course_id', cid),
+  ]);
+  if (document.getElementById('m-student').value !== uid || document.getElementById('m-course').value !== cid) return;   // selection changed meanwhile
+  const lessons = (mods || []).flatMap(m => (m.lessons || []).map(l => l.id));
+  const done = new Set((prog || []).map(p => p.lesson_id));
+  const nDone = lessons.filter(id => done.has(id)).length;
+  const lines = [`Lessons completed: <strong>${nDone} of ${lessons.length}</strong>`];
+  let below = false;
+  for (const m of mem || []) {
+    const b = m.batches, min = b.min_attendance ?? 70;
+    const { data: ses } = await supa.from('attendance_sessions').select('id, day, open_until').eq('batch_id', b.id);
+    const ids = (ses || []).map(x => x.id);
+    const { data: att } = ids.length ? await supa.from('attendance').select('session_id').eq('user_id', uid).in('session_id', ids) : { data: [] };
+    const mine = new Set((att || []).map(a => a.session_id));
+    const jd = new Date(m.joined_at).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    const counted = (ses || []).filter(x => mine.has(x.id) || (x.day >= jd && +new Date(x.open_until) < Date.now()));
+    const present = counted.filter(x => mine.has(x.id)).length;
+    const pct = counted.length ? Math.round(present * 100 / counted.length) : null;
+    const ok = pct === null || pct >= min;
+    if (!ok) below = true;
+    lines.push(`Attendance (${b.name.replace(/[<>&]/g, '')}): <strong>${pct === null ? 'no sessions yet' : pct + '% (' + present + '/' + counted.length + ')'}</strong> — ${ok ? 'meets' : 'BELOW'} the ${min}% rule`);
+  }
+  if (!(mem || []).length) lines.push('Not in a batch for this course — no attendance rule applies.');
+  _elig = { below, incomplete: lessons.length > 0 && nDone < lessons.length };
+  box.className = 'cert-check ' + (below ? 'warn' : 'ok');
+  box.innerHTML = lines.join('<br>');
+}
 function closeIssueModal() { document.getElementById('issue-modal').style.display = 'none'; document.getElementById('m-error').style.display='none'; }
 
 async function issueCert() {
@@ -287,6 +328,10 @@ async function issueCert() {
   errEl.style.display = 'none';
   if (!userId || !courseId) { errEl.textContent = 'Select a student and course.'; errEl.style.display = 'block'; return; }
 
+  if (_elig && (_elig.below || _elig.incomplete)) {
+    const why = [_elig.below ? 'attendance is below the required minimum' : '', _elig.incomplete ? 'not every lesson is marked complete' : ''].filter(Boolean).join(' and ');
+    if (!confirm(`Heads up: ${why}. Issue the certificate anyway?`)) return;
+  }
   btn.disabled = true; btn.textContent = 'Issuing…';
   const { error } = await supa.from('certificates').insert({ user_id: userId, course_id: courseId });
   btn.disabled = false; btn.textContent = 'Issue →';

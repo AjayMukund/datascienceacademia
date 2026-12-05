@@ -474,3 +474,9 @@ a.att-banner:hover{border-color:var(--teal);}
 @media (min-width:900px){.tl-fig-zoom-scroll img{max-width:min(1200px,calc(100vw - 4rem));width:100%;}}
 .tl-fig-zoom-close{position:absolute;top:.8rem;right:1rem;width:40px;height:40px;border-radius:50%;border:1px solid rgba(246,243,236,.4);background:rgba(16,38,61,.6);color:#F6F3EC;font-size:1.1rem;cursor:pointer;}
 @media (max-width:640px){.tl-fig figcaption::after{content:" · Tap the figure to enlarge";white-space:nowrap;}}
+
+/* Admin → Issue certificate: progress + attendance check */
+.cert-check{margin:.4rem 0 1rem;padding:.75rem .9rem;border-radius:8px;font-family:var(--fb);font-size:.8rem;line-height:1.6;border:1px solid var(--border);background:var(--soft);color:var(--fog);}
+.cert-check.ok{border-color:rgba(73,154,145,.4);background:rgba(73,154,145,.08);}
+.cert-check.warn{border-color:rgba(179,38,30,.35);background:rgba(179,38,30,.06);}
+.cert-check strong{color:var(--cream);}

@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Certificates — Data Science Academia</title>
 <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
-<link rel="stylesheet" href="../assets/css/portal.css?v=d36b0193">
+<link rel="stylesheet" href="../assets/css/portal.css?v=7c31615e">
 </head>
 <body>
 <div class="cur" id="cur"></div><canvas id="fluid-canvas"></canvas>
@@ -194,7 +194,7 @@ document.addEventListener('portal:ready', async()=>{
   const {data:certs}=await supa.from('certificates').select('*,courses(title)').eq('user_id',window._user.id).order('issued_at',{ascending:false});
   const grid=document.getElementById('certs-grid');
   if(!certs?.length){
-    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></div><div class="empty-title">No certificates yet</div><div class="empty-sub">Complete all lessons in a course to earn your certificate.</div><a href="courses.html" class="portal-btn">Go to My Courses →</a></div>`;
+    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></div><div class="empty-title">No certificates yet</div><div class="empty-sub">Finish every lesson in a course; your trainer then issues the certificate (internships also need at least 70% attendance).</div><a href="courses.html" class="portal-btn">Go to My Courses →</a></div>`;
     return;
   }
   grid.innerHTML=certs.map(c=>`

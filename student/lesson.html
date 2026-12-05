@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lesson — Data Science Academia</title>
 <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
-<link rel="stylesheet" href="../assets/css/portal.css?v=d36b0193">
+<link rel="stylesheet" href="../assets/css/portal.css?v=7c31615e">
 <style>
 /* ── Full-screen lesson layout (overrides portal-body grid) ── */
 html, body { height: 100%; overflow: hidden; }
@@ -521,9 +521,8 @@ async function markDone(){
   const {data:prog}=await supa.from('progress').select('lesson_id').eq('user_id',window._user.id);
   const doneNow=new Set(prog.map(p=>p.lesson_id));
   if(allLessons.every(ls=>doneNow.has(ls.id))){
-    await supa.from('certificates').upsert({user_id:window._user.id,course_id:courseId},{onConflict:'user_id,course_id'});
-    toast('Course complete! Certificate issued — check your Certificates page.');
-    setTimeout(()=>{ location.href='certificates.html'; },2500);
+    // Certificates are issued by an admin (database rule), after attendance and the project are confirmed.
+    toast('Course complete! Your trainer will issue your certificate once attendance and the project are confirmed.');
     return;
   }
   if(currentIdx<allLessons.length-1){
