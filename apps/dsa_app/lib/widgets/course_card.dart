@@ -94,7 +94,7 @@ class _CourseCardState extends State<CourseCard>
                             imageUrl: widget.course.thumbnailUrl!,
                             fit: BoxFit.cover,
                             placeholder: (_, __) =>
-                                Container(color: const Color(0xFF1A1D22)),
+                                Container(color: const Color(0xFF16304A)),
                             errorWidget: (_, __, ___) =>
                                 _ThumbnailFallback(widget.course.title),
                           )
@@ -135,7 +135,7 @@ class _CourseCardState extends State<CourseCard>
                         ),
                         child: Text(
                           widget.course.level!.toUpperCase(),
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.outfit(
                             color: AppTheme.gold,
                             fontSize: 9,
                             fontWeight: FontWeight.w700,
@@ -166,7 +166,7 @@ class _CourseCardState extends State<CourseCard>
                             const SizedBox(width: 4),
                             Text(
                               'Complete',
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.outfit(
                                 color: AppTheme.teal,
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
@@ -191,7 +191,7 @@ class _CourseCardState extends State<CourseCard>
                         Expanded(
                           child: Text(
                             widget.course.title,
-                            style: GoogleFonts.cormorantGaramond(
+                            style: GoogleFonts.outfit(
                               color: AppTheme.cream,
                               fontSize: 17,
                               fontWeight: FontWeight.w600,
@@ -228,7 +228,7 @@ class _CourseCardState extends State<CourseCard>
                       linearGradient: LinearGradient(
                         colors: isComplete
                             ? [AppTheme.teal, AppTheme.teal.withOpacity(0.7)]
-                            : [AppTheme.gold, const Color(0xFFE8C97E)],
+                            : [AppTheme.gold, const Color(0xFFEAD9B5)],
                       ),
                       padding: EdgeInsets.zero,
                       barRadius: const Radius.circular(4),
@@ -240,14 +240,14 @@ class _CourseCardState extends State<CourseCard>
                       children: [
                         Text(
                           '$done / $total lessons',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.outfit(
                               color: AppTheme.fog2, fontSize: 11),
                         ),
                         Text(
                           isComplete
                               ? '✓ Complete'
                               : '${(pct * 100).round()}%',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.outfit(
                             color: accentColor,
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
@@ -275,7 +275,7 @@ class _ThumbnailFallback extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xFF161A20), Color(0xFF0F1215)],
+          colors: [Color(0xFF16304A), Color(0xFF0B1B2C)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -283,7 +283,7 @@ class _ThumbnailFallback extends StatelessWidget {
       child: Center(
         child: Text(
           title.isNotEmpty ? title[0].toUpperCase() : '?',
-          style: GoogleFonts.cormorantGaramond(
+          style: GoogleFonts.outfit(
             color: AppTheme.gold.withOpacity(0.35),
             fontSize: 52,
             fontWeight: FontWeight.w600,

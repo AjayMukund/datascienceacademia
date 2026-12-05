@@ -19,7 +19,7 @@ class AppShell extends StatelessWidget {
         ),
         title: Text(
           'Exit App',
-          style: GoogleFonts.cormorantGaramond(
+          style: GoogleFonts.outfit(
             color: AppTheme.cream,
             fontSize: 20,
             fontWeight: FontWeight.w600,
@@ -27,19 +27,19 @@ class AppShell extends StatelessWidget {
         ),
         content: Text(
           'Are you sure you want to exit?',
-          style: GoogleFonts.inter(color: AppTheme.fog, fontSize: 14),
+          style: GoogleFonts.outfit(color: AppTheme.fog, fontSize: 14),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child:
-                Text('Cancel', style: GoogleFonts.inter(color: AppTheme.fog)),
+                Text('Cancel', style: GoogleFonts.outfit(color: AppTheme.fog)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(
               'Exit',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.outfit(
                   color: Colors.redAccent, fontWeight: FontWeight.w600),
             ),
           ),
@@ -71,13 +71,13 @@ class AppShell extends StatelessWidget {
                 shadowColor: Colors.transparent,
                 labelTextStyle: WidgetStateProperty.resolveWith((states) {
                   if (states.contains(WidgetState.selected)) {
-                    return GoogleFonts.inter(
+                    return GoogleFonts.outfit(
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
                       color: AppTheme.gold,
                     );
                   }
-                  return GoogleFonts.inter(
+                  return GoogleFonts.outfit(
                     fontSize: 10,
                     color: AppTheme.fog2,
                   );

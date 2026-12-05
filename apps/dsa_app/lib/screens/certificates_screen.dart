@@ -19,7 +19,7 @@ class CertificatesScreen extends ConsumerWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Could not open browser.',
-              style: GoogleFonts.inter(color: AppTheme.cream, fontSize: 13)),
+              style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
           backgroundColor: AppTheme.surface,
           behavior: SnackBarBehavior.floating,
         ));
@@ -43,7 +43,7 @@ class CertificatesScreen extends ConsumerWidget {
                   children: [
                     Text(
                       'My Certificates',
-                      style: GoogleFonts.cormorantGaramond(
+                      style: GoogleFonts.outfit(
                         color: AppTheme.cream,
                         fontSize: 26,
                         fontWeight: FontWeight.w600,
@@ -77,7 +77,7 @@ class CertificatesScreen extends ConsumerWidget {
               error: (e, _) => SliverFillRemaining(
                 child: Center(
                     child: Text('Error: $e',
-                        style: GoogleFonts.inter(color: AppTheme.fog))),
+                        style: GoogleFonts.outfit(color: AppTheme.fog))),
               ),
               data: (certs) {
                 if (certs.isEmpty) {
@@ -103,7 +103,7 @@ class CertificatesScreen extends ConsumerWidget {
                           const SizedBox(height: 16),
                           Text(
                             'No certificates yet.',
-                            style: GoogleFonts.cormorantGaramond(
+                            style: GoogleFonts.outfit(
                               color: AppTheme.cream,
                               fontSize: 20,
                               fontWeight: FontWeight.w600,
@@ -112,7 +112,7 @@ class CertificatesScreen extends ConsumerWidget {
                           const SizedBox(height: 6),
                           Text(
                             'Complete a course to earn your certificate.',
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.outfit(
                                 color: AppTheme.fog2, fontSize: 13),
                           ),
                         ],
@@ -224,7 +224,7 @@ class _CertCard extends StatelessWidget {
                   children: [
                     Text(
                       cert.courseTitle,
-                      style: GoogleFonts.cormorantGaramond(
+                      style: GoogleFonts.outfit(
                         color: AppTheme.cream,
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -232,7 +232,7 @@ class _CertCard extends StatelessWidget {
                     ),
                     Text(
                       'Issued ${DateFormat('d MMM yyyy').format(cert.issuedAt)}',
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.outfit(
                           color: AppTheme.fog2, fontSize: 11),
                     ),
                   ],
@@ -247,7 +247,7 @@ class _CertCard extends StatelessWidget {
 
           Text(
             'CERTIFICATE ID',
-            style: GoogleFonts.inter(
+            style: GoogleFonts.outfit(
                 color: AppTheme.fog2, fontSize: 10, letterSpacing: 0.8),
           ),
           const SizedBox(height: 3),
@@ -256,7 +256,7 @@ class _CertCard extends StatelessWidget {
               Clipboard.setData(ClipboardData(text: cert.id));
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                 content: Text('ID copied',
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.outfit(
                         color: AppTheme.cream, fontSize: 13)),
                 backgroundColor: AppTheme.surface,
                 behavior: SnackBarBehavior.floating,
@@ -267,7 +267,7 @@ class _CertCard extends StatelessWidget {
               children: [
                 Text(
                   cert.shortId,
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.outfit(
                     color: AppTheme.gold,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -389,7 +389,7 @@ class _CertButton extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               label,
-              style: GoogleFonts.inter(
+              style: GoogleFonts.outfit(
                 color: primary ? AppTheme.gold : AppTheme.fog,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,

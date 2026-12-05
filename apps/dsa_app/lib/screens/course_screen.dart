@@ -34,7 +34,7 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Enrolled! You can now start learning.',
-              style: GoogleFonts.inter(color: AppTheme.cream, fontSize: 13)),
+              style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
           backgroundColor: AppTheme.surface,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
@@ -47,7 +47,7 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Could not enroll. Try again.',
-              style: GoogleFonts.inter(color: AppTheme.cream, fontSize: 13)),
+              style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
           backgroundColor: AppTheme.surface,
           behavior: SnackBarBehavior.floating,
         ));
@@ -74,7 +74,7 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
         loading: () => const Center(
             child: CircularProgressIndicator(color: AppTheme.gold, strokeWidth: 2)),
         error: (e, _) => Center(
-          child: Text('Error: $e', style: GoogleFonts.inter(color: AppTheme.fog)),
+          child: Text('Error: $e', style: GoogleFonts.outfit(color: AppTheme.fog)),
         ),
         data: (course) {
           final doneIds = progressAsync.value ?? {};
@@ -134,7 +134,7 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
                               ),
                               child: Text(
                                 course.level!.toUpperCase(),
-                                style: GoogleFonts.inter(
+                                style: GoogleFonts.outfit(
                                   color: AppTheme.gold,
                                   fontSize: 10,
                                   fontWeight: FontWeight.w600,
@@ -161,7 +161,7 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
                                   const SizedBox(width: 4),
                                   Text(
                                     'Preview',
-                                    style: GoogleFonts.inter(
+                                    style: GoogleFonts.outfit(
                                       color: AppTheme.fog2,
                                       fontSize: 10,
                                       fontWeight: FontWeight.w500,
@@ -182,7 +182,7 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
                         const SizedBox(height: 8),
                         Text(
                           course.description!,
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.outfit(
                               color: AppTheme.fog, fontSize: 13, height: 1.6),
                         ),
                       ],
@@ -219,13 +219,13 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text('$done / $total lessons',
-                                style: GoogleFonts.inter(
+                                style: GoogleFonts.outfit(
                                     color: AppTheme.fog2, fontSize: 12)),
                             Text(
                               pct >= 1.0
                                   ? '✓ Complete'
                                   : '${(pct * 100).round()}%',
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.outfit(
                                 color: pct >= 1.0
                                     ? AppTheme.teal
                                     : AppTheme.gold,
@@ -252,7 +252,7 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
 
                       Text(
                         'Course Content',
-                        style: GoogleFonts.cormorantGaramond(
+                        style: GoogleFonts.outfit(
                           color: AppTheme.cream,
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
@@ -316,7 +316,7 @@ class _EnrollBar extends StatelessWidget {
             gradient: enrolling
                 ? null
                 : const LinearGradient(
-                    colors: [Color(0xFFB8963E), AppTheme.gold],
+                    colors: [Color(0xFFB08D4F), AppTheme.gold],
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
                   ),
@@ -336,7 +336,7 @@ class _EnrollBar extends StatelessWidget {
                     children: [
                       Text(
                         'Enroll in this Course',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.outfit(
                           color: AppTheme.bg,
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
@@ -376,7 +376,7 @@ class _StatChip extends StatelessWidget {
           Icon(icon, size: 12, color: AppTheme.fog2),
           const SizedBox(width: 5),
           Text(label,
-              style: GoogleFonts.inter(color: AppTheme.fog, fontSize: 11)),
+              style: GoogleFonts.outfit(color: AppTheme.fog, fontSize: 11)),
         ],
       ),
     );
@@ -423,7 +423,7 @@ class _ModuleTile extends StatelessWidget {
             children: [
               Text(
                 module.title,
-                style: GoogleFonts.inter(
+                style: GoogleFonts.outfit(
                   color: AppTheme.cream,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -434,7 +434,7 @@ class _ModuleTile extends StatelessWidget {
                 isEnrolled
                     ? '$doneCount / ${module.lessons.length} completed'
                     : '${module.lessons.length} lessons',
-                style: GoogleFonts.inter(
+                style: GoogleFonts.outfit(
                     color: AppTheme.fog2, fontSize: 11),
               ),
             ],
@@ -494,7 +494,7 @@ class _ModuleTile extends StatelessWidget {
                     Expanded(
                       child: Text(
                         lesson.title,
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.outfit(
                           color: isEnrolled
                               ? (isDone ? AppTheme.fog : AppTheme.cream)
                               : AppTheme.fog2,
@@ -511,7 +511,7 @@ class _ModuleTile extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text(
                         '${lesson.durationMins}m',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.outfit(
                             color: AppTheme.fog2, fontSize: 11),
                       ),
                     ],

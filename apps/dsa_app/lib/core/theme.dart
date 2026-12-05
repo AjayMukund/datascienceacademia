@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  static const bg      = Color(0xFF0B0C0E);
-  static const surface = Color(0xFF13161A);
-  static const border  = Color(0xFF1E2128);
-  static const gold    = Color(0xFFC8A96E);
-  static const teal    = Color(0xFF3ECFB2);
-  static const cream   = Color(0xFFF5F0E8);
-  static const fog     = Color(0xFF8C8A86);
-  static const fog2    = Color(0xFF5A5856);
+  static const bg      = Color(0xFF0B1B2C);
+  static const surface = Color(0xFF10263D);
+  static const border  = Color(0xFF1E3A55);
+  static const gold    = Color(0xFFC9A970);
+  static const teal    = Color(0xFF6FC2B8);
+  static const cream   = Color(0xFFF6F3EC);
+  static const fog     = Color(0xFFB9C2CC);
+  static const fog2    = Color(0xFF93A0AD);
 
   static ThemeData get dark => ThemeData(
     brightness: Brightness.dark,
@@ -22,25 +22,25 @@ class AppTheme {
       onSecondary: bg,
       onSurface: cream,
     ),
-    textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme).copyWith(
-      displaySmall: GoogleFonts.cormorantGaramond(
+    textTheme: GoogleFonts.outfitTextTheme(ThemeData.dark().textTheme).copyWith(
+      displaySmall: GoogleFonts.outfit(
         color: cream, fontSize: 28, fontWeight: FontWeight.w600, letterSpacing: -0.5,
       ),
-      headlineMedium: GoogleFonts.cormorantGaramond(
+      headlineMedium: GoogleFonts.outfit(
         color: cream, fontSize: 22, fontWeight: FontWeight.w600,
       ),
-      headlineSmall: GoogleFonts.cormorantGaramond(
+      headlineSmall: GoogleFonts.outfit(
         color: cream, fontSize: 18, fontWeight: FontWeight.w600,
       ),
-      titleLarge: GoogleFonts.inter(
+      titleLarge: GoogleFonts.outfit(
         color: cream, fontSize: 16, fontWeight: FontWeight.w600,
       ),
-      titleMedium: GoogleFonts.inter(
+      titleMedium: GoogleFonts.outfit(
         color: cream, fontSize: 14, fontWeight: FontWeight.w500,
       ),
-      bodyLarge: GoogleFonts.inter(color: fog, fontSize: 15),
-      bodyMedium: GoogleFonts.inter(color: fog, fontSize: 13),
-      labelSmall: GoogleFonts.inter(
+      bodyLarge: GoogleFonts.outfit(color: fog, fontSize: 15),
+      bodyMedium: GoogleFonts.outfit(color: fog, fontSize: 13),
+      labelSmall: GoogleFonts.outfit(
         color: fog2, fontSize: 11, letterSpacing: 0.5,
       ),
     ),
@@ -48,7 +48,7 @@ class AppTheme {
       backgroundColor: bg,
       elevation: 0,
       iconTheme: const IconThemeData(color: cream),
-      titleTextStyle: GoogleFonts.cormorantGaramond(
+      titleTextStyle: GoogleFonts.outfit(
         color: cream, fontSize: 20, fontWeight: FontWeight.w600,
       ),
       surfaceTintColor: Colors.transparent,
@@ -56,7 +56,7 @@ class AppTheme {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: surface,
-      hintStyle: const TextStyle(color: Color(0xFF3A3F4A)),
+      hintStyle: const TextStyle(color: Color(0xFF6B7F94)),
       labelStyle: const TextStyle(color: fog),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
@@ -78,7 +78,7 @@ class AppTheme {
         foregroundColor: bg,
         minimumSize: const Size(double.infinity, 50),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        textStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 15),
+        textStyle: GoogleFonts.outfit(fontWeight: FontWeight.w600, fontSize: 15),
         elevation: 0,
       ),
     ),

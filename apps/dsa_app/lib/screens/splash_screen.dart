@@ -112,7 +112,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     opacity: _fade,
                     child: Text(
                       'Data Science Academia',
-                      style: GoogleFonts.cormorantGaramond(
+                      style: GoogleFonts.outfit(
                         color: AppTheme.cream,
                         fontSize: 24,
                         fontWeight: FontWeight.w600,
@@ -127,7 +127,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     opacity: _fade,
                     child: Text(
                       'Private Limited · Chennai',
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.outfit(
                         color: AppTheme.fog2,
                         fontSize: 12,
                         letterSpacing: 0.5,
@@ -149,7 +149,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                       ),
                       child: Text(
                         'Empowering Future Data Scientists',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.outfit(
                           color: AppTheme.gold.withOpacity(0.8),
                           fontSize: 11,
                           letterSpacing: 0.3,

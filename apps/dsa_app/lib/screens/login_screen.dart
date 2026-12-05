@@ -66,7 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Text(
                         'Data Science Academia',
-                        style: GoogleFonts.cormorantGaramond(
+                        style: GoogleFonts.outfit(
                           color: AppTheme.cream,
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -74,7 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       Text(
                         'Student Portal',
-                        style: GoogleFonts.inter(color: AppTheme.fog2, fontSize: 11),
+                        style: GoogleFonts.outfit(color: AppTheme.fog2, fontSize: 11),
                       ),
                     ],
                   ),
@@ -86,7 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 6),
               Text(
                 'Sign in to continue learning',
-                style: GoogleFonts.inter(color: AppTheme.fog, fontSize: 14),
+                style: GoogleFonts.outfit(color: AppTheme.fog, fontSize: 14),
               ),
 
               const SizedBox(height: 36),
@@ -105,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 18),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text(_error!, style: GoogleFonts.inter(color: Colors.redAccent, fontSize: 13)),
+                        child: Text(_error!, style: GoogleFonts.outfit(color: Colors.redAccent, fontSize: 13)),
                       ),
                     ],
                   ),
@@ -114,13 +114,13 @@ class _LoginScreenState extends State<LoginScreen> {
               ],
 
               // Email
-              Text('Email', style: GoogleFonts.inter(color: AppTheme.fog, fontSize: 13, fontWeight: FontWeight.w500)),
+              Text('Email', style: GoogleFonts.outfit(color: AppTheme.fog, fontSize: 13, fontWeight: FontWeight.w500)),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _emailCtrl,
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,
-                style: GoogleFonts.inter(color: AppTheme.cream, fontSize: 14),
+                style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 14),
                 decoration: const InputDecoration(hintText: 'you@example.com'),
                 textInputAction: TextInputAction.next,
               ),
@@ -128,12 +128,12 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 18),
 
               // Password
-              Text('Password', style: GoogleFonts.inter(color: AppTheme.fog, fontSize: 13, fontWeight: FontWeight.w500)),
+              Text('Password', style: GoogleFonts.outfit(color: AppTheme.fog, fontSize: 13, fontWeight: FontWeight.w500)),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _passCtrl,
                 obscureText: _obscure,
-                style: GoogleFonts.inter(color: AppTheme.cream, fontSize: 14),
+                style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 14),
                 decoration: InputDecoration(
                   hintText: '••••••••',
                   suffixIcon: IconButton(
@@ -165,7 +165,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Center(
                 child: Text(
                   'Contact your instructor if you need access.',
-                  style: GoogleFonts.inter(color: AppTheme.fog2, fontSize: 12),
+                  style: GoogleFonts.outfit(color: AppTheme.fog2, fontSize: 12),
                   textAlign: TextAlign.center,
                 ),
               ),

@@ -86,7 +86,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                                 profile.when(
                                   data: (p) => Text(
                                     '$greeting,',
-                                    style: GoogleFonts.inter(
+                                    style: GoogleFonts.outfit(
                                         color: AppTheme.fog, fontSize: 13),
                                   ),
                                   loading: () => const SizedBox.shrink(),
@@ -97,7 +97,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                                     (p?['name'] as String? ?? 'Student')
                                         .split(' ')
                                         .first,
-                                    style: GoogleFonts.cormorantGaramond(
+                                    style: GoogleFonts.outfit(
                                       color: AppTheme.cream,
                                       fontSize: 28,
                                       fontWeight: FontWeight.w600,
@@ -135,8 +135,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                                     gradient: avatarUrl == null
                                         ? const LinearGradient(
                                             colors: [
-                                              Color(0xFFD4B47A),
-                                              Color(0xFF8A6A3A),
+                                              Color(0xFFD8BE8C),
+                                              Color(0xFF9C7A3C),
                                             ],
                                             begin: Alignment.topLeft,
                                             end: Alignment.bottomRight,
@@ -216,7 +216,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                                   children: [
                                     Text(
                                       'YOUR PROGRESS',
-                                      style: GoogleFonts.inter(
+                                      style: GoogleFonts.outfit(
                                         color: AppTheme.fog2,
                                         fontSize: 10,
                                         letterSpacing: 1.0,
@@ -251,7 +251,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                                   children: [
                                     Text(
                                       '${(overallPct * 100).round()}%',
-                                      style: GoogleFonts.inter(
+                                      style: GoogleFonts.outfit(
                                         color: AppTheme.gold,
                                         fontSize: 14,
                                         fontWeight: FontWeight.w700,
@@ -259,7 +259,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                                     ),
                                     Text(
                                       'done',
-                                      style: GoogleFonts.inter(
+                                      style: GoogleFonts.outfit(
                                         color: AppTheme.fog2,
                                         fontSize: 9,
                                       ),
@@ -298,7 +298,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                     children: [
                       Text(
                         'Continue Learning',
-                        style: GoogleFonts.cormorantGaramond(
+                        style: GoogleFonts.outfit(
                           color: AppTheme.cream,
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
@@ -336,7 +336,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                         const SizedBox(height: 12),
                         Text(
                           'Could not load courses.',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.outfit(
                               color: AppTheme.fog, fontSize: 14),
                         ),
                       ],
@@ -366,7 +366,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                             const SizedBox(height: 16),
                             Text(
                               'No courses enrolled yet.',
-                              style: GoogleFonts.cormorantGaramond(
+                              style: GoogleFonts.outfit(
                                 color: AppTheme.cream,
                                 fontSize: 20,
                                 fontWeight: FontWeight.w600,
@@ -375,7 +375,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                             const SizedBox(height: 6),
                             Text(
                               'Contact your instructor to get started.',
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.outfit(
                                   color: AppTheme.fog2, fontSize: 13),
                             ),
                           ],
@@ -440,7 +440,7 @@ class _ProgressRow extends StatelessWidget {
         const SizedBox(width: 7),
         Text(
           label,
-          style: GoogleFonts.inter(color: AppTheme.fog, fontSize: 13),
+          style: GoogleFonts.outfit(color: AppTheme.fog, fontSize: 13),
         ),
       ],
     );
@@ -455,7 +455,7 @@ class _Initial extends StatelessWidget {
   Widget build(BuildContext context) => Center(
         child: Text(
           name.isNotEmpty ? name[0].toUpperCase() : '?',
-          style: GoogleFonts.inter(
+          style: GoogleFonts.outfit(
             color: Colors.white,
             fontWeight: FontWeight.w700,
             fontSize: 17,

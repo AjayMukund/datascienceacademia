@@ -83,7 +83,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   void _showSnack(String msg) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(msg, style: GoogleFonts.inter(color: AppTheme.cream, fontSize: 13)),
+      content: Text(msg, style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
       backgroundColor: AppTheme.surface,
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
@@ -108,7 +108,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             loading: () => const Center(
               child: CircularProgressIndicator(color: AppTheme.gold, strokeWidth: 2),
             ),
-            error: (e, _) => Center(child: Text('$e', style: GoogleFonts.inter(color: AppTheme.fog))),
+            error: (e, _) => Center(child: Text('$e', style: GoogleFonts.outfit(color: AppTheme.fog))),
             data: (p) {
               final name      = p?['name'] as String? ?? 'Student';
               final email     = supabase.auth.currentUser?.email ?? '';
@@ -134,7 +134,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             shape: BoxShape.circle,
                             gradient: avatarUrl == null
                                 ? const LinearGradient(
-                                    colors: [Color(0xFFD4B47A), Color(0xFF8A6A3A)],
+                                    colors: [Color(0xFFD8BE8C), Color(0xFF9C7A3C)],
                                     begin: Alignment.topLeft,
                                     end: Alignment.bottomRight,
                                   )
@@ -166,7 +166,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                         errorWidget: (_, __, ___) => Center(
                                           child: Text(
                                             name.isNotEmpty ? name[0].toUpperCase() : '?',
-                                            style: GoogleFonts.cormorantGaramond(
+                                            style: GoogleFonts.outfit(
                                               color: Colors.white, fontSize: 32, fontWeight: FontWeight.w600,
                                             ),
                                           ),
@@ -175,7 +175,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     : Center(
                                         child: Text(
                                           name.isNotEmpty ? name[0].toUpperCase() : '?',
-                                          style: GoogleFonts.cormorantGaramond(
+                                          style: GoogleFonts.outfit(
                                             color: Colors.white, fontSize: 32, fontWeight: FontWeight.w600,
                                           ),
                                         ),
@@ -209,7 +209,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             controller: _nameCtrl,
                             autofocus: true,
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.cormorantGaramond(
+                            style: GoogleFonts.outfit(
                               color: AppTheme.cream, fontSize: 22, fontWeight: FontWeight.w600,
                             ),
                             decoration: InputDecoration(
@@ -251,7 +251,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       children: [
                         Text(
                           name,
-                          style: GoogleFonts.cormorantGaramond(
+                          style: GoogleFonts.outfit(
                             color: AppTheme.cream, fontSize: 22, fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -266,7 +266,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   const SizedBox(height: 4),
                   Text(
                     email,
-                    style: GoogleFonts.inter(color: AppTheme.fog, fontSize: 13),
+                    style: GoogleFonts.outfit(color: AppTheme.fog, fontSize: 13),
                   ),
                   const SizedBox(height: 4),
                   Container(
@@ -278,7 +278,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ),
                     child: Text(
                       'Student',
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.outfit(
                         color: AppTheme.teal, fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 0.5,
                       ),
                     ),
@@ -328,7 +328,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ),
                       child: Text(
                         'Sign Out',
-                        style: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 15),
+                        style: GoogleFonts.outfit(fontWeight: FontWeight.w600, fontSize: 15),
                       ),
                     ),
                   ),
@@ -336,13 +336,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   const SizedBox(height: 16),
                   Text(
                     'Data Science Academia Pvt. Ltd. · Chennai',
-                    style: GoogleFonts.inter(color: AppTheme.fog2, fontSize: 11),
+                    style: GoogleFonts.outfit(color: AppTheme.fog2, fontSize: 11),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'v1.0.0',
-                    style: GoogleFonts.inter(color: AppTheme.fog2.withOpacity(0.5), fontSize: 10),
+                    style: GoogleFonts.outfit(color: AppTheme.fog2.withOpacity(0.5), fontSize: 10),
                   ),
                 ],
               );
@@ -374,9 +374,9 @@ class _ProfileStat extends StatelessWidget {
           children: [
             Text(icon, style: const TextStyle(fontSize: 22)),
             const SizedBox(height: 6),
-            Text(value, style: GoogleFonts.inter(color: AppTheme.cream, fontSize: 18, fontWeight: FontWeight.w700)),
+            Text(value, style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 18, fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),
-            Text(label, style: GoogleFonts.inter(color: AppTheme.fog2, fontSize: 11)),
+            Text(label, style: GoogleFonts.outfit(color: AppTheme.fog2, fontSize: 11)),
           ],
         ),
       ),
@@ -408,9 +408,9 @@ class _InfoRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: GoogleFonts.inter(color: AppTheme.fog2, fontSize: 10, letterSpacing: 0.4)),
+                Text(label, style: GoogleFonts.outfit(color: AppTheme.fog2, fontSize: 10, letterSpacing: 0.4)),
                 const SizedBox(height: 2),
-                Text(value, style: GoogleFonts.inter(color: AppTheme.cream, fontSize: 13)),
+                Text(value, style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
               ],
             ),
           ),

@@ -178,7 +178,7 @@ class _LessonScreenState extends State<LessonScreen>
   void _showSnack(String msg) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content:
-          Text(msg, style: GoogleFonts.inter(color: AppTheme.cream, fontSize: 13)),
+          Text(msg, style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
       backgroundColor: AppTheme.surface,
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
@@ -224,8 +224,8 @@ class _LessonScreenState extends State<LessonScreen>
               progressColors: const ProgressBarColors(
                 playedColor: AppTheme.gold,
                 handleColor: AppTheme.gold,
-                bufferedColor: Color(0xFF3A3020),
-                backgroundColor: Color(0xFF1E2128),
+                bufferedColor: Color(0xFF4A4530),
+                backgroundColor: Color(0xFF1E3A55),
               ),
             )
           : YoutubePlayer(controller: _dummyCtrl),
@@ -245,12 +245,12 @@ class _LessonScreenState extends State<LessonScreen>
               children: [
                 Text(
                   _currentModule?.title ?? '',
-                  style: GoogleFonts.inter(color: AppTheme.fog, fontSize: 12),
+                  style: GoogleFonts.outfit(color: AppTheme.fog, fontSize: 12),
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
                   'Lesson $lessonNum of $lessonTotal',
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.outfit(
                     color: AppTheme.fog2,
                     fontSize: 10,
                   ),
@@ -285,12 +285,12 @@ class _LessonScreenState extends State<LessonScreen>
                         Text(
                           'Video unavailable for in-app playback.',
                           style:
-                              GoogleFonts.inter(color: AppTheme.fog, fontSize: 13),
+                              GoogleFonts.outfit(color: AppTheme.fog, fontSize: 13),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'The video owner has disabled embedding.',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.outfit(
                               color: AppTheme.fog2, fontSize: 11),
                         ),
                       ],
@@ -313,7 +313,7 @@ class _LessonScreenState extends State<LessonScreen>
                               ? 'Quiz lesson — see content below'
                               : 'No video for this lesson.',
                           style:
-                              GoogleFonts.inter(color: AppTheme.fog, fontSize: 13),
+                              GoogleFonts.outfit(color: AppTheme.fog, fontSize: 13),
                         ),
                       ],
                     ),
@@ -329,7 +329,7 @@ class _LessonScreenState extends State<LessonScreen>
                     children: [
                       Text(
                         lesson.title,
-                        style: GoogleFonts.cormorantGaramond(
+                        style: GoogleFonts.outfit(
                           color: AppTheme.cream,
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
@@ -344,7 +344,7 @@ class _LessonScreenState extends State<LessonScreen>
                             const SizedBox(width: 5),
                             Text(
                               '${lesson.durationMins} min',
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.outfit(
                                   color: AppTheme.fog2, fontSize: 12),
                             ),
                           ],
@@ -411,7 +411,7 @@ class _LessonScreenState extends State<LessonScreen>
                                           _isCompleted
                                               ? 'Completed'
                                               : 'Mark as Complete',
-                                          style: GoogleFonts.inter(
+                                          style: GoogleFonts.outfit(
                                             fontWeight: FontWeight.w600,
                                             fontSize: 15,
                                           ),
@@ -559,7 +559,7 @@ class _NavBtn extends StatelessWidget {
                   Expanded(
                     child: Text(
                       label,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.outfit(
                           color: textColor,
                           fontSize: 12,
                           fontWeight: FontWeight.w500),
@@ -571,7 +571,7 @@ class _NavBtn extends StatelessWidget {
                   Expanded(
                     child: Text(
                       label,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.outfit(
                           color: textColor,
                           fontSize: 12,
                           fontWeight: FontWeight.w500),

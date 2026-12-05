@@ -63,7 +63,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Enrolled! Check your dashboard.',
-              style: GoogleFonts.inter(color: AppTheme.cream, fontSize: 13)),
+              style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
           backgroundColor: AppTheme.surface,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
@@ -76,7 +76,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Could not enroll. Try again.',
-              style: GoogleFonts.inter(color: AppTheme.cream, fontSize: 13)),
+              style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
           backgroundColor: AppTheme.surface,
           behavior: SnackBarBehavior.floating,
         ));
@@ -109,7 +109,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                         children: [
                           Text(
                             'Explore Courses',
-                            style: GoogleFonts.cormorantGaramond(
+                            style: GoogleFonts.outfit(
                               color: AppTheme.cream,
                               fontSize: 26,
                               fontWeight: FontWeight.w600,
@@ -129,7 +129,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                               ),
                               child: Text(
                                 '${list.length}',
-                                style: GoogleFonts.inter(
+                                style: GoogleFonts.outfit(
                                   color: AppTheme.gold,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
@@ -144,7 +144,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                       const SizedBox(height: 4),
                       Text(
                         'Browse and enroll in our programmes',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.outfit(
                             color: AppTheme.fog2, fontSize: 13),
                       ),
                     ],
@@ -184,7 +184,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                           ),
                           child: Text(
                             cat,
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.outfit(
                               color: selected
                                   ? AppTheme.gold
                                   : AppTheme.fog,
@@ -219,7 +219,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                           color: AppTheme.fog2, size: 36),
                       const SizedBox(height: 12),
                       Text('Could not load courses.',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.outfit(
                               color: AppTheme.fog, fontSize: 14)),
                     ],
                   ),
@@ -245,13 +245,13 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                           const SizedBox(height: 12),
                           Text(
                             'No courses in this category.',
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.outfit(
                                 color: AppTheme.fog, fontSize: 14),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'Try running the Supabase SQL to set categories.',
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.outfit(
                                 color: AppTheme.fog2, fontSize: 12),
                             textAlign: TextAlign.center,
                           ),
@@ -379,7 +379,7 @@ class _CourseTile extends StatelessWidget {
                       if (course.category != null)
                         Text(
                           course.category!.toUpperCase(),
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.outfit(
                             color: AppTheme.fog2,
                             fontSize: 9,
                             fontWeight: FontWeight.w600,
@@ -392,7 +392,7 @@ class _CourseTile extends StatelessWidget {
                           padding:
                               const EdgeInsets.symmetric(horizontal: 5),
                           child: Text('·',
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.outfit(
                                   color: AppTheme.fog2, fontSize: 9)),
                         ),
                       if (course.level != null)
@@ -405,7 +405,7 @@ class _CourseTile extends StatelessWidget {
                           ),
                           child: Text(
                             course.level!,
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.outfit(
                               color: levelColor,
                               fontSize: 9,
                               fontWeight: FontWeight.w600,
@@ -419,7 +419,7 @@ class _CourseTile extends StatelessWidget {
                   // Title
                   Text(
                     course.title,
-                    style: GoogleFonts.cormorantGaramond(
+                    style: GoogleFonts.outfit(
                       color: AppTheme.cream,
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
@@ -431,7 +431,7 @@ class _CourseTile extends StatelessWidget {
                     const SizedBox(height: 3),
                     Text(
                       course.description!,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.outfit(
                         color: AppTheme.fog2,
                         fontSize: 11,
                         height: 1.5,
@@ -452,7 +452,7 @@ class _CourseTile extends StatelessWidget {
                         const SizedBox(width: 4),
                         Text(
                           '${course.durationWeeks} weeks',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.outfit(
                               color: AppTheme.fog2, fontSize: 11),
                         ),
                       ],
@@ -476,7 +476,7 @@ class _CourseTile extends StatelessWidget {
                               const SizedBox(width: 4),
                               Text(
                                 'Enrolled',
-                                style: GoogleFonts.inter(
+                                style: GoogleFonts.outfit(
                                   color: AppTheme.teal,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
@@ -517,7 +517,7 @@ class _CourseTile extends StatelessWidget {
                                     children: [
                                       Text(
                                         'Enroll',
-                                        style: GoogleFonts.inter(
+                                        style: GoogleFonts.outfit(
                                           color: AppTheme.gold,
                                           fontSize: 11,
                                           fontWeight: FontWeight.w600,
@@ -547,7 +547,7 @@ class _CourseTile extends StatelessWidget {
     return switch (level?.toLowerCase()) {
       'beginner' => AppTheme.teal,
       'intermediate' => AppTheme.gold,
-      'advanced' => const Color(0xFFE07B6A),
+      'advanced' => const Color(0xFFFF8A80),
       _ => AppTheme.fog,
     };
   }
