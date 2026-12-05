@@ -21,7 +21,7 @@ errors. This file tracks what is still worth doing._
 - ☐ **Supabase custom SMTP** (Authentication → Emails → SMTP, using the Zoho mailbox) → then turn *Confirm email* back on.
 - ☐ **Supabase reset-password email template** — re-paste `admin/email-template-reset.html` (new logo).
 - ☐ **Review drive** — send the review card to past students now; interns around 18–19 Dec 2026.
-- ☐ **Student app** — rebuild `apps/dsa_app` after the logo update and publish.
+- ☐ **Student app** — rebuild `apps/dsa_app` (new logo + brand dark theme + Outfit, 2026-12-05), check every screen for text overflow, then publish.
 
 ### Open — Claude
 
@@ -154,7 +154,7 @@ python tools/indexnow.py                     # after the deploy: tell Bing which
   and are published by Pages (blocked in `robots.txt`); consider a separate repo.
 - ☐ Portal pages (`login.html`, `student/`, `admin/`) still use the old `portal.css` look — restyle
   to the new design system if consistency matters (they are behind sign-in / noindex).
-- ☐ `verify.html` (certificate verification) could get the new header/footer for consistency.
+- ☑ `verify.html` is a normal site page (src/pages/verify.html) since 2026-12-05.
 
 ## 7. Ideas for later
 
