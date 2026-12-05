@@ -2126,6 +2126,33 @@
    }
   }
  },
+ "blog-final-year-ml-project": {
+  "src": "Website Images/Blog - Final-Year ML Project.jpeg",
+  "w": 2752,
+  "h": 1536,
+  "variants": {
+   "480": {
+    "file": "assets/img/blog-final-year-ml-project-480.webp",
+    "w": 480,
+    "h": 268
+   },
+   "720": {
+    "file": "assets/img/blog-final-year-ml-project-720.webp",
+    "w": 720,
+    "h": 402
+   },
+   "960": {
+    "file": "assets/img/blog-final-year-ml-project-960.webp",
+    "w": 960,
+    "h": 536
+   },
+   "1600": {
+    "file": "assets/img/blog-final-year-ml-project-1600.webp",
+    "w": 1600,
+    "h": 893
+   }
+  }
+ },
  "blog-internships-for-cse-students": {
   "src": "Website Images/Blog - Internships for CSE Students.jpeg",
   "w": 2752,
@@ -2175,6 +2202,33 @@
    },
    "1600": {
     "file": "assets/img/blog-llms-in-production-2025-1600.webp",
+    "w": 1600,
+    "h": 893
+   }
+  }
+ },
+ "blog-power-bi-interview-questions": {
+  "src": "Website Images/Blog - Power BI Interview Questions.jpeg",
+  "w": 2752,
+  "h": 1536,
+  "variants": {
+   "480": {
+    "file": "assets/img/blog-power-bi-interview-questions-480.webp",
+    "w": 480,
+    "h": 268
+   },
+   "720": {
+    "file": "assets/img/blog-power-bi-interview-questions-720.webp",
+    "w": 720,
+    "h": 402
+   },
+   "960": {
+    "file": "assets/img/blog-power-bi-interview-questions-960.webp",
+    "w": 960,
+    "h": 536
+   },
+   "1600": {
+    "file": "assets/img/blog-power-bi-interview-questions-1600.webp",
     "w": 1600,
     "h": 893
    }

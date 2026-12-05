@@ -19,7 +19,7 @@ const POSTS = [
   {
     slug: 'power-bi-interview-questions-freshers',
     courses: ['power-bi', 'excel', 'sql'],   // shown as 'Put it into practice'; course pages list this post back
-    cover: 'Website Images/Blog - Power BI vs Tableau.jpeg',   // borrowed cover; swap for its own image later
+    cover: 'Website Images/Blog - Power BI Interview Questions.jpeg',
     title: 'Power BI Interview Questions for Freshers (with Answers That Show Understanding)',
     seoTitle: 'Power BI Interview Questions for Freshers',
     category: 'career',
@@ -120,7 +120,7 @@ const POSTS = [
   {
     slug: 'final-year-machine-learning-project',
     courses: ['machine-learning', 'feature-engineering', 'python', 'p:internship'],   // shown as 'Put it into practice'; course pages list this post back
-    cover: 'Website Images/Blog - Computer Vision Projects.jpeg',   // borrowed cover; swap for its own image later
+    cover: 'Website Images/Blog - Final-Year ML Project.jpeg',
     title: 'How to Choose a Final-Year Machine Learning Project (and 10 Ideas Beyond Computer Vision)',
     seoTitle: 'Final-Year Machine Learning Project Ideas 2026',
     category: 'tutorial',
