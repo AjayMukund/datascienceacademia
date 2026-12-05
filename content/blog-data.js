@@ -15,6 +15,187 @@ const CAT_STYLE = {
 };
 
 const POSTS = [
+  /* ── Power BI interview questions for freshers (Dec 2026) ── */
+  {
+    slug: 'power-bi-interview-questions-freshers',
+    courses: ['power-bi', 'excel', 'sql'],   // shown as 'Put it into practice'; course pages list this post back
+    cover: 'Website Images/Blog - Power BI vs Tableau.jpeg',   // borrowed cover; swap for its own image later
+    title: 'Power BI Interview Questions for Freshers (with Answers That Show Understanding)',
+    seoTitle: 'Power BI Interview Questions for Freshers',
+    category: 'career',
+    catLabel: 'Career',
+    date: '2026-12-05',
+    dateDisplay: 'December 5, 2026',
+    readTime: '9 min read',
+    excerpt: 'The Power BI questions freshers are actually asked — data loading, modelling, DAX, security and the Service — with short answers that show you understand why, not just what. Plus how to prepare in two weeks.',
+    body: `
+<p>Interviews for fresher data analyst and BI roles follow a predictable pattern. The interviewer is not checking whether you memorised a menu path. They want to know whether you understand <strong>how Power BI thinks</strong>: where data comes from, how tables relate, and why a number changes when a slicer moves. The questions below are the ones that come up again and again, grouped the way a real interview usually flows, with answers short enough to say out loud.</p>
+
+<h2>1. The basics</h2>
+<h3>What are the main parts of Power BI?</h3>
+<p><strong>Power BI Desktop</strong> is the free Windows app where you load data, build the model and design reports. The <strong>Power BI Service</strong> (app.powerbi.com) is where reports are published, shared, refreshed and secured. <strong>Power BI Mobile</strong> shows them on phones. An <strong>on-premises data gateway</strong> lets the Service refresh data that lives inside a company network.</p>
+
+<h3>What is the difference between a report and a dashboard?</h3>
+<p>A <strong>report</strong> is built on one semantic model (dataset), can have many pages, and is fully interactive. A <strong>dashboard</strong> exists only in the Service: a single page of tiles pinned from one or more reports, used as a quick overview. Saying "a dashboard can combine tiles from several reports" is the detail interviewers listen for.</p>
+
+<h3>Import, DirectQuery or Live connection?</h3>
+<ul>
+<li><strong>Import</strong> copies the data into Power BI's in-memory engine. Fastest visuals and full DAX, but the data is only as fresh as the last refresh.</li>
+<li><strong>DirectQuery</strong> leaves the data in the source and sends a query for every visual. Always current, but slower and some DAX and Power Query features are limited.</li>
+<li><strong>Live connection</strong> connects to an existing published semantic model or Analysis Services model; you build visuals but not the model.</li>
+</ul>
+<p>A good fresher answer adds the trade-off: "Import by default; DirectQuery when the data is too large or must be near real time."</p>
+
+<h2>2. Power Query</h2>
+<h3>What is Power Query, and what are Applied Steps?</h3>
+<p>Power Query is the data-preparation engine (the "Transform data" window). Every action you take — removing columns, changing types, filtering rows — is recorded as an <strong>Applied Step</strong> written in the M language. On every refresh the steps run again in order, so cleaning is repeatable instead of manual.</p>
+
+<h3>What is query folding?</h3>
+<p>When the source is a database, Power Query tries to translate your steps into a single native query (for example SQL) so the <em>database</em> does the filtering and grouping. That is query folding. It makes refreshes much faster. Some steps break folding; right-click a step and look for <em>View Native Query</em> to check.</p>
+
+<h3>Where should a new column be created — Power Query or DAX?</h3>
+<p>Row-level shaping from one table (splitting names, extracting a year, conditional labels) belongs in Power Query. A DAX calculated column is for cases that need the model's relationships, such as <code>RELATED()</code> from another table. Anything that should respond to filters belongs in a <strong>measure</strong>.</p>
+
+<h2>3. Data modelling</h2>
+<h3>What is a star schema and why does Power BI prefer it?</h3>
+<p>One <strong>fact table</strong> of events or transactions (sales lines with keys and numbers) surrounded by <strong>dimension tables</strong> that describe them (Date, Product, Customer, Store). Relationships run one-to-many from each dimension to the fact. The engine compresses and filters this shape efficiently, DAX stays simple, and users slice by clean descriptive fields.</p>
+
+<h3>Explain relationship cardinality and cross-filter direction.</h3>
+<p>Cardinality says how rows match: <strong>one-to-many</strong> is the normal case (one product, many sales). Cross-filter direction says which way filters flow; the default <strong>single</strong> direction lets the dimension filter the fact. <strong>Both</strong> directions can create ambiguous filter paths and slow reports, so use it only when you understand why you need it.</p>
+
+<h3>Why do you need a date table?</h3>
+<p>Time-intelligence functions such as <code>TOTALYTD</code> and <code>SAMEPERIODLASTYEAR</code> need a table with one row for every date, with no gaps, covering the whole range of your data. You mark it with <em>Mark as date table</em> and relate it to the fact table's date column.</p>
+
+<h2>4. DAX</h2>
+<h3>Calculated column vs measure?</h3>
+<p>A <strong>calculated column</strong> is computed once per row at refresh and stored in the model — use it to slice or filter by. A <strong>measure</strong> is computed at query time for whatever filters are active — use it for anything aggregated, such as Total Sales or Margin %. The fresher mistake is building totals as calculated columns.</p>
+
+<h3>What does CALCULATE do?</h3>
+<p><code>CALCULATE</code> evaluates an expression in a <strong>modified filter context</strong>. <code>CALCULATE([Total Sales], 'Product'[Category] = "Furniture")</code> returns furniture sales no matter which category the visual is showing. It is the most important function in DAX because almost every non-trivial measure changes the filter context.</p>
+
+<h3>Row context vs filter context?</h3>
+<p><strong>Filter context</strong> is the set of filters coming from slicers, visual rows and columns, and <code>CALCULATE</code>. <strong>Row context</strong> means "the current row", and exists in calculated columns and inside iterators such as <code>SUMX</code>. A measure has no row context of its own, which is why <code>Sales[Price] * Sales[Qty]</code> fails as a measure but works inside <code>SUMX(Sales, Sales[Price] * Sales[Qty])</code>.</p>
+
+<h3>SUM vs SUMX?</h3>
+<p><code>SUM</code> adds one column. <code>SUMX</code> iterates a table, evaluates an expression for each row, then adds the results — needed when the value must be calculated per row first, such as price × quantity.</p>
+
+<h3>Why use DIVIDE instead of "/"?</h3>
+<p><code>DIVIDE(numerator, denominator)</code> returns blank (or a value you choose) when the denominator is zero, instead of an error or infinity. Visuals stay clean.</p>
+
+<h3>ALL, ALLEXCEPT, REMOVEFILTERS?</h3>
+<p>All three remove filters. <code>ALL(Product)</code> removes every filter on the Product table — useful for "% of total". <code>ALLEXCEPT(Product, Product[Category])</code> removes all filters except the ones on Category. <code>REMOVEFILTERS</code> is the clearer, filter-only name for the same idea inside <code>CALCULATE</code>.</p>
+
+<h2>5. Security and the Service</h2>
+<h3>What is row-level security (RLS)?</h3>
+<p>Rules that limit which rows a user can see. <strong>Static RLS</strong> hard-codes a filter per role (Role "South" sees Region = "South"). <strong>Dynamic RLS</strong> uses the signed-in user, for example <code>[ManagerEmail] = USERPRINCIPALNAME()</code>, so one role covers every manager. You test it in Desktop with <em>View as</em> and assign people to roles in the Service.</p>
+
+<h3>How does scheduled refresh work?</h3>
+<p>In the Service you set a refresh schedule for the semantic model. Cloud sources refresh directly; on-premises sources need a gateway. The number of scheduled refreshes per day depends on the licence (Pro allows fewer than Premium capacity), so check the current limits for the licence your company uses.</p>
+
+<h2>6. Scenario questions</h2>
+<h3>"The report is slow. What do you check?"</h3>
+<ol>
+<li>Open <strong>Performance Analyzer</strong> to see which visual is slow and whether the time is DAX or rendering.</li>
+<li>Check the model: star schema, unused columns removed, no high-cardinality text in the fact table, no unnecessary bi-directional relationships.</li>
+<li>Check the page: too many visuals means too many queries.</li>
+<li>Check the DAX of the slow measure — nested iterators over large tables are a common cause.</li>
+</ol>
+
+<h3>"A total doesn't equal the sum of the rows. Why?"</h3>
+<p>Because a measure is evaluated again for the total row, in the total's filter context — it does not add up the visible rows. For ratios and distinct counts this is usually correct. If the business wants the sum of the rows, write the measure with an iterator such as <code>SUMX(VALUES(Product[Category]), [Your Measure])</code>.</p>
+
+<h2>How to prepare in two weeks</h2>
+<ul>
+<li><strong>Days 1–4:</strong> build one report end to end from a messy Excel or CSV source: Power Query cleaning, a star schema with a date table, five measures.</li>
+<li><strong>Days 5–9:</strong> practise DAX until you can explain filter context out loud: CALCULATE, time intelligence, % of total, ranking.</li>
+<li><strong>Days 10–12:</strong> publish to the Service, set up RLS for two roles, and make a phone layout.</li>
+<li><strong>Days 13–14:</strong> rehearse these answers and walk through your report in three minutes — what question it answers, how the model is built, one insight it reveals.</li>
+</ul>
+<p>A portfolio report you can explain beats any list of memorised definitions. If you want to go further, Microsoft's <strong>PL-300</strong> certification (Power BI Data Analyst Associate) follows the same topics.</p>
+<p>Our <a href="../courses/power-bi.html">Power BI course</a> builds exactly this kind of portfolio report over six weeks, with every DAX pattern above practised on real data. Compare tools first with <a href="power-bi-vs-tableau.html">Power BI vs Tableau</a>.</p>
+    `
+  },
+
+  /* ── Choosing a final-year ML project (Dec 2026) ── */
+  {
+    slug: 'final-year-machine-learning-project',
+    courses: ['machine-learning', 'feature-engineering', 'python', 'p:internship'],   // shown as 'Put it into practice'; course pages list this post back
+    cover: 'Website Images/Blog - Computer Vision Projects.jpeg',   // borrowed cover; swap for its own image later
+    title: 'How to Choose a Final-Year Machine Learning Project (and 10 Ideas Beyond Computer Vision)',
+    seoTitle: 'Final-Year Machine Learning Project Ideas 2026',
+    category: 'tutorial',
+    catLabel: 'Tutorial',
+    date: '2026-12-05',
+    dateDisplay: 'December 5, 2026',
+    readTime: '9 min read',
+    excerpt: 'A five-question test for picking a machine learning project you can finish in one semester, ten ideas on tabular, text and time-series data with public datasets, and how to write it up so examiners and interviewers take it seriously.',
+    body: `
+<p>Most final-year machine learning projects fail for the same reason: the topic sounded impressive, but there was no usable data, no clear way to measure success, or far more work than one semester allows. Examiners and interviewers can tell within two minutes whether a project was understood or copied. This guide gives you a quick test for choosing well, ten ideas that are not computer vision (we covered those in <a href="computer-vision-projects-final-year.html">10 computer vision project ideas</a>), and a plan to finish on time.</p>
+
+<h2>The five-question test</h2>
+<p>Before you commit, you should be able to answer all five in one sentence each.</p>
+<ol>
+<li><strong>What decision does it support?</strong> "Predict which customers will cancel next month so the retention team can call them" is a project. "Apply deep learning to customers" is not.</li>
+<li><strong>Where is the data, and can you open it this week?</strong> A public dataset you have already downloaded beats a promised company dataset that never arrives.</li>
+<li><strong>How will you measure success?</strong> Name the metric — recall for fraud, MAE for forecasts, F1 for imbalanced text classes — and the simple baseline you must beat.</li>
+<li><strong>What is the smallest version that would still be a good project?</strong> Plan that first; add extensions only after it works.</li>
+<li><strong>Who could be harmed if it is wrong?</strong> Loans, health and hiring projects need a fairness or error-cost discussion. Examiners notice when it is missing.</li>
+</ol>
+
+<h2>Ten ideas beyond computer vision</h2>
+<p>Each idea uses public data and has room for real analysis. Check the dataset's licence and cite it in your report.</p>
+
+<h3>1. Customer churn prediction with cost-aware thresholds</h3>
+<p>Telecom churn data (the IBM Telco Customer Churn sample, widely mirrored on Kaggle). Go beyond accuracy: choose the decision threshold using the cost of a missed churner versus the cost of a retention call.</p>
+
+<h3>2. Credit card fraud detection on highly imbalanced data</h3>
+<p>The ULB credit card fraud dataset (anonymised European transactions, about 0.17% fraud). Compare class weights, resampling and threshold tuning; report precision-recall curves, not accuracy.</p>
+
+<h3>3. Student performance early-warning system</h3>
+<p>The UCI Student Performance dataset (two Portuguese schools). Predict which students need support <em>before</em> final exams, and explain the model's reasons so a teacher could act on them.</p>
+
+<h3>4. Electricity demand forecasting</h3>
+<p>The UCI ElectricityLoadDiagrams dataset (15-minute readings for 370 clients). Compare a seasonal naive baseline, gradient boosting with calendar features, and a simple neural model; evaluate with time-based splits only.</p>
+
+<h3>5. Air-quality forecasting for an Indian city</h3>
+<p>Hourly pollutant readings published by the Central Pollution Control Board (also collected into public Kaggle datasets). Forecast next-day PM2.5 and study how weather and festival dates affect errors.</p>
+
+<h3>6. Crop recommendation with honest uncertainty</h3>
+<p>Soil and climate features with a recommended crop label (public crop-recommendation datasets on Kaggle). The common version reaches suspiciously high accuracy — investigate why, test on shuffled-within-region splits, and say what the model cannot know.</p>
+
+<h3>7. Fake news and claim classification</h3>
+<p>The LIAR dataset of fact-checked political statements (six truthfulness labels). Compare TF-IDF with logistic regression against a small fine-tuned transformer; analyse which claims both get wrong.</p>
+
+<h3>8. Sentiment analysis for Tamil–English code-mixed text</h3>
+<p>Code-mixed comment datasets released through the DravidianLangTech shared tasks. Few projects handle mixed scripts well, which makes this one memorable — and relevant to Indian social-media analytics.</p>
+
+<h3>9. Résumé-to-job matching with embeddings</h3>
+<p>Public job-posting and résumé datasets on Kaggle. Rank candidates for a job with sentence embeddings, compare with keyword matching, and audit whether rankings change when names or colleges are swapped.</p>
+
+<h3>10. Hospital readmission risk</h3>
+<p>The UCI Diabetes 130-US Hospitals dataset (about 100,000 admissions). Predict 30-day readmission, handle messy categorical codes, and discuss what a false negative costs compared with a false positive.</p>
+
+<h2>Projects to avoid — or upgrade</h2>
+<ul>
+<li><strong>Titanic, Iris, MNIST:</strong> fine for learning, too familiar for a final project unless you ask a genuinely new question.</li>
+<li><strong>Boston house prices:</strong> removed from scikit-learn in version 1.2 because of an ethically problematic feature. Use the California housing data or your own city's listings instead.</li>
+<li><strong>"Disease prediction" with 99% accuracy:</strong> usually a sign of leakage or a toy dataset. If you choose health data, spend real effort on validation.</li>
+</ul>
+
+<h2>A one-semester plan</h2>
+<ul>
+<li><strong>Weeks 1–2:</strong> problem statement, data download, exploratory analysis, baseline model.</li>
+<li><strong>Weeks 3–6:</strong> feature engineering and two or three stronger models, all compared with the same cross-validation and metric.</li>
+<li><strong>Weeks 7–9:</strong> error analysis — where does the model fail, and why? This section separates strong projects from average ones.</li>
+<li><strong>Weeks 10–12:</strong> a small demo (Streamlit app or FastAPI endpoint), the report and the presentation.</li>
+</ul>
+
+<h2>Write it up like a professional</h2>
+<p>Your report should answer, in order: the problem and who it helps; the data and its limits; the baseline; what you tried and what worked; the errors that remain; and what you would do next. Put your code on GitHub with a README that someone else can follow. In interviews, this structure — plus one honest sentence about what did not work — is what makes a project stand out.</p>
+<p>Want guidance while you build it? Our <a href="../programmes/internship.html">project-based internships</a> pair you with a supervisor for exactly this kind of work, and the <a href="../courses/machine-learning.html">Machine Learning course</a> covers every step above, from baselines to deployment.</p>
+    `
+  },
+
   /* ── Data science course fees in Chennai (Nov 2026) ── */
   {
     slug: 'data-science-course-fees-chennai',
