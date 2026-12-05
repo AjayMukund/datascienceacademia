@@ -33,6 +33,7 @@ L['excel-w1-l1'] = {
   <tr><td>Ctrl + H</td><td>Find & Replace</td></tr>
   <tr><td>Alt + Enter</td><td>New line within a cell</td></tr>
 </table>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/workbook-structure.svg`, alt:`Four nested levels: a workbook file contains worksheets, a worksheet contains ranges like A1:D10, and a range contains cells like C5`, caption:`Every formula reference is just an address in this hierarchy: <code>Sheet!A1:D10</code>.` },
     { type: 'text', body: `<h3>Freeze Panes</h3>
 <p>When working with large tables, freeze the header row so it stays visible as you scroll. Select the row below your headers (usually row 2), then go to <strong>View → Freeze Panes → Freeze Panes</strong>. To freeze both the top row and left column, click cell B2 first.</p>
 <h3>Worksheet Management</h3>
@@ -159,6 +160,7 @@ L['excel-w1-l4'] = {
   <tr><td>MAX / MIN</td><td>Largest / smallest value</td><td>=MAX(B2:B100)</td></tr>
 </table>
 <p><strong>AutoSum shortcut:</strong> Select a cell below a column of numbers and press <strong>Alt + =</strong> to insert a SUM formula automatically.</p>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/if-iferror.svg`, alt:`Formulas with call-outs: a simple IF, a nested IF for grade bands, and IFERROR replacing a division error with 0`, caption:`IF chooses between two results; IFERROR supplies a fallback when a formula fails.` },
     { type: 'text', body: `<h3>IF — Conditional Logic</h3>
 <p>Syntax: <code>=IF(condition, value_if_true, value_if_false)</code></p>
 <ul>
@@ -212,6 +214,7 @@ L['excel-w1-l5'] = {
   <tr><td>FIND(find, within)</td><td>Position of substring (case-sensitive)</td><td>=FIND(" ",A1) → 6</td></tr>
   <tr><td>SEARCH(find, within)</td><td>Position of substring (case-insensitive)</td><td>=SEARCH("bond",A1) → 7</td></tr>
 </table>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/text-functions.svg`, alt:`Table of text formulas applied to '  DSA-CHN-2025-0042  ': TRIM, LEFT, MID, RIGHT, LOWER, joining with & and TEXT`, caption:`LEFT, MID and RIGHT cut text by position; TRIM first so the positions are where you expect.` },
     { type: 'text', body: `<h3>Cleaning Text</h3>
 <ul>
   <li><code>=TRIM(A1)</code> — removes leading/trailing spaces and reduces internal multiple spaces to one. Essential for imported data.</li>
@@ -257,6 +260,7 @@ L['excel-w2-l1'] = {
   <li>Choose a fill colour → OK.</li>
 </ol>
 <p>This highlights any value appearing more than once. For multi-column duplicate detection (e.g. same customer ID AND date), create a helper column combining both fields: <code>=A2&"|"&B2</code>, then highlight duplicates on that column.</p>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/duplicates.svg`, alt:`Three cards: highlight duplicates with conditional formatting, flag them with COUNTIF, or delete them with Remove Duplicates`, caption:`Flag first with COUNTIF, review, and only then use Remove Duplicates on a copy.` },
     { type: 'text', body: `<h3>Removing Duplicates (Built-in Tool)</h3>
 <ol>
   <li>Click anywhere inside your data table.</li>
@@ -356,6 +360,7 @@ L['excel-w2-l3'] = {
 <h3>Combined: INDEX/MATCH</h3>
 <p>MATCH finds the row number; INDEX uses that number to return the value from any column:</p>
 <code>=INDEX(return_column, MATCH(lookup_value, lookup_column, 0))</code>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/index-match.svg`, alt:`Flow: MATCH finds the position of the product ID, INDEX returns the value at that position from the price column`, caption:`MATCH answers "which row?", INDEX answers "what is in that row of this column?".` },
     { type: 'text', body: `<h3>Advantages Over VLOOKUP</h3>
 <ul>
   <li><strong>Look in any direction</strong> — can return values from a column to the LEFT of the lookup column.</li>
@@ -395,6 +400,7 @@ L['excel-w2-l4'] = {
   <li><code>match_mode</code> — 0=exact (default), -1=exact or next smaller, 1=exact or next larger, 2=wildcard.</li>
   <li><code>search_mode</code> — 1=first to last (default), -1=last to first, 2=binary ascending, -2=binary descending.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/xlookup.svg`, alt:`XLOOKUP formula split into its six arguments with call-outs explaining each`, caption:`Three arguments do most jobs; the optional three handle missing values, approximate matches and search direction.` },
     { type: 'text', body: `<h3>XLOOKUP vs VLOOKUP — Key Differences</h3>
 <table>
   <tr><th>Feature</th><th>VLOOKUP</th><th>XLOOKUP</th></tr>
@@ -447,6 +453,7 @@ L['excel-w2-l5'] = {
   <li>In Source, type values separated by commas OR click the up-arrow and select a range.</li>
   <li>Check "In-cell dropdown" to show the arrow.</li>
 </ol>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/data-validation.svg`, alt:`Table of validation types: list, whole number, date, text length and custom formula, each with an example rule and the bad entry it prevents`, caption:`Validation stops bad data at the point of entry — far cheaper than cleaning it later.` },
     { type: 'text', body: `<h3>Dynamic Drop-Down Lists</h3>
 <p>Point the Source to a named range or an Excel Table column — the list automatically includes new items added to that range. For Excel 365, use <code>=INDIRECT("TableName[ColumnName]")</code> or a named range based on a UNIQUE formula.</p>
 <h3>Dependent (Cascading) Drop-Downs</h3>
@@ -545,6 +552,7 @@ L['excel-w3-l2'] = {
   <li><code>ISTEXT(A1)</code> — TRUE if cell contains text.</li>
   <li><code>ISERROR(A1)</code> — TRUE if cell contains any error.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/and-or-not.svg`, alt:`Table of IF formulas using AND, OR, NOT and IFS, each with when it returns TRUE`, caption:`AND needs every condition, OR needs any one, NOT flips the result — and IFS replaces deep nesting.` },
     { type: 'text', body: `<h3>Nested IF vs IFS</h3>
 <p>Nested IF for grade bands — readable up to about 3 levels:</p>
 <code>=IF(A2>=90,"A", IF(A2>=80,"B", IF(A2>=70,"C", "F")))</code>
@@ -592,6 +600,7 @@ L['excel-w3-l3'] = {
   <li><code>=EDATE(A1, 3)</code> — date 3 months from A1 (handles month-end correctly).</li>
   <li><code>=EOMONTH(A1, 0)</code> — last day of A1's month. EOMONTH(A1, 1) = last day of next month.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/dates-are-numbers.svg`, alt:`Table showing that 1 January 2025 is stored as 45658 and noon as 0.5, with YEAR, subtraction, TEXT, EDATE, EOMONTH and DATEDIF examples`, caption:`Under the formatting, 1 Jan 2025 is the number 45,658 — that is why date arithmetic simply works.` },
     { type: 'text', body: `<h3>Working Days</h3>
 <ul>
   <li><code>=NETWORKDAYS(start, end, [holidays])</code> — count working days (Mon–Fri) between two dates, excluding a holiday list.</li>
@@ -740,6 +749,7 @@ L['excel-w4-l1'] = {
   <tr><td>How is data distributed?</td><td>Histogram, Box plot</td><td>Bar chart (shows totals, not distribution)</td></tr>
   <tr><td>What is the geographic pattern?</td><td>Map chart (Excel 365)</td><td>Table</td></tr>
 </table>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/chart-chooser.svg`, alt:`Table matching questions such as comparing categories, change over time and relationships to column, bar, line, scatter, combo, waterfall and pie charts`, caption:`Start from the question you want answered — the chart type follows from it.` },
     { type: 'text', body: `<h3>Common Chart Type Details</h3>
 <ul>
   <li><strong>Column chart</strong> — vertical bars; best for fewer categories (up to ~10). Use Clustered for comparing groups, Stacked for composition within groups.</li>
@@ -917,6 +927,7 @@ L['excel-w4-l5'] = {
   <li><strong>Secondary area</strong> — supporting detail tables, sparklines, or smaller charts.</li>
   <li><strong>Controls</strong> — slicers, dropdowns for filtering (Week 5).</li>
 </ol>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/dashboard-layout.svg`, alt:`Dashboard layout bands: a top strip with KPI cards, a main chart area, a secondary detail area and filter controls`, caption:`Read order is top-left to bottom-right — put the headline numbers first and the controls where users expect them.` },
     { type: 'text', body: `<h3>KPI Summary Cards</h3>
 <p>Large-number KPI boxes (e.g. "₹19.5M Total Revenue") grab attention immediately. Create them with:</p>
 <ul>
@@ -1057,6 +1068,7 @@ L['excel-w5-l3'] = {
 </ol>
 <p>The new field appears in the Values area and Field List. Format it as Percentage.</p>
 <p><strong>Important:</strong> Calculated Fields always use SUM of the field, regardless of other aggregation settings. <code>= Revenue / Cost</code> means "SUM(Revenue) / SUM(Cost)" — not an average of row-level ratios. Keep this in mind when building ratio metrics.</p>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/calculated-field.svg`, alt:`Two cards comparing a calculated field, a new measure such as margin percent, with a calculated item, a new item such as North plus South`, caption:`Fields add measures; items add members of a field. Ratios in calculated fields are computed from the summed values.` },
     { type: 'text', body: `<h3>Calculated Item</h3>
 <p>A new item added to a Row or Column field, computed from other items in that field. Less common than Calculated Fields.</p>
 <p>Example: add a "North + South" combined region item to the Region field:</p>
@@ -1114,6 +1126,7 @@ L['excel-w5-l4'] = {
   <li>Check all Pivot Tables this slicer should control → OK.</li>
 </ol>
 <p>Now one click filters all connected Pivot Tables and their Pivot Charts simultaneously — the foundation of an interactive dashboard.</p>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/slicers.svg`, alt:`A Region slicer at the top connected to three Pivot Tables, each feeding a chart`, caption:`Connect every Pivot Table to the same slicers and one click filters the whole dashboard.` },
     { type: 'text', body: `<h3>Timeline Filter</h3>
 <p>The Timeline is a date-specific slicer. It shows a visual bar of time periods and lets users drag to select a date range.</p>
 <ol>
@@ -1195,6 +1208,7 @@ L['excel-w6-l1'] = {
   <li><strong>Total row</strong> — toggle with Ctrl+Shift+T; select SUM, COUNT, AVERAGE per column from a dropdown.</li>
   <li><strong>Consistent formatting</strong> — banded rows update automatically as data grows.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/excel-tables.svg`, alt:`Comparison of a plain range using fixed references with an Excel Table using structured references that expand automatically`, caption:`Turn data into a Table first: references, formulas and Pivot sources then grow with the data.` },
     { type: 'text', body: `<h3>Working with Tables Effectively</h3>
 <ul>
   <li><strong>Name your table</strong> — Table Design tab → Table Name. "SalesData" beats "Table3".</li>
@@ -1239,6 +1253,7 @@ L['excel-w6-l2'] = {
   <li>Developer → Stop Recording.</li>
 </ol>
 <p>Run it: Developer → Macros → select → Run, or use the shortcut key.</p>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/macro-recording.svg`, alt:`Five steps: enable the Developer tab, record a named macro, perform the actions, stop recording, save as a macro-enabled .xlsm file`, caption:`Recorded macros replay exactly what you did — choose absolute or relative references before you start.` },
     { type: 'text', body: `<h3>Absolute vs Relative Recording</h3>
 <p>Before recording, choose your reference mode:</p>
 <ul>
@@ -1372,6 +1387,7 @@ L['excel-w6-l4'] = {
   <li><strong>xlsxwriter</strong> — write-only library optimised for creating new, heavily formatted Excel reports. Excellent chart and formatting support. Cannot read existing files.</li>
   <li><strong>pandas</strong> — the standard for data analysis. <code>pd.read_excel()</code> reads Excel to a DataFrame; <code>df.to_excel()</code> writes it back. Uses openpyxl or xlsxwriter as the engine.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/python-excel.svg`, alt:`Three cards comparing pandas, openpyxl and xlsxwriter for reading, editing and writing Excel files`, caption:`pandas for the data, openpyxl to edit an existing workbook, xlsxwriter to build a polished new report.` },
     { type: 'code', lang: 'python', src: `# pip install openpyxl xlsxwriter pandas
 
 import openpyxl
@@ -1485,6 +1501,7 @@ L['excel-w6-l5'] = {
   <li><strong>Dashboard</strong> — KPI cards, charts, slicers, timeline.</li>
   <li><strong>Reference</strong> — lookup tables (region codes, product categories, targets).</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/excel/diagrams/capstone-sheets.svg`, alt:`Flow of the capstone workbook: Raw Data to the Clean Data table to Analysis pivots to the Dashboard; a Reference sheet of lookup tables supports the cleaning`, caption:`Keeping raw data, cleaned data, analysis and presentation on separate sheets makes the dashboard easy to refresh and audit.` },
     { type: 'text', body: `<h3>Step-by-Step Build</h3>
 <h4>Step 1 — Data Cleaning (Clean Data sheet)</h4>
 <ul>

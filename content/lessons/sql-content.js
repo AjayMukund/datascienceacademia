@@ -388,6 +388,7 @@ L['sql-w1-l2'] = {
 <h3>Selecting all columns</h3>
 <p><code>SELECT *</code> means "give me every column". The asterisk is a wildcard:</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/select-anatomy.svg`, alt:`A SELECT query on products with call-outs for column aliases, computed columns and the FROM clause`, caption:`A SELECT lists exactly the columns you want — renamed and calculated as needed — from one table.` },
     { type:'code', lang:'sql', src:`SELECT * FROM customers;`,
       out:` id │ name           │ email               │ city      │ join_date
 ────┼────────────────┼─────────────────────┼───────────┼────────────
@@ -625,6 +626,7 @@ L['sql-w1-l4'] = {
 <p>Without <code>ORDER BY</code>, a database can return rows in <em>any</em> order — the order is not guaranteed and can change with database updates or query plans. Always sort explicitly when order matters.</p>
 <h3>ORDER BY — sorting results</h3>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/order-limit-offset.svg`, alt:`Table showing pages 1 to 3 with LIMIT 3 and OFFSET 0, 3 and 6 returning rows 1 to 3, 4 to 6 and 7 to 9`, caption:`OFFSET skips rows and LIMIT caps how many come back — but only ORDER BY makes the pages consistent.` },
     { type:'code', lang:'sql', src:`-- Most expensive products first
 SELECT name, category, price
 FROM   products
@@ -947,6 +949,7 @@ L['sql-w2-l1'] = {
 <p>Individual rows are data. Aggregates turn data into <em>insight</em>. An aggregate function collapses many rows into a single summary value. This is how you answer questions like "what is our total revenue?" or "how many customers do we have per city?"</p>
 <h3>COUNT — counting rows</h3>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/aggregates.svg`, alt:`Table of COUNT, SUM, AVG, MIN and MAX applied to 1200, 800, NULL and 2000, showing that NULL is ignored`, caption:`Watch the NULLs: <code>AVG</code> divides by the number of non-NULL values, not by the number of rows.` },
     { type:'code', lang:'sql', src:`-- COUNT(*): total number of rows
 SELECT COUNT(*) AS total_customers
 FROM   customers;
@@ -1169,6 +1172,7 @@ L['sql-w2-l3'] = {
 <tr><td style="padding:.4rem .8rem">Can use aggregates?</td><td style="padding:.4rem .8rem">No</td><td style="padding:.4rem .8rem">Yes</td></tr>
 </table>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/where-vs-having.svg`, alt:`Six steps of logical query order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY and LIMIT, with WHERE and HAVING highlighted`, caption:`WHERE runs before grouping and HAVING after it — that is the whole difference.` },
     { type:'code', lang:'sql', src:`-- Cities with more than 1 customer:
 SELECT city, COUNT(*) AS customer_count
 FROM   customers
@@ -1264,6 +1268,7 @@ L['sql-w2-l4'] = {
 <h3>DISTINCT — removing duplicates</h3>
 <p><code>SELECT DISTINCT</code> removes duplicate rows from the result. It operates on the <em>combination</em> of all selected columns — a row is a duplicate only if every column matches another row exactly:</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/distinct-cast.svg`, alt:`Table of DISTINCT, CAST, ROUND, EXTRACT, LOWER and TRIM and ILIKE with example results`, caption:`Most data clean-up in SQL is a handful of functions: DISTINCT, CAST, ROUND, date parts and text functions.` },
     { type:'code', lang:'sql', src:`-- All unique cities in the customers table:
 SELECT DISTINCT city
 FROM   customers
@@ -1428,6 +1433,7 @@ L['sql-w2-l5'] = {
 <p>You now have enough SQL to answer real business questions. This lesson applies everything from Week 2 — COUNT, SUM, AVG, GROUP BY, HAVING, DISTINCT, and CASE WHEN — to produce the kinds of reports data analysts write every day.</p>
 <h3>Report 1: Sales dashboard</h3>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/kpi-report.svg`, alt:`Tree of three KPI reports built from the same tables: monthly sales, product performance and customer value segments`, caption:`Every KPI report follows the same recipe: join what you need, group, aggregate, then label with CASE.` },
     { type:'code', lang:'sql', src:`-- Monthly sales summary:
 SELECT TO_CHAR(order_date, 'Mon-YYYY')          AS month,
        COUNT(*)                                 AS total_orders,
@@ -1574,6 +1580,7 @@ L['sql-w3-l1'] = {
 <h3>Foreign Key (FK)</h3>
 <p>A column in one table that <strong>references the PK of another table</strong>. This is how relationships are expressed. The FK column's value must either match an existing PK value in the referenced table, or be NULL.</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/ecommerce-schema.svg`, alt:`Four table cards — customers, orders, order_items and products — with primary keys and foreign keys showing one-to-many links`, caption:`Foreign keys are the lines between tables: they are exactly the columns you JOIN on.` },
     { type:'code', lang:'sql', src:`-- orders.customer_id is a FK referencing customers.id
 -- This query verifies the relationship exists:
 SELECT o.id AS order_id,
@@ -1651,6 +1658,7 @@ L['sql-w3-l2'] = {
 <p>Think of it as the intersection of two sets.</p>
 <h3>Basic syntax</h3>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/inner-join.svg`, alt:`Rows of orders and customers matched on customer_id; matching pairs appear in the result and a customer without orders does not`, caption:`An INNER JOIN returns one row per matching pair — rows with no partner on the other side drop out.` },
     { type:'code', lang:'sql', src:`-- Join orders with customers — the manual work from lesson 3-1, automated:
 SELECT o.id    AS order_id,
        c.name  AS customer_name,
@@ -1868,6 +1876,7 @@ L['sql-w3-l4'] = {
 <h3>Self Join — a table joining itself</h3>
 <p>Sometimes data has a recursive structure: employees have managers, who are also employees. Categories have parent categories. File systems have parent directories. A <strong>self join</strong> joins a table to itself using two different aliases.</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/self-cross-join.svg`, alt:`Two cards: a self join pairs employees with managers from the same table; a cross join produces every combination of rows`, caption:`A self join compares rows within one table; a cross join builds every combination — use it deliberately, it grows fast.` },
     { type:'code', lang:'sql', src:`-- Show each employee with their manager's name:
 SELECT e.name         AS employee,
        e.salary,
@@ -1966,6 +1975,7 @@ L['sql-w3-l5'] = {
 <p>Real databases have dozens of tables. Being able to join 3, 4, or 5 tables in a single clean query is what separates a functional SQL writer from a proficient one. This lesson works through the patterns you'll write most often in a data role.</p>
 <h3>Pattern 1: The full receipt (4-table join)</h3>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/receipt-join.svg`, alt:`Four tables joined in a chain: customers to orders to order_items to products, each on its foreign key`, caption:`Multi-table joins are a walk along the foreign keys — one JOIN per step.` },
     { type:'code', lang:'sql', src:`-- Complete receipt for a specific order:
 SELECT o.id                                   AS order_id,
        o.order_date,
@@ -2083,6 +2093,7 @@ L['sql-w4-l1'] = {
 <h3>Scalar subquery — returns a single value</h3>
 <p>A scalar subquery produces exactly one row and one column. You can use it anywhere you'd use a single value:</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/subqueries.svg`, alt:`Table of scalar, IN and correlated subqueries with what each returns and an example`, caption:`Scalar subqueries give one value, IN subqueries give a list, and correlated subqueries refer back to the outer row.` },
     { type:'code', lang:'sql', src:`-- Products priced above the overall average:
 SELECT name, price
 FROM   products
@@ -2678,6 +2689,7 @@ L['sql-w4-l5'] = {
 <h3>Challenge 1: Top-N per group</h3>
 <p>A classic interview question: <em>"Show the top 2 products by revenue in each category."</em></p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/window-patterns.svg`, alt:`Table of top-N per group with ROW_NUMBER, month-over-month growth with LAG and running totals with SUM OVER`, caption:`Most analytics questions map to one of these patterns — compute the window in a CTE, then filter outside it.` },
     { type:'code', lang:'sql', src:`WITH product_revenue AS (
     SELECT p.name,
            p.category,
@@ -2905,6 +2917,7 @@ L['sql-w5-l2'] = {
 <h3>Reading EXPLAIN output</h3>
 <p>PostgreSQL returns a tree of operations. Read it from the innermost (most indented) node to the outermost — that's the execution order.</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/explain-plan.svg`, alt:`Plan nodes from top to bottom: HashAggregate, Hash Join, a sequential scan on orders, and a hash built from a scan on customers`, caption:`Read plans from the innermost node outward, and compare estimated with actual rows.` },
     { type:'code', lang:'sql', src:`EXPLAIN SELECT c.name, COUNT(o.id) AS orders
 FROM   customers c
 LEFT   JOIN orders o ON c.id = o.customer_id
@@ -3008,6 +3021,7 @@ L['sql-w5-l3'] = {
 <h3>CREATE VIEW — a saved query</h3>
 <p>A view stores the SQL definition, not the data. Every time you query the view, PostgreSQL runs the underlying SQL:</p>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/view-vs-matview.svg`, alt:`Two cards: a view stores only the query and is always fresh; a materialised view stores results and must be refreshed`, caption:`A view is a saved query; a materialised view is a saved answer that you refresh on a schedule.` },
     { type:'code', lang:'sql', src:`CREATE VIEW customer_order_summary AS
 SELECT c.id,
        c.name,
@@ -3184,6 +3198,7 @@ L['sql-w5-l4'] = {
 <pre class="tl-cmd">pip install psycopg2-binary pandas sqlalchemy</pre>
 <h3>Connecting with psycopg2</h3>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/python-postgres.svg`, alt:`Two cards: psycopg2 for parameterised queries and transactions; pandas with SQLAlchemy for reading query results into DataFrames`, caption:`Use parameters, never string formatting, whenever a value comes from outside your code.` },
     { type:'code', lang:'python', src:`import psycopg2
 
 # Connection string — in production, load from environment variables, not hardcode
@@ -3370,6 +3385,7 @@ L['sql-w5-l5'] = {
 <p>Work through each section in order. Every query builds on the concepts from the week it draws from. Read the problem statement before looking at the solution.</p>
 <h3>Section 1 — Revenue Overview (Weeks 1–2)</h3>
 `},
+    { type:'figure', src:`assets/lessons/sql/diagrams/capstone-sections.svg`, alt:`Four sections of the capstone report: revenue overview, product performance, customer lifetime value and monthly trends`, caption:`Work through the sections in order — each builds on the SQL from the weeks before.` },
     { type:'code', lang:'sql', src:`-- Total revenue, delivered orders, cancellation rate, AOV
 SELECT COUNT(*)                                              AS total_orders,
        SUM(total)                                           AS gross_revenue,

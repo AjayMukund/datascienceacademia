@@ -1404,6 +1404,7 @@ L['aws-w4-l1'] = {
   <li><strong>SageMaker JumpStart</strong> — a model hub with foundation models (Llama, Mistral, Stable Diffusion and many Hugging Face models) and solution templates that can be fine-tuned or deployed to an endpoint in a few clicks.</li>
   <li><strong>Canvas</strong> — no-code AutoML tool for business analysts. Upload data, select target column, AutoML trains and evaluates models, generates predictions.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/sagemaker-studio.svg`, alt:`SageMaker Studio with JupyterLab and Code Editor spaces, JumpStart models, Canvas no-code ML and job management`, caption:`Studio is the front door: you write code in spaces and launch training, pipelines and endpoints from the same place.` },
     { type: 'text', body: `<h3>Setting Up SageMaker Studio</h3>
 <pre><code># SageMaker Studio uses a Domain (per-account/VPC) and User Profiles
 # Setup via Console: SageMaker → Domains → Create Domain
@@ -1634,6 +1635,7 @@ with Run(experiment_name="churn-v2", run_name="xgb-depth5-eta02", sagemaker_sess
 
     # Log artifacts
     run.log_artifact("model", "s3://bucket/models/model.tar.gz")</code></pre>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/experiments-hierarchy.svg`, alt:`Three nested levels: experiment, run or trial, and the steps or trial components inside each run`, caption:`Group runs under one experiment so you can sort them by metric and see which settings won.` },
     { type: 'text', body: `<h3>Comparing Experiments in Studio</h3>
 <p>In SageMaker Studio: Home → Experiments → open your experiment. All trials appear in a table with their hyperparameters and metrics. Select multiple trials → "Add chart" to plot metric comparison. Filter and sort by any metric to identify the best run.</p>
 <h3>SageMaker Debugger</h3>
@@ -2168,6 +2170,7 @@ L['aws-w5-l3'] = {
   <li><strong>Plugins and requirements</strong> — S3 bucket for plugins.zip (custom operators, hooks) and requirements.txt (pip packages). Environment restarts on change.</li>
   <li><strong>Workers</strong> — auto-scaled Fargate containers running Airflow tasks. Scale from 1 to N workers based on task queue depth.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/mwaa-comparison.svg`, alt:`Table comparing Amazon MWAA, self-hosted Airflow and Step Functions on setup, code, operators, cost and best use`, caption:`Already using Airflow? MWAA removes the servers. Starting fresh on AWS? Step Functions may be simpler.` },
     { type: 'text', body: `<h3>Writing a MWAA DAG for ML</h3>
 <pre><code>from airflow import DAG
 from airflow.providers.amazon.aws.operators.glue import GlueJobOperator
@@ -2265,6 +2268,7 @@ L['aws-w5-l4'] = {
   <li><strong>Rule</strong> — a pattern + target. The pattern filters events (by source, detail-type, or any JSON field). The target is what runs when the pattern matches: Lambda, Step Functions, SageMaker Pipeline, SNS, SQS, Kinesis, and 20+ others.</li>
   <li><strong>Schedule</strong> — a cron or rate expression that triggers a target on a time schedule. E.g. trigger a Step Functions ML pipeline every day at 2 AM.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/eventbridge-sns.svg`, alt:`Flow: an AWS event lands on the event bus, a rule matches its pattern, and targets such as Step Functions and SNS run`, caption:`A rule is just a pattern plus targets — when an event matches, every target is triggered.` },
     { type: 'text', body: `<h3>EventBridge Rule Examples for ML</h3>
 <pre><code># Rule: trigger Step Functions when SageMaker training job completes
 {
@@ -2385,6 +2389,7 @@ L['aws-w5-l5'] = {
   <li><strong>Job Definition</strong> — a reusable template: Docker image, vCPU, memory, IAM role, environment variables, mount points, retry strategy.</li>
   <li><strong>Job</strong> — a single execution of a Job Definition. Can be standalone, part of an array job (fan-out: submit 1 job, Batch runs N parallel copies), or part of a dependency graph (Job B waits for Job A).</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/batch-concepts.svg`, alt:`Four AWS Batch concepts: job definition, job or array job, job queue, and compute environment`, caption:`Define the job once, submit many, and let the queue place them on managed (often Spot) compute.` },
     { type: 'text', body: `<h3>Running a Batch ML Job</h3>
 <pre><code>import boto3
 
@@ -2767,6 +2772,7 @@ L['aws-w6-l3'] = {
   <li><strong>Dashboard</strong> — a published, read-only view of an analysis. Shared with users or groups. Supports filters, drill-downs, and cross-visual filtering. Embeddable in web applications via QuickSight Embedding SDK.</li>
   <li><strong>ML Insights</strong> — built-in ML features: anomaly detection and forecasting (both built on the Random Cut Forest algorithm) and contribution analysis (which dimensions drove a change). Added from a visual's menu or the Insights pane.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/quicksight-flow.svg`, alt:`Flow: data source to dataset imported into SPICE, then an analysis, then a published dashboard`, caption:`Datasets prepare data, analyses design visuals, dashboards share them read-only.` },
     { type: 'text', body: `<h3>Connecting QuickSight to Athena</h3>
 <ol>
   <li>QuickSight Console → Datasets → New dataset → Athena</li>
@@ -2855,6 +2861,7 @@ for stream in streams:
     )['events']
     for e in events:
         print(e['message'])</code></pre>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/cost-optimisation.svg`, alt:`Table of AWS cost optimisation actions for training, notebooks, endpoints, storage and visibility`, caption:`Spot training, shutting idle notebooks and right-sized endpoints are the three biggest levers.` },
     { type: 'text', body: `<h3>ML Cost Optimisation on AWS</h3>
 <p>ML workloads can be expensive if not managed carefully. The key levers:</p>
 <ul>
@@ -2944,6 +2951,7 @@ S3 Raw Zone  ──→  EventBridge (daily)  ──→  SageMaker       ──�
                    QuickSight            │
                    Dashboard        SNS Alerts
 </pre>` },
+    { type:'figure', src:`assets/lessons/aws/diagrams/capstone-architecture.svg`, alt:`Four-part architecture: raw data in S3 with Glue and Athena, orchestration with EventBridge, Step Functions and MWAA, SageMaker Pipelines, and a monitored endpoint`, caption:`Each layer hands off to the next — and the approval step in the Model Registry is the gate to production.` },
     { type: 'text', body: `<h3>Phase 1: Data Layer</h3>
 <pre><code># Data Lake Setup
 # S3 zones: raw/ processed/ curated/ models/ monitoring/

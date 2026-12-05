@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lesson — Data Science Academia</title>
 <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
-<link rel="stylesheet" href="../assets/css/portal.css?v=65973c2a">
+<link rel="stylesheet" href="../assets/css/portal.css?v=d36b0193">
 <style>
 /* ── Full-screen lesson layout (overrides portal-body grid) ── */
 html, body { height: 100%; overflow: hidden; }
@@ -270,19 +270,19 @@ html, body { height: 100%; overflow: hidden; }
 <script src="../assets/js/auth-guard.js"></script>
 <script src="../assets/js/portal.js"></script>
 <script src="../assets/js/script.js"></script>
-<script src="../content/lessons/lesson-content.js?v=f97cf75f"></script>
-<script src="../content/lessons/sql-content.js?v=a2d2002d"></script>
+<script src="../content/lessons/lesson-content.js?v=9674878e"></script>
+<script src="../content/lessons/sql-content.js?v=b3cb69a2"></script>
 <script src="../content/lessons/r-content.js?v=f6f36f7d"></script>
-<script src="../content/lessons/ml-content.js?v=f11d4b25"></script>
+<script src="../content/lessons/ml-content.js?v=275bd42b"></script>
 <script src="../content/lessons/dl-content.js?v=65e89325"></script>
-<script src="../content/lessons/fe-content.js?v=001b1d52"></script>
-<script src="../content/lessons/nlp-content.js?v=130c4108"></script>
+<script src="../content/lessons/fe-content.js?v=ed808965"></script>
+<script src="../content/lessons/nlp-content.js?v=0fb6d2c7"></script>
 <script src="../content/lessons/cv-content.js?v=1201e0f2"></script>
-<script src="../content/lessons/excel-content.js?v=89e06d6d"></script>
-<script src="../content/lessons/tableau-content.js?v=fc7fb3b6"></script>
-<script src="../content/lessons/powerbi-content.js?v=a4dac647"></script>
-<script src="../content/lessons/aws-content.js?v=be41a786"></script>
-<script src="../content/lessons/azure-content.js?v=87a036a3"></script>
+<script src="../content/lessons/excel-content.js?v=d3792e4e"></script>
+<script src="../content/lessons/tableau-content.js?v=e4e7c0f1"></script>
+<script src="../content/lessons/powerbi-content.js?v=6a6a0e51"></script>
+<script src="../content/lessons/aws-content.js?v=df24d609"></script>
+<script src="../content/lessons/azure-content.js?v=6ea5f6d6"></script>
 <script src="../content/lessons/dataviz-content.js?v=3785ac12"></script>
 <script src="../content/lessons/llm-content.js?v=97d658ef"></script>
 <script src="../content/lessons/genai-content.js?v=2264bddc"></script>
@@ -427,6 +427,22 @@ function highlight(c, lang){
   }
   return out+escHtml(raw.slice(last));
 }
+/* Tap a lesson figure to see it full size (figures are 760 px wide — too small to read when shrunk onto a phone) */
+document.addEventListener('click', e => {
+  const img = e.target.closest('.tl-fig img');
+  if (!img) return;
+  const ov = document.createElement('div');
+  ov.className = 'tl-fig-zoom';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-label', img.alt || 'Figure');
+  ov.innerHTML = `<button type="button" class="tl-fig-zoom-close" aria-label="Close">✕</button><div class="tl-fig-zoom-scroll"><img src="${img.getAttribute('src')}" alt="${escHtml(img.alt || '')}"></div>`;
+  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = ev => { if (ev.key === 'Escape') close(); };
+  ov.addEventListener('click', ev => { if (ev.target === ov || ev.target.closest('.tl-fig-zoom-close')) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(ov);
+  ov.querySelector('.tl-fig-zoom-close').focus();
+});
 function copyCode(id){
   const el=document.getElementById(id);if(!el)return;
   navigator.clipboard.writeText(el.textContent).then(()=>{

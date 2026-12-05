@@ -128,6 +128,7 @@ L['fe-w1-l2'] = {
 <p>Replace with the column median. Robust to outliers — the right default for right-skewed numeric features like income, house price, or page views. If your column has extreme values, always prefer median over mean.</p>
 <h3>Mode (Frequent-Category) Imputation</h3>
 <p>Replace missing categoricals with the most frequent value. Tends to over-represent already-dominant categories. Acceptable at very low missingness rates (&lt;3%). At higher rates it artificially inflates mode frequency, which can mislead tree-based models that split on category counts.</p>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/simple-imputation.svg`, alt:`Table comparing mean, median, mode and constant imputation with what each fills in, when to use it and its risk`, caption:`Choose the fill value by the column's shape and type — and always learn it from the training split.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 import numpy as np
 from sklearn.impute import SimpleImputer
@@ -456,6 +457,7 @@ L['fe-w1-l5'] = {
   <li><strong>Referential Integrity</strong> — Do foreign keys actually exist in parent tables?</li>
 </ol>
 <p>In a feature engineering context, dimensions 1–4 are most automatable and most impactful.</p>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/data-quality-dimensions.svg`, alt:`Table of seven data quality dimensions with the question each answers and a pandas check`, caption:`Audit before you engineer: completeness, uniqueness, consistency and validity catch most problems.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 import numpy as np
 
@@ -737,6 +739,7 @@ L['fe-w2-l2'] = {
 <h3>The Dummy Variable Trap</h3>
 <p>If you create k binary columns for k categories, you have perfect multicollinearity: knowing the values of k–1 columns tells you the last one exactly. This causes linear models to have infinitely many solutions (singular matrix). The fix: drop one column (<code>drop='first'</code> or <code>drop='if_binary'</code>), leaving k–1 dummies. The dropped category becomes the reference level absorbed into the intercept.</p>
 <p>Tree-based models are immune to multicollinearity, so you can pass all k columns without issue — and sometimes this helps (symmetric splits).</p>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/one-hot.svg`, alt:`Table showing city values Chennai, Delhi and Mumbai turned into three binary columns, with the first column highlighted as the one dropped`, caption:`One column per category; drop one of them for linear models so the columns are not perfectly collinear.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 from sklearn.preprocessing import OneHotEncoder
 import numpy as np
@@ -848,6 +851,7 @@ L['fe-w2-l3'] = {
   <li><strong>Leave-One-Out (LOO) encoding:</strong> During training, encode each row's category using the mean of all <em>other</em> rows in that category, then add Gaussian noise. Eliminates self-leakage.</li>
   <li><strong>Cross-validation target encoding:</strong> Use out-of-fold means from k-fold CV — the sklearn approach.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/target-encoding.svg`, alt:`Table of target encoding for Chennai, Pune and Kochi showing how smoothing pulls rare categories towards the global mean`, caption:`Large categories keep their own mean; tiny ones are shrunk towards the overall average to avoid leakage and overfitting.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 import numpy as np
 from sklearn.preprocessing import TargetEncoder   # sklearn >= 1.3
@@ -950,6 +954,7 @@ L['fe-w2-l4'] = {
   <li>Works well with gradient boosted trees</li>
 </ul>
 <p><strong>Limitation:</strong> Two categories with identical frequency get identical encodings even if they have very different relationships with the target. Frequency encoding collapses any two equally-common categories into the same number — the model cannot distinguish them.</p>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/frequency-hashing.svg`, alt:`Two cards: frequency encoding maps each category to its count; feature hashing maps categories into a fixed number of columns`, caption:`Both keep the column count small for high-cardinality features, at the price of ties or collisions.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 
 from sklearn.datasets import fetch_openml
@@ -1101,6 +1106,7 @@ L['fe-w2-l5'] = {
 <p>Typically, categories representing less than 1–5% of the training set are considered rare. The exact threshold depends on dataset size: in a 10,000-row dataset, 5% = 500 rows (enough to estimate reliably); in a 200-row dataset, 5% = 10 rows (not enough).</p>
 <h3>Strategy 1: Group Rare Labels into "Other"</h3>
 <p>Replace all categories below the frequency threshold with a single "Other" bucket before encoding. The number of unique values shrinks dramatically, and OHE or target encoding can work without bloating.</p>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/rare-labels.svg`, alt:`Four steps: count category frequencies in training data, apply a threshold, replace rare categories with one label, then encode`, caption:`Pooling rare categories cuts noise and column count, and gives unseen categories a safe home.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 
 def group_rare_labels(series, min_freq=0.01, replacement='Rare'):
@@ -1535,6 +1541,7 @@ L['fe-w3-l4'] = {
   <li><strong>Neural networks:</strong> Sensitive through gradient magnitude — outlier targets produce large loss values and unstable gradients.</li>
 </ul>
 <h3>Detection Methods</h3>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/outlier-iqr.svg`, alt:`Four steps of IQR capping: compute quartiles, compute the interquartile range, set fences 1.5 IQR beyond the quartiles, and cap values outside`, caption:`Winsorising keeps every row but limits how far an extreme value can pull the model.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 import numpy as np
 
@@ -1823,6 +1830,7 @@ L['fe-w4-l1'] = {
   <li>When polynomial features improve cross-validation score.</li>
 </ul>
 <p>Tree-based models discover interactions implicitly through split sequences, so adding explicit interactions rarely helps them — and can hurt by bloating the feature space.</p>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/interactions.svg`, alt:`Table of polynomial feature outputs: the original features, their squares and their product as an interaction`, caption:`A product feature lets a linear model say "size matters more when quality is high".` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 import numpy as np
 from sklearn.preprocessing import PolynomialFeatures
@@ -1911,6 +1919,7 @@ L['fe-w4-l2'] = {
   <li><strong>Time-windowed aggregations:</strong> 7-day rolling average, 30-day sum (requires careful temporal handling)</li>
   <li><strong>Entity-level statistics:</strong> seller average rating, product review sentiment average</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/aggregation-features.svg`, alt:`pandas groupby with named aggregations per customer merged back to the main table, with call-outs`, caption:`Aggregations turn many rows of history into a few strong features per entity — computed only from the past.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 import numpy as np
 
@@ -2020,6 +2029,7 @@ L['fe-w4-l3'] = {
     { type: 'text', body: `<h2>The feature-engine Library</h2>
 <p><code>feature-engine</code> is a Python library designed specifically for feature engineering, built to be fully compatible with sklearn pipelines. While sklearn provides basic preprocessors, feature-engine covers transformations that sklearn lacks or handles awkwardly: rare label encoding, monotonic transformations, mathematical combination, cyclical encoding, and more.</p>
 <p>The key advantage is pipeline composability — every transformer in feature-engine follows the fit/transform API and accepts a <code>variables</code> parameter to target specific columns. This makes multi-column pipelines far cleaner than raw sklearn ColumnTransformer chains.</p>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/feature-engine-pipeline.svg`, alt:`Pipeline of feature-engine transformers — imputer, rare label encoder, ordinal encoder, winsorizer — feeding a model`, caption:`Each transformer targets named columns and remembers what it learned, so train and test are treated identically.` },
     { type: 'code', lang: 'python', src: `# Install: pip install feature-engine
 import pandas as pd
 from feature_engine.imputation import MeanMedianImputer, CategoricalImputer, AddMissingIndicator
@@ -2258,6 +2268,7 @@ L['fe-w4-l5'] = {
 <p>The most valuable feature engineering insight rarely comes from automated tools — it comes from understanding the domain. A data scientist who knows that house prices depend on "price per square foot" will create that ratio feature, which captures something that raw area and price individually do not. A fraud analyst who knows that "transaction at 3am on a weekend with a new device" is suspicious will create that composite flag.</p>
 <p>Domain knowledge features work because they encode relationships that actually drive the outcome in the real world. They reduce the amount of data the model needs to discover the relationship on its own.</p>
 <h3>Housing Domain Features</h3>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/domain-feature-patterns.svg`, alt:`Table of ratio, difference, total, binary flag and count feature patterns with housing examples and examples from other domains`, caption:`Domain features are usually a ratio, a difference, a total, a flag or a count — chosen because they mirror what drives the outcome.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 import numpy as np
 
@@ -2624,6 +2635,7 @@ L['fe-w5-l3'] = {
 <p>Embedded methods perform feature selection as part of the model training process. Rather than a separate selection step, regularisation drives less useful features toward zero. This makes them efficient — one model fit does both learning and selection.</p>
 <h3>L1 Regularisation (Lasso)</h3>
 <p>Lasso regression adds a penalty equal to the sum of absolute coefficient values: loss = RSS + α × Σ|βⱼ|. The L1 penalty drives some coefficients to exactly zero, performing automatic feature selection. Features with zero coefficients are effectively excluded from the model. The regularisation strength α controls sparsity — larger α = fewer features retained.</p>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/embedded-selection.svg`, alt:`Three cards comparing Lasso, tree feature importance and permutation importance for selecting features`, caption:`Lasso zeroes coefficients, trees report impurity gains, and permutation importance measures real damage on held-out data.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 import numpy as np
 from sklearn.linear_model import Lasso, LassoCV
@@ -3524,6 +3536,7 @@ L['fe-w6-l4'] = {
   <li><strong>TPOT:</strong> Genetic programming to evolve sklearn pipelines. Slow but finds unusual pipeline structures.</li>
   <li><strong>H2O AutoML:</strong> Enterprise-grade, distributed, produces leaderboards.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/fe/diagrams/automl-tools.svg`, alt:`Table of FLAML, PyCaret, auto-sklearn, TPOT and H2O AutoML with their search approach and best use`, caption:`AutoML is a fast search assistant — it still needs a proper validation design and a baseline to beat.` },
     { type: 'code', lang: 'python', src: `# Needs FLAML — in Colab run once:  !pip install -q flaml
 from flaml import AutoML
 import pandas as pd

@@ -226,6 +226,7 @@ L['tableau-w1-l5'] = {
 <h3>Viz in Tooltip</h3>
 <p>Tableau supports embedding a mini-chart inside a tooltip (Viz in Tooltip). In the tooltip editor, click Insert → Sheets → select a worksheet. When a viewer hovers over a mark, a small chart appears showing detail for that mark's context — e.g. hover over a region bar → tooltip shows a line chart of that region's monthly trend.</p>
 <p>The tooltip sheet is filtered to the hovered mark's context automatically.</p>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/formatting-levels.svg`, alt:`Four formatting levels from most specific to most general: a field on a sheet, the worksheet, field defaults and the workbook`, caption:`Set number formats once as field defaults and fonts at workbook level; override only where a sheet needs it.` },
     { type: 'text', body: `<h3>Formatting in Tableau</h3>
 <p>Tableau has multiple levels of formatting (from most specific to most general):</p>
 <ol>
@@ -322,6 +323,7 @@ L['tableau-w2-l2'] = {
 </ul>
 <h3>Setting Geographic Roles</h3>
 <p>Right-click a field in the Data pane → Geographic Role → assign Country, State/Province, City, Postcode, or Latitude/Longitude. Tableau then knows how to geocode it. If Tableau cannot resolve a location, it adds an "X unknown" indicator in the bottom-right — click it to resolve ambiguous locations manually.</p>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/map-types.svg`, alt:`Three cards comparing symbol maps, filled choropleth maps and density maps in Tableau`, caption:`Pick the map by the data: points and totals → symbols; regional rates → filled; dense points → density.` },
     { type: 'text', body: `<h3>Using Custom Latitude & Longitude</h3>
 <p>If your data has Latitude and Longitude columns:</p>
 <ol>
@@ -511,6 +513,7 @@ L['tableau-w3-l1'] = {
   <tr><td>STR(number)</td><td>Convert to string</td><td>STR([Year]) + " Report"</td></tr>
   <tr><td>INT(str)</td><td>Convert to integer</td><td>INT([Quantity String])</td></tr>
 </table>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/date-functions.svg`, alt:`Table of DATEPART, DATENAME, DATETRUNC, DATEDIFF and DATEADD applied to an order date of 15 March 2025`, caption:`DATETRUNC is the one you will use most — it lets you group sales by month or quarter.` },
     { type: 'text', body: `<h3>Date Functions</h3>
 <ul>
   <li><code>DATEPART('month', [Order Date])</code> — returns numeric month (1–12).</li>
@@ -570,6 +573,7 @@ END</pre>
   WHEN "Standard Class" THEN "Economy"
   ELSE "Unknown"
 END</pre>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/logical-calcs.svg`, alt:`Table comparing IF, IIF, CASE and ZN with an example and when each fits`, caption:`IF handles ranges, IIF handles two outcomes, CASE handles exact matches, and ZN cleans up NULLs.` },
     { type: 'text', body: `<h3>Boolean Logic</h3>
 <p>Use AND, OR, NOT to combine conditions:</p>
 <pre>IF [Region] = "East" AND [Sales] > 5000 THEN "Priority East"
@@ -753,6 +757,7 @@ END
 
 // Dynamic reference line target
 // Create a reference line → set value to the parameter</pre>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/parameters.svg`, alt:`Four steps: create a parameter, show its control, reference it in a calculation, and the view updates when the value changes`, caption:`A parameter only matters once a calculation, filter or reference line uses it.` },
     { type: 'text', body: `<h3>Parameter Actions (Tableau 2019.2+)</h3>
 <p>Parameter actions update a parameter's value when a user interacts with a mark — clicking, hovering, or selecting. This enables sophisticated interactivity without custom coding.</p>
 <p>Dashboard → Actions → Add Action → Change Parameter:</p>
@@ -855,6 +860,7 @@ L['tableau-w4-l2'] = {
   <li><strong>Change Parameter Action</strong> — clicking a mark updates a parameter value. Enables click-to-set filters powered by parameters.</li>
   <li><strong>Change Set Values Action</strong> — clicking adds/removes marks from a set dynamically.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/dashboard-actions.svg`, alt:`Table of six Tableau dashboard actions — filter, highlight, URL, go to sheet, change parameter, change set values — with what each does`, caption:`Actions turn a set of charts into one connected dashboard: a click on one sheet changes the others.` },
     { type: 'text', body: `<h3>Creating a Filter Action</h3>
 <p>Dashboard → Actions → Add Action → Filter.</p>
 <ul>
@@ -904,6 +910,7 @@ L['tableau-w4-l3'] = {
   <li><strong>Top tab</strong> — top/bottom N by an aggregation (e.g., Top 5 Products by Sales).</li>
 </ul>
 <p>Sets made by ticking members stay fixed until you edit them. Condition and Top sets are recomputed when the data changes; like FIXED LODs they are computed <em>before</em> ordinary dimension filters, so add a filter to context if the set should respect it.</p>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/sets.svg`, alt:`Three cards: sets made by picking members, by a condition, or by a top N rule`, caption:`Sets answer "is this member in the group?" — by hand, by rule, or by rank.` },
     { type: 'text', body: `<h3>Using Sets in a View</h3>
 <p>Drag a set to the Colour mark to shade In members one colour and Out members another. Drag it to Filters to show only In members. Drag it to Rows/Columns to create two groups: "In Set" and "Out of Set".</p>
 <p><strong>In/Out Field</strong>: right-click a set → Show In / Out of Set as a computed field, or use set membership directly in calculated fields:</p>
@@ -949,6 +956,7 @@ L['tableau-w4-l4'] = {
   <li><strong>Annotation text box</strong> — an optional floating text box you can add to each point for callout text.</li>
 </ul>
 <p>To add a new point: click <strong>Blank</strong> to start fresh, or click <strong>Duplicate</strong> to copy the current point (preserving sheet state) and then add a highlight or annotation on top.</p>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/story-points.svg`, alt:`Example story with four points moving from context to focus to cause to a recommended action, each with a caption`, caption:`A good story moves from what happened, to where, to why, to what to do — one point at a time.` },
     { type: 'text', body: `<h3>Story Point State</h3>
 <p>Each story point captures the <em>state</em> of the sheets it contains — which filters are active, which marks are highlighted, which parameter values are set. When a viewer navigates to a point, Tableau restores that state.</p>
 <p>This allows a progression like:</p>
@@ -995,6 +1003,7 @@ L['tableau-w4-l5'] = {
 <p>Tableau's <strong>Device Designer</strong> lets you define separate layouts for Desktop, Tablet, and Phone — each with its own arrangement of sheets, objects, and sizes — all from the same underlying data and sheets.</p>
 <h3>Enabling Device-Specific Layouts</h3>
 <p>On a dashboard → click <strong>Device Preview</strong> in the toolbar. The bottom of the screen shows device type buttons. Click <strong>Phone</strong> → click <strong>Add Phone Layout</strong>. Tableau auto-generates a phone layout by stacking your existing sheets vertically. This is a starting point — the auto-layout is rarely ideal.</p>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/device-layouts.svg`, alt:`Three cards for desktop, tablet and phone dashboard layouts with how each should be designed`, caption:`Device layouts rearrange the same sheets for each screen — the phone layout shows only the essentials.` },
     { type: 'text', body: `<h3>Designing for Phone</h3>
 <ul>
   <li><strong>Single-column layout</strong> — one chart per row. Users scroll vertically, not horizontally.</li>
@@ -1098,6 +1107,7 @@ L['tableau-w5-l2'] = {
   <li><strong>Tableau Server</strong> — self-hosted enterprise platform. You control access, user authentication, and data governance. Supports live connections, scheduled refreshes, row-level security, and detailed permission management.</li>
   <li><strong>Tableau Cloud</strong> — Salesforce-hosted SaaS version of Tableau Server. Same features, no infrastructure management. Most organisations new to Tableau start here.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/publishing-options.svg`, alt:`Three cards comparing Tableau Public, Tableau Server and Tableau Cloud for sharing workbooks`, caption:`Tableau Public is for your portfolio — anything on it can be seen and downloaded by anyone.` },
     { type: 'text', body: `<h3>Publishing to Tableau Public</h3>
 <ol>
   <li>File → Save to Tableau Public. You will be prompted to sign in with your Tableau Public account.</li>
@@ -1148,6 +1158,7 @@ L['tableau-w5-l3'] = {
   <li><strong>Live connections to slow sources</strong> — every interaction triggers a round trip to the database.</li>
   <li><strong>Unfiltered joins/blends</strong> — Tableau fetches all rows then joins, which can be enormous.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/performance.svg`, alt:`Table of common causes of slow Tableau dashboards — too many marks, sheets, live connections, heavy calculations, filters, joins — with fixes`, caption:`Record performance first, then attack the biggest cost — usually marks, queries or a slow live connection.` },
     { type: 'text', body: `<h3>Performance Recording</h3>
 <p>Help → Settings and Performance → Start Performance Recording. Interact with your dashboard normally. Stop recording. Tableau opens a new workbook showing a Gantt chart of every event (query, layout calculation, geocoding, rendering) with durations. This tells you exactly which query is slow — target that first.</p>
 <h3>Key Optimisation Techniques</h3>
@@ -1193,6 +1204,7 @@ L['tableau-w5-l4'] = {
   <li>Align and group related charts spatially — the eye follows proximity.</li>
   <li>Limit colour palette to 6–8 colours maximum; beyond that, viewers cannot reliably distinguish categories.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/design-principles.svg`, alt:`Five principles: lead with the insight, reduce cognitive load, choose the right chart, guide the eye, test with users`, caption:`Every design choice should shorten the time between opening the dashboard and understanding the answer.` },
     { type: 'text', body: `<h3>3. Choose the Right Chart Type</h3>
 <ul>
   <li><strong>Bar chart</strong> — comparing categories. Use horizontal bars for long category names.</li>
@@ -1245,6 +1257,7 @@ L['tableau-w5-l5'] = {
   <li>How do sales trend over time, and where does the forecast show risk?</li>
 </ol>
 <p>The dashboard must work on desktop and phone, support interactive filtering, and tell a clear story through a Tableau Story with at least 3 points.</p>` },
+    { type:'figure', src:`assets/lessons/tableau/diagrams/capstone-steps.svg`, alt:`Six capstone steps: prepare data, calculations, worksheets, dashboard, story, publish`, caption:`Build bottom-up — clean data and calculations first, then sheets, then the dashboard and story on top.` },
     { type: 'text', body: `<h3>Step 1 — Data Preparation</h3>
 <p>Connect to Sample - Superstore (Excel). In the Data Source tab:</p>
 <ul>

@@ -379,6 +379,7 @@ L['nlp-w1-l4'] = {
 <p>The Porter Stemmer and Snowball Stemmer are the most common. Snowball (Porter2) is an improvement and supports multiple languages.</p>
 <h3>Lemmatisation</h3>
 <p>Lemmatisation uses vocabulary and morphological analysis to return the dictionary base form (lemma): "running" → "run", "better" → "good", "was" → "be". It requires a Part-of-Speech tag to disambiguate: "meeting" as a noun → "meeting"; as a verb → "meet". Slower than stemming but produces real words and is more linguistically accurate.</p>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/stem-vs-lemma.svg`, alt:`Table comparing Porter stems and lemmas for running, studies, happiness, better and was`, caption:`A stem can be a non-word (<em>studi</em>); a lemma is always a dictionary form, but needs the right part of speech.` },
     { type: 'code', lang: 'python', src: `import nltk
 from nltk.stem import PorterStemmer, SnowballStemmer
 from nltk.stem import WordNetLemmatizer
@@ -486,6 +487,7 @@ L['nlp-w1-l5'] = {
   <li><code>^</code> / <code>$</code> — start / end of string</li>
   <li><code>(?P&lt;name&gt;...)</code> — named capture group</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/regex-building-blocks.svg`, alt:`A compiled regular expression split into parts with call-outs explaining the optional country code, the named group and the digit counts`, caption:`Read a pattern left to right in small pieces — and compile it once when you apply it to a whole dataset.` },
     { type: 'code', lang: 'python', src: `import re
 
 # 1. Extract emails
@@ -862,6 +864,7 @@ L['nlp-w2-l3'] = {
   <li>"side effects" in medical text → important domain phrase</li>
 </ul>
 <p><strong>Trade-off:</strong> Adding bigrams multiplies vocabulary size dramatically. A 20,000-word vocabulary yields potentially 400M bigram combinations, though most never appear. In practice, setting <code>min_df</code> filters rare bigrams effectively, keeping only a few thousand useful ones.</p>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/ngrams.svg`, alt:`Table showing the unigrams, bigrams and trigrams of 'the movie was not good' and what each level captures`, caption:`Bigrams bring back a little word order — enough to tell <em>not good</em> from <em>good</em>.` },
     { type: 'code', lang: 'python', src: `from sklearn.feature_extraction.text import TfidfVectorizer, CountVectorizer
 import pandas as pd
 
@@ -1394,6 +1397,7 @@ L['nlp-w3-l2'] = {
 <p>GloVe builds a word × word co-occurrence matrix C where C[i,j] = how often word j appears within a window of word i across the entire corpus. It then learns vectors u_i and v_j such that: <code>u_i · v_j ≈ log(C[i,j])</code></p>
 <p>The intuition: if "ice" and "steam" both co-occur frequently with "water" but differ in co-occurrence with "solid" vs "gas", their vectors will reflect this relationship. GloVe captures global corpus statistics rather than only local window patterns.</p>
 <p><strong>In practice:</strong> GloVe and Word2Vec produce embeddings of similar quality. GloVe is often preferred because pretrained vectors are widely available (Wikipedia+Gigaword, CommonCrawl) and the training process is reproducible.</p>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/glove-cooccurrence.svg`, alt:`Table of co-occurrence probabilities for solid, gas, water and fashion with ice and steam, showing that the ratio separates the meanings`, caption:`It is the <em>ratio</em> of co-occurrence probabilities, not the raw counts, that carries meaning.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 
 def load_glove(path, dim=100):
@@ -1510,6 +1514,7 @@ L['nlp-w3-l3'] = {
 </ul>
 <p>FastText (Bojanowski et al., 2017) solves this by representing each word as the sum of its character n-gram vectors. "apple" is decomposed into: &lt;ap, app, ppl, ple, le&gt;, &lt;apple&gt;. Each n-gram has a vector; the word vector is their sum. Unseen words can be embedded by summing their character n-gram vectors.</p>
 <p>This makes FastText significantly more robust than Word2Vec for noisy text, morphologically rich languages, and rare words.</p>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/fasttext-subwords.svg`, alt:`Flow: the word where is split into character trigrams, each trigram has a vector, and the vectors are summed into the word vector`, caption:`Because words share pieces, FastText handles rare words, typos and rich morphology that Word2Vec cannot.` },
     { type: 'code', lang: 'python', src: `# pip install fasttext  (or use gensim's FastText implementation)
 from gensim.models import FastText
 from gensim.utils import simple_preprocess
@@ -1934,6 +1939,7 @@ L['nlp-w4-l1'] = {
   <li><strong>ner:</strong> Named entity recogniser — finds PERSON, ORG, GPE, DATE, MONEY, etc.</li>
   <li><strong>lemmatizer:</strong> Reduces tokens to base forms using POS context</li>
 </ol>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/spacy-pipeline.svg`, alt:`Six-step pipeline: tokenizer, tok2vec, tagger, parser, ner, lemmatizer, each adding annotations to the Doc`, caption:`One call runs every component in order; switch off the ones you don't need to process big corpora faster.` },
     { type: 'code', lang: 'python', src: `# pip install spacy && python -m spacy download en_core_web_sm
 import spacy
 
@@ -2249,6 +2255,7 @@ L['nlp-w4-l3'] = {
   <li><strong>DET:</strong> determiners — the, a, this</li>
   <li><strong>PUNCT:</strong> punctuation</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/dependency-parse.svg`, alt:`Table of tokens in 'Google acquired DeepMind in 2014' with POS tags, dependency labels and heads, giving subject, verb and object`, caption:`POS tags say what each word is; the dependency parse says how the words connect — enough to pull out (subject, verb, object) facts.` },
     { type: 'code', lang: 'python', src: `import spacy
 from spacy import displacy
 
@@ -2405,6 +2412,7 @@ L['nlp-w4-l4'] = {
   <li>Chunk parsing and tree representations</li>
   <li>Excellent documentation and teaching materials</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/nltk-toolbox.svg`, alt:`Tree of NLTK features: corpora, frequency analysis, WordNet similarity and chunk parsing`, caption:`Reach for NLTK when you need corpora, WordNet relations or classic chunking — and spaCy for fast production pipelines.` },
     { type: 'code', lang: 'python', src: `import nltk
 nltk.download(['brown','reuters','wordnet','punkt_tab','averaged_perceptron_tagger_eng',
                'stopwords', 'maxent_ne_chunker_tab','words'], quiet=True)
@@ -2537,6 +2545,7 @@ L['nlp-w4-l5'] = {
 <p>Real-world NLP systems almost never use a library out of the box. They need custom components — domain-specific tokenisation rules, specialised entity detectors, custom classification heads, business logic filters. Both spaCy and NLTK support extensible pipelines, but spaCy's architecture makes it particularly clean to build, register, and compose custom components.</p>
 <h3>spaCy Custom Components</h3>
 <p>A spaCy pipeline component is any callable that receives a <code>Doc</code> object and returns a modified <code>Doc</code>. You register it with <code>@Language.component</code>, add it to the pipeline, and it runs automatically on every document processed by <code>nlp(text)</code>.</p>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/spacy-custom-component.svg`, alt:`Code that registers a custom spaCy component, adds an EntityRuler and appends the component, with call-outs`, caption:`A custom component is just a function on the Doc — register it, then <code>add_pipe</code> it where you want it to run.` },
     { type: 'code', lang: 'python', src: `import spacy
 from spacy.language import Language
 from spacy.tokens import Doc, Span, Token
@@ -2994,6 +3003,7 @@ L['nlp-w5-l3'] = {
   <li><strong>Pooling:</strong> Aggregate sequence representations (last state, max pool, mean pool, attention)</li>
   <li><strong>Classification head:</strong> Linear layer(s) → class probabilities</li>
 </ol>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/lstm-classifier.svg`, alt:`Six-step flow of an LSTM classifier from tokenisation and padding through embedding, bidirectional LSTM, max pooling and a linear output layer`, caption:`Each stage reshapes the data for the next: text → ids → vectors → contextual states → one vector → class scores.` },
     { type: 'code', lang: 'python', src: `# Complete LSTM text classifier in PyTorch: tokenise → pad → embed → BiLSTM → max-pool → classify
 import re, collections
 import numpy as np
@@ -3116,6 +3126,7 @@ L['nlp-w5-l4'] = {
   <li><strong>Decoder:</strong> Receives the context vector as its initial hidden state and generates the output sequence token by token. At each step it also takes its own previous output as input (auto-regressive).</li>
 </ul>
 <p><strong>Bottleneck problem:</strong> The entire input must be compressed into a single context vector. For long sequences, information is lost. This motivated the attention mechanism (next lesson).</p>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/seq2seq.svg`, alt:`Flow: an encoder LSTM compresses the input into a context vector, which starts a decoder LSTM that generates the output until end of sequence`, caption:`The context vector is the only bridge between encoder and decoder — which is exactly the bottleneck attention removes.` },
     { type: 'code', lang: 'python', src: `import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -3588,6 +3599,7 @@ L['nlp-w6-l3'] = {
 <p>BERT's power comes from fine-tuning: take the pretrained model and add a small task-specific head (usually just a linear layer), then train the entire system end-to-end on your labelled data. Because BERT already knows language deeply, you need far less task-specific data — often just a few hundred labelled examples are sufficient for strong performance.</p>
 <h3>Classification Architecture</h3>
 <p>For classification, add a linear layer on top of the [CLS] token representation: <code>logits = W × CLS + b</code>. The [CLS] token is designed to aggregate sequence-level information during pretraining. Fine-tune with a low learning rate (2e-5 to 5e-5) to prevent "catastrophic forgetting" of pretrained knowledge.</p>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/bert-finetune.svg`, alt:`Flow from tokenising with CLS and SEP through the BERT encoder to the CLS vector, a new linear head, and end-to-end training`, caption:`Only the small head is new — fine-tuning gently adjusts all of BERT's weights for your task.` },
     { type: 'code', lang: 'python', src: `import torch
 from transformers import (BertTokenizer, BertForSequenceClassification,
                             TrainingArguments, Trainer, DataCollatorWithPadding)
@@ -3714,6 +3726,7 @@ L['nlp-w6-l4'] = {
 <p>Knowledge distillation produces a 40% smaller, 60% faster model that retains 97% of BERT-base performance. The student model is trained to mimic the teacher's output distributions. Ideal for production where inference speed and memory matter.</p>
 <h3>ALBERT (A Lite BERT)</h3>
 <p>Reduces parameters by: (1) factorising the embedding matrix into smaller matrices, (2) sharing weights across all transformer layers. ALBERT-xxlarge outperforms BERT-large with fewer parameters — but is not faster at inference since depth is unchanged.</p>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/bert-variants.svg`, alt:`Three cards comparing RoBERTa, DistilBERT and ALBERT on how they were trained or compressed and when to use each`, caption:`Pick by constraint: RoBERTa for accuracy, DistilBERT for speed, ALBERT for memory — or a domain model for specialised text.` },
     { type: 'code', lang: 'python', src: `from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import torch
 
@@ -3813,6 +3826,7 @@ L['nlp-w6-l5'] = {
 <h3>SBERT Architecture</h3>
 <p>Two identical BERT encoders (shared weights) process two sentences simultaneously. The output embeddings are compared using cosine similarity, and the network is trained with contrastive loss to pull similar sentences together and push dissimilar ones apart.</p>
 <p>The resulting embeddings can be precomputed and stored — at query time, find nearest neighbours with cosine similarity or FAISS approximate nearest neighbour search.</p>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/semantic-search.svg`, alt:`Flow: documents are encoded and indexed offline, a query is encoded, cosine similarity finds the nearest documents`, caption:`Embeddings match meaning, not keywords — a query can find documents that share no words with it.` },
     { type: 'code', lang: 'python', src: `from sentence_transformers import SentenceTransformer, util
 import torch
 
@@ -3969,6 +3983,7 @@ L['nlp-w7-l1'] = {
   <li>ROUGE-2: bigram overlap.</li>
   <li>ROUGE-L: longest common subsequence.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/summarisation.svg`, alt:`Two cards: extractive summarisation copies top-ranked sentences; abstractive summarisation generates new text with BART, T5 or Pegasus`, caption:`Extractive methods choose sentences; abstractive models write new ones — more fluent, but they need fact-checking.` },
     { type: 'code', lang: 'python', src: `# ── Extractive: TextRank with sumy ──────────────────────────────────────────
 from sumy.parsers.plaintext import PlaintextParser
 from sumy.nlp.tokenizers import Tokenizer
@@ -4050,6 +4065,7 @@ L['nlp-w7-l2'] = {
   <li><strong>Domain shift:</strong> a model trained on news performs poorly on legal or medical text. Fine-tune on domain-specific parallel data.</li>
   <li><strong>Evaluation:</strong> BLEU score measures n-gram precision against human references but correlates imperfectly with human judgement.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/mt-history.svg`, alt:`Timeline of machine translation: rule-based, statistical, neural RNN with attention, and Transformer models`, caption:`Modern MT is a Transformer encoder–decoder trained on millions of sentence pairs.` },
     { type: 'code', lang: 'python', src: `# ── Translation with Helsinki-NLP opus-mt ───────────────────────────────────
 from transformers import pipeline
 
@@ -4235,6 +4251,7 @@ L['nlp-w7-l4'] = {
   <li><strong>Domain shift:</strong> a model trained on movie reviews may underperform on financial news — fine-tune on domain data or use domain-specific models (FinBERT).</li>
   <li><strong>Negation and sarcasm:</strong> "not bad at all" is positive; sarcasm requires broader context.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/sentiment-approaches.svg`, alt:`Three cards comparing lexicon-based VADER, TF-IDF with logistic regression, and fine-tuned BERT for sentiment`, caption:`Start with a lexicon or TF-IDF baseline; move to a fine-tuned Transformer when accuracy matters.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 from transformers import pipeline
@@ -4528,6 +4545,7 @@ L['nlp-w8-l1'] = {
   <tr><td>Monitoring</td><td>Prometheus + Grafana, Evidently AI</td></tr>
   <tr><td>CI/CD</td><td>GitHub Actions, MLflow, DVC</td></tr>
 </table>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/nlp-serving-patterns.svg`, alt:`Three cards: synchronous REST, asynchronous queue and streaming patterns for serving NLP models`, caption:`The serving pattern follows the use case: interactive requests, bulk background work, or streamed generation.` },
     { type: 'code', lang: 'python', src: `# ── Docker-ready project layout ──────────────────────────────────────────────
 """
 nlp-service/
@@ -4621,6 +4639,7 @@ L['nlp-w8-l2'] = {
 </ul>
 <h3>Concurrency Model</h3>
 <p>FastAPI is async (ASGI), but most ML frameworks (PyTorch, HuggingFace) are synchronous. Run inference in a thread pool using <code>asyncio.get_event_loop().run_in_executor()</code>, or simply define the endpoint with <code>def</code> instead of <code>async def</code> — FastAPI then runs it in a thread pool automatically. (<code>BackgroundTasks</code> is different: it runs work <em>after</em> the response is sent.)</p>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/fastapi-nlp-service.svg`, alt:`Flow inside a FastAPI service: load the model at startup, validate input with Pydantic, run inference in a thread pool, return a structured response`, caption:`Load once, validate early, keep blocking model calls off the event loop, and return the model version with every answer.` },
     { type: 'code', lang: 'python', src: `# app/main.py — full production FastAPI NLP service
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
@@ -4928,6 +4947,7 @@ L['nlp-w8-l4'] = {
   <li><strong>WhyLogs / whylabs:</strong> lightweight statistical profiles logged per batch.</li>
   <li><strong>Prometheus + Grafana:</strong> infrastructure and custom business metrics.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/nlp-monitoring.svg`, alt:`Four monitoring layers: infrastructure metrics, input data statistics, prediction distribution, and quality against ground truth`, caption:`Watch all four layers — infrastructure alerts won't tell you the model has started making worse predictions.` },
     { type: 'code', lang: 'python', src: `# ── Prometheus metrics in FastAPI ───────────────────────────────────────────
 from prometheus_client import Counter, Histogram, Gauge, generate_latest, CONTENT_TYPE_LATEST
 from fastapi import FastAPI, Response
@@ -5067,6 +5087,7 @@ Raw Reviews (CSV)
   <li><strong>Async API:</strong> heavy processing runs in a background task triggered by a POST to <code>/ingest</code>; clients poll <code>/status/{job_id}</code>.</li>
   <li><strong>ONNX for sentiment:</strong> quantised INT8 ONNX model for 3× faster sentiment inference at scale.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/nlp/diagrams/capstone-architecture.svg`, alt:`Stacked architecture from raw review CSV through preprocessing, batched multi-task inference, BERTopic, a results database and a FastAPI dashboard API`, caption:`Each stage writes its results for the next — the same shape as most production NLP systems.` },
     { type: 'code', lang: 'python', src: `# ── pipeline.py — batch processing ─────────────────────────────────────────
 import pandas as pd, sqlite3, uuid, time
 from transformers import pipeline as hf_pipeline

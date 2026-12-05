@@ -465,3 +465,12 @@ a.att-banner:hover{border-color:var(--teal);}
 .tl-tip strong .ico,.tl-warn strong .ico,.tl-exercise-label .ico{margin-right:.2rem;}
 .portal-btn .ico,.portal-btn-ghost .ico{margin-right:.15rem;}
 .tl-meta-dur{white-space:nowrap;display:inline-flex;align-items:center;gap:.3rem;}
+
+/* Lesson figures: tap to enlarge (overlay scrolls sideways on phones, pinch-zoom works) */
+.tl-fig img{cursor:zoom-in;}
+.tl-fig-zoom{position:fixed;inset:0;z-index:2000;background:rgba(16,38,61,.82);display:flex;align-items:center;justify-content:center;padding:3.5rem 0 1rem;}
+.tl-fig-zoom-scroll{max-width:100%;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 1rem;}
+.tl-fig-zoom-scroll img{display:block;width:auto;max-width:none;height:auto;background:#fff;border-radius:10px;}
+@media (min-width:900px){.tl-fig-zoom-scroll img{max-width:min(1200px,calc(100vw - 4rem));width:100%;}}
+.tl-fig-zoom-close{position:absolute;top:.8rem;right:1rem;width:40px;height:40px;border-radius:50%;border:1px solid rgba(246,243,236,.4);background:rgba(16,38,61,.6);color:#F6F3EC;font-size:1.1rem;cursor:pointer;}
+@media (max-width:640px){.tl-fig figcaption::after{content:" · Tap the figure to enlarge";white-space:nowrap;}}

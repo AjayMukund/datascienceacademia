@@ -75,6 +75,7 @@ L['powerbi-w1-l2'] = {
   <li><strong>Filters pane</strong> (right, below Visualizations) — visual-level, page-level, and report-level filters. Can be locked or hidden from viewers.</li>
   <li><strong>Fields pane</strong> (far right) — all tables, columns, and measures from the data model. Drag fields to the canvas or Visualizations pane to build charts.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/desktop-views.svg`, alt:`Three cards: Report view for building visuals, Data or Table view for inspecting rows, Model view for relationships`, caption:`Report view is for building, Data view for checking, Model view for connecting tables.` },
     { type: 'text', body: `<h3>Data View</h3>
 <p>Shows the data inside your model as a spreadsheet-like grid. Use it to:</p>
 <ul>
@@ -123,6 +124,7 @@ L['powerbi-w1-l3'] = {
   <li><strong>Azure</strong>: Azure SQL, Blob Storage, Data Lake, Synapse Analytics, Cosmos DB.</li>
   <li><strong>Other</strong>: Web (scrape HTML tables), OData, REST APIs (via blank query), Python/R scripts.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/get-data.svg`, alt:`Tree of Power BI data connectors grouped into file, database, online and Azure, and other sources`, caption:`Choose "Transform data" rather than "Load" when the source needs cleaning first.` },
     { type: 'text', body: `<h3>Connecting to Excel</h3>
 <p>Get data → Excel workbook → browse to the .xlsx file → Navigator dialog shows all sheets and named tables. Best practice: import named <strong>Tables</strong> (not raw sheets) because:</p>
 <ul>
@@ -167,6 +169,7 @@ L['powerbi-w1-l4'] = {
   <li><strong>Data preview</strong> (centre) — first 1,000 rows of the query after all steps have been applied.</li>
   <li><strong>Query Settings pane</strong> (right) — Name of the query at the top, and the <strong>Applied Steps</strong> list below.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/power-query-steps.svg`, alt:`M code of four applied steps — source, navigation, changed type, filtered rows — with call-outs for each`, caption:`Power Query records your clicks as repeatable M steps, so every refresh cleans the data the same way.` },
     { type: 'text', body: `<h3>Applied Steps</h3>
 <p>Every action you take in Power Query adds a step to the Applied Steps list. Steps are executed top to bottom, each one transforming the output of the previous step. You can:</p>
 <ul>
@@ -337,6 +340,7 @@ L['powerbi-w2-l2'] = {
   <li><strong>By Uppercase/Lowercase/Digit transition</strong> — useful for camelCase or mixed-format strings.</li>
 </ul>
 <p>Power Query creates new columns (Full Name.1, Full Name.2…) which you then rename. Split replaces the original column — to keep it, right-click it → <strong>Duplicate Column</strong> first and split the copy.</p>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/split-merge-columns.svg`, alt:`Table of Power Query column operations — split by delimiter, split by characters, merge, rename and change type — with before and after values`, caption:`Splitting, merging and typing columns in Power Query happens once, before the data reaches the model.` },
     { type: 'text', body: `<h3>Merging Columns</h3>
 <p>Select two or more columns (Ctrl+click) → Transform → Merge Columns. Choose a separator (space, dash, comma, none, or custom). Power Query concatenates the values and creates a new merged column, replacing the originals.</p>
 <p>Use <strong>Add Column → Merge Columns</strong> to keep the originals and add the merged result as a new column.</p>
@@ -390,6 +394,7 @@ L['powerbi-w2-l3'] = {
   <li><strong>Date columns</strong>: before, after, between, in the previous N days/months, is earliest/latest.</li>
 </ul>
 <p>Selecting multiple values in the checkbox list creates an OR condition (keep rows matching value1 OR value2).</p>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/pq-filter-group.svg`, alt:`Four steps in Power Query: remove unwanted rows, filter, sort, and group by with aggregations`, caption:`Power Query filters are permanent for the model; report filters are views on data that is still there.` },
     { type: 'text', body: `<h3>Home → Remove Rows</h3>
 <ul>
   <li><strong>Remove Top Rows</strong> — remove the first N rows (useful when the first few rows of a file are metadata/headers before the real data).</li>
@@ -510,6 +515,7 @@ L['powerbi-w2-l5'] = {
 [First Name] & " " & [Last Name]</code></pre>
 <pre><code>// Extract year from a date column
 Date.Year([Order Date])</code></pre>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/pq-vs-dax-column.svg`, alt:`Three cards comparing a Power Query custom column, a DAX calculated column and a DAX measure`, caption:`Push row-level work as early as possible (Power Query); keep aggregations in measures.` },
     { type: 'text', body: `<h3>Conditional Column</h3>
 <p>Add Column → Conditional Column. A dialog lets you build if/else rules without writing M:</p>
 <ul>
@@ -768,6 +774,7 @@ L['powerbi-w3-l4'] = {
   <li><code>MIN(column)</code> / <code>MAX(column)</code> — minimum / maximum value.</li>
   <li><code>DISTINCTCOUNT(column)</code> — count of unique values (ignores blanks).</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/dax-aggregations.svg`, alt:`Table of DAX aggregation functions SUM, AVERAGE, COUNT, COUNTA, COUNTROWS, DISTINCTCOUNT and DIVIDE with what each returns`, caption:`The same measure shows a different number in every cell of a visual — because the filter context changes.` },
     { type: 'text', body: `<h3>Writing Your First Measures</h3>
 <pre><code>// Number of order lines (one row per product in an order)
 Order Lines = COUNTROWS(Sales)
@@ -1205,6 +1212,7 @@ RETURN
   <li>Variables are scoped to the measure — they cannot be shared across measures.</li>
   <li>RETURN must be the last statement. Everything after RETURN is the result.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/dax-var-return.svg`, alt:`A DAX measure using VAR for current and prior-year sales and RETURN with DIVIDE, with call-outs`, caption:`Variables turn one long nested formula into named steps — easier to read, test and keep fast.` },
     { type: 'text', body: `<h3>Practical Examples</h3>
 <pre><code>// Without VAR — hard to read, duplicated subexpression
 YoY % (no var) = DIVIDE(
@@ -1599,6 +1607,7 @@ L['powerbi-w5-l4'] = {
   <li><strong>↑ (Drill up)</strong> — returns to the parent level.</li>
   <li><strong>Click a specific mark</strong> (when drill mode is on) — drills down into only that mark's children. Enable by clicking the drill mode toggle (forked arrow icon).</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/drill-down-through.svg`, alt:`Two cards: drill-down moves through a hierarchy within one visual; drill-through opens another page filtered to the selected item`, caption:`Drill-down changes the level inside a visual; drill-through takes the selection to a dedicated detail page.` },
     { type: 'text', body: `<h3>Drill-Through</h3>
 <p>Drill-through navigates from a summary page to a detail page filtered to the selected context. Setup:</p>
 <ol>
@@ -1648,6 +1657,7 @@ L['powerbi-w5-l5'] = {
   <li><strong>Current page</strong>: capture which page is active.</li>
   <li><strong>All visuals / Selected visuals</strong>: whether the bookmark affects all visuals or only selected ones. "Selected visuals" bookmarks are the key to building toggle patterns.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/bookmarks-buttons.svg`, alt:`Four steps: set up a report state, save it as a bookmark, insert a button and link the button's action to the bookmark`, caption:`A bookmark saves a view of the report; a button with a bookmark action lets users switch views with one click.` },
     { type: 'text', body: `<h3>Buttons</h3>
 <p>Insert → Buttons provides a gallery of button types: arrows, Reset, Back, Information, Help, Q&A, Bookmark, Blank and Navigator. Any button can be given an action: Back, Bookmark, Drill through, Page navigation, Q&A or Web URL.</p>
 <p>Assign a bookmark to a button: Format → Action → Type: Bookmark → select a bookmark. When a viewer clicks the button, the bookmark is applied.</p>
@@ -1703,6 +1713,7 @@ L['powerbi-w6-l1'] = {
   <li><strong>Contributor</strong> — publish and edit content, but cannot manage members.</li>
   <li><strong>Viewer</strong> — view content only. Cannot edit or republish.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/service-roles.svg`, alt:`Table of Power BI workspace roles — Viewer, Contributor, Member, Admin — and what each can do`, caption:`Most people who only read reports should be Viewers; reserve Admin for the few who manage the workspace.` },
     { type: 'text', body: `<h3>Reports vs Dashboards in Power BI Service</h3>
 <table>
   <tr><th>Aspect</th><th>Report</th><th>Dashboard</th></tr>
@@ -1891,6 +1902,7 @@ L['powerbi-w6-l4'] = {
   <li><strong>Complex DAX at render time</strong> — expensive measures (nested CALCULATE, iterator-within-iterator) evaluated for every cell in a large matrix.</li>
   <li><strong>High cardinality columns in the model</strong> — columns with millions of unique values (like GUIDs, timestamps) compress poorly and slow relationship traversal.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/star-schema.svg`, alt:`Star schema with a FactSales table connected to DimDate, DimProduct, DimCustomer and DimStore`, caption:`Facts hold the numbers and keys; dimensions hold the words you slice by — the shape Power BI's engine is built for.` },
     { type: 'text', body: `<h3>Model Optimisation</h3>
 <ul>
   <li><strong>Use star schema</strong> — the single most impactful design decision. Narrow fact tables (few columns, mostly foreign keys and measures), wide dimension tables (many descriptive columns, fewer rows).</li>
@@ -1949,6 +1961,7 @@ L['powerbi-w6-l5'] = {
   <li>Are we on track vs the annual sales target?</li>
 </ol>
 <p>The report must support regional managers seeing only their region's data (Dynamic RLS), work on mobile, and refresh daily from the source system.</p>` },
+    { type:'figure', src:`assets/lessons/powerbi/diagrams/capstone-build.svg`, alt:`Six-step capstone build: data model, DAX measures, report pages, interactivity, row-level security, publish with scheduled refresh`, caption:`Model first, measures second, visuals third — then interactivity, security and publishing.` },
     { type: 'text', body: `<h3>Step 1 — Data Model</h3>
 <p>Load the tables from <code>dsa-retail-sales.xlsx</code> and rename them to the names below (double-click a table in the Data pane):</p>
 <ul>

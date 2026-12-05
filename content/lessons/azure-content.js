@@ -78,6 +78,7 @@ L['azure-w1-l2'] = {
   <li><strong>Cloud Shell</strong> — a browser-embedded bash/PowerShell terminal pre-authenticated with your account. Access the Azure CLI and Python SDK without installing anything locally.</li>
   <li><strong>Cost analysis</strong> — built-in cost breakdown by service, resource group, tag, and time period. Set budgets and alerts from the Portal.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/portal-cli-sdk.svg`, alt:`Three cards: Azure Portal for interactive work, Azure CLI for scripting, Python SDK for ML automation`, caption:`Anything you click in the Portal can also be scripted — which is what makes it repeatable.` },
     { type: 'text', body: `<h3>Azure CLI</h3>
 <p>The Azure CLI (<code>az</code>) is a cross-platform command-line tool for scripting Azure operations. Essential for data science automation: provisioning compute, uploading datasets, triggering training runs, and building CI/CD pipelines.</p>
 <pre><code># Authenticate
@@ -629,6 +630,7 @@ az sql db create \\
   --name dsa-mldb \\
   --service-objective S2 \\
   --max-size 10GB</code></pre>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/managed-databases.svg`, alt:`Two cards comparing Azure SQL Database and Azure Database for PostgreSQL`, caption:`Pick by engine: SQL Server compatibility or PostgreSQL — Azure runs the operations either way.` },
     { type: 'text', body: `<h3>Azure Database for PostgreSQL — Flexible Server</h3>
 <p>Fully managed PostgreSQL with Flexible Server offering granular control over maintenance windows, zone-redundant HA, and stop/start to reduce costs. Preferred for Python data science teams due to native PostgreSQL extensions (pgvector, PostGIS, pg_stat_statements — TimescaleDB is not offered on Flexible Server).</p>
 <pre><code># Create PostgreSQL Flexible Server
@@ -881,6 +883,7 @@ L['azure-w2-l4'] = {
   <li><strong>Apache Spark Pool</strong> — managed Spark clusters for big data processing, ML, and data engineering. Integrates with Azure ML, Delta Lake, and Synapse ML library. Auto-scales and auto-pauses.</li>
   <li><strong>Synapse Link</strong> — zero-ETL analytical access to operational data: link Cosmos DB, Dataverse, or SQL Server databases and query them analytically from Synapse without impact on the source system.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/synapse-components.svg`, alt:`Synapse Studio with four components: dedicated SQL pool, serverless SQL pool, Spark pools and pipelines`, caption:`Dedicated pools are for a provisioned warehouse, serverless SQL for ad-hoc queries over the lake, Spark for code.` },
     { type: 'text', body: `<h3>Serverless SQL Pool — Query Your Data Lake</h3>
 <pre><code>-- In Synapse Studio → Develop → SQL Script → Built-in (Serverless SQL Pool)
 
@@ -1209,6 +1212,7 @@ L['azure-w3-l2'] = {
   <li><strong>MLflow</strong> — open-source experiment tracking, model packaging, and model registry built into every Databricks workspace. Log metrics, parameters, and artefacts from any notebook.</li>
   <li><strong>Lakeflow Spark Declarative Pipelines</strong> (formerly Delta Live Tables) — a declarative ETL framework where you define tables in SQL or Python, and Databricks manages execution order, data-quality expectations and orchestration.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/databricks-components.svg`, alt:`Databricks workspace with clusters, notebooks and repos, built-in MLflow, and Lakeflow declarative pipelines`, caption:`Notebooks run on clusters, MLflow tracks the experiments, and Delta tables hold the data.` },
     { type: 'text', body: `<h3>PySpark for ML Feature Engineering</h3>
 <pre><code>from pyspark.sql import SparkSession
 from pyspark.sql.functions import (col, datediff, count, sum as spark_sum,
@@ -1442,6 +1446,7 @@ L['azure-w3-l4'] = {
   <li><strong>HTTP Trigger</strong> — exposes the function as an HTTP endpoint. Build lightweight ML inference APIs backed by Azure ML endpoints.</li>
   <li><strong>Queue Trigger</strong> — processes messages from Azure Storage Queue or Service Bus. Fan-out pattern: a message per item triggers parallel processing.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/functions-triggers.svg`, alt:`Table of Azure Functions trigger types — blob, timer, event hub, HTTP and queue — with when they fire and an example`, caption:`Pick the trigger that matches the event your pipeline waits for — file, schedule, stream, request or message.` },
     { type: 'text', body: `<h3>Blob-Triggered Data Validation Function</h3>
 <pre><code>import azure.functions as func
 import logging, io, json
@@ -1571,6 +1576,7 @@ L['azure-w3-l5'] = {
   <li><strong>HBase</strong> — distributed NoSQL for very wide tables and real-time read/write at petabyte scale. Used for time-series feature storage at scale.</li>
   <li><strong>Interactive Query (LLAP)</strong> — Hive LLAP for sub-second interactive SQL on large datasets. Used by BI tools directly against data lake data.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/hdinsight-vs-databricks.svg`, alt:`Two cards comparing HDInsight's open-source Hadoop ecosystem with Azure Databricks' managed, optimised Spark`, caption:`Choose HDInsight to keep existing Hadoop-ecosystem workloads; choose Databricks for new Spark and ML projects.` },
     { type: 'text', body: `<h3>Creating an HDInsight Spark Cluster</h3>
 <pre><code># Create HDInsight Spark cluster — the default storage here is a Blob account WITHOUT
 # hierarchical namespace (wasbs://); an ADLS Gen2 default needs a managed identity instead of a key
@@ -1837,6 +1843,7 @@ print("AutoML job submitted:", returned_job.name)
 ml_client.jobs.stream(returned_job.name)  # blocks until complete
 best_run = ml_client.jobs.get(returned_job.name)
 print("Best model:", best_run.outputs)</code></pre>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/automl-vs-designer.svg`, alt:`Two cards comparing Azure Automated ML with the drag-and-drop Azure ML Designer`, caption:`AutoML searches for the model; Designer lets you lay the pipeline out visually.` },
     { type: 'text', body: `<h3>AutoML for Time Series Forecasting</h3>
 <pre><code>from azure.ai.ml import automl
 
@@ -1974,6 +1981,7 @@ ml_client.environments.create_or_update(env_custom)
 #     - mlflow
 #     - azureml-mlflow        # lets mlflow log to the Azure ML workspace
 #     - shap</code></pre>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/training-job.svg`, alt:`Flow: a compute cluster and an environment feed a command job, which runs and logs metrics with MLflow`, caption:`Compute says where, the environment says with what, and the command says what to run.` },
     { type: 'text', body: `<h3>Submitting a Training Job</h3>
 <pre><code>from azure.ai.ml import MLClient, command
 from azure.ai.ml import Input
@@ -2366,6 +2374,7 @@ L['azure-w5-l1'] = {
   <tr><td>Document</td><td>Document Intelligence (formerly Form Recognizer), Content Understanding</td><td>Invoice parsing, ID extraction, contract analysis, audio/video extraction</td></tr>
   <tr><td>OpenAI</td><td>Azure OpenAI in Foundry Models</td><td>Chat and reasoning models, embeddings, GPT Image, Whisper</td></tr>
 </table>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/ai-services.svg`, alt:`Table of Azure AI service categories — vision, speech, language, safety, document and OpenAI — with services and use cases`, caption:`Start with a pre-built service; train your own model only when it can't handle your data.` },
     { type: 'text', body: `<h3>Text Analytics — Sentiment, NER & Key Phrases</h3>
 <pre><code>from azure.ai.textanalytics import TextAnalyticsClient
 from azure.core.credentials import AzureKeyCredential
@@ -2496,6 +2505,7 @@ response = client.chat.completions.create(
 )
 # Reasoning models (gpt-5, o-series) reject temperature; cap output with max_completion_tokens, not max_tokens
 print(response.choices[0].message.content)</code></pre>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/azure-openai-models.svg`, alt:`Table of Azure OpenAI model families — GPT chat, reasoning, embeddings, GPT Image, Whisper — and what each is for`, caption:`Pick the smallest model family that does the job; keep the deployment name configurable.` },
     { type: 'text', body: `<h3>Embeddings for Semantic Search & RAG</h3>
 <pre><code>import numpy as np
 from openai import OpenAI
@@ -3170,6 +3180,7 @@ az monitor diagnostic-settings create \\
   --metrics '[{"category":"AllMetrics","enabled":true}]' \\
   --logs '[{"category":"AmlComputeClusterEvent","enabled":true},
            {"category":"AmlRunStatusChangedEvent","enabled":true}]'</code></pre>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/azure-monitor-ml.svg`, alt:`Four monitoring layers for Azure ML: endpoint metrics, training job logs, compute utilisation and quota`, caption:`Watch the endpoint's latency and errors first — users feel those before anything else.` },
     { type: 'text', body: `<h3>Querying Logs with KQL</h3>
 <pre><code>// In Log Analytics → Logs tab → KQL queries
 
@@ -3286,6 +3297,7 @@ L['azure-w6-l3'] = {
   <li><strong>Data discovery</strong> — data scientists search the Purview catalogue (not SharePoint, not Confluence) to find existing datasets, understand their schema and quality, and avoid recreating features already built by another team.</li>
   <li><strong>Regulatory compliance</strong> — GDPR, PDPA, and sector-specific regulations require demonstrating that you know where PII lives, who accessed it, and how it was used in model training.</li>
 </ul>` },
+    { type:'figure', src:`assets/lessons/azure/diagrams/purview.svg`, alt:`Four steps in Purview: map and scan sources, classify sensitive data, catalogue it for search, and trace lineage`, caption:`Governance turns "which data trained this model?" into a lookup rather than an investigation.` },
     { type: 'text', body: `<h3>Purview Core Capabilities</h3>
 <ul>
   <li><strong>Data Map</strong> — automated scanning of registered sources (ADLS Gen2, Azure SQL, Synapse, Power BI, Cosmos DB, on-premises SQL Server, AWS S3, Snowflake). Discovers tables, columns, data types, and samples. Scheduled or on-demand scans.</li>

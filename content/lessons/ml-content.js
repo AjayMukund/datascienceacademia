@@ -191,6 +191,7 @@ L['ml-w1-l3'] = {
 <p><strong>Ordinal Encoding</strong> — Maps categories to integers preserving their order. Correct for ordinal features (small / medium / large → 0 / 1 / 2).</p>
 <p><strong>Target Encoding</strong> — Replaces each category with the mean target value for that category. Powerful for high-cardinality features but must be applied inside cross-validation folds to avoid leakage.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/preprocessing-pipeline.svg`, alt:`ColumnTransformer sending numeric, categorical and ordinal columns through their own imputers, scalers and encoders inside a Pipeline`, caption:`Each column type gets its own preprocessing, and the whole thing fits inside one Pipeline so nothing leaks from the test set.` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 import numpy as np
 from sklearn.pipeline import Pipeline
@@ -718,6 +719,7 @@ L['ml-w2-l2'] = {
 <h3>statsmodels for inference</h3>
 <p>sklearn gives you predictions. statsmodels gives you statistical inference — p-values, confidence intervals, and model diagnostics. Use it when you need to understand <em>which</em> features matter and by how much, not just optimise predictions.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/regression-diagnostics.svg`, alt:`Table of regression diagnostics: coefficients and p-values, R squared and adjusted R squared, VIF, residual plots and Q-Q plots`, caption:`Good predictions are not enough for interpretation — check collinearity and residuals before trusting a coefficient.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd
 from sklearn.datasets import fetch_california_housing
@@ -1618,6 +1620,7 @@ L['ml-w3-l5'] = {
   <li>You have many categorical features — LightGBM handles these natively.</li>
 </ul>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/tree-model-chooser.svg`, alt:`Three cards comparing a single decision tree, a random forest and gradient boosting on interpretability, robustness and accuracy`, caption:`Trade interpretability for accuracy as you move from one tree to a forest to boosting.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd
 import time
@@ -2004,6 +2007,7 @@ L['ml-w4-l4'] = {
 <h3>When to use KNN</h3>
 <p>Use KNN when: the dataset is small (&lt;10,000 samples, fast enough at prediction time); you need a simple, interpretable baseline; the decision boundary is highly irregular; or you're building a prototype quickly. Avoid it when: features are high-dimensional; the dataset is large (prediction is O(n) per sample); or interpretability of coefficients matters.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/weighted-knn.svg`, alt:`Table of three neighbours at distances 0.5, 2.0 and 2.5: uniform voting predicts No, distance weighting predicts Yes`, caption:`With uniform weights every neighbour counts the same; with distance weights the closest neighbour can decide.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd
 from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
@@ -2109,6 +2113,7 @@ L['ml-w4-l5'] = {
 <p>In this lesson we run a fair, systematic comparison of the three classifiers you've learned so far: Logistic Regression, SVM (RBF kernel), and KNN. "Fair" means all models use the same train/test splits, all are properly scaled, and all are tuned with cross-validation rather than default hyperparameters.</p>
 <p>The goal is not to find the "winner" in the abstract — it's to develop intuition for how these models behave differently on different data shapes, and to practice the systematic comparison workflow you'll use on every real project.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/fair-comparison.svg`, alt:`Five steps for a fair model comparison: hold out a test set, build pipelines, use identical cross-validation folds, compare mean and spread, confirm on test`, caption:`Differences between models only mean something when everything else is held constant.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -2849,6 +2854,7 @@ L['ml-w6-l2'] = {
 <h3>Bayesian Optimisation</h3>
 <p>Builds a probabilistic model of how hyperparameter values relate to validation performance, then uses it to choose the next trial intelligently — focusing on promising regions. Libraries: <code>optuna</code> (recommended), <code>scikit-optimize</code>, <code>hyperopt</code>. It usually reaches a good configuration in far fewer trials than grid search.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/search-strategies.svg`, alt:`Three cards comparing grid search, randomized search and Bayesian optimisation for hyperparameter tuning`, caption:`Random search is usually the best first choice; move to Bayesian optimisation when each fit is expensive.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 from scipy.stats import randint, uniform
 from sklearn.ensemble import RandomForestClassifier
@@ -3287,6 +3293,7 @@ L['ml-w7-l1'] = {
 <h3>Extra-Trees (Extremely Randomised Trees)</h3>
 <p>Extra-Trees push randomisation further: instead of finding the optimal split threshold for each feature, they pick a random threshold. This makes individual trees much weaker but dramatically faster to train, and the ensemble is often just as accurate as Random Forest.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/bagging-random-forest.svg`, alt:`Four steps of a random forest: bootstrap samples, random feature subsets at each split, deep trees, and aggregating votes`, caption:`Averaging many different, overfitted trees cancels their errors — that is why the forest beats any one tree.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -3509,6 +3516,7 @@ L['ml-w7-l3'] = {
   <li><strong>GOSS (Gradient-based One-Side Sampling)</strong> — Keeps all samples with large gradients (hard cases) but only a fraction of easy cases. Preserves the signal while reducing computation.</li>
 </ul>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/xgboost-lightgbm.svg`, alt:`Two cards comparing XGBoost's level-wise growth and regularisation with LightGBM's leaf-wise growth and histogram splits`, caption:`XGBoost grows trees level by level; LightGBM grows the most useful leaf first — faster, but easier to overfit.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -3627,6 +3635,7 @@ L['ml-w7-l4'] = {
 <h3>When stacking helps</h3>
 <p>Stacking is most effective when your base models make different kinds of errors — they're diverse. A random forest, an SVM, and a logistic regression will disagree in different regions of the feature space; stacking captures this complementarity. Three identical models produce minimal gain from stacking.</p>
 ` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/stacking.svg`, alt:`Flow: level-0 models produce out-of-fold predictions, a level-1 logistic regression learns from them, and combines the refitted base models into the final prediction`, caption:`Out-of-fold predictions are the key: the meta-learner must learn from honest predictions, not memorised ones.` },
     { type: 'code', lang: 'python', src: `import numpy as np
 from sklearn.ensemble import (RandomForestClassifier, GradientBoostingClassifier,
                                VotingClassifier, StackingClassifier)
@@ -3892,6 +3901,7 @@ L['ml-w8-l2'] = {
   duration_mins: 60,
   sections: [
     { type: 'text', body: `<h2>Building a Production-Ready sklearn Pipeline</h2><p>A production ML pipeline is not a Jupyter notebook — it is a software artefact that must run reliably on new data, be tested, versioned, and maintained. This lesson covers building pipelines that survive contact with production.</p>` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/production-pipeline.svg`, alt:`Five-step flow: custom features, column transformer, model, grid search over the whole pipeline, and saving one pipeline file`, caption:`Everything that touches the data belongs inside the Pipeline — that is what keeps training and serving identical.` },
     { type: 'text', body: `<h3>Why Pipelines?</h3><p>The #1 cause of production ML failures is <strong>training-serving skew</strong>: preprocessing applied manually in a notebook but not replicated at inference time. <code>sklearn.pipeline.Pipeline</code> solves this by bundling every transformation with the model into a single <code>.fit()</code> / <code>.predict()</code> object. Benefits: preprocessing steps are fitted on training data only (no leakage), the entire pipeline is one serialisable object, cross-validation works on the whole pipeline, and new data goes through identical preprocessing automatically.</p>` },
     { type: 'code', lang: 'python', src: `import pandas as pd
 import numpy as np
@@ -4065,6 +4075,7 @@ L['ml-w8-l3'] = {
   duration_mins: 50,
   sections: [
     { type: 'text', body: `<h2>Model Serialisation & Serving</h2><p>A trained model is worthless if it cannot be deployed. This lesson covers how to save, load, version, and serve sklearn pipelines in production environments.</p>` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/serving-options.svg`, alt:`Two cards: a FastAPI endpoint for real-time predictions and a scheduled batch job writing scores to a database`, caption:`Choose real-time only when someone needs the prediction immediately — batch scoring is easier to run and monitor.` },
     { type: 'text', body: `<h3>joblib: The Standard Choice</h3><p><code>joblib</code> is included with scikit-learn and handles numpy arrays efficiently using memory-mapped files. It is the recommended serialisation method for sklearn objects.</p>` },
     { type: 'code', lang: 'python', src: `import joblib
 import json
@@ -4224,6 +4235,7 @@ L['ml-w8-l4'] = {
   duration_mins: 50,
   sections: [
     { type: 'text', body: `<h2>Model Monitoring & Data Drift</h2><p>A model deployed to production begins degrading the moment training ends. The world changes — customer behaviour shifts, new products launch, economic conditions change — and your model silently becomes less accurate. Monitoring is how you find out before it causes damage.</p>` },
+    { type:'figure', src:`assets/lessons/ml/diagrams/drift-types.svg`, alt:`Table of data drift, concept drift, label drift and pipeline drift with examples and how to detect each`, caption:`Monitor inputs, outputs and performance — each kind of drift shows up in a different place.` },
     { type: 'text', body: `<h3>Types of Drift</h3><ul><li><strong>Data drift (covariate shift)</strong>: the distribution of input features X changes. Example: a new marketing campaign attracts younger customers — age distribution shifts.</li><li><strong>Concept drift</strong>: the relationship between X and y changes. Example: customers who used to churn after 3 support tickets now churn after 1 — same features, different outcome pattern.</li><li><strong>Label drift</strong>: the distribution of y changes. Example: seasonally higher churn in summer means the model trained on winter data is systematically wrong.</li><li><strong>Infrastructure drift</strong>: the data pipeline changes — a column is renamed, a feature starts arriving with delay, NULL values appear where they did not before.</li></ul>` },
     { type: 'code', lang: 'python', src: `import numpy as np
 import pandas as pd

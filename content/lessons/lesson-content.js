@@ -21,6 +21,7 @@ L['python-w1-l1'] = {
 <p>Python is a language that reads almost like English. Before we write any code, let's get your environment ready. You have two good options: <strong>VS Code</strong> (recommended for this course — lightweight and powerful) or <strong>Jupyter Notebook</strong> (great for experimenting interactively).</p>
 <p>Download Python from <em>python.org</em> and choose the latest 3.x release. During installation on Windows, tick <strong>"Add Python to PATH"</strong> — this one checkbox saves you a lot of frustration later. Once installed, open a terminal and run:</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/run-python.svg`, alt:`Four steps: write hello.py, run python hello.py in the terminal, the interpreter executes statements top to bottom, output appears`, caption:`A script runs top to bottom, one statement at a time. Keep a script file open and run it from the built-in terminal.` },
     { type:'code', lang:'bash', src:`python --version
 # Expected: Python 3.12.x  (any 3.10+ is fine)` },
     { type:'text', body:`
@@ -322,6 +323,7 @@ L['python-w1-l3'] = {
 <h3>Arithmetic operators</h3>
 <p>Python supports all standard math operations, plus two you might not know:</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/operators.svg`, alt:`Table of Python operator groups with a = 17 and b = 5: a / b is 3.4, a // b is 3, a % b is 2, b ** 2 is 25, a > b is True`, caption:`Every operator family with one worked example. When in doubt about order, add parentheses.` },
     { type:'code', src:`a = 17
 b = 5
 
@@ -487,6 +489,7 @@ L['python-w1-l4'] = {
 <h3>Creating strings</h3>
 <p>Use single quotes, double quotes, or triple quotes. They're all equivalent; choose based on what's inside the string:</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/string-methods.svg`, alt:`Table showing string method calls on '  kavya KRISHNAN  ' and their results, such as strip, title, upper, lower, split and an f-string`, caption:`Strings are immutable: methods hand back a new string, so assign the result (<code>name = name.strip()</code>).` },
     { type:'code', src:`# Single and double quotes are interchangeable
 city = 'Chennai'
 greeting = "Vanakkam!"
@@ -691,6 +694,7 @@ L['python-w1-l5'] = {
 <h2>User Input &amp; Type Casting</h2>
 <p>Every useful program interacts with the world — it takes input and produces output. In Python, the <code>input()</code> function pauses execution, displays a prompt, and waits for the user to type something and press Enter.</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/input-casting.svg`, alt:`Flow: the user types 25, input returns the string '25', int converts it to the number 25, then arithmetic works`, caption:`<code>input()</code> returns text. Cast with <code>int()</code> or <code>float()</code> first — and validate, because users type anything.` },
     { type:'code', src:`name = input("What is your name? ")
 print(f"Hello, {name}! Welcome to DSA.")` },
     { type:'warn', body:`<code>input()</code> <strong>always returns a string</strong>, no matter what the user types. If they type <code>25</code>, Python gives you the string <code>"25"</code>, not the integer <code>25</code>. This is the most common source of beginner bugs.` },
@@ -1160,6 +1164,7 @@ L['python-w2-l3'] = {
 <h2>while Loops, break &amp; continue</h2>
 <p>A <code>while</code> loop keeps running its body as long as its condition is <code>True</code>. Use it when you don't know in advance how many iterations you need — for example, reading user input until it's valid, or running a game until the player quits.</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/while-break-continue.svg`, alt:`Three cards: while repeats while a condition is True; break exits the loop at once; continue skips to the next iteration`, caption:`<code>break</code> ends the loop; <code>continue</code> ends only the current pass.` },
     { type:'code', src:`# Countdown timer
 seconds = 5
 
@@ -1287,6 +1292,7 @@ L['python-w2-l4'] = {
 <h2>Nested Loops &amp; Patterns</h2>
 <p>A nested loop is a loop inside another loop. The inner loop runs completely for every single iteration of the outer loop. They're used whenever you need to work with two-dimensional data — grids, matrices, tables, combinations.</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/nested-loops.svg`, alt:`Code of a 3 by 3 multiplication table with callouts: the outer loop picks a row, the inner loop runs fully for each row, nine prints in total`, caption:`Read nested loops from the outside in: the inner loop restarts every time the outer loop moves on.` },
     { type:'code', src:`# Multiplication table — classic nested loop
 for row in range(1, 5):           # outer: controls the row
     for col in range(1, 5):       # inner: controls the column
@@ -1431,6 +1437,7 @@ L['python-w2-l5'] = {
 <h3>The pattern</h3>
 <p><code>[expression for item in iterable]</code> — read it as: "give me <em>expression</em> for each <em>item</em> in <em>iterable</em>".</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/list-comprehension.svg`, alt:`A for loop that appends even squares and the equivalent list comprehension, with callouts for the expression, loop and filter parts`, caption:`A comprehension is a for loop and an <code>append</code> folded into one expression.` },
     { type:'code', src:`# Traditional loop approach
 squares_loop = []
 for n in range(1, 8):
@@ -1711,6 +1718,7 @@ L['python-w3-l2'] = {
 <h3>Positional arguments — order matters</h3>
 <p>When you call a function, Python matches arguments to parameters <em>by position</em>, left to right. This is the default and most common behaviour:</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/arguments.svg`, alt:`Four calls to calculate_discount showing positional arguments, defaults filling in, and keyword arguments by name`, caption:`Positional arguments match by order, keyword arguments by name, and defaults cover anything you leave out.` },
     { type:'code', src:`def describe_product(name, category, price):
     print(f"[{category}] {name} — price: {price}")
 
@@ -1819,6 +1827,7 @@ L['python-w3-l3'] = {
 <p>Sometimes you don't know in advance how many arguments a function will receive. Python solves this with <code>*args</code> and <code>**kwargs</code> — two conventions for collecting variable numbers of arguments.</p>
 <h3>*args — collect extra positional arguments into a tuple</h3>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/args-kwargs.svg`, alt:`A call to log_event with callouts showing which values become level and message, the tags tuple, the keyword-only timestamp and the metadata dict`, caption:`<code>*args</code> collects leftover positional values into a tuple; <code>**kwargs</code> collects leftover keywords into a dict.` },
     { type:'code', src:`def total_cost(*prices):
     """Accept any number of prices and return their sum."""
     print(f"Received {len(prices)} prices: {prices}")
@@ -1920,6 +1929,7 @@ L['python-w3-l4'] = {
 <h3>Lambda syntax</h3>
 <p><code>lambda parameters: expression</code> — no <code>def</code>, no <code>return</code>, no body block. The expression is automatically returned.</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/lambda-hof.svg`, alt:`Four boxes: a lambda definition, then using it as the key for sorted, with map to transform every item and with filter to keep matching items`, caption:`Functions are values: you can hand one to <code>sorted</code>, <code>map</code> or <code>filter</code> to say <em>how</em> to work.` },
     { type:'code', src:`# A regular function
 def square(x):
     return x ** 2
@@ -2034,6 +2044,7 @@ L['python-w3-l5'] = {
 <h3>Local vs global scope</h3>
 <p>A variable created inside a function is <strong>local</strong> — it exists only within that function and disappears when the function returns. A variable created outside any function is <strong>global</strong>:</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/legb-scope.svg`, alt:`Four stacked layers searched in order: Local, Enclosing, Global, Built-in`, caption:`Python checks Local, then Enclosing, then Global, then Built-in — the first match wins.` },
     { type:'code', src:`tax_rate = 0.18          # global variable
 
 def calculate_tax(price):
@@ -2329,6 +2340,7 @@ L['python-w4-l2'] = {
 <h2>List Methods</h2>
 <p>Lists come loaded with built-in methods for adding, removing, searching, and reorganising elements. These are the operations you'll use in almost every data science program.</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/list-methods.svg`, alt:`Table of list methods showing what each does, what it returns and whether it changes the list in place`, caption:`Most list methods change the list and return <code>None</code> — <code>sorted()</code> is the one that gives you a new list.` },
     { type:'code', src:`# Start with a to-do list
 tasks = ["Read chapter 1", "Write notes", "Do exercises"]
 print("Initial:", tasks)
@@ -2446,6 +2458,7 @@ L['python-w4-l3'] = {
 <h2>Tuples — Immutability &amp; Use Cases</h2>
 <p>A tuple looks just like a list but uses parentheses instead of square brackets — and crucially, it is <strong>immutable</strong>: once created, you cannot add, remove, or change its elements. This constraint is a feature, not a limitation.</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/tuples.svg`, alt:`Two cards comparing a mutable list in square brackets with an immutable tuple in parentheses that can be a dictionary key`, caption:`Use a tuple for a fixed record such as a coordinate or an RGB colour; use a list for a collection that changes.` },
     { type:'code', src:`# Creating tuples
 point    = (10, 20)                    # 2D coordinate
 rgb_red  = (255, 0, 0)                 # RGB colour
@@ -2756,6 +2769,7 @@ L['python-w4-l5'] = {
 <h2>Sets &amp; Choosing the Right Data Structure</h2>
 <p>A set is an unordered collection of <strong>unique</strong> items. Duplicates are automatically eliminated. Sets excel at membership testing and mathematical set operations.</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/set-operations.svg`, alt:`Table of union, intersection, difference and symmetric difference between the Python and ML student sets with their results`, caption:`Set maths answers "who is in both?", "who is in either?" and "who is only here?" in one operator.` },
     { type:'code', src:`# Creating sets
 prime_digits = {2, 3, 5, 7}
 even_digits  = {0, 2, 4, 6, 8}
@@ -2989,6 +3003,7 @@ L['python-w5-l2'] = {
 <p>Last lesson we set attributes <em>after</em> creating an object. That's error-prone — what if someone forgets to call <code>set_dimensions</code>? Python solves this with <strong><code>__init__</code></strong>, the constructor method. It runs automatically the moment you create a new object.</p>
 <h3>The constructor: __init__</h3>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/dunder-methods.svg`, alt:`Table mapping ordinary Python syntax such as print, len, == and sorted to the special methods __str__, __len__, __eq__ and __lt__`, caption:`Define the dunder method and your class works with <code>print</code>, <code>len</code>, <code>==</code> and <code>sorted</code>.` },
     { type:'code', src:`class Student:
     def __init__(self, name, age, batch):
         self.name  = name
@@ -3298,6 +3313,7 @@ L['python-w5-l4'] = {
 <li><code>__name</code> — double underscore: Python <em>name-mangles</em> this to <code>_ClassName__name</code>, making accidental access harder</li>
 </ul>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/encapsulation-polymorphism.svg`, alt:`Two cards: encapsulation hides internal attributes behind methods; polymorphism lets different classes answer the same method call`, caption:`Encapsulation keeps state safe inside the object; polymorphism lets one piece of code handle many kinds of object.` },
     { type:'code', src:`class BankAccount:
     def __init__(self, owner, pin, balance=0):
         self.owner    = owner          # public
@@ -3478,6 +3494,7 @@ L['python-w5-l5'] = {
 <p>You've learned classes, inheritance, special methods, encapsulation, and polymorphism. Now let's put them all together in a coherent mini-project: a command-line library catalogue.</p>
 <p>The system will manage books and members, track loans, and demonstrate every OOP concept from this week in a single cohesive program. Read it carefully — every design choice has a reason behind it.</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/library-system.svg`, alt:`Class diagram: a Library that owns Book, Member and Loan classes, with their main attributes and methods`, caption:`Responsibilities are split: a Member asks a Book to check itself out rather than changing the Book's data directly.` },
     { type:'code', src:`from datetime import date, timedelta
 
 class Book:
@@ -3676,6 +3693,7 @@ L['python-w6-l1'] = {
 <tr><td style="padding:.4rem .8rem"><code>'rb'</code> / <code>'wb'</code></td><td style="padding:.4rem .8rem">Binary mode</td><td style="padding:.4rem .8rem">Varies</td></tr>
 </table>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/file-modes.svg`, alt:`Table of file modes r, w, a, x and binary, with what happens when the file exists or does not`, caption:`<code>"w"</code> overwrites without asking — use <code>"a"</code> when you want to add to a file.` },
     { type:'code', src:`# ── Writing a file ────────────────────────────────────────
 f = open("students.txt", "w", encoding="utf-8")
 f.write("Priya Sharma,Python,92\\n")
@@ -3843,6 +3861,7 @@ L['python-w6-l2'] = {
 <p>CSV (Comma-Separated Values) is the most common format for exchanging tabular data. You can open a CSV in Excel, Google Sheets, or any database — making it ideal for data pipelines.</p>
 <p>Python's built-in <code>csv</code> module handles all the edge cases: quoted fields, commas inside values, different delimiters. Never parse CSV manually with <code>split(',')</code>.</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/csv-dictreader.svg`, alt:`Flow from a CSV file through csv.DictReader to one dictionary per row keyed by the header, with values as strings`, caption:`DictReader lets you use column names instead of positions — and every value is a string until you convert it.` },
     { type:'code', src:`import csv
 
 # ── Writing CSV ───────────────────────────────────────────
@@ -3993,6 +4012,7 @@ L['python-w6-l3'] = {
 <tr style="background:var(--fog2)"><td style="padding:.4rem .8rem"><code>None</code></td><td style="padding:.4rem .8rem"><code>null</code></td></tr>
 </table>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/json-mapping.svg`, alt:`Table mapping JSON object, array, string, number, true/false and null to Python dict, list, str, int/float, True/False and None`, caption:`Learn the six JSON types once and every web API response becomes ordinary Python dicts and lists.` },
     { type:'code', src:`import json
 
 # ── Python → JSON string ──────────────────────────────────
@@ -4324,6 +4344,7 @@ L['python-w6-l5'] = {
 <p>Context managers solve this problem elegantly. Python guarantees that the cleanup code runs even if an exception is raised.</p>
 <h3>The with statement</h3>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/context-manager.svg`, alt:`Flow: __enter__ opens the resource, your block runs, __exit__ always closes it even if an error happened`, caption:`A context manager guarantees the clean-up step, so you can't forget to close a file or connection.` },
     { type:'code', src:`# The old way — fragile if an exception occurs between open and close:
 f = open("data.txt", "w")
 f.write("hello")
@@ -4462,6 +4483,7 @@ L['python-w7-l1'] = {
 <h3>Installing and importing NumPy</h3>
 <pre class="tl-cmd">pip install numpy</pre>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/list-vs-array.svg`, alt:`Comparison of a Python list, which needs a loop for maths, and a NumPy array, which applies arithmetic to every element at once`, caption:`Watch the difference: multiplying a list repeats it, multiplying an array multiplies every number.` },
     { type:'code', src:`import numpy as np
 
 # Creating arrays from Python lists
@@ -4967,6 +4989,7 @@ L['python-w7-l4'] = {
 <tr style="background:var(--fog2)"><td style="padding:.4rem .8rem"><code>iloc</code></td><td style="padding:.4rem .8rem">Integer positions (0-based)</td><td style="padding:.4rem .8rem"><strong>Exclusive</strong> (like Python slices)</td></tr>
 </table>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/loc-iloc.svg`, alt:`Comparison card: loc selects by labels and includes the slice end; iloc selects by integer position and excludes it`, caption:`<code>loc</code> uses names, <code>iloc</code> uses numbers — and their slices treat the end point differently.` },
     { type:'code', src:`import pandas as pd
 
 df = pd.DataFrame({
@@ -5572,6 +5595,7 @@ L['python-w8-l3'] = {
 <p>EDA is what every data scientist does before any modelling. It is how you learn what your data actually contains, find problems (missing values, outliers, strange distributions), and generate hypotheses worth testing.</p>
 <p>This lesson walks you through a complete EDA on a realistic dataset — start to finish. The dataset contains 100 student records with realistic noise: missing values, an outlier, and some interesting patterns to find.</p>
 `},
+    { type:'figure', src:`assets/lessons/python/diagrams/eda-workflow.svg`, alt:`Six-step flow: load and look, clean, describe, visualise, ask questions with groupby, conclude with findings`, caption:`Every EDA follows the same arc: understand the data, fix it, summarise it, picture it, then answer questions.` },
     { type:'code', src:`import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
