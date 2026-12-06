@@ -290,13 +290,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   Row(
                     children: [
                       _ProfileStat(
-                        icon: '📚',
+                        icon: Icons.menu_book_outlined,
                         value: courses.value?.length.toString() ?? '—',
                         label: 'Enrolled',
                       ),
                       const SizedBox(width: 12),
                       _ProfileStat(
-                        icon: '🏅',
+                        icon: Icons.workspace_premium_outlined,
                         value: certs.value?.length.toString() ?? '—',
                         label: 'Certificates',
                       ),
@@ -355,7 +355,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 }
 
 class _ProfileStat extends StatelessWidget {
-  final String icon;
+  final IconData icon;
   final String value;
   final String label;
   const _ProfileStat({required this.icon, required this.value, required this.label});
@@ -372,7 +372,7 @@ class _ProfileStat extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Text(icon, style: const TextStyle(fontSize: 22)),
+            Icon(icon, size: 24, color: AppTheme.gold),
             const SizedBox(height: 6),
             Text(value, style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 18, fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),

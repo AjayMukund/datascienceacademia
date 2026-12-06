@@ -96,8 +96,8 @@ class CertificatesScreen extends ConsumerWidget {
                                   color: AppTheme.gold.withOpacity(0.25)),
                             ),
                             child: const Center(
-                              child:
-                                  Text('🏅', style: TextStyle(fontSize: 32)),
+                              child: Icon(Icons.workspace_premium_outlined,
+                                  size: 34, color: AppTheme.gold),
                             ),
                           ),
                           const SizedBox(height: 16),
@@ -215,7 +215,8 @@ class _CertCard extends StatelessWidget {
                   border: Border.all(color: AppTheme.gold.withOpacity(0.35)),
                 ),
                 child: const Center(
-                    child: Text('🏅', style: TextStyle(fontSize: 18))),
+                    child: Icon(Icons.workspace_premium_outlined,
+                        size: 20, color: AppTheme.gold)),
               ),
               const SizedBox(width: 12),
               Expanded(

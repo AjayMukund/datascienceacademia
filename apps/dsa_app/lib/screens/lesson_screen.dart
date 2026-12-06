@@ -301,8 +301,8 @@ class _LessonScreenState extends State<LessonScreen>
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(_typeIcon(lesson.type),
-                            style: const TextStyle(fontSize: 36)),
+                        Icon(_typeIcon(lesson.type),
+                            size: 40, color: AppTheme.gold),
                         const SizedBox(height: 10),
                         Text(
                           lesson.type == 'quiz'
@@ -460,11 +460,11 @@ class _LessonScreenState extends State<LessonScreen>
     );
   }
 
-  String _typeIcon(String type) => switch (type) {
-        'quiz' => '📝',
-        'pdf' => '📄',
-        'live' => '🔴',
-        _ => '🎬',
+  IconData _typeIcon(String type) => switch (type) {
+        'quiz' => Icons.quiz_outlined,
+        'pdf' => Icons.description_outlined,
+        'live' => Icons.sensors_rounded,
+        _ => Icons.ondemand_video_outlined,
       };
 }
 

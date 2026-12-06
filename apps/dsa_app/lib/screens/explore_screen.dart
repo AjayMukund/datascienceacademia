@@ -240,8 +240,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text('🔍',
-                              style: TextStyle(fontSize: 36)),
+                          const Icon(Icons.search_off_rounded,
+                              size: 40, color: AppTheme.fog),
                           const SizedBox(height: 12),
                           Text(
                             'No courses in this category.',
@@ -353,18 +353,14 @@ class _CourseTile extends StatelessWidget {
                         imageUrl: course.thumbnailUrl!,
                         fit: BoxFit.cover,
                         errorWidget: (_, __, ___) => Center(
-                          child: Text(
-                            _courseEmoji(course.title),
-                            style: const TextStyle(fontSize: 22),
-                          ),
+                          child: Icon(_courseIcon(course.title),
+                              size: 24, color: levelColor),
                         ),
                       ),
                     )
                   : Center(
-                      child: Text(
-                        _courseEmoji(course.title),
-                        style: const TextStyle(fontSize: 22),
-                      ),
+                      child: Icon(_courseIcon(course.title),
+                          size: 24, color: levelColor),
                     ),
             ),
             const SizedBox(width: 14),
@@ -552,27 +548,30 @@ class _CourseTile extends StatelessWidget {
     };
   }
 
-  String _courseEmoji(String title) {
+  IconData _courseIcon(String title) {
     final t = title.toLowerCase();
-    if (t.contains('python')) return '🐍';
-    if (t.contains('sql')) return '🗄️';
-    if (t.contains('r programming') || t == 'r') return '📐';
-    if (t.contains('machine learning')) return '🧠';
-    if (t.contains('natural language') || t.contains('nlp')) return '💬';
-    if (t.contains('feature')) return '⚙️';
-    if (t.contains('deep learning')) return '⚡';
-    if (t.contains('computer vision')) return '👁️';
-    if (t.contains('large language')) return '🔤';
-    if (t.contains('generative')) return '✨';
-    if (t.contains('reinforcement')) return '🎮';
-    if (t.contains('mlops') || t.contains('deployment')) return '🚀';
-    if (t.contains('visuali')) return '📊';
-    if (t.contains('excel')) return '📋';
-    if (t.contains('tableau')) return '🔷';
-    if (t.contains('power bi')) return '📈';
-    if (t.contains('azure')) return '☁️';
-    if (t.contains('aws')) return '🟠';
-    return '📚';
+    if (t.contains('python')) return Icons.code_rounded;
+    if (t.contains('sql')) return Icons.storage_outlined;
+    if (t.contains('r programming') || t == 'r') return Icons.functions_rounded;
+    if (t.contains('machine learning')) return Icons.psychology_outlined;
+    if (t.contains('natural language') || t.contains('nlp')) {
+      return Icons.chat_bubble_outline_rounded;
+    }
+    if (t.contains('feature')) return Icons.tune_rounded;
+    if (t.contains('deep learning')) return Icons.hub_outlined;
+    if (t.contains('computer vision')) return Icons.visibility_outlined;
+    if (t.contains('large language')) return Icons.translate_rounded;
+    if (t.contains('generative')) return Icons.auto_awesome_outlined;
+    if (t.contains('reinforcement')) return Icons.sports_esports_outlined;
+    if (t.contains('mlops') || t.contains('deployment')) {
+      return Icons.rocket_launch_outlined;
+    }
+    if (t.contains('visuali')) return Icons.insert_chart_outlined;
+    if (t.contains('excel')) return Icons.table_chart_outlined;
+    if (t.contains('tableau')) return Icons.dashboard_outlined;
+    if (t.contains('power bi')) return Icons.bar_chart_rounded;
+    if (t.contains('azure') || t.contains('aws')) return Icons.cloud_outlined;
+    return Icons.menu_book_outlined;
   }
 }
 

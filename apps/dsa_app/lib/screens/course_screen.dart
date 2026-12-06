@@ -477,14 +477,12 @@ class _ModuleTile extends StatelessWidget {
                       ),
                       child: Center(
                         child: isEnrolled
-                            ? Text(
-                                isDone ? '✓' : _typeIcon(lesson.type),
-                                style: TextStyle(
-                                  fontSize: isDone ? 13 : 12,
-                                  color: isDone
-                                      ? AppTheme.teal
-                                      : AppTheme.fog,
-                                ),
+                            ? Icon(
+                                isDone
+                                    ? Icons.check_rounded
+                                    : _typeIcon(lesson.type),
+                                size: isDone ? 15 : 14,
+                                color: isDone ? AppTheme.teal : AppTheme.fog,
                               )
                             : const Icon(Icons.lock_outline_rounded,
                                 size: 13, color: AppTheme.fog2),
@@ -525,12 +523,12 @@ class _ModuleTile extends StatelessWidget {
     );
   }
 
-  String _typeIcon(String type) {
+  IconData _typeIcon(String type) {
     return switch (type) {
-      'quiz' => '📝',
-      'pdf' => '📄',
-      'live' => '🔴',
-      _ => '▶',
+      'quiz' => Icons.quiz_outlined,
+      'pdf' => Icons.description_outlined,
+      'live' => Icons.sensors_rounded,
+      _ => Icons.play_arrow_rounded,
     };
   }
 }

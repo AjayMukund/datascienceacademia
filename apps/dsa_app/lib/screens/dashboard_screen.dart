@@ -359,8 +359,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                                 border: Border.all(color: AppTheme.border),
                               ),
                               child: const Center(
-                                child: Text('📚',
-                                    style: TextStyle(fontSize: 32)),
+                                child: Icon(Icons.menu_book_outlined,
+                                    size: 34, color: AppTheme.gold),
                               ),
                             ),
                             const SizedBox(height: 16),
