@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import base64
 import csv
+import uuid
 import html
 import io
 import re
@@ -304,7 +305,22 @@ def main() -> None:
     from playwright.sync_api import sync_playwright
     s = site()
     logo = logo_uri()
-    people = list(csv.DictReader(CSV.open(encoding="utf-8")))
+    with CSV.open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        fieldnames = list(reader.fieldnames or [])
+        people = list(reader)
+    # Give every new row a Letter ID (UUID) and save it back to the private CSV, so reruns keep the same QR + DB record.
+    if "verify_id" not in fieldnames:
+        fieldnames.append("verify_id")
+    new_ids = [p for p in people if not (p.get("verify_id") or "").strip()]
+    for p in new_ids:
+        p["verify_id"] = str(uuid.uuid4())
+    if new_ids:
+        with CSV.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fieldnames)
+            w.writeheader()
+            w.writerows(people)
+        print(f"Saved {len(new_ids)} new Letter ID(s) to {CSV}")
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         br = pw.chromium.launch()
