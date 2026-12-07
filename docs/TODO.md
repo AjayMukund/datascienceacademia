@@ -102,7 +102,7 @@ Bought 2026-11-10 at Hostinger (`.in` + `.com`, owner Ajay Mukund S, expire 2029
 - ◐ **Apple Business** (2026-11-24): domain www verified (keep www DNS as A/AAAA + TXT, no CNAME); location "Data Science Academia" submitted for review (up to 5 days), address 52/1A First Floor, hours Mon–Sat 9–19, About in English + Tamil. **You:** add logo + cover (Go to Brand), 3–5 real photos, a "Learn more" action → contact.html; check the place card in Apple Maps once approved.
 - ☐ **You** — social bios + directories from `docs/listings-bios.md` (Instagram, LinkedIn, YouTube ☑ 2026-11-22; Justdial paid plan ₹54k/yr declined — free listing only if offered);
   rebuild the student app (`dsa_app`) with the new certificate URL.
-- ◐ **DMARC** — Claude read 4 Google reports (30 Nov–4 Dec 2026, 21 emails): all from Zoho, SPF + DKIM (selector zmail) pass, nothing spoofed. **You:** Hostinger TXT `_dmarc` → `v=DMARC1; p=quarantine; rua=mailto:ajay@datascienceacademia.in`; any new sender (e.g. Supabase SMTP) must go through Zoho. If Hostinger's
+- ☑ **DMARC** — `p=quarantine` live 2026-12-07 (Google + Cloudflare DNS confirm). Claude read 4 Google reports (30 Nov–4 Dec 2026, 21 emails): all from Zoho, SPF + DKIM (selector zmail) pass, nothing spoofed. **You:** Hostinger TXT `_dmarc` → `v=DMARC1; p=quarantine; rua=mailto:ajay@datascienceacademia.in`; any new sender (e.g. Supabase SMTP) must go through Zoho. If Hostinger's
   nameservers still serve TXT records intermittently, move DNS (not the domain) to Cloudflare.
 - ☐ Optional: put Cloudflare (free) in front → long cache lifetimes (the one remaining PageSpeed
   insight GitHub Pages cannot fix), Brotli, and analytics without cookies.
