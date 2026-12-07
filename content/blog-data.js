@@ -575,6 +575,7 @@ HAVING COUNT(*) &gt; 1;</code></pre>
 
 <h2>Internships with us</h2>
 <p>Our <a href="../programmes/internship.html">internship programme</a> is aligned with NEP 2020, designed to meet typical university internship-credit requirements, and runs in rolling monthly cohorts, online or hybrid, for one to two months. You choose a domain (machine learning, data analytics, Python and SQL, computer vision, or NLP and generative AI), work on a real project with a mentor, and receive an offer letter and a DSA Internship Certificate. If you need the basics first, start with <a href="../courses/python.html">Python</a> or <a href="../courses/sql.html">SQL</a>. Our centre is near Tambaram, Chennai; <a href="../contact.html">contact us</a> for the next cohort.</p>
+<p>Still choosing a project topic? <a href="final-year-machine-learning-project.html">How to Choose a Final-Year Machine Learning Project</a> gives a five-question test and ten ideas on public data.</p>
     `
   },
 
@@ -730,6 +731,7 @@ HAVING COUNT(*) &gt; 1;</code></pre>
 
 <h2>Build it with guidance</h2>
 <p>Our <a href="../courses/computer-vision.html">Computer Vision</a> course covers OpenCV, CNNs, YOLO detection, segmentation and deployment, and the <a href="../courses/deep-learning.html">Deep Learning</a> course builds the foundations underneath. If you want a mentor for your final-year project, the <a href="../programmes/internship.html">internship programme</a> pairs you with DSA faculty and ends with a final project demonstration and a DSA Internship Certificate. Classes run near Tambaram, Chennai, and live online.</p>
+<p>Prefer tabular, text or time-series data? See <a href="final-year-machine-learning-project.html">How to Choose a Final-Year Machine Learning Project (and 10 Ideas Beyond Computer Vision)</a>.</p>
     `
   },
 
@@ -871,6 +873,7 @@ HAVING COUNT(*) &gt; 1;</code></pre>
 <li><a href="../courses/machine-learning.html">Machine Learning</a> — finish one end-to-end project you can explain in detail.</li>
 </ul>
 <p>Want a guided route from zero to job-ready? Our <a href="../programmes/ai-mastery.html">12-month AI Mastery Track</a> covers both paths in one structured plan, and our <a href="../programmes/internship.html">internships</a> give you real project experience. Book a free trial session and we will help you choose.</p>
+<p>Preparing for interviews? Analyst rounds usually test SQL, Excel and a BI tool: start with <a href="sql-interview-questions-freshers.html">SQL Interview Questions for Freshers</a>, <a href="excel-skills-for-data-analyst-jobs.html">The Excel Skills Data Analyst Jobs Actually Ask For</a> and <a href="power-bi-interview-questions-freshers.html">Power BI Interview Questions for Freshers</a>.</p>
     `
   },
 
@@ -950,6 +953,7 @@ HAVING COUNT(*) &gt; 1;</code></pre>
 
 <h2>Where to go from here</h2>
 <p>If you want a structured version of this plan with live mentoring, the <a href="../programmes/ai-mastery.html">12-month AI Mastery Track</a> follows the same order — foundations, analytics, machine learning, then advanced AI — with a capstone project every quarter. If you want to start smaller, begin with <a href="../courses/python.html">Python Programming</a> and <a href="../courses/sql.html">SQL for Data Science</a>.</p>
+<p>When you reach the interview stage, our guides to <a href="sql-interview-questions-freshers.html">SQL</a> and <a href="power-bi-interview-questions-freshers.html">Power BI</a> interview questions cover what freshers are actually asked, and <a href="final-year-machine-learning-project.html">How to Choose a Final-Year Machine Learning Project</a> helps you pick a project worth talking about.</p>
 <p>The market rewards depth over breadth. Pick the next step, and start this week.</p>
     `
   },
@@ -1096,6 +1100,7 @@ df |&gt;
 
 <h2>Learn it with us</h2>
 <p>Our <a href="../courses/power-bi.html">Power BI</a> course takes you from raw data to published, interactive dashboards with DAX and Power Query, and our <a href="../courses/tableau.html">Tableau</a> course covers LOD expressions, dashboards and publishing to Tableau Public. If certification is your goal, the <a href="../programmes/microsoft-certification.html">Microsoft Certification Programme</a> includes PL-300 preparation.</p>
+<p>Chosen Power BI and heading for interviews? Read <a href="power-bi-interview-questions-freshers.html">Power BI Interview Questions for Freshers</a> next.</p>
     `
   },
 
@@ -1594,6 +1599,7 @@ print(classification_report(y_test, pipe.predict(X_test)))</code></pre>
 <h2>The Mindset That Matters Most</h2>
 <blockquote>Build projects on data you care about. If you follow cricket, analyse match data. If you care about health, use a public medical dataset. Curiosity about the domain makes you push through the hard parts.</blockquote>
 <p>Python is a tool. The goal is to develop your thinking as a data scientist — asking the right questions, healthy scepticism about results, and clear communication of findings. The libraries listed above are just the fastest path to practising that thinking on real problems.</p>
+<p>Applying for analyst roles soon? Most technical rounds pair Python with SQL, so read <a href="sql-interview-questions-freshers.html">SQL Interview Questions for Freshers</a> too.</p>
     `
   },
 ];
