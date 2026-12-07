@@ -607,6 +607,39 @@ def stamp_portal_assets() -> None:
         print(f"stamped portal.css in {n} pages")
 
 
+ICON_FILES = ("favicon.ico", "assets/icons/favicon-32.png", "assets/icons/favicon-192.png", "assets/icons/apple-touch-icon.png")
+
+
+def stamp_icons() -> None:
+    """Browsers cache tab icons for a long time. Give every page (generated and hand-written portal pages) the
+    full set of icon links with a ?v=hash, so a changed logo shows up on the next visit everywhere."""
+    v = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ICON_FILES)).hexdigest()[:8]
+    skip = {"admin/email-template-reset.html"}
+    pages = [p for d in ("", "student", "admin", "blog", "courses", "programmes", "codechamps")
+             for p in sorted((ROOT / d).glob("*.html"))]
+    n = 0
+    for p in pages:
+        rel_path = p.relative_to(ROOT).as_posix()
+        if rel_path in skip or rel_path.startswith("google"):
+            continue
+        html = p.read_text(encoding="utf-8")
+        if "</head>" not in html:
+            continue
+        pre = "../" * rel_path.count("/")
+        new = re.sub(r'<link rel="icon"[^>]*>\s*|<link rel="apple-touch-icon"[^>]*>\s*', "", html)
+        block = (f'<link rel="icon" href="{pre}favicon.ico?v={v}" sizes="48x48">\n'
+                 f'<link rel="icon" type="image/png" sizes="32x32" href="{pre}assets/icons/favicon-32.png?v={v}">\n'
+                 f'<link rel="icon" type="image/png" sizes="192x192" href="{pre}assets/icons/favicon-192.png?v={v}">\n'
+                 f'<link rel="apple-touch-icon" href="{pre}assets/icons/apple-touch-icon.png?v={v}">\n')
+        m = re.search(r'<link rel="manifest"', new)
+        new = new[:m.start()] + block + new[m.start():] if m else new.replace("</head>", block + "</head>", 1)
+        if new != html:
+            p.write_text(new, encoding="utf-8", newline="")
+            n += 1
+    if n:
+        print(f"stamped icons (v={v}) in {n} pages")
+
+
 def main() -> None:
     build_pages()
     build_details()
@@ -614,6 +647,7 @@ def main() -> None:
     build_sitemap_robots()
     build_llms_txt()
     stamp_portal_assets()
+    stamp_icons()
     print("Build complete.")
 
 
