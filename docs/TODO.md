@@ -15,18 +15,23 @@ errors. This file tracks what is still worth doing._
 - ☑ Portal attendance (join code + daily class code, 70% certificate rule), dashboard check-in banner, internship offer letters
   with QR verification and DSC signatures (18 issued).
 - ☑ Google review card + message (`marketing/reviews/make_review_card.py` → `exports/review-card/`).
+- ☑ Certificates: only admins issue (website + app no longer claim auto-issue); admin Issue dialog shows lessons + attendance vs 70% (2026-12-05).
+- ☑ verify.html is a full site page (certificates + offer letters) (2026-12-05).
+- ☑ Blog: Power BI interview questions + final-year ML project posts live with own covers + OG images (2026-12-06).
+- ☑ Chat assistant facts (`docs/Company_Info.txt`): portal attendance, certificate rule, verify, recent posts (2026-12-07).
 
 ### Open — needs you
 
 - ☐ **Supabase custom SMTP** (Authentication → Emails → SMTP, using the Zoho mailbox) → then turn *Confirm email* back on.
 - ☐ **Supabase reset-password email template** — re-paste `admin/email-template-reset.html` (new logo).
 - ☐ **Review drive** — send the review card to past students now; interns around 18–19 Dec 2026.
-- ☐ **Student app** — rebuild `apps/dsa_app` (new logo + brand dark theme + Outfit, 2026-12-05), check every screen for text overflow, then publish.
+- ☐ **Student app** — rebuild `apps/dsa_app` (new logo + brand dark theme + Outfit 2026-12-05; Attendance tab + certificate fix 2026-12-05; outline icons instead of emoji 2026-12-06), check every screen for text overflow, then publish.
+- ☐ **Chatbase** — re-upload / re-sync `docs/Company_Info.txt` (updated 2026-12-07).
 
 ### Open — Claude
 
 - ☑ Every text lesson has a teaching figure (149 added 2026-12-05 via `tools/diagrams/figkit.py` + `figspecs/<course>.py`; tap to enlarge in the portal).
-- ☑ Portal icons: emoji → brand outline SVG icons (2026-12-05).
+- ☑ Portal icons: emoji → brand outline SVG icons (2026-12-05); app emoji → Material outline icons (2026-12-06).
 
 Legend: **You** = needs your account/decision · **Claude** = ask and it gets done · ☐ open · ☑ done
 
@@ -69,7 +74,7 @@ Legend: **You** = needs your account/decision · **Claude** = ask and it gets do
   on every push and deploys the output (Pages source switches from "branch" to "GitHub Actions").
   Removes the "remember to run build.py" step and lets you edit `*-data.js` in the GitHub web UI.
   Requires your OK to change Settings → Pages → Source.
-- ☐ **Claude · Periodic checks** — (last: 2026-12-04, PageSpeed 100 mobile; full lesson check 2026-12-05) re-run PageSpeed monthly; run `python tools/check_site.py` after
+- ☐ **Claude · Periodic checks** — (last: PageSpeed 100 mobile 2026-12-04; full lesson check 2026-12-05; live sitemap check 2026-12-07 — all 58 URLs 200) re-run PageSpeed monthly; run `python tools/check_site.py` after
   every content change (0 errors expected).
 
 ## 3. Custom domain — datascienceacademia.in
@@ -104,13 +109,12 @@ Bought 2026-11-10 at Hostinger (`.in` + `.com`, owner Ajay Mukund S, expire 2029
 
 ## 4. Content & SEO growth (compounds more than further tuning)
 
-- ☐ **Blog cadence** — 8 posts Nov 2026 (incl. fees in Chennai + AICTE internships, 2026-11-23). Keep ~2 posts/month. Next ideas: Power BI interview questions for freshers; choosing a final-year ML project. Original note: aim for 2 posts/month targeting real searches, e.g.
+- ☐ **Blog cadence** — 8 posts Nov 2026 (incl. fees in Chennai + AICTE internships, 2026-11-23). Dec 2026: Power BI interview questions + final-year ML project (live 2026-12-05). Keep ~2 posts/month. Next ideas: SQL interview questions for freshers; Excel skills analyst jobs ask for; first data science portfolio. New post checklist: cover in `source-images/Website Images/` → `tools/optimize_images.py` → `tools/make_og.py` → build. Original note: aim for 2 posts/month targeting real searches, e.g.
   "data science course fees in Chennai", "AICTE internship for CSE students — how it works",
   "Power BI vs Tableau for analysts", "Python vs R for beginners", "how to prepare for AI-900".
   Add to the top of `content/blog-data.js` (newest first) → rebuild → push. New posts get their own
   page, OG image and sitemap entry automatically.
-- ◐ **Course pages** — FAQs, roles and "who this is for" live 2026-11-18; still to do:
-  batch start dates when known (also enables `CourseInstance.startDate` rich results).
+- ☑ **Course pages** — FAQs, roles and "who this is for" live 2026-11-18. Batch dates in Google results: dropped — Google retired Course Info rich results in 2025 (dates stay in the structured data for other engines).
 - ☐ **Fees** — if you decide to publish fees, add `price`/`priceCurrency` to the Course `offers`
   in `src/templates/detail-course.html` (currently deliberately omitted).
 - ☐ **Proof** — student outcome stories per cohort (placements, projects), Google reviews link on

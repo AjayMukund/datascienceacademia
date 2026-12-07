@@ -1,7 +1,7 @@
 ================================================================================
 DATA SCIENCE ACADEMIA — COMPLETE COMPANY & COURSE INFORMATION
 ================================================================================
-Last Updated: August 2026
+Last Updated: December 2026
 Website: https://datascienceacademia.in/
 
 --------------------------------------------------------------------------------
@@ -587,6 +587,29 @@ Q: Is DSA affiliated with Anna University?
 A: Our faculty includes a PhD candidate from Anna University. The academic depth
    and curriculum rigour are aligned with Anna University research standards.
 
+Q: How do students mark attendance for live classes?
+A: Through the Student Portal (login.html). After registering, a student opens the
+   Attendance page and enters the batch join code once (shared by the trainer on
+   the class group). In every live class the trainer starts a session and says a
+   short class code aloud; students enter it on the Attendance page while
+   check-in is open. The page shows each student's attendance percentage and the
+   list of past sessions.
+
+Q: How are course and internship certificates issued?
+A: Certificates are issued by the DSA team, not automatically. For live batches a
+   student needs at least 70% attendance, plus completion of the lessons and the
+   project where applicable. Finishing every lesson in the portal does not by itself
+   issue a certificate; the trainer confirms attendance and the project first.
+
+Q: How can someone check that a DSA certificate or offer letter is genuine?
+A: Use the verification page, verify.html, and enter the certificate or offer
+   letter number printed on the document.
+
+Q: I registered on the Student Portal but cannot see my course. What should I do?
+A: Open the Attendance page and enter the batch join code your trainer shared;
+   this adds you to your batch and its course. If it still does not appear,
+   WhatsApp us at +91 91764 98814.
+
 Q: What is AID VIRTUAL?
 A: AID VIRTUAL is the proofreading and research support arm that powers DSA's
    Research Assistance programme, providing journal-ready manuscript support and
@@ -614,8 +637,20 @@ Projects      : projects.html (39 student research projects)
 Testimonials  : testimonials.html (15 intern testimonials)
 Blog          : blog.html and blog/<slug>.html
 Contact/Enrol : contact.html (enquiry form, location, social links)
-Verify        : verify.html (certificate verification)
-Student Portal: login.html
+Verify        : verify.html (certificate and internship offer letter verification)
+Student Portal: login.html (lessons, quizzes, live-class attendance, certificates)
+
+Recent blog articles (blog/<slug>.html):
+- power-bi-interview-questions-freshers : Power BI Interview Questions for Freshers
+- final-year-machine-learning-project   : How to Choose a Final-Year Machine Learning Project
+                                          (and 10 Ideas Beyond Computer Vision)
+- data-science-course-fees-chennai      : Data Science Course Fees in Chennai: What to Expect in 2026
+- aicte-internships-cse-students        : AICTE Internships for CSE Students: How They Work
+- aws-vs-azure-for-data-science         : AWS vs Azure for Data Science
+- computer-vision-projects-final-year   : 10 Computer Vision Project Ideas for Final-Year Students
+- ai-901-vs-dp-900-vs-az-900            : AI-901, DP-900 or AZ-900: Which Microsoft Exam First?
+- data-analyst-vs-data-scientist-india  : Data Analyst vs Data Scientist in India
+- data-science-career-india-2026        : Building a Data Science Career in India: The 2026 Roadmap
 
 ================================================================================
 END OF DOCUMENT
