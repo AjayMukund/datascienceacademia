@@ -15,6 +15,250 @@ const CAT_STYLE = {
 };
 
 const POSTS = [
+  /* ── SQL interview questions for freshers (Dec 2026) ── */
+  {
+    slug: 'sql-interview-questions-freshers',
+    courses: ['sql', 'excel', 'power-bi'],   // shown as 'Put it into practice'; course pages list this post back
+    cover: 'Website Images/Blog - SQL Interview Questions.jpeg',
+    title: 'SQL Interview Questions for Freshers (with Queries You Can Explain)',
+    seoTitle: 'SQL Interview Questions for Freshers',
+    category: 'career',
+    catLabel: 'Career',
+    date: '2026-12-07',
+    dateDisplay: 'December 7, 2026',
+    readTime: '10 min read',
+    excerpt: 'The SQL questions fresher analysts and data scientists are asked — joins, GROUP BY, NULLs, subqueries, window functions — each with a short query and the reasoning interviewers listen for. Plus the classic puzzles and a two-week plan.',
+    body: `
+<p>Almost every data analyst, BI and data science interview in India has a SQL round, and for freshers it is often the round that decides the offer. The good news: the questions are remarkably consistent. Interviewers want to see that you can turn a business question into a correct query, and that you understand <strong>why</strong> it returns what it returns. The examples below use two small tables you can picture easily:</p>
+<pre><code>employees(emp_id, name, dept_id, salary, manager_id, hire_date)
+departments(dept_id, dept_name)</code></pre>
+
+<h2>1. The basics</h2>
+<h3>In what order does SQL actually run a query?</h3>
+<p>You write <code>SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY</code>, but the database evaluates it logically as <strong>FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</strong>. This one answer explains several others: why you cannot use a column alias from SELECT inside WHERE, and why aggregate filters go in HAVING.</p>
+
+<h3>WHERE vs HAVING?</h3>
+<p><code>WHERE</code> filters rows <em>before</em> grouping; <code>HAVING</code> filters groups <em>after</em> aggregation.</p>
+<pre><code>SELECT dept_id, AVG(salary) AS avg_salary
+FROM employees
+WHERE hire_date &gt;= '2024-01-01'      -- rows
+GROUP BY dept_id
+HAVING AVG(salary) &gt; 50000;          -- groups</code></pre>
+
+<h3>DELETE vs TRUNCATE vs DROP?</h3>
+<p><code>DELETE</code> removes chosen rows (with a WHERE) and can be rolled back inside a transaction. <code>TRUNCATE</code> removes all rows quickly and resets the table, keeping its structure. <code>DROP</code> removes the table itself. Mentioning that exact rollback behaviour differs between databases shows maturity.</p>
+
+<h3>What are primary keys and foreign keys?</h3>
+<p>A <strong>primary key</strong> uniquely identifies each row and cannot be NULL (<code>emp_id</code>). A <strong>foreign key</strong> is a column that must match a primary key in another table (<code>employees.dept_id → departments.dept_id</code>), which protects the data from orphan rows.</p>
+
+<h2>2. Joins</h2>
+<h3>Explain INNER, LEFT, RIGHT and FULL joins.</h3>
+<ul>
+<li><strong>INNER JOIN</strong>: only rows that match in both tables.</li>
+<li><strong>LEFT JOIN</strong>: every row from the left table, with NULLs where the right table has no match.</li>
+<li><strong>RIGHT JOIN</strong>: the mirror image; most people rewrite it as a LEFT JOIN.</li>
+<li><strong>FULL OUTER JOIN</strong>: every row from both sides (not available in MySQL, where you combine a LEFT and a RIGHT join with UNION).</li>
+</ul>
+
+<h3>Find departments with no employees.</h3>
+<pre><code>SELECT d.dept_name
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.dept_id
+WHERE e.emp_id IS NULL;</code></pre>
+<p>This "anti-join" pattern comes up constantly: customers with no orders, products never sold, students who never logged in.</p>
+
+<h3>What is a self join? Show each employee with their manager.</h3>
+<pre><code>SELECT e.name AS employee, m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON m.emp_id = e.manager_id;</code></pre>
+<p>Use LEFT JOIN so the top manager (who has no manager) still appears.</p>
+
+<h3>Why did my row count go up after a join?</h3>
+<p>Because the join key is not unique on one side, so each row matches several rows on the other. Interviewers love this question because it is the most common real-world SQL bug. Always know the grain (what one row means) of each table before joining.</p>
+
+<h2>3. GROUP BY and NULLs</h2>
+<h3>COUNT(*) vs COUNT(column) vs COUNT(DISTINCT column)?</h3>
+<p><code>COUNT(*)</code> counts rows. <code>COUNT(manager_id)</code> counts rows where manager_id is <em>not NULL</em>. <code>COUNT(DISTINCT dept_id)</code> counts unique non-NULL values.</p>
+
+<h3>Why doesn't <code>WHERE manager_id = NULL</code> work?</h3>
+<p>NULL means "unknown", and comparing anything with unknown gives unknown, not true. Use <code>IS NULL</code> / <code>IS NOT NULL</code>. Use <code>COALESCE(column, 0)</code> to substitute a value. A related trap: <code>NOT IN (subquery)</code> returns no rows if the subquery contains a NULL; <code>NOT EXISTS</code> does not have this problem.</p>
+
+<h2>4. Subqueries and CTEs</h2>
+<h3>Find employees who earn more than their department's average.</h3>
+<pre><code>WITH dept_avg AS (
+  SELECT dept_id, AVG(salary) AS avg_salary
+  FROM employees
+  GROUP BY dept_id
+)
+SELECT e.name, e.salary, d.avg_salary
+FROM employees e
+JOIN dept_avg d ON d.dept_id = e.dept_id
+WHERE e.salary &gt; d.avg_salary;</code></pre>
+<p>A <strong>CTE</strong> (<code>WITH … AS</code>) is a named subquery. It does the same job as a nested subquery but reads top to bottom, which is why most teams prefer it. A <strong>correlated subquery</strong> (one that refers to the outer row) also works here; mention that it can be slower on large tables.</p>
+
+<h3>EXISTS vs IN?</h3>
+<p>Both test membership. <code>EXISTS</code> stops as soon as it finds one match and handles NULLs safely, so it is the safer default for "has at least one" checks. For small, fixed lists, <code>IN ('A', 'B')</code> is perfectly fine.</p>
+
+<h2>5. Window functions (the round-two topic)</h2>
+<h3>What is a window function?</h3>
+<p>A calculation across a set of rows related to the current row, <em>without</em> collapsing them the way GROUP BY does. The <code>OVER (PARTITION BY … ORDER BY …)</code> clause defines the window.</p>
+
+<h3>ROW_NUMBER vs RANK vs DENSE_RANK?</h3>
+<p>For salaries 90, 80, 80, 70: <code>ROW_NUMBER</code> gives 1, 2, 3, 4; <code>RANK</code> gives 1, 2, 2, 4 (skips after a tie); <code>DENSE_RANK</code> gives 1, 2, 2, 3 (no gap).</p>
+
+<h3>Top two earners in each department.</h3>
+<pre><code>SELECT dept_id, name, salary
+FROM (
+  SELECT dept_id, name, salary,
+         DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk
+  FROM employees
+) ranked
+WHERE rnk &lt;= 2;</code></pre>
+<p>Explain your choice: DENSE_RANK keeps both people if two share the second-highest salary.</p>
+
+<h3>Running total and month-on-month change.</h3>
+<pre><code>SELECT month, revenue,
+       SUM(revenue) OVER (ORDER BY month)            AS running_total,
+       revenue - LAG(revenue) OVER (ORDER BY month)  AS change_vs_last_month
+FROM monthly_sales;</code></pre>
+
+<h2>6. The classic puzzles</h2>
+<h3>Second-highest salary.</h3>
+<pre><code>SELECT MAX(salary) AS second_highest
+FROM employees
+WHERE salary &lt; (SELECT MAX(salary) FROM employees);</code></pre>
+<p>Then offer the general version: "for the Nth highest I would use DENSE_RANK".</p>
+
+<h3>Find duplicate rows.</h3>
+<pre><code>SELECT name, dept_id, COUNT(*) AS copies
+FROM employees
+GROUP BY name, dept_id
+HAVING COUNT(*) &gt; 1;</code></pre>
+
+<h3>UNION vs UNION ALL?</h3>
+<p><code>UNION</code> removes duplicates (extra work); <code>UNION ALL</code> keeps everything and is faster. Use UNION ALL unless you need duplicates removed.</p>
+
+<h2>7. Beyond queries</h2>
+<h3>What is an index?</h3>
+<p>A separate, sorted structure that lets the database find rows without scanning the whole table, like the index at the back of a book. It speeds up reads on the indexed columns but slows down inserts and updates slightly and uses space.</p>
+
+<h3>What is normalisation?</h3>
+<p>Organising tables so each fact is stored once: split repeating data into its own table and link it with keys. It prevents update errors. Reporting databases often <em>denormalise</em> on purpose (star schemas) to make analysis faster, and saying so connects SQL to BI nicely.</p>
+
+<h2>How to answer in the room</h2>
+<ul>
+<li><strong>Repeat the question as a grain:</strong> "So I need one row per department, with…" before you type anything.</li>
+<li><strong>Build in steps:</strong> write the FROM and JOIN first, check the row count, then add filters and aggregates.</li>
+<li><strong>Say your edge cases:</strong> ties, NULLs, departments with no employees. Interviewers score this as highly as the query itself.</li>
+<li><strong>Name the dialect:</strong> <code>LIMIT</code> in MySQL and PostgreSQL, <code>TOP</code> in SQL Server.</li>
+</ul>
+
+<h2>A two-week plan</h2>
+<ul>
+<li><strong>Days 1–4:</strong> SELECT, WHERE, GROUP BY, HAVING and all the joins on a sample database (Sakila for MySQL or a sample PostgreSQL database such as dvdrental).</li>
+<li><strong>Days 5–8:</strong> subqueries, CTEs, CASE WHEN and NULL handling. Rewrite every subquery as a CTE.</li>
+<li><strong>Days 9–12:</strong> window functions until ranking, running totals and LAG/LEAD feel routine.</li>
+<li><strong>Days 13–14:</strong> timed practice: 20 minutes per question, explaining aloud as you write.</li>
+</ul>
+<p>Our <a href="../courses/sql.html">SQL for Data Science course</a> covers every pattern above on real datasets, and pairs naturally with <a href="../courses/power-bi.html">Power BI</a>. Preparing for a BI role? Read <a href="power-bi-interview-questions-freshers.html">Power BI Interview Questions for Freshers</a> next.</p>
+    `
+  },
+
+  /* ── Excel skills analyst jobs ask for (Dec 2026) ── */
+  {
+    slug: 'excel-skills-for-data-analyst-jobs',
+    courses: ['excel', 'power-bi', 'sql'],   // shown as 'Put it into practice'; course pages list this post back
+    cover: 'Website Images/Blog - Excel Skills for Analysts.jpeg',
+    title: 'The Excel Skills Data Analyst Jobs Actually Ask For (and How to Prove You Have Them)',
+    seoTitle: 'Excel Skills for Data Analyst Jobs',
+    category: 'career',
+    catLabel: 'Career',
+    date: '2026-12-07',
+    dateDisplay: 'December 7, 2026',
+    readTime: '8 min read',
+    excerpt: '"Advanced Excel" appears in almost every analyst job description, but what does it mean? The functions, PivotTables, Power Query and habits employers test — with a one-week mini project that proves you have them.',
+    body: `
+<p>Open any data analyst, MIS executive or business analyst job post in India and you will find the same two words: <strong>Advanced Excel</strong>. Python and Power BI get the attention, but Excel is still where most business data is checked, shared and argued over. The trouble is that "advanced" is never defined. This article breaks it down into the skills employers actually test in assessments and interviews, in the order you should learn them.</p>
+
+<h2>1. Clean, structured data (the skill nobody lists)</h2>
+<p>Before any formula, an analyst makes the data usable. Employers notice this immediately in a take-home test.</p>
+<ul>
+<li><strong>Excel Tables</strong> (<em>Ctrl + T</em>): ranges that grow automatically, with named columns so formulas read like <code>=SUM(Sales[Amount])</code>.</li>
+<li><strong>One header row, one record per row</strong>, no merged cells, no blank rows inside the data.</li>
+<li><strong>Text and date fixes:</strong> <code>TRIM</code>, <code>PROPER</code>, <code>TEXTBEFORE</code> / <code>TEXTAFTER</code> (Microsoft 365), Flash Fill (<em>Ctrl + E</em>), and converting text that looks like a date into a real date.</li>
+<li><strong>Remove Duplicates</strong> and <strong>Data Validation</strong> drop-downs so new entries stay clean.</li>
+</ul>
+
+<h2>2. Lookup functions</h2>
+<p>Every assessment has a lookup question. Know all three generations and when each is available:</p>
+<ul>
+<li><code>VLOOKUP</code>: still everywhere in older files. Know its limits (looks only to the right; breaks when columns are inserted) and always use exact match, <code>FALSE</code>.</li>
+<li><code>INDEX</code> + <code>MATCH</code>: works in any direction and any Excel version.</li>
+<li><code>XLOOKUP</code> (Excel 2021 and Microsoft 365): one function, any direction, exact match by default and a built-in "if not found" value.</li>
+</ul>
+<pre><code>=XLOOKUP([@ProductID], Products[ProductID], Products[Category], "Not found")</code></pre>
+<p>In an interview, say which you would use and why: "XLOOKUP if everyone has Microsoft 365, INDEX-MATCH if the file goes to people on older versions."</p>
+
+<h2>3. Conditional aggregation and logic</h2>
+<ul>
+<li><code>SUMIFS</code>, <code>COUNTIFS</code>, <code>AVERAGEIFS</code>: totals with several conditions, such as sales for the South region in Q3.</li>
+<li><code>IF</code>, <code>IFS</code>, <code>AND</code>, <code>OR</code> for business rules, and <code>IFERROR</code> to keep reports clean.</li>
+<li>Date functions: <code>EOMONTH</code>, <code>NETWORKDAYS</code>, <code>DATEDIF</code>, <code>TEXT(date, "mmm-yy")</code> for month labels.</li>
+</ul>
+<pre><code>=SUMIFS(Sales[Amount],
+        Sales[Region], "South",
+        Sales[Date], "&gt;="&amp;DATE(2026,7,1),
+        Sales[Date], "&lt;="&amp;DATE(2026,9,30))</code></pre>
+
+<h2>4. PivotTables and PivotCharts</h2>
+<p>This is the single most tested skill. You should be able to, without searching:</p>
+<ul>
+<li>Build a PivotTable from a Table and summarise by two dimensions (region × month).</li>
+<li>Group dates by month and quarter, and show values as <strong>% of row total</strong> or <strong>difference from previous month</strong>.</li>
+<li>Add <strong>Slicers</strong> and a <strong>Timeline</strong>, and connect one slicer to several PivotTables.</li>
+<li>Refresh after new data arrives and explain why the source should be a Table.</li>
+</ul>
+
+<h2>5. Modern Excel: dynamic arrays</h2>
+<p>Microsoft 365 formulas that "spill" results into neighbouring cells have changed how analysts work. Knowing them sets a fresher apart:</p>
+<ul>
+<li><code>UNIQUE</code>, <code>SORT</code> / <code>SORTBY</code> and <code>FILTER</code>, e.g. <code>=FILTER(Sales, Sales[Region]="South")</code> as a live, filtered copy.</li>
+<li><code>LET</code> to name parts of a long formula so it is readable.</li>
+</ul>
+
+<h2>6. Power Query</h2>
+<p><em>Data → Get &amp; Transform</em> is where Excel stops being a calculator and becomes a data tool. Learn to import a folder of monthly CSV files, combine them, fix types, unpivot a wide report into a long table and refresh it all with one click next month. It is the same engine as Power BI's Power Query, so the skill transfers directly.</p>
+
+<h2>7. Presenting the answer</h2>
+<ul>
+<li><strong>Charts that fit the question:</strong> line for trends, bar for comparisons, and no 3D effects.</li>
+<li><strong>Conditional formatting</strong> to highlight what matters (top 10, below target), used sparingly.</li>
+<li>A one-page <strong>dashboard sheet</strong> with KPIs at the top, slicers, and charts below.</li>
+<li><strong>What-If tools</strong> (Goal Seek, Scenario Manager) come up in finance and operations roles.</li>
+</ul>
+
+<h2>Habits interviewers notice</h2>
+<ul>
+<li><strong>Keyboard fluency:</strong> <em>Ctrl + Arrow</em> to jump, <em>Ctrl + Shift + Arrow</em> to select, <em>F4</em> to lock references, <em>Alt + =</em> for AutoSum.</li>
+<li><strong>Absolute vs relative references</strong> (<code>$A$1</code> vs <code>A1</code>) and being able to explain why a copied formula broke.</li>
+<li><strong>Checking your own totals</strong> against the source before you share anything.</li>
+</ul>
+
+<h2>Prove it: a one-week mini project</h2>
+<ol>
+<li><strong>Days 1–2:</strong> download a public sales or retail dataset (several Kaggle "superstore"-style datasets work) and clean it with Power Query.</li>
+<li><strong>Days 3–4:</strong> add lookup columns and SUMIFS-based KPIs; build three PivotTables.</li>
+<li><strong>Days 5–6:</strong> build a one-page dashboard with slicers and a timeline.</li>
+<li><strong>Day 7:</strong> write five plain-English findings on a separate sheet ("South region grew 18% while West fell…").</li>
+</ol>
+<p>Share the file link on your résumé and LinkedIn. A workbook you can walk through in three minutes is stronger proof than the words "Advanced Excel".</p>
+
+<h2>Where Excel leads next</h2>
+<p>Excel remains the common language of business, but data beyond about a million rows, or reports that must refresh automatically for many people, move to <a href="../courses/sql.html">SQL</a> and <a href="../courses/power-bi.html">Power BI</a>. The good news: Power Query, PivotTable thinking and clean tables carry straight over.</p>
+<p>Our <a href="../courses/excel.html">Excel for Data Analysis course</a> takes you from clean data to dashboards through exactly this path. Moving on to BI? Read <a href="power-bi-interview-questions-freshers.html">Power BI Interview Questions for Freshers</a>.</p>
+    `
+  },
+
   /* ── Power BI interview questions for freshers (Dec 2026) ── */
   {
     slug: 'power-bi-interview-questions-freshers',
