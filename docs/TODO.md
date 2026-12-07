@@ -109,7 +109,7 @@ Bought 2026-11-10 at Hostinger (`.in` + `.com`, owner Ajay Mukund S, expire 2029
 
 ## 4. Content & SEO growth (compounds more than further tuning)
 
-- ☐ **Blog cadence** — 8 posts Nov 2026 (incl. fees in Chennai + AICTE internships, 2026-11-23). Dec 2026: Power BI interview questions + final-year ML project (live 2026-12-05). Keep ~2 posts/month. Next ideas: SQL interview questions for freshers; Excel skills analyst jobs ask for; first data science portfolio. New post checklist: cover in `source-images/Website Images/` → `tools/optimize_images.py` → `tools/make_og.py` → build. Original note: aim for 2 posts/month targeting real searches, e.g.
+- ☐ **Blog cadence** — 8 posts Nov 2026 (incl. fees in Chennai + AICTE internships, 2026-11-23). Dec 2026: Power BI interview questions + final-year ML project (live 2026-12-05), SQL interview questions + Excel skills for analysts (live 2026-12-07); indexing requested for all four 2026-12-07. Keep ~2 posts/month. Next ideas: first data science portfolio; Python interview questions for freshers; Tableau vs Power BI dashboards. New post checklist: cover in `source-images/Website Images/` → `tools/optimize_images.py` → `tools/make_og.py` → build. Original note: aim for 2 posts/month targeting real searches, e.g.
   "data science course fees in Chennai", "AICTE internship for CSE students — how it works",
   "Power BI vs Tableau for analysts", "Python vs R for beginners", "how to prepare for AI-900".
   Add to the top of `content/blog-data.js` (newest first) → rebuild → push. New posts get their own
