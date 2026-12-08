@@ -29,18 +29,18 @@ errors. This file tracks what is still worth doing._
 
 ### Open — needs you
 
-- ☐ **Today · Lock course content to enrolled students** — run `docs/private/sql/security-fixes-2026-12.sql` in Supabase
-  → SQL Editor, Part A then Part B; paste the result to Claude. (Agreed 2026-12-08; all 13 ML-batch members are already
-  enrolled, so nobody loses access.)
-- ☐ **Today · January blog covers** — save `Blog - Data Science Portfolio.jpeg` and `Blog - Python Interview Questions.jpeg`
-  in `source-images/Website Images/`; Claude cleans them. Posts stay drafts until you say publish (January / coming weeks).
+- ☑ **Course content locked to enrolled students** — security SQL Parts A + B run 2026-12-08 (verified).
+- ☑ **January blog covers** received and cleaned 2026-12-08 (attached to the drafts; still not published).
 - ☐ **Designer · small-size logo** — simplified tab icon (512 px PNG + SVG), app icon (1024 px), round-safe profile
   picture (1080 px); WhatsApp brief sent 2026-12-08. Claude then regenerates every icon (site, HR site, app, brand kit).
 - ☐ **Search Console** — paste the 2 "Crawled – currently not indexed" URLs so Claude can check them.
 - ☐ **Supabase custom SMTP** (Authentication → Emails → SMTP, using the Zoho mailbox) → then turn *Confirm email* back on.
 - ☐ **Supabase reset-password email template** — re-paste `admin/email-template-reset.html` (new logo).
 - ☐ **Review drive** — send the review card to past students now; interns around 18–19 Dec 2026.
-- ☐ **Student app** — rebuild `apps/dsa_app` once, **after** running the lock-down SQL (new logo + brand dark theme + Outfit 2026-12-05; Attendance tab + certificate fix 2026-12-05; outline icons instead of emoji 2026-12-06; Join with batch code 2026-12-08), test the Join flow and check every screen for text overflow, then publish.
+- ☐ **Student app** — build it on GitHub: **Actions → Build student app → Run workflow**, ~10 min, then download the APK
+  under *Artifacts* (build 4 ready 2026-12-08). Install it on your phone, test Join with batch code + every screen, then
+  share it. Students with the old app must **uninstall it once** first (new permanent signing key; future updates install
+  over it). Back up `docs/private/app-signing/` somewhere private (Drive / USB) — losing it means students reinstall again.
 
 ### Open — Claude
 
