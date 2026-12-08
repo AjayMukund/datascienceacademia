@@ -31,6 +31,11 @@ errors. This file tracks what is still worth doing._
 
 - ☑ **Course content locked to enrolled students** — security SQL Parts A + B run 2026-12-08 (verified).
 - ☑ **January blog covers** received and cleaned 2026-12-08 (attached to the drafts; still not published).
+- ☐ **Google Play (personal account)** — 1) run `docs/private/sql/delete-account.sql` in Supabase (makes *Delete account*
+  work in the app + portal); 2) create the Play Console developer account (personal, one-time $25, ID check);
+  3) closed test with ≥ 12 testers for 14 days in a row before production. App side is ready (2026-12-08): build 5 has the
+  `.aab` for Play, Delete account, no broad photo permission, targets Android 16 (API 36); deletion page
+  https://datascienceacademia.in/delete-account.html. Claude prepares the listing text, Data safety answers and screenshots list.
 - ☐ **Designer · small-size logo** — simplified tab icon (512 px PNG + SVG), app icon (1024 px), round-safe profile
   picture (1080 px); WhatsApp brief sent 2026-12-08. Claude then regenerates every icon (site, HR site, app, brand kit).
 - ☐ **Search Console** — paste the 2 "Crawled – currently not indexed" URLs so Claude can check them.
