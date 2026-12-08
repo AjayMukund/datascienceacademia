@@ -15,3 +15,9 @@ android/.gradle/
 android/app/debug/
 android/app/profile/
 android/app/release/
+
+# app signing key (never commit)
+android/key.properties
+*.p12
+*.jks
+*.keystore
