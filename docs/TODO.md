@@ -1,6 +1,6 @@
 # Data Science Academia — website follow-ups
 
-_Status on 2026-12-08: live at https://datascienceacademia.in/ — PageSpeed (pagespeed.web.dev, mobile) 100 / 100 / 100 / 100
+_Status on 2026-12-08 (evening): live at https://datascienceacademia.in/ — PageSpeed (pagespeed.web.dev, mobile) 100 / 100 / 100 / 100
 on the homepage and the ML course page; Search Console: 56 pages indexed, sitemap 57 URLs "Success"; 57 pages, 0 checker
 errors. This file tracks what is still worth doing._
 
@@ -31,11 +31,14 @@ errors. This file tracks what is still worth doing._
 
 - ☑ **Course content locked to enrolled students** — security SQL Parts A + B run 2026-12-08 (verified).
 - ☑ **January blog covers** received and cleaned 2026-12-08 (attached to the drafts; still not published).
-- ☐ **Google Play (personal account)** — 1) run `docs/private/sql/delete-account.sql` in Supabase (makes *Delete account*
-  work in the app + portal); 2) create the Play Console developer account (personal, one-time $25, ID check);
-  3) closed test with ≥ 12 testers for 14 days in a row before production. App side is ready (2026-12-08): build 5 has the
-  `.aab` for Play, Delete account, no broad photo permission, targets Android 16 (API 36); deletion page
-  https://datascienceacademia.in/delete-account.html. Claude prepares the listing text, Data safety answers and screenshots list.
+- ◐ **Google Play (personal account)** — ☑ delete-account SQL run; ☑ developer account created + ID verified + Android
+  device verified (2026-12-08); ☑ Terms page live (/terms.html). **Waiting:** legal-name typo "Kurnar" → "Kumar"
+  submitted in Google Payments Center (up to 5 business days). **Your decision:** trader address — personal accounts
+  show the payments-profile (home) address publicly: A) accept now, switch to Organisation account after incorporation
+  (D-U-N-S), or B) wait for incorporation. Then: declare trader → verify phone → Create app → closed test with ≥ 12
+  testers for 14 days → production. Collect testers' Gmail addresses now. Claude prepares listing, Data safety, rating.
+- ☐ **Interns** — D. Adlin Mini (009) not registered yet; "Jemima Gracia" (email from Persya's form) can open ML lessons
+  but isn't in the batch — check with Persya. Batch has 20 members; attendance counts from 7 Dec 2026.
 - ☐ **Designer · small-size logo** — simplified tab icon (512 px PNG + SVG), app icon (1024 px), round-safe profile
   picture (1080 px); WhatsApp brief sent 2026-12-08. Claude then regenerates every icon (site, HR site, app, brand kit).
 - ☐ **Search Console** — paste the 2 "Crawled – currently not indexed" URLs so Claude can check them.
