@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../core/supabase.dart';
 import '../core/theme.dart';
+import '../providers/courses_provider.dart';
 
 /// Attendance — same database functions as the website's student/attendance.html:
 ///   join_batch(p_code), mark_attendance(p_code), my_attendance()
 /// A session counts once its check-in has closed (or once you are marked), and only from the day you joined.
-class AttendanceScreen extends StatefulWidget {
+class AttendanceScreen extends ConsumerStatefulWidget {
   const AttendanceScreen({super.key});
 
   @override
-  State<AttendanceScreen> createState() => _AttendanceScreenState();
+  ConsumerState<AttendanceScreen> createState() => _AttendanceScreenState();
 }
 
 class _Batch {
@@ -24,7 +26,7 @@ class _Batch {
   _Batch(this.name, this.minPct, this.joinedDay);
 }
 
-class _AttendanceScreenState extends State<AttendanceScreen> {
+class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
   final _codeCtrl = TextEditingController();
   final _joinCtrl = TextEditingController();
   bool _loading = true;
@@ -99,6 +101,12 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       if (ok) {
         ctrl.clear();
         HapticFeedback.lightImpact();
+        if (fn == 'join_batch') {
+          // join_batch also enrols the student in the batch's course: refresh course lists
+          ref.invalidate(enrolledCourseIdsProvider);
+          ref.invalidate(enrolledCoursesProvider);
+          ref.invalidate(courseDetailProvider);
+        }
         await _load();
       }
     } on PostgrestException catch (e) {

@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
-import '../core/supabase.dart';
 import '../core/theme.dart';
 import '../models/course.dart';
 import '../providers/courses_provider.dart';
@@ -18,44 +17,9 @@ class CourseScreen extends ConsumerStatefulWidget {
 }
 
 class _CourseScreenState extends ConsumerState<CourseScreen> {
-  bool _enrolling = false;
-
-  Future<void> _enroll() async {
-    final uid = supabase.auth.currentUser?.id;
-    if (uid == null || _enrolling) return;
-    setState(() => _enrolling = true);
-    try {
-      await supabase.from('enrollments').upsert(
-        {'user_id': uid, 'course_id': widget.courseId},
-        onConflict: 'user_id,course_id',
-      );
-      ref.invalidate(enrolledCourseIdsProvider);
-      ref.invalidate(enrolledCoursesProvider);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Enrolled! You can now start learning.',
-              style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
-          backgroundColor: AppTheme.surface,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-            side: const BorderSide(color: AppTheme.border),
-          ),
-        ));
-      }
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Could not enroll. Try again.',
-              style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
-          backgroundColor: AppTheme.surface,
-          behavior: SnackBarBehavior.floating,
-        ));
-      }
-    } finally {
-      if (mounted) setState(() => _enrolling = false);
-    }
-  }
+  // Course content is unlocked by joining the student's batch with the join code the trainer gives
+  // (join_batch enrols them). Students can no longer self-enrol from the app.
+  void _joinWithCode() => context.go('/attendance');
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +32,7 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
     return Scaffold(
       backgroundColor: AppTheme.bg,
       bottomNavigationBar: !isEnrolled
-          ? _EnrollBar(enrolling: _enrolling, onEnroll: _enroll)
+          ? _EnrollBar(onJoin: _joinWithCode)
           : null,
       body: courseAsync.when(
         loading: () => const Center(
@@ -190,7 +154,7 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
                       const SizedBox(height: 16),
 
                       // Stats row
-                      Row(
+                      if (course.modules.isNotEmpty || isEnrolled) Row(
                         children: [
                           _StatChip(
                             icon: Icons.menu_book_rounded,
@@ -263,6 +227,9 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
                 ),
               ),
 
+              if (!isEnrolled && course.modules.isEmpty)
+                const SliverToBoxAdapter(child: _LockedCard()),
+
               // Modules
               SliverList.builder(
                 itemCount: course.modules.length,
@@ -292,64 +259,94 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
   }
 }
 
-// ── Enroll bar ────────────────────────────────────────────────────────────────
+// ── Join bar ──────────────────────────────────────────────────────────────────
 class _EnrollBar extends StatelessWidget {
-  final bool enrolling;
-  final VoidCallback onEnroll;
-  const _EnrollBar({required this.enrolling, required this.onEnroll});
+  final VoidCallback onJoin;
+  const _EnrollBar({required this.onJoin});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.fromLTRB(
-          20, 14, 20, 14 + MediaQuery.of(context).padding.bottom),
+          20, 14, 20, 10 + MediaQuery.of(context).padding.bottom),
       decoration: const BoxDecoration(
         color: AppTheme.surface,
         border: Border(top: BorderSide(color: AppTheme.border)),
       ),
-      child: GestureDetector(
-        onTap: enrolling ? null : onEnroll,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          height: 50,
-          decoration: BoxDecoration(
-            gradient: enrolling
-                ? null
-                : const LinearGradient(
-                    colors: [Color(0xFFB08D4F), AppTheme.gold],
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                  ),
-            color: enrolling ? AppTheme.border : null,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Center(
-            child: enrolling
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                        strokeWidth: 2, color: AppTheme.gold),
-                  )
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Enroll in this Course',
-                        style: GoogleFonts.outfit(
-                          color: AppTheme.bg,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.2,
-                        ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          GestureDetector(
+            onTap: onJoin,
+            child: Container(
+              height: 50,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFFB08D4F), AppTheme.gold],
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                ),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.vpn_key_outlined,
+                        color: AppTheme.bg, size: 18),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Join with your batch code',
+                      style: GoogleFonts.outfit(
+                        color: AppTheme.bg,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.2,
                       ),
-                      const SizedBox(width: 8),
-                      const Icon(Icons.arrow_forward_rounded,
-                          color: AppTheme.bg, size: 18),
-                    ],
-                  ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-        ),
+          const SizedBox(height: 8),
+          Text(
+            "No code? Ask your trainer.",
+            style: GoogleFonts.outfit(color: AppTheme.fog2, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ── Locked outline ───────────────────────────────────────────────────────────
+class _LockedCard extends StatelessWidget {
+  const _LockedCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppTheme.border),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.lock_outline_rounded,
+              color: AppTheme.gold, size: 22),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'Lessons open once you join your batch. Enter the join code your trainer shared.',
+              style: GoogleFonts.outfit(
+                  color: AppTheme.fog, fontSize: 13, height: 1.5),
+            ),
+          ),
+        ],
       ),
     );
   }

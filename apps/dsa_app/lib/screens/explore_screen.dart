@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../core/supabase.dart';
 import '../core/theme.dart';
 import '../models/course.dart';
 import '../providers/courses_provider.dart';
@@ -48,42 +47,19 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
     super.dispose();
   }
 
-  Future<void> _enroll(String courseId) async {
-    if (_enrolling.contains(courseId)) return;
-    setState(() => _enrolling.add(courseId));
-    try {
-      final uid = supabase.auth.currentUser?.id;
-      if (uid == null) return;
-      await supabase.from('enrollments').upsert(
-        {'user_id': uid, 'course_id': courseId},
-        onConflict: 'user_id,course_id',
-      );
-      ref.invalidate(enrolledCourseIdsProvider);
-      ref.invalidate(enrolledCoursesProvider);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Enrolled! Check your dashboard.',
-              style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
-          backgroundColor: AppTheme.surface,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-            side: const BorderSide(color: AppTheme.border),
-          ),
-        ));
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Could not enroll. Try again.',
-              style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
-          backgroundColor: AppTheme.surface,
-          behavior: SnackBarBehavior.floating,
-        ));
-      }
-    } finally {
-      if (mounted) setState(() => _enrolling.remove(courseId));
-    }
+  // Students unlock a course by joining their batch with the trainer's join code (join_batch enrols them).
+  void _enroll(String courseId) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text('Enter your batch join code to unlock this course. No code? Ask your trainer.',
+          style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 13)),
+      backgroundColor: AppTheme.surface,
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: const BorderSide(color: AppTheme.border),
+      ),
+    ));
+    context.go('/attendance');
   }
 
   @override
@@ -512,7 +488,7 @@ class _CourseTile extends StatelessWidget {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Text(
-                                        'Enroll',
+                                        'Join',
                                         style: GoogleFonts.outfit(
                                           color: AppTheme.gold,
                                           fontSize: 11,
