@@ -93,6 +93,15 @@
       <button class="portal-btn" id="pass-btn" style="font-size:.78rem;padding:10px 22px;" onclick="savePassword()">Update Password</button>
     </div>
 
+    <!-- Delete account (also linked from /delete-account.html for Google Play) -->
+    <div class="editor-card" id="delete-account">
+      <div class="editor-card-title">Delete Account</div>
+      <p style="font-size:.85rem;line-height:1.6;color:var(--fog,#9aa7b4);margin:0 0 12px;">This permanently deletes your login, profile, course progress, attendance and certificates. Download any certificates you need first. This cannot be undone.</p>
+      <div class="field-group"><label class="flbl" for="del-confirm">Type DELETE to confirm</label><input type="text" class="fi" id="del-confirm" autocomplete="off" oninput="document.getElementById('del-btn').disabled=this.value.trim().toUpperCase()!=='DELETE'"></div>
+      <div id="del-msg" class="auth-error" style="display:none;"></div>
+      <button class="portal-btn" id="del-btn" disabled style="font-size:.78rem;padding:10px 22px;background:#8b2c2c;border-color:#8b2c2c;" onclick="deleteAccount()">Delete my account</button>
+    </div>
+
   </div>
 </main>
 </div>
@@ -242,6 +251,25 @@ async function savePassword(){
     document.getElementById('p-conf').value = '';
   }
   btn.disabled = false; btn.textContent = 'Update Password';
+}
+
+async function deleteAccount(){
+  const btn = document.getElementById('del-btn'), msg = document.getElementById('del-msg');
+  if(document.getElementById('del-confirm').value.trim().toUpperCase()!=='DELETE') return;
+  btn.disabled = true; btn.textContent = 'Deleting…'; msg.style.display = 'none';
+  try{
+    const uid = window._user.id;
+    const { data: files } = await supa.storage.from('avatars').list(uid);
+    if(files && files.length) await supa.storage.from('avatars').remove(files.map(f => `${uid}/${f.name}`));
+    const { data, error } = await supa.rpc('delete_my_account');
+    if(error) throw error;
+    if(!data || !data.ok) throw new Error((data && data.msg) || 'Could not delete the account.');
+    await supa.auth.signOut();
+    location.replace('../delete-account.html?done=1');
+  }catch(e){
+    msg.textContent = e.message || 'Could not delete the account. Try again.'; msg.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Delete my account';
+  }
 }
 
 function showMsg(el, text, type){

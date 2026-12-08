@@ -48,8 +48,11 @@ jobs:
 
       - run: flutter pub get
 
-      - name: Build APK
+      - name: Build APK (install directly / share)
         run: flutter build apk --release --build-number=${{ github.run_number }}
+
+      - name: Build app bundle (upload to Google Play)
+        run: flutter build appbundle --release --build-number=${{ github.run_number }}
 
       - name: Name the file
         id: name
@@ -57,12 +60,20 @@ jobs:
           v=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           f="DSA-Student-App-v${v}-build${{ github.run_number }}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$f"
+          cp build/app/outputs/bundle/release/app-release.aab "${f%.apk}.aab"
           echo "file=$f" >> "$GITHUB_OUTPUT"
+          echo "bundle=${f%.apk}.aab" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.name.outputs.file }}
           path: apps/dsa_app/${{ steps.name.outputs.file }}
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.bundle }}
+          path: apps/dsa_app/${{ steps.name.outputs.bundle }}
           retention-days: 30
 
       - name: Remove signing key

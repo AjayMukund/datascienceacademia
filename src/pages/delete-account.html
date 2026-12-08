@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Delete Your Account | Data Science Academia{% endblock %}
+{% block description %}How to delete your Data Science Academia student account (website portal and Android app) and what data is removed.{% endblock %}
+{% block body_class %}page-privacy{% endblock %}
+
+{% block jsonld %}
+{{ jsonld(breadcrumb_ld([('Home',''),('Delete your account',None)])) }}
+{% endblock %}
+
+{% block head_extra %}
+<style>
+.privacy-body{max-width:760px}
+.privacy-done{display:none;border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.5rem}
+.privacy-done.show{display:block}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="{{ rel or "./" }}">Home</a></li>
+        <li aria-current="page">Delete your account</li>
+      </ol>
+    </nav>
+    <div class="eyebrow" data-r>Your account</div>
+    <h1 class="sh sh-lg" id="page-title" data-r="1">Delete your <em>account</em></h1>
+    <p class="page-hero-sub" data-r="2">You can delete your {{ site.name }} student account at any time, from the Android app, from the student portal on this website, or by email.</p>
+  </div>
+</section>
+
+<section class="section-sm" aria-label="How to delete your account">
+  <div class="container">
+    <div class="prose privacy-body">
+      <div class="privacy-done" id="deleted-note" role="status"><strong>Your account has been deleted.</strong> Thank you for learning with us.</div>
+
+      <h2>In the Android app</h2>
+      <ol>
+        <li>Open the <strong>DSA Student</strong> app and sign in.</li>
+        <li>Go to <strong>Profile</strong> and tap <strong>Delete account</strong>.</li>
+        <li>Type <strong>DELETE</strong> to confirm. Your account is removed straight away.</li>
+      </ol>
+
+      <h2>On the website</h2>
+      <ol>
+        <li><a href="{{ rel }}login.html?next=student/profile.html">Sign in to the student portal</a>.</li>
+        <li>Open <strong>Profile</strong>, scroll to <strong>Delete account</strong> and follow the steps.</li>
+      </ol>
+
+      <h2>By email</h2>
+      <p>Can't sign in? Email <a href="mailto:{{ site.email }}?subject=Delete%20my%20account">{{ site.email }}</a> from the address you registered with and ask us to delete your account. We'll do it within 7 days and confirm by email.</p>
+
+      <h2>What is deleted</h2>
+      <ul>
+        <li>Your login, profile details and profile photo</li>
+        <li>Your course enrolments, lesson progress and quiz results</li>
+        <li>Your class attendance and batch membership</li>
+        <li>Your certificates: they will no longer verify online, so download them first if you need them</li>
+      </ul>
+      <p>We keep internship offer letters and payment records that we need for our accounts. They are not linked to your login. Website enquiries you sent us are handled as described in our <a href="{{ rel }}privacy.html">privacy policy</a>.</p>
+    </div>
+  </div>
+</section>
+<script>if(/[?&]done=1/.test(location.search))document.getElementById('deleted-note').classList.add('show');</script>
+{% endblock %}

@@ -65,6 +65,78 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     }
   }
 
+  // Google Play requires in-app account deletion. delete_my_account() (security definer) removes the login and,
+  // by cascade, profile, enrolments, progress, certificates and attendance. The photo is removed first via Storage.
+  Future<void> _deleteAccount() async {
+    final ctrl = TextEditingController();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) => AlertDialog(
+          backgroundColor: AppTheme.surface,
+          title: Text('Delete your account?',
+              style: GoogleFonts.outfit(color: AppTheme.cream, fontWeight: FontWeight.w600)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'This permanently deletes your login, profile, course progress, attendance and certificates. '
+                'Download any certificates you need first. This cannot be undone. '
+                'Type DELETE to confirm.',
+                style: GoogleFonts.outfit(color: AppTheme.fog, fontSize: 13, height: 1.5),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: ctrl,
+                autofocus: true,
+                textCapitalization: TextCapitalization.characters,
+                style: GoogleFonts.outfit(color: AppTheme.cream),
+                onChanged: (_) => setD(() {}),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text('Cancel', style: GoogleFonts.outfit(color: AppTheme.fog)),
+            ),
+            TextButton(
+              onPressed: ctrl.text.trim().toUpperCase() == 'DELETE'
+                  ? () => Navigator.pop(ctx, true)
+                  : null,
+              child: Text('Delete account',
+                  style: GoogleFonts.outfit(color: Colors.redAccent, fontWeight: FontWeight.w600)),
+            ),
+          ],
+        ),
+      ),
+    );
+    ctrl.dispose();
+    if (ok != true || !mounted) return;
+    try {
+      final uid = supabase.auth.currentUser!.id;
+      try {
+        final files = await supabase.storage.from('avatars').list(path: uid);
+        if (files.isNotEmpty) {
+          await supabase.storage.from('avatars').remove(files.map((f) => '$uid/${f.name}').toList());
+        }
+      } catch (_) {/* no photo — fine */}
+      final res = Map<String, dynamic>.from(await supabase.rpc('delete_my_account') as Map);
+      if (res['ok'] != true) {
+        _showSnack((res['msg'] ?? 'Could not delete the account.') as String);
+        return;
+      }
+      await supabase.auth.signOut();
+      if (mounted) {
+        _showSnack('Your account has been deleted.');
+        context.go('/login');
+      }
+    } catch (e) {
+      if (mounted) _showSnack('Could not delete the account. Check your connection and try again.');
+    }
+  }
+
   Future<void> _saveName() async {
     final newName = _nameCtrl.text.trim();
     if (newName.isEmpty) return;
@@ -333,7 +405,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ),
                   ),
 
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 8),
+                  TextButton.icon(
+                    onPressed: _deleteAccount,
+                    icon: const Icon(Icons.delete_outline_rounded, size: 16, color: AppTheme.fog2),
+                    label: Text('Delete account',
+                        style: GoogleFonts.outfit(color: AppTheme.fog2, fontSize: 13)),
+                  ),
+
+                  const SizedBox(height: 8),
                   Text(
                     'Data Science Academia Pvt. Ltd. · Chennai',
                     style: GoogleFonts.outfit(color: AppTheme.fog2, fontSize: 11),
