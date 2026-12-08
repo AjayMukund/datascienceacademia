@@ -1,6 +1,6 @@
 # Data Science Academia — website follow-ups
 
-_Status on 2026-12-05: live at https://datascienceacademia.in/ — PageSpeed (pagespeed.web.dev, mobile) 100 / 100 / 100 / 100
+_Status on 2026-12-08: live at https://datascienceacademia.in/ — PageSpeed (pagespeed.web.dev, mobile) 100 / 100 / 100 / 100
 on the homepage and the ML course page; Search Console: 56 pages indexed, sitemap 57 URLs "Success"; 57 pages, 0 checker
 errors. This file tracks what is still worth doing._
 
@@ -13,25 +13,45 @@ errors. This file tracks what is still worth doing._
   Power BI page ~92 for "power bi training in chennai" → reviews + citations are the lever.
 - ☑ All 18 portal courses curated (743 lessons, 1,240 quiz questions); browser check of every lesson 2026-12-05.
 - ☑ Portal attendance (join code + daily class code, 70% certificate rule), dashboard check-in banner, internship offer letters
-  with QR verification and DSC signatures (18 issued).
+  with QR verification and DSC signatures (21 issued; 019–021 on 2026-12-07 — internship dates never changed for late payers).
 - ☑ Google review card + message (`marketing/reviews/make_review_card.py` → `exports/review-card/`).
 - ☑ Certificates: only admins issue (website + app no longer claim auto-issue); admin Issue dialog shows lessons + attendance vs 70% (2026-12-05).
 - ☑ verify.html is a full site page (certificates + offer letters) (2026-12-05).
 - ☑ Blog: Power BI interview questions + final-year ML project posts live with own covers + OG images (2026-12-06).
-- ☑ Chat assistant facts (`docs/Company_Info.txt`): portal attendance, certificate rule, verify, recent posts (2026-12-07).
+- ☑ Chat assistant facts (`docs/Company_Info.txt`): portal attendance, certificate rule, verify, recent posts (2026-12-07); Chatbase re-synced by you.
+- ☑ Blog: SQL interview questions + Excel skills posts live (2026-12-07); older posts now link to the four new posts (2026-12-07).
+- ☑ New tab icon everywhere (2026-12-07/08): every page incl. login, student and admin pages carries versioned icon links
+  (`stamp_icons()` in `tools/build.py`); HR site (hr.datascienceacademia.in) switched to the same icon.
+- ☑ Portal phone check (verify, login, sign-in redirects) and database security review (2026-12-07).
+- ☑ App: "Enrol" replaced by **Join with your batch code** (opens Attendance; the join code enrols the student), locked
+  message for courses you haven't joined (2026-12-08, ready for the lock-down SQL below).
+- ☑ DMARC `p=quarantine` live (2026-12-07).
 
 ### Open — needs you
 
+- ☐ **Today · Lock course content to enrolled students** — run `docs/private/sql/security-fixes-2026-12.sql` in Supabase
+  → SQL Editor, Part A then Part B; paste the result to Claude. (Agreed 2026-12-08; all 13 ML-batch members are already
+  enrolled, so nobody loses access.)
+- ☐ **Today · January blog covers** — save `Blog - Data Science Portfolio.jpeg` and `Blog - Python Interview Questions.jpeg`
+  in `source-images/Website Images/`; Claude cleans them. Posts stay drafts until you say publish (January / coming weeks).
+- ☐ **Designer · small-size logo** — simplified tab icon (512 px PNG + SVG), app icon (1024 px), round-safe profile
+  picture (1080 px); WhatsApp brief sent 2026-12-08. Claude then regenerates every icon (site, HR site, app, brand kit).
+- ☐ **Search Console** — paste the 2 "Crawled – currently not indexed" URLs so Claude can check them.
 - ☐ **Supabase custom SMTP** (Authentication → Emails → SMTP, using the Zoho mailbox) → then turn *Confirm email* back on.
 - ☐ **Supabase reset-password email template** — re-paste `admin/email-template-reset.html` (new logo).
 - ☐ **Review drive** — send the review card to past students now; interns around 18–19 Dec 2026.
-- ☐ **Student app** — rebuild `apps/dsa_app` (new logo + brand dark theme + Outfit 2026-12-05; Attendance tab + certificate fix 2026-12-05; outline icons instead of emoji 2026-12-06), check every screen for text overflow, then publish.
-- ☐ **Chatbase** — re-upload / re-sync `docs/Company_Info.txt` (updated 2026-12-07).
+- ☐ **Student app** — rebuild `apps/dsa_app` once, **after** running the lock-down SQL (new logo + brand dark theme + Outfit 2026-12-05; Attendance tab + certificate fix 2026-12-05; outline icons instead of emoji 2026-12-06; Join with batch code 2026-12-08), test the Join flow and check every screen for text overflow, then publish.
 
 ### Open — Claude
 
 - ☑ Every text lesson has a teaching figure (149 added 2026-12-05 via `tools/diagrams/figkit.py` + `figspecs/<course>.py`; tap to enlarge in the portal).
 - ☑ Portal icons: emoji → brand outline SVG icons (2026-12-05); app emoji → Material outline icons (2026-12-06).
+- ☐ **January posts** — "Your first data science portfolio" and "Python interview questions for freshers" are written and
+  approved, held as drafts (not deployed). Publish on your word, portfolio first (the Python post links to it).
+- ☐ **Search Console recheck** ~25 Dec 2026; **PageSpeed** re-run early January (free quota used up on 2026-12-07).
+
+**On hold (your call):** HR / fingerprint attendance site (hr.datascienceacademia.in) stays idle while there are no offline
+students or trainers; offer letters as new interns pay; registration check / nudge.
 
 Legend: **You** = needs your account/decision · **Claude** = ask and it gets done · ☐ open · ☑ done
 
@@ -109,7 +129,7 @@ Bought 2026-11-10 at Hostinger (`.in` + `.com`, owner Ajay Mukund S, expire 2029
 
 ## 4. Content & SEO growth (compounds more than further tuning)
 
-- ☐ **Blog cadence** — 8 posts Nov 2026 (incl. fees in Chennai + AICTE internships, 2026-11-23). Dec 2026: Power BI interview questions + final-year ML project (live 2026-12-05), SQL interview questions + Excel skills for analysts (live 2026-12-07); indexing requested for all four 2026-12-07. Keep ~2 posts/month. Next ideas: first data science portfolio; Python interview questions for freshers; statistics interview questions for data roles. New post checklist: cover in `source-images/Website Images/` → `tools/optimize_images.py` → `tools/make_og.py` → build. Original note: aim for 2 posts/month targeting real searches, e.g.
+- ☐ **Blog cadence** — 8 posts Nov 2026 (incl. fees in Chennai + AICTE internships, 2026-11-23). Dec 2026: Power BI interview questions + final-year ML project (live 2026-12-05), SQL interview questions + Excel skills for analysts (live 2026-12-07); indexing requested for all four 2026-12-07. Jan 2027: first data science portfolio + Python interview questions for freshers (approved drafts, awaiting covers). Keep ~2 posts/month. Next idea: statistics interview questions for data roles. New post checklist: cover in `source-images/Website Images/` → `tools/optimize_images.py` → `tools/make_og.py` → build. Original note: aim for 2 posts/month targeting real searches, e.g.
   "data science course fees in Chennai", "AICTE internship for CSE students — how it works",
   "Power BI vs Tableau for analysts", "Python vs R for beginners", "how to prepare for AI-900".
   Add to the top of `content/blog-data.js` (newest first) → rebuild → push. New posts get their own
