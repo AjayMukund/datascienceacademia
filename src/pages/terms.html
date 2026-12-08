@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Terms of Service | Data Science Academia{% endblock %}
+{% block description %}Terms for using the Data Science Academia website, student portal and Android app: accounts, course content, certificates, acceptable use and contact.{% endblock %}
+{% block body_class %}page-privacy{% endblock %}
+
+{% block jsonld %}
+{{ jsonld(breadcrumb_ld([('Home',''),('Terms of Service',None)])) }}
+{{ jsonld({"@context": "https://schema.org", "@type": "WebPage", "@id": canonical ~ "#webpage", "url": canonical,
+           "name": "Terms of Service", "inLanguage": "en-IN",
+           "isPartOf": {"@id": site.url ~ "/#website"}, "about": {"@id": site.url ~ "/#organization"}}) }}
+{% endblock %}
+
+{% block head_extra %}
+<style>
+.privacy-body{max-width:760px}
+.privacy-updated{font-size:.85rem;color:var(--fog2)}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="{{ rel or "./" }}">Home</a></li>
+        <li aria-current="page">Terms of Service</li>
+      </ol>
+    </nav>
+    <div class="eyebrow" data-r>The fine print, kept short</div>
+    <h1 class="sh sh-lg" id="page-title" data-r="1">Terms of <em>Service</em></h1>
+    <p class="page-hero-sub" data-r="2">These terms apply when you use this website, our student portal or the DSA Student Android app. By creating an account or using them, you agree to these terms.</p>
+  </div>
+</section>
+
+<section class="section-sm" aria-label="Terms of service">
+  <div class="container">
+    <div class="prose privacy-body">
+      <p class="privacy-updated">Last updated: 8 December 2026</p>
+
+      <h2>Who we are</h2>
+      <p>The website <a href="{{ site.url }}/">{{ site.url | replace('https://', '') }}</a>, the student portal and the DSA Student app are run by {{ site.legal }}, {{ site.address.street }}, {{ site.address.locality }}, {{ site.address.region }} {{ site.address.postal }}, India ("we", "us"). Contact: <a href="mailto:{{ site.email }}">{{ site.email }}</a> or {{ site.phone }}.</p>
+
+      <h2>Your account</h2>
+      <ul>
+        <li>Give your real name and an email address you use, because your name appears on your certificates.</li>
+        <li>Keep your password private. You are responsible for what happens in your account.</li>
+        <li>One account per person. Don't share your account or your batch join code with anyone outside your batch.</li>
+        <li>Students under 18 should use the portal and app with a parent's or guardian's permission.</li>
+      </ul>
+
+      <h2>Courses and course content</h2>
+      <ul>
+        <li>Lessons, quizzes and materials open once you join your batch with the code your trainer gives you.</li>
+        <li>Course content, including lessons, code, slides, quizzes and videos, belongs to {{ site.name }}. You may use it for your own learning. Please don't copy, resell, upload or share it publicly.</li>
+        <li>Batch dates, fees and what each programme includes are as described on the programme page and confirmed to you when you enrol.</li>
+        <li>We keep improving our courses, so lessons and features may change over time.</li>
+      </ul>
+
+      <h2>Attendance and certificates</h2>
+      <ul>
+        <li>Certificates are issued when you meet the requirements of your programme, such as attendance, assignments or project work, as explained by your trainer.</li>
+        <li>Each certificate has an ID that anyone can check on our <a href="{{ rel }}verify.html">verification page</a>.</li>
+        <li>We may cancel a certificate if it was obtained dishonestly, for example through false attendance or copied work.</li>
+      </ul>
+
+      <h2>Acceptable use</h2>
+      <p>When using the website, portal or app, please don't:</p>
+      <ul>
+        <li>post abusive, offensive or misleading comments, or spam;</li>
+        <li>try to access other people's accounts, data or parts of the service you're not meant to;</li>
+        <li>interfere with the service, for example by overloading it or probing it for weaknesses;</li>
+        <li>use the service for anything unlawful.</li>
+      </ul>
+      <p>We may remove content, or suspend or close an account, that breaks these rules.</p>
+
+      <h2>Your data and deleting your account</h2>
+      <p>How we handle your information is explained in our <a href="{{ rel }}privacy.html">Privacy Policy</a>. You can delete your account at any time from the app or the portal. See <a href="{{ rel }}delete-account.html">how to delete your account</a>.</p>
+
+      <h2>Availability and liability</h2>
+      <p>We work to keep the website, portal and app running smoothly, but we can't promise they will always be available or error-free. We provide them as they are. To the extent the law allows, we are not responsible for indirect losses that come from using them. Nothing in these terms limits rights you have under Indian consumer law.</p>
+
+      <h2>Changes to these terms</h2>
+      <p>If we change these terms, we'll update this page and the date at the top. If you keep using the service after a change, the new terms apply.</p>
+
+      <h2>Law and contact</h2>
+      <p>These terms are governed by the laws of India, and the courts of Chennai have jurisdiction. Questions or complaints: email <a href="mailto:{{ site.email }}">{{ site.email }}</a> and we'll reply within 7 working days.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
