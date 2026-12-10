@@ -31,15 +31,15 @@ errors. This file tracks what is still worth doing._
 
 - ☑ **Course content locked to enrolled students** — security SQL Parts A + B run 2026-12-08 (verified).
 - ☑ **January blog covers** received and cleaned 2026-12-08 (attached to the drafts; still not published).
-- ◐ **Google Play (personal account)** — ☑ delete-account SQL run; ☑ developer account created + ID verified + Android
-  device verified (2026-12-08); ☑ Terms page live (/terms.html). **Waiting:** legal-name typo "Kurnar" → "Kumar"
-  submitted in Google Payments Center (up to 5 business days). **Your decision:** trader address — personal accounts
-  show the payments-profile (home) address publicly: A) accept now, switch to Organisation account after incorporation
-  (D-U-N-S), or B) wait for incorporation. Then: declare trader → verify phone → Create app → closed test with ≥ 12
-  testers for 14 days → production. Collect testers' Gmail addresses now. Claude prepares listing, Data safety, rating.
+- ◐ **Google Play (personal account)** — ☑ account created, ID + device verified; ☑ Terms page; ☑ listing pack
+  (`docs/play-listing.md`, graphics in `marketing/play-store/out/`). **Waiting:** legal-name change "Kurnar" → "Kumar"
+  submitted 2026-12-10 with Aadhaar (Payments Center, ≤ 5 business days). Then: declare trader (Option A — home address
+  for now, Organisation account after incorporation) → verify phone → Create app → reviewer account (new Gmail, enrolled
+  in Python, not in the ML batch) → screenshots → closed test with the interns (collect their Play Store Gmail IDs now)
+  for 14 days → production.
 - ☐ **Interns** — registrations CLOSED for the Dec 2026 batch (form off 2026-12-10); 22 offer letters (022 V. Leha Rachel
-  signed + emailed 2026-12-10). Not yet on the portal: D. Adlin Mini (009), Leha Rachel (022). Jemima Gracia = Internship
-  Coordinator (keeps access). Batch attendance counts from 7 Dec 2026.
+  signed + emailed 2026-12-10). Not yet on the portal: D. Adlin Mini (009); Leha added to the batch 2026-12-10. Jemima Gracia = Internship
+  Coordinator (keeps access). Batch attendance counts from 7 Dec 2026. 11 test students + 4 demo batches removed 2026-12-10.
 - ☐ **Designer · small-size logo** — simplified tab icon (512 px PNG + SVG), app icon (1024 px), round-safe profile
   picture (1080 px); WhatsApp brief sent 2026-12-08. Claude then regenerates every icon (site, HR site, app, brand kit).
 - ☐ **Search Console** — paste the 2 "Crawled – currently not indexed" URLs so Claude can check them.
