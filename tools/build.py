@@ -582,11 +582,12 @@ def stamp_portal_assets() -> None:
     """Portal pages are hand-written (not templates): give their lesson-content script tags a ?v=hash so students
     get an updated course the first time they open it, not one visit later (the service worker serves JS
     stale-while-revalidate)."""
-    for page in ("student/lesson.html",):
+    # student/app-lesson.html is the lesson body shown inside the Android app; it lists the same files in a JS map
+    for page in ("student/lesson.html", "student/app-lesson.html"):
         p = ROOT / page
         html = p.read_text(encoding="utf-8")
-        new = re.sub(r'src="\.\./(content/lessons/[\w-]+\.js)(?:\?v=\w+)?"',
-                     lambda m: f'src="../{m.group(1)}?v={file_hash(m.group(1))}"', html)
+        new = re.sub(r'(["\'])\.\./(content/lessons/[\w-]+\.js|assets/js/lesson-render\.js)(?:\?v=\w+)?\1',
+                     lambda m: f'{m.group(1)}../{m.group(2)}?v={file_hash(m.group(2))}{m.group(1)}', html)
         if new != html:
             p.write_text(new, encoding="utf-8", newline="")
             print("stamped", page)

@@ -380,7 +380,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   // Info rows
                   _InfoRow(icon: Icons.person_outline_rounded, label: 'Full Name', value: name),
                   _InfoRow(icon: Icons.email_outlined, label: 'Email', value: email),
-                  _InfoRow(icon: Icons.school_outlined, label: 'Institution', value: 'Data Science Academia Pvt. Ltd.'),
+                  _InfoRow(icon: Icons.school_outlined, label: 'Institution', value: 'Data Science Academia'),
 
                   const SizedBox(height: 32),
 
@@ -415,7 +415,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
                   const SizedBox(height: 8),
                   Text(
-                    'Data Science Academia Pvt. Ltd. · Chennai',
+                    'Data Science Academia · Chennai',
                     style: GoogleFonts.outfit(color: AppTheme.fog2, fontSize: 11),
                     textAlign: TextAlign.center,
                   ),

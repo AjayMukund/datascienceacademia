@@ -3,6 +3,14 @@
 
     <uses-permission android:name="android.permission.INTERNET"/>
 
+    <!-- url_launcher: open lesson links (Colab, practice files, "Go deeper") in the browser -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+    </queries>
+
     <application
         android:label="DSA Student"
         android:name="${applicationName}"

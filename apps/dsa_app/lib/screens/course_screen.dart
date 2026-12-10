@@ -525,6 +525,7 @@ class _ModuleTile extends StatelessWidget {
       'quiz' => Icons.quiz_outlined,
       'pdf' => Icons.description_outlined,
       'live' => Icons.sensors_rounded,
+      'text' => Icons.menu_book_outlined,
       _ => Icons.play_arrow_rounded,
     };
   }

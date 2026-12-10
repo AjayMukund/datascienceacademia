@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson | Data Science Academia</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F3EC">
+<link rel="stylesheet" href="../assets/css/portal.css?v=7c31615e">
+<style>
+/* Lesson body shown inside the Android app (lesson_screen.dart). The app supplies the title bar,
+   progress and Mark Complete buttons, so this page is the lesson content only. */
+body{background:var(--ink);}
+.tl-wrap{padding:1.25rem 1.1rem 2.5rem;font-size:.95rem;}
+.tl-wrap > h2:first-of-type{margin-top:.75rem;}
+.app-msg{padding:3rem 1.5rem;text-align:center;color:var(--fog2);font-family:var(--fb);font-size:.9rem;}
+.app-quiz{padding:1.25rem 1.1rem 2.5rem;font-family:var(--fb);max-width:760px;margin:0 auto;}
+.app-quiz-title{font-family:var(--fd);font-size:1.25rem;font-weight:600;color:var(--cream);margin-bottom:.35rem;}
+.app-quiz-sub{font-size:.82rem;color:var(--fog2);margin-bottom:1.25rem;}
+.app-q{background:var(--glass2);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:.9rem;}
+.app-q-text{font-size:.92rem;color:var(--cream);margin-bottom:.8rem;line-height:1.6;}
+.app-opt{display:flex;align-items:flex-start;gap:.65rem;padding:.65rem .8rem;border-radius:8px;border:1px solid var(--border);margin-bottom:.45rem;cursor:pointer;font-size:.88rem;color:var(--fog);line-height:1.5;}
+.app-opt input{margin-top:.3rem;accent-color:var(--teal);}
+.app-opt.ok{border-color:rgba(41,113,106,.55);background:rgba(41,113,106,.07);}
+.app-opt.no{border-color:rgba(179,38,30,.45);background:rgba(179,38,30,.05);}
+.app-quiz-result{display:none;background:rgba(41,113,106,.07);border:1px solid rgba(41,113,106,.3);border-radius:10px;padding:1.1rem;text-align:center;margin-top:1rem;}
+.app-quiz-result div{font-family:var(--fd);font-size:1.3rem;color:var(--teal);}
+.app-quiz-result p{font-size:.82rem;color:var(--fog2);margin-top:.35rem;}
+</style>
+<link rel="icon" href="../favicon.ico?v=8bbbc71a" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png?v=8bbbc71a">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/favicon-192.png?v=8bbbc71a">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png?v=8bbbc71a">
+</head>
+<body>
+<main id="app-lesson"><div class="app-msg">Loading lesson…</div></main>
+
+<script src="../assets/js/lesson-render.js?v=73f1faec"></script>
+<script>
+/* Course content files by lesson-key prefix (python-w1-l1 → python). build.py stamps the ?v= versions. */
+const FILES = {
+  python:'../content/lessons/lesson-content.js?v=9674878e',
+  sql:'../content/lessons/sql-content.js?v=b3cb69a2',
+  r:'../content/lessons/r-content.js?v=f6f36f7d',
+  ml:'../content/lessons/ml-content.js?v=275bd42b',
+  dl:'../content/lessons/dl-content.js?v=65e89325',
+  fe:'../content/lessons/fe-content.js?v=ed808965',
+  nlp:'../content/lessons/nlp-content.js?v=0fb6d2c7',
+  cv:'../content/lessons/cv-content.js?v=1201e0f2',
+  excel:'../content/lessons/excel-content.js?v=d3792e4e',
+  tableau:'../content/lessons/tableau-content.js?v=e4e7c0f1',
+  powerbi:'../content/lessons/powerbi-content.js?v=6a6a0e51',
+  aws:'../content/lessons/aws-content.js?v=df24d609',
+  azure:'../content/lessons/azure-content.js?v=6ea5f6d6',
+  dataviz:'../content/lessons/dataviz-content.js?v=3785ac12',
+  llm:'../content/lessons/llm-content.js?v=97d658ef',
+  genai:'../content/lessons/genai-content.js?v=2264bddc',
+  rl:'../content/lessons/rl-content.js?v=20eb5735',
+  mlops:'../content/lessons/mlops-content.js?v=e6dedb01'
+};
+const root = document.getElementById('app-lesson');
+const params = new URLSearchParams(location.search);
+const key = params.get('key') || '';
+
+function showMsg(t){ root.innerHTML = `<div class="app-msg">${escHtml(t)}</div>`; }
+
+/* Written lesson: ?key=python-w1-l1 */
+function loadText(){
+  const m = key.match(/^([a-z]+)-w\d/);
+  const src = m && FILES[m[1]];
+  if(!src){ showMsg('This lesson could not be found.'); return; }
+  const s = document.createElement('script');
+  s.src = src;
+  s.onload = () => {
+    if(!(window.DSA_LESSON_CONTENT||{})[key]){ showMsg('This lesson could not be found.'); return; }
+    root.innerHTML = buildTextLesson(key, {duration_mins: +params.get('mins') || null});
+  };
+  s.onerror = () => showMsg('Could not load the lesson. Check your internet connection and try again.');
+  document.head.appendChild(s);
+}
+
+/* Quiz: ?quiz=1. The app reads the questions with the student's own login and calls renderQuiz(). */
+let quiz = {qs:[], score:0, answered:new Set()};
+window.renderQuiz = function(title, questions){
+  quiz = {qs:questions||[], score:0, answered:new Set()};
+  if(!quiz.qs.length){ showMsg('No questions have been added to this quiz yet.'); return; }
+  root.innerHTML = `<div class="app-quiz">
+    <div class="app-quiz-title">${escHtml(title||'Quiz')}</div>
+    <div class="app-quiz-sub">${quiz.qs.length} questions · tap an answer to check it</div>
+    ${quiz.qs.map((q,qi)=>`<div class="app-q" id="q-${qi}">
+      <div class="app-q-text">${qi+1}. ${q.question}</div>
+      ${q.code?`<pre class="tl-quiz-code"><code>${escHtml(q.code)}</code></pre>`:''}
+      ${(q.options||[]).map((o,oi)=>`<label class="app-opt"><input type="radio" name="q${qi}" onchange="answer(${qi},${oi})"><span>${escHtml(o)}</span></label>`).join('')}
+    </div>`).join('')}
+    <div class="app-quiz-result" id="quiz-result"><div id="quiz-score"></div><p>Mark this quiz complete below when you're done.</p></div>
+  </div>`;
+};
+function answer(qi, sel){
+  const q = quiz.qs[qi], ok = sel === q.correct_index, block = document.getElementById('q-'+qi);
+  block.querySelectorAll('.app-opt').forEach((lbl,oi)=>{
+    if(oi===q.correct_index) lbl.classList.add('ok'); else if(oi===sel) lbl.classList.add('no');
+    lbl.querySelector('input').disabled = true;
+  });
+  if(q.explanation) block.insertAdjacentHTML('beforeend', `<div class="tl-quiz-why ${ok?'ok':'no'}"><strong>${ok?'Correct.':'Not quite.'}</strong> ${q.explanation}</div>`);
+  else if(!ok) block.insertAdjacentHTML('beforeend', `<div class="tl-quiz-why no"><strong>Not quite.</strong></div>`);
+  if(!quiz.answered.has(qi)){
+    quiz.answered.add(qi);
+    if(ok) quiz.score++;
+    if(quiz.answered.size === quiz.qs.length){
+      document.getElementById('quiz-score').textContent = `You scored ${quiz.score} / ${quiz.qs.length}`;
+      const r = document.getElementById('quiz-result'); r.style.display='block'; r.scrollIntoView({behavior:'smooth'});
+    }
+  }
+}
+
+if(params.has('quiz')) showMsg('Loading quiz…'); else loadText();
+</script>
+</body>
+</html>

@@ -11,6 +11,7 @@ dependencies:
     sdk: flutter
   supabase_flutter: ^2.8.0
   youtube_player_flutter: ^9.1.1
+  flutter_inappwebview: ^6.1.5   # written lessons + quizzes (student/app-lesson.html); already used by the YouTube player
   google_fonts: ^6.2.1
   cached_network_image: ^3.4.1
   go_router: ^14.3.0
