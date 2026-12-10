@@ -37,8 +37,9 @@ errors. This file tracks what is still worth doing._
   show the payments-profile (home) address publicly: A) accept now, switch to Organisation account after incorporation
   (D-U-N-S), or B) wait for incorporation. Then: declare trader → verify phone → Create app → closed test with ≥ 12
   testers for 14 days → production. Collect testers' Gmail addresses now. Claude prepares listing, Data safety, rating.
-- ☐ **Interns** — D. Adlin Mini (009) not registered yet; "Jemima Gracia" (email from Persya's form) can open ML lessons
-  but isn't in the batch — check with Persya. Batch has 20 members; attendance counts from 7 Dec 2026.
+- ☐ **Interns** — registrations CLOSED for the Dec 2026 batch (form off 2026-12-10); 22 offer letters (022 V. Leha Rachel
+  signed + emailed 2026-12-10). Not yet on the portal: D. Adlin Mini (009), Leha Rachel (022). Jemima Gracia = Internship
+  Coordinator (keeps access). Batch attendance counts from 7 Dec 2026.
 - ☐ **Designer · small-size logo** — simplified tab icon (512 px PNG + SVG), app icon (1024 px), round-safe profile
   picture (1080 px); WhatsApp brief sent 2026-12-08. Claude then regenerates every icon (site, HR site, app, brand kit).
 - ☐ **Search Console** — paste the 2 "Crawled – currently not indexed" URLs so Claude can check them.
