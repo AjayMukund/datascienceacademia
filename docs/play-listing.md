@@ -1,6 +1,6 @@
-# Google Play listing pack — DSA Student
+# Google Play listing pack — Data Science Academia (student app)
 
-Everything to paste into Play Console for the **DSA Student** app (package `com.datascienceacademia.student`).
+Everything to paste into Play Console for the student app, listed as **Data Science Academia** (phone label "DSA Student") (package `com.datascienceacademia.student`).
 Work through the sections in the order Play Console shows them. Prepared 10 Dec 2026.
 
 ---
@@ -9,7 +9,7 @@ Work through the sections in the order Play Console shows them. Prepared 10 Dec 
 
 | Field | Answer |
 |---|---|
-| App name | **DSA Student: Data Science** |
+| App name | **Data Science Academia** |
 | Default language | English (India) – en-IN |
 | App or game | App |
 | Free or paid | Free (can never be changed to paid later; fine — fees are paid outside the app) |
@@ -19,7 +19,7 @@ Work through the sections in the order Play Console shows them. Prepared 10 Dec 
 
 ## 2. Store listing (Grow → Store presence → Main store listing)
 
-**App name** (max 30): `DSA Student: Data Science`
+**App name** (max 30): `Data Science Academia` (owner's choice 2026-12-10; the name under the icon on phones stays "DSA Student")
 
 **Short description** (max 80):
 ```
@@ -28,7 +28,7 @@ Your Data Science Academia lessons, quizzes, attendance and certificates.
 
 **Full description** (max 4000):
 ```
-DSA Student is the official app for students of Data Science Academia, Chennai. Everything for your course is in one place: lessons, quizzes, live-class attendance and certificates.
+The official app for students of Data Science Academia, Chennai. Everything for your course is in one place: lessons, quizzes, live-class attendance and certificates.
 
 LEARN AT YOUR OWN PACE
 • Lessons for your course, from Python and SQL to Machine Learning, Deep Learning, Generative AI and more
@@ -51,7 +51,7 @@ YOUR ACCOUNT
 • Delete your account at any time from Profile → Delete account
 
 WHO IS THIS APP FOR?
-DSA Student is for learners enrolled in a Data Science Academia course, internship or programme. Your trainer will give you your batch join code. New to Data Science Academia? Visit datascienceacademia.in to explore our courses.
+This app is for learners enrolled in a Data Science Academia course, internship or programme. Your trainer will give you your batch join code. New to Data Science Academia? Visit datascienceacademia.in to explore our courses.
 
 No ads. No in-app purchases.
 
