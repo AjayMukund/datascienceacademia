@@ -32,7 +32,8 @@ The official app for students of Data Science Academia, Chennai. Everything for 
 
 LEARN AT YOUR OWN PACE
 • Lessons for your course, from Python and SQL to Machine Learning, Deep Learning, Generative AI and more
-• Video lessons, worked examples and clear diagrams
+• Clear written lessons with code examples, diagrams and practice exercises
+• Practise any lesson in Google Colab with one tap
 • A quiz at the end of each module to check your understanding
 • Your progress is saved, so you continue exactly where you stopped, on your phone or on the website
 
@@ -66,7 +67,7 @@ datascienceacademia.in · info@datascienceacademia.in
 |---|---|
 | App icon 512×512 | `play-icon-512.png` |
 | Feature graphic 1024×500 | `play-feature-graphic-1024x500.png` |
-| Phone screenshots (2–8, portrait) | Take on your phone with the Play build, signed in as the reviewer account (no real student names on screen): 1 Dashboard · 2 Course page with modules · 3 A lesson with a diagram · 4 Quiz · 5 Attendance · 6 Certificates · 7 Profile |
+| Phone screenshots (2–8, portrait) | `out/screenshots/1-dashboard.jpg` … `5-quiz.jpg` (build 6, reviewer account renamed "Demo Student"; cropped from 1080×2400 to 1080×2160 because Play rejects a long side more than 2× the short side). Profile left out (shows the reviewer email); Attendance/Certificates left out (empty states) |
 | Tablet screenshots | Skip (optional) |
 
 **Category & contact** (Store settings):
