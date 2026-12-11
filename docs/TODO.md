@@ -33,9 +33,9 @@ errors. This file tracks what is still worth doing._
 - ☑ **January blog covers** received and cleaned 2026-12-08 (attached to the drafts; still not published).
 - ◐ **Google Play (personal account)** — ☑ account verified (ID, device, trader Option A, phone); ☑ app created; ☑ all
   App content declarations; ☑ reviewer account (Demo Student, enrolled in Python); ☑ store listing (phone + Realme Pad X
-  tablet screenshots, `marketing/play-store/out/`); ☑ store settings (Education). ☑ **Closed test "Interns" sent for review
-  2026-12-11** — build 7 (.aab), India, list "DSA interns Dec 2026" = 29 testers (`docs/private/play/`).
-  **Next:** on approval, copy the opt-in link → WhatsApp the interns (uninstall the sideloaded APK first) → ≥ 12 opted in
+  tablet screenshots, `marketing/play-store/out/`); ☑ store settings (Education). ☑ **Closed test "Interns" approved and published
+  2026-12-11 19:10** — build 7 (.aab), India, list "DSA interns Dec 2026" = 29 testers (`docs/private/play/`).
+  **Next:** copy the opt-in link → WhatsApp the interns (uninstall the sideloaded APK first) → ≥ 12 opted in
   for 14 days → apply for production (Claude drafts the answers). Extra non-intern testers need a portal account + Python
   enrolment to see lessons. Still open: legal-name typo "Kurnar" (Payments support).
 - ☑ **Student app lessons** — app showed "No video for this lesson" (all lessons are written/quiz): fixed 2026-12-10
