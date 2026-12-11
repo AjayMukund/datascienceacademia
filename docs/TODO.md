@@ -31,12 +31,15 @@ errors. This file tracks what is still worth doing._
 
 - ☑ **Course content locked to enrolled students** — security SQL Parts A + B run 2026-12-08 (verified).
 - ☑ **January blog covers** received and cleaned 2026-12-08 (attached to the drafts; still not published).
-- ◐ **Google Play (personal account)** — ☑ account created, ID + device verified; ☑ Terms page; ☑ listing pack
-  (`docs/play-listing.md`, graphics in `marketing/play-store/out/`). **Waiting:** legal-name change "Kurnar" → "Kumar"
-  submitted 2026-12-10 with Aadhaar (Payments Center, ≤ 5 business days). Then: declare trader (Option A — home address
-  for now, Organisation account after incorporation) → verify phone → Create app → reviewer account (new Gmail, enrolled
-  in Python, not in the ML batch) → screenshots → closed test with the interns (collect their Play Store Gmail IDs now)
-  for 14 days → production.
+- ◐ **Google Play (personal account)** — ☑ account verified (ID, device, trader Option A, phone); ☑ app created; ☑ all
+  App content declarations; ☑ reviewer account (Demo Student, enrolled in Python); ☑ store listing (phone + Realme Pad X
+  tablet screenshots, `marketing/play-store/out/`); ☑ store settings (Education). ☑ **Closed test "Interns" sent for review
+  2026-12-11** — build 7 (.aab), India, list "DSA interns Dec 2026" = 29 testers (`docs/private/play/`).
+  **Next:** on approval, copy the opt-in link → WhatsApp the interns (uninstall the sideloaded APK first) → ≥ 12 opted in
+  for 14 days → apply for production (Claude drafts the answers). Extra non-intern testers need a portal account + Python
+  enrolment to see lessons. Still open: legal-name typo "Kurnar" (Payments support).
+- ☑ **Student app lessons** — app showed "No video for this lesson" (all lessons are written/quiz): fixed 2026-12-10
+  (build 6) via `student/app-lesson.html` in a WebView; build 7 adds tablet rotation + Explore label fix.
 - ☐ **Interns** — registrations CLOSED for the Dec 2026 batch (form off 2026-12-10); 22 offer letters (022 V. Leha Rachel
   signed + emailed 2026-12-10). Not yet on the portal: D. Adlin Mini (009); Leha added to the batch 2026-12-10. Jemima Gracia = Internship
   Coordinator (keeps access). Batch attendance counts from 7 Dec 2026. 11 test students + 4 demo batches removed 2026-12-10.
