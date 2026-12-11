@@ -33,7 +33,7 @@ The official app for students of Data Science Academia, Chennai. Everything for 
 LEARN AT YOUR OWN PACE
 • Lessons for your course, from Python and SQL to Machine Learning, Deep Learning, Generative AI and more
 • Clear written lessons with code examples, diagrams and practice exercises
-• Practise any lesson in Google Colab with one tap
+• Practise in Google Colab or with downloadable practice files
 • A quiz at the end of each module to check your understanding
 • Your progress is saved, so you continue exactly where you stopped, on your phone or on the website
 
