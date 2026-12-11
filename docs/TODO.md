@@ -36,8 +36,8 @@ errors. This file tracks what is still worth doing._
   tablet screenshots, `marketing/play-store/out/`); ☑ store settings (Education). ☑ **Closed test "Interns" approved and published
   2026-12-11 19:10** — build 7 (.aab), India, list "DSA interns Dec 2026" = 29 testers (`docs/private/play/`).
   ☑ Opt-in link (`play.google.com/apps/testing/com.datascienceacademia.student`) WhatsApped to interns
-  2026-12-11; owner opted in + installed from Play. **Next:** check opt-in count (Closed testing → Interns) → ≥ 12 opted in
-  for 14 days (earliest ~25 Dec) → apply for production (Claude drafts the answers). Extra non-intern testers need a portal account + Python
+  2026-12-11; owner opted in + installed from Play. ☑ **≥ 12 testers opted in by 2026-12-11 21:38** (Dashboard tick). **Next:** testers
+  keep the app installed 14 days (earliest ~25 Dec) → apply for production (Claude drafts the answers). Extra non-intern testers need a portal account + Python
   enrolment to see lessons. Still open: legal-name typo "Kurnar" (Payments support).
 - ☑ **Student app lessons** — app showed "No video for this lesson" (all lessons are written/quiz): fixed 2026-12-10
   (build 6) via `student/app-lesson.html` in a WebView; build 7 adds tablet rotation + Explore label fix.
