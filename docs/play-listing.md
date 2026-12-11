@@ -68,7 +68,7 @@ datascienceacademia.in · info@datascienceacademia.in
 | App icon 512×512 | `play-icon-512.png` |
 | Feature graphic 1024×500 | `play-feature-graphic-1024x500.png` |
 | Phone screenshots (2–8, portrait) | `out/screenshots/1-dashboard-1080x1920.jpg` … `5-quiz-1080x1920.jpg` (build 6, reviewer account renamed "Demo Student"). Play needs exactly 9:16, so the phone shots are framed on navy at 1080×1920. Profile left out (shows the reviewer email); Attendance/Certificates left out (empty states). The same 5 files fit the 7-inch and 10-inch tablet slots if Play insists on them |
-| Tablet screenshots | Skip (optional) |
+| Tablet screenshots (7-inch and 10-inch) | `out/screenshots-tablet/1-dashboard-1350x2400.jpg` … `5-quiz-1350x2400.jpg`: real Realme Pad X shots (portrait), framed at 9:16. Same 5 files in both slots |
 
 **Category & contact** (Store settings):
 
