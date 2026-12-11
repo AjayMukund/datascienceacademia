@@ -35,8 +35,9 @@ errors. This file tracks what is still worth doing._
   App content declarations; ☑ reviewer account (Demo Student, enrolled in Python); ☑ store listing (phone + Realme Pad X
   tablet screenshots, `marketing/play-store/out/`); ☑ store settings (Education). ☑ **Closed test "Interns" approved and published
   2026-12-11 19:10** — build 7 (.aab), India, list "DSA interns Dec 2026" = 29 testers (`docs/private/play/`).
-  **Next:** copy the opt-in link → WhatsApp the interns (uninstall the sideloaded APK first) → ≥ 12 opted in
-  for 14 days → apply for production (Claude drafts the answers). Extra non-intern testers need a portal account + Python
+  ☑ Opt-in link (`play.google.com/apps/testing/com.datascienceacademia.student`) WhatsApped to interns
+  2026-12-11; owner opted in + installed from Play. **Next:** check opt-in count (Closed testing → Interns) → ≥ 12 opted in
+  for 14 days (earliest ~25 Dec) → apply for production (Claude drafts the answers). Extra non-intern testers need a portal account + Python
   enrolment to see lessons. Still open: legal-name typo "Kurnar" (Payments support).
 - ☑ **Student app lessons** — app showed "No video for this lesson" (all lessons are written/quiz): fixed 2026-12-10
   (build 6) via `student/app-lesson.html` in a WebView; build 7 adds tablet rotation + Explore label fix.
