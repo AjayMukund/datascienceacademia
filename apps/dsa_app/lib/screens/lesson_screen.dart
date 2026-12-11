@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -9,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../core/supabase.dart';
 import '../core/theme.dart';
+import '../core/layout.dart';
 import '../models/course.dart';
 
 /// Written lessons and quizzes are shown with the website's own lesson renderer
@@ -231,7 +231,6 @@ class _LessonScreenState extends State<LessonScreen>
     _ytCtrl?.dispose();
     _dummyCtrl.dispose();
     _btnCtrl.dispose();
-    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     super.dispose();
   }
 
@@ -249,9 +248,8 @@ class _LessonScreenState extends State<LessonScreen>
     final lesson = _lesson;
 
     return YoutubePlayerBuilder(
-      onExitFullScreen: () {
-        SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-      },
+      // the video player forces landscape for full screen; put back phone-portrait / tablet-rotate
+      onExitFullScreen: () => applyOrientationPolicy(context, force: true),
       player: _ytCtrl != null
           ? YoutubePlayer(
               controller: _ytCtrl!,

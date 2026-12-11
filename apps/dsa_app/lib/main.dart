@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/supabase.dart';
 import 'core/theme.dart';
+import 'core/layout.dart';
 import 'screens/splash_screen.dart';
 import 'screens/attendance_screen.dart';
 import 'screens/login_screen.dart';
@@ -18,7 +19,7 @@ import 'widgets/app_shell.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  // orientation: phones portrait, tablets rotate (set in constrainedAppBuilder, core/layout.dart)
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.light,
@@ -121,6 +122,7 @@ class DSAApp extends StatelessWidget {
       theme: AppTheme.dark,
       routerConfig: _router,
       debugShowCheckedModeBanner: false,
+      builder: constrainedAppBuilder,
     );
   }
 }
