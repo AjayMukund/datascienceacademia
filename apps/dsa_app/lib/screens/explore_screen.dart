@@ -348,7 +348,9 @@ class _CourseTile extends StatelessWidget {
                   // Category + level
                   Row(
                     children: [
-                      if (course.category != null)
+                      // category and level are often the same word ("Analytics · Analytics"): show it once
+                      if (course.category != null &&
+                          course.category!.toLowerCase() != course.level?.toLowerCase())
                         Text(
                           course.category!.toUpperCase(),
                           style: GoogleFonts.outfit(
@@ -359,7 +361,8 @@ class _CourseTile extends StatelessWidget {
                           ),
                         ),
                       if (course.category != null &&
-                          course.level != null)
+                          course.level != null &&
+                          course.category!.toLowerCase() != course.level!.toLowerCase())
                         Padding(
                           padding:
                               const EdgeInsets.symmetric(horizontal: 5),
