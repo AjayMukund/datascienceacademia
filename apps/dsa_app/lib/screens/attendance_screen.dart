@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -307,6 +308,18 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
             for (final s in visible.reversed.take(30).toList().reversed) _dayChip(s, closed(s)),
           ],
         ),
+      const SizedBox(height: 14),
+      OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppTheme.gold,
+          side: BorderSide(color: AppTheme.gold.withOpacity(0.6)),
+          minimumSize: const Size(double.infinity, 46),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        ),
+        onPressed: () => context.push('/materials'),
+        icon: const Icon(Icons.folder_open_rounded, size: 18),
+        label: Text('Notebooks & slides', style: GoogleFonts.outfit(fontWeight: FontWeight.w600)),
+      ),
     ]);
   }
 

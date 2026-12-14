@@ -8,6 +8,7 @@ import 'core/theme.dart';
 import 'core/layout.dart';
 import 'screens/splash_screen.dart';
 import 'screens/attendance_screen.dart';
+import 'screens/materials_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/explore_screen.dart';
@@ -98,6 +99,10 @@ final _router = GoRouter(
         state,
         CourseScreen(courseId: state.pathParameters['id']!),
       ),
+    ),
+    GoRoute(
+      path: '/materials',
+      pageBuilder: (_, state) => _slidePage(state, const MaterialsScreen()),
     ),
     GoRoute(
       path: '/lesson/:id',
