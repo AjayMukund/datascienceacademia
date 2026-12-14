@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batch Materials — Admin — Data Science Academia</title>
+<link rel="icon" href="../favicon.ico?v=8bbbc71a" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png?v=8bbbc71a">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/favicon-192.png?v=8bbbc71a">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png?v=8bbbc71a">
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
+<link rel="stylesheet" href="../assets/css/portal.css?v=7c31615e">
+</head>
+<body>
+<div class="cur" id="cur"></div><canvas id="fluid-canvas"></canvas>
+<div class="portal-body">
+<aside class="portal-sidebar" id="sidebar">
+  <div class="sidebar-brand"><a href="../"><img class="sidebar-logo" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x" width="216" height="40" alt="Data Science Academia" decoding="async"><div class="sidebar-brand-sub">Admin Panel</div></a></div>
+  <nav class="portal-nav">
+    <div class="portal-nav-section">Overview</div>
+    <a href="dashboard.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> Dashboard</a>
+    <a href="analytics.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span> Analytics</a>
+    <div class="portal-nav-section">Management</div>
+    <a href="students.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Students</a>
+    <a href="courses.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Courses</a>
+    <a href="batches.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span> Batches</a>
+    <a href="attendance.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span> Attendance</a>
+    <a href="materials.html" class="active"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg></span> Materials</a>
+    <a href="content.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></span> Upload Content</a>
+    <div class="portal-nav-section">Communication</div>
+    <a href="announcements.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span> Announcements</a>
+    <a href="certificates.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span> Certificates</a>
+    <div class="portal-nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> My Profile</a>
+    <div class="portal-nav-section">Site</div>
+    <a href="../" target="_blank"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> View Website</a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="sidebar-user-info"><div class="sidebar-avatar portal-avatar">A</div><div><div class="sidebar-user-name portal-username">Loading…</div><div class="sidebar-user-role portal-role">Administrator</div></div></div>
+    <button class="portal-logout">→ Sign Out</button>
+  </div>
+</aside>
+<main class="portal-main">
+  <div class="portal-topbar">
+    <div><div class="portal-page-title">Batch Materials</div><div class="portal-page-sub">Notebooks and slides for the students of a batch, private to its members</div></div>
+    <button class="portal-mob-tog" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+  </div>
+
+
+  <div class="mat-grid">
+    <!-- Upload -->
+    <section class="editor-card">
+      <div class="editor-card-title">Add materials</div>
+      <div class="field-group">
+        <label class="flbl" for="batch-sel">Batch</label>
+        <select class="fi" id="batch-sel"><option value="">Loading batches…</option></select>
+      </div>
+      <div class="field-group">
+        <label class="flbl" for="label-in">Label (groups files for students)</label>
+        <input class="fi" id="label-in" placeholder="e.g. Day 5 · Linear Regression" maxlength="80">
+      </div>
+      <div class="upload-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose files to upload">
+        <div class="upload-zone-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></div>
+        <div class="upload-zone-text">Drag &amp; drop files here, or click to browse</div>
+        <div class="upload-zone-sub">.ipynb notebooks, PDF slides, datasets, ZIP — up to 50 MB each, several at once</div>
+        <input type="file" id="file-input" multiple style="display:none">
+      </div>
+      <div id="picked"></div>
+      <div class="auth-error"   id="up-err" style="display:none"></div>
+      <div class="auth-success" id="up-ok"  style="display:none"></div>
+      <button class="portal-btn" id="btn-upload" disabled style="margin-top:1rem">Upload</button>
+    </section>
+
+    <!-- List -->
+    <section class="editor-card">
+      <div class="mat-list-head">
+        <div class="editor-card-title" style="margin:0">In this batch</div>
+        <span class="mat-count" id="count"></span>
+      </div>
+      <input class="fi" id="search" placeholder="Filter by title or label…" style="font-size:.85rem;margin:1rem 0">
+      <div id="list"><div class="mat-empty">Pick a batch.</div></div>
+    </section>
+  </div>
+</main>
+</div>
+
+<style>
+.mat-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem;align-items:start}
+@media(max-width:900px){.mat-grid{grid-template-columns:1fr}}
+.mat-list-head{display:flex;justify-content:space-between;align-items:center}
+.mat-count{font-family:var(--fb);font-size:.78rem;color:var(--fog2)}
+.mat-empty{color:var(--fog2);text-align:center;padding:2rem;font-size:.9rem;font-family:var(--fb)}
+.pick{display:flex;gap:.6rem;align-items:center;margin-top:.6rem}
+.pick .fi{padding:8px 12px;font-size:.85rem}
+.pick small{font-family:var(--fb);font-size:.72rem;color:var(--fog2);white-space:nowrap}
+.pick button{background:none;border:0;color:var(--fog2);cursor:pointer;font-size:1.1rem;padding:0 .3rem}
+.mat-label{font-family:var(--fb);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--champ);margin:1.1rem 0 .45rem}
+.mat-item{display:flex;align-items:center;gap:.75rem;padding:.65rem .85rem;border-radius:.5rem;border:1px solid var(--border);margin-bottom:.45rem}
+.mat-item.hidden{opacity:.55;border-style:dashed}
+.mat-ico{flex-shrink:0;color:var(--teal)}
+.mat-info{flex:1;min-width:0}
+.mat-title{font-family:var(--fb);font-size:.88rem;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mat-meta{font-family:var(--fb);font-size:.74rem;color:var(--fog2);margin-top:.1rem}
+.mat-act{display:flex;gap:.35rem;flex-shrink:0}
+.mat-act button{font-size:.72rem;padding:.25rem .55rem}
+.mat-del{color:var(--red)!important;border-color:rgba(179,38,30,.35)!important}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/supabase-client.js"></script>
+<script src="../assets/js/auth-guard.js"></script>
+<script src="../assets/js/portal.js"></script>
+<script src="../assets/js/script.js"></script>
+<script>
+const BUCKET = 'batch-materials', MAX = 50 * 1024 * 1024;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtSize = b => b == null ? '' : b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+const kindOf = n => /\.ipynb$/i.test(n) ? 'notebook' : /\.pdf$/i.test(n) ? 'slides' : 'other';
+const KIND = { notebook: 'Notebook', slides: 'Slides (PDF)', other: 'File' };
+const ICON = {
+  notebook: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>',
+  slides:   '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>',
+  other:    '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg>',
+};
+const titleFrom = n => n.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+let picked = [], rows = [];
+
+function msg(ok, text) {
+  $('up-ok').style.display = 'none'; $('up-err').style.display = 'none';
+  if (text) { const el = $(ok ? 'up-ok' : 'up-err'); el.textContent = text; el.style.display = 'block'; }
+}
+
+document.addEventListener('portal:ready', async () => {
+  const { data, error } = await supa.from('batches').select('id,name').order('created_at', { ascending: false });
+  if (error) { $('batch-sel').innerHTML = '<option value="">Could not load batches</option>'; return; }
+  $('batch-sel').innerHTML = (data || []).map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('') || '<option value="">No batches yet</option>';
+  const last = localStorage.getItem('dsa-mat-batch');
+  if (last && data.some(b => b.id === last)) $('batch-sel').value = last;
+  loadList();
+});
+$('batch-sel').addEventListener('change', () => { localStorage.setItem('dsa-mat-batch', $('batch-sel').value); loadList(); });
+
+// ---- picking files
+const dz = $('drop-zone'), fin = $('file-input');
+dz.addEventListener('click', () => fin.click());
+dz.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fin.click(); } });
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag-over'); addFiles(e.dataTransfer.files); });
+fin.addEventListener('change', () => { addFiles(fin.files); fin.value = ''; });
+
+function addFiles(list) {
+  msg();
+  const big = [];
+  for (const f of list) { if (f.size > MAX) big.push(f.name); else picked.push({ file: f, title: titleFrom(f.name) }); }
+  if (big.length) msg(false, 'Too big (over 50 MB), skipped: ' + big.join(', ') + '. Zip or split them.');
+  renderPicked();
+}
+function renderPicked() {
+  $('picked').innerHTML = picked.map((p, i) => `<div class="pick">
+      <input class="fi" value="${esc(p.title)}" aria-label="Title for ${esc(p.file.name)}" oninput="picked[${i}].title=this.value">
+      <small>${esc(KIND[kindOf(p.file.name)])} · ${fmtSize(p.file.size)}</small>
+      <button type="button" title="Remove" aria-label="Remove ${esc(p.file.name)}" onclick="picked.splice(${i},1);renderPicked()">×</button></div>`).join('');
+  $('btn-upload').disabled = !picked.length;
+}
+
+// ---- upload
+$('btn-upload').onclick = async () => {
+  const batch = $('batch-sel').value;
+  if (!batch) return msg(false, 'Pick a batch first.');
+  const label = $('label-in').value.trim() || null;
+  const btn = $('btn-upload'); btn.disabled = true; msg();
+  let done = 0; const failed = [];
+  for (const p of [...picked]) {
+    btn.textContent = `Uploading ${done + 1} of ${picked.length}…`;
+    const safe = p.file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const path = `${batch}/${Date.now()}_${safe}`;
+    const kind = kindOf(p.file.name);
+    const type = kind === 'notebook' ? 'application/x-ipynb+json' : (p.file.type || 'application/octet-stream');
+    const up = await supa.storage.from(BUCKET).upload(path, p.file, { contentType: type, upsert: false });
+    if (up.error) { failed.push(`${p.file.name}: ${up.error.message}`); continue; }
+    const ins = await supa.from('batch_materials').insert({ batch_id: batch, title: p.title.trim() || titleFrom(p.file.name),
+      label, kind, file_path: path, file_name: p.file.name, size_bytes: p.file.size });
+    if (ins.error) { await supa.storage.from(BUCKET).remove([path]); failed.push(`${p.file.name}: ${ins.error.message}`); continue; }
+    done++;
+  }
+  picked = picked.filter(p => failed.some(f => f.startsWith(p.file.name + ':')));
+  renderPicked();
+  btn.textContent = 'Upload';
+  if (failed.length) msg(false, `${done} uploaded. Failed: ` + failed.join(' · '));
+  else msg(true, `${done} file${done === 1 ? '' : 's'} uploaded. Students in the batch can download ${done === 1 ? 'it' : 'them'} now from Student Portal → Materials.`);
+  loadList();
+};
+
+// ---- list
+async function loadList() {
+  const batch = $('batch-sel').value;
+  if (!batch) { $('list').innerHTML = '<div class="mat-empty">Pick a batch.</div>'; return; }
+  $('list').innerHTML = '<div class="mat-empty">Loading…</div>';
+  const { data, error } = await supa.from('batch_materials').select('*').eq('batch_id', batch).order('created_at', { ascending: false });
+  if (error) { $('list').innerHTML = `<div class="auth-error" style="display:block">${esc(error.message)}${/relation|does not exist/.test(error.message) ? ' — run docs/private/sql/materials.sql in Supabase first.' : ''}</div>`; return; }
+  rows = data || [];
+  renderList();
+}
+function renderList() {
+  const q = $('search').value.trim().toLowerCase();
+  const list = rows.filter(r => !q || (r.title + ' ' + (r.label || '') + ' ' + r.file_name).toLowerCase().includes(q));
+  $('count').textContent = rows.length ? `${rows.length} file${rows.length === 1 ? '' : 's'} · ${rows.filter(r => !r.visible).length} hidden` : '';
+  if (!list.length) { $('list').innerHTML = `<div class="mat-empty">${rows.length ? 'Nothing matches.' : 'No materials for this batch yet.'}</div>`; return; }
+  let html = '', last;
+  for (const r of list) {
+    const lab = r.label || 'Other materials';
+    if (lab !== last) { html += `<div class="mat-label">${esc(lab)}</div>`; last = lab; }
+    const day = new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+    html += `<div class="mat-item${r.visible ? '' : ' hidden'}">
+      <span class="mat-ico">${ICON[r.kind] || ICON.other}</span>
+      <div class="mat-info"><div class="mat-title" title="${esc(r.file_name)}">${esc(r.title)}</div>
+        <div class="mat-meta">${KIND[r.kind] || 'File'} · ${fmtSize(r.size_bytes)} · ${day}${r.visible ? '' : ' · hidden from students'}</div></div>
+      <div class="mat-act">
+        <button class="portal-btn-ghost" onclick="dl('${r.id}')">Download</button>
+        <button class="portal-btn-ghost" onclick="toggle('${r.id}')">${r.visible ? 'Hide' : 'Show'}</button>
+        <button class="portal-btn-ghost mat-del" onclick="del('${r.id}')">Delete</button>
+      </div></div>`;
+  }
+  $('list').innerHTML = html;
+}
+$('search').addEventListener('input', renderList);
+
+async function dl(id) {
+  const r = rows.find(x => x.id === id);
+  const { data, error } = await supa.storage.from(BUCKET).createSignedUrl(r.file_path, 120, { download: r.file_name });
+  if (error) return alert(error.message);
+  location.href = data.signedUrl;
+}
+async function toggle(id) {
+  const r = rows.find(x => x.id === id);
+  const { error } = await supa.from('batch_materials').update({ visible: !r.visible }).eq('id', id);
+  if (error) return alert(error.message);
+  r.visible = !r.visible; renderList();
+}
+async function del(id) {
+  const r = rows.find(x => x.id === id);
+  if (!confirm(`Delete "${r.title}" for everyone in the batch? This can't be undone.`)) return;
+  const s = await supa.storage.from(BUCKET).remove([r.file_path]);
+  if (s.error) return alert(s.error.message);
+  const { error } = await supa.from('batch_materials').delete().eq('id', id);
+  if (error) return alert(error.message);
+  rows = rows.filter(x => x.id !== id); renderList();
+}
+</script>
+</body></html>
