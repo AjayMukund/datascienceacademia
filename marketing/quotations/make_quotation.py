@@ -13,6 +13,7 @@ change the ref (e.g. PY-001 → PY-001-R1) or delete the signed file first.
 
 Content rules: no GST wording anywhere; the fee is "inclusive of all charges". Amounts are summed from the items, and the
 instalments (if any) must add up to the total, or the script stops. Fields may contain simple HTML (<b>, <br>).
+Optional labels for per-participant quotes: amount_col, total_label, words_suffix (e.g. " per participant").
 Needs: playwright (Chromium) and pypdf, as for marketing/offer-letters/make_offer_letters.py.
 """
 from __future__ import annotations
@@ -173,11 +174,11 @@ def build_html(q: dict) -> str:
   </div>
   <div class="subj">Subject: {q["subject"]}</div>
   <table class="items">
-    <tr><th>#</th><th>Description</th><th>Duration</th><th class="r">Amount (₹)</th></tr>{rows}
+    <tr><th>#</th><th>Description</th><th>Duration</th><th class="r">{q.get("amount_col", "Amount (₹)")}</th></tr>{rows}
     <tr class="sum"><td></td><td class="r" colspan="2">{sub_label}</td><td class="r">{inr(total)}</td></tr>
-    <tr class="tot"><td></td><td class="r" colspan="2">Total Payable</td><td class="r">{inr(total, True)}</td></tr>
+    <tr class="tot"><td></td><td class="r" colspan="2">{q.get("total_label", "Total Payable")}</td><td class="r">{inr(total, True)}</td></tr>
   </table>
-  <p class="words"><b>Amount in words:</b> Indian Rupees {words(round(total))} Only.</p>
+  <p class="words"><b>Amount in words:</b> Indian Rupees {words(round(total))} Only{q.get("words_suffix", "")}.</p>
   {inst_html}
   <h2>Terms &amp; Conditions</h2><ol>{terms}</ol>
   <div class="sig">
