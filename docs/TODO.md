@@ -44,6 +44,8 @@ errors. This file tracks what is still worth doing._
 - ☑ **Interns** — registrations CLOSED for the Dec 2026 batch (form off 2026-12-10); 22 offer letters (022 V. Leha Rachel
   signed + emailed 2026-12-10). All 22 on the portal and in the batch (Adlin joined; duplicate 2nd account removed, 2026-12-14). Jemima Gracia = Internship
   Coordinator (keeps access). Batch attendance counts from 7 Dec 2026. 11 test students + 4 demo batches removed 2026-12-10.
+  ☑ Batch Materials live: first upload 2026-12-15 (Data Preprocessing — notebook, Data.csv, 3 slide PDFs; verified in
+  storage) and interns told on WhatsApp. Use a distinct label per day/topic. App screen reaches testers with the next build.
 - ◐ **One-to-one Python course (PY-001)** — details in `docs/private/quotations/`. ☑ quotation + 1st-instalment receipt
   signed and emailed 2026-12-14; ☑ Calendar Mon–Fri 7–8 AM IST to 12 Feb 2027 with Meet; ☑ OBS "DSA Classes" profile
   (Chrome window + Chrome audio). ☑ view-only Drive folder for recordings shared + 1st class recording uploaded
