@@ -13,7 +13,8 @@ change the ref (e.g. PY-001 → PY-001-R1) or delete the signed file first.
 
 Content rules: no GST wording anywhere; the fee is "inclusive of all charges". Amounts are summed from the items, and the
 instalments (if any) must add up to the total, or the script stops. Fields may contain simple HTML (<b>, <br>).
-Optional labels for per-participant quotes: amount_col, total_label, words_suffix (e.g. " per participant").
+Optional labels for per-participant quotes: amount_col, total_label, words_suffix (e.g. " per participant"),
+value_note (a highlighted line under the total, e.g. the per-hour / per-month breakdown).
 Needs: playwright (Chromium) and pypdf, as for marketing/offer-letters/make_offer_letters.py.
 """
 from __future__ import annotations
@@ -95,6 +96,8 @@ ol b{color:var(--navy)}
 .out{display:grid;grid-template-columns:1fr 1fr;gap:1mm 8mm;list-style:none}
 .out li:before{content:"•";color:var(--gold);font-weight:700;margin-right:2mm}
 .note{color:var(--mute);font-size:8.4pt;margin-top:2mm}
+.value{margin:2mm 0 0;background:var(--ivory);border-left:1.2mm solid var(--gold);border-radius:0 2mm 2mm 0;padding:2mm 4mm;font-size:9pt}
+.value b{color:var(--navy)}
 """
 
 ONES = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen".split()
@@ -160,6 +163,7 @@ def build_html(q: dict) -> str:
         boxes = "".join(f'<div><span class="lab">{i["label"]}</span><b>₹{inr(i["amount"])[:-3]}</b><small>{i["due"]}</small></div>' for i in inst)
         inst_html = f'<h2>Payment Schedule</h2><div class="inst">{boxes}</div>'
     terms = "".join(f"<li><b>{k}:</b> {v}</li>" for k, v in q["terms"])
+    value_html = f'<p class="value">{q["value_note"]}</p>' if q.get("value_note") else ""
     cust = "<br>".join([f'<b>{c["name"]}</b>'] + c.get("lines", []))
 
     page1 = f"""<div class="page">{header()}<div class="wrap">
@@ -179,6 +183,7 @@ def build_html(q: dict) -> str:
     <tr class="tot"><td></td><td class="r" colspan="2">{q.get("total_label", "Total Payable")}</td><td class="r">{inr(total, True)}</td></tr>
   </table>
   <p class="words"><b>Amount in words:</b> Indian Rupees {words(round(total))} Only{q.get("words_suffix", "")}.</p>
+  {value_html}
   {inst_html}
   <h2>Terms &amp; Conditions</h2><ol>{terms}</ol>
   <div class="sig">
