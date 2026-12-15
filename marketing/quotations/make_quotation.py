@@ -39,6 +39,9 @@ ORG = {
 }
 SIGNATORY = ("Ajay Mukund S", "Founder &amp; Director, Academic &amp; Technology")
 SIG_FIELD = "Signature - Ajay Mukund S"
+# "joint_signature": true in a quotation.json adds the Managing Director as a second signer (as on the offer letters).
+# Field names match marketing/offer-letters/sign_offer_letters.py, so sign_quotation.py can pick the right token.
+CO_SIGNATORY = ("Advocate Chamundeeswari", "Managing Director")
 
 CSS = """
 @font-face{font-family:'Outfit';src:url('%(font)s') format('woff2');font-weight:100 900;font-display:block}
@@ -85,6 +88,9 @@ ol li{margin-bottom:.8mm;padding-left:1mm}
 ol b{color:var(--navy)}
 .sig{display:grid;grid-template-columns:1fr 1fr;gap:10mm;align-items:end}
 .sig .box{height:15mm}
+.sig.joint{grid-template-columns:46mm 1fr;gap:5mm}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.pair .who{font-size:8.4pt;white-space:nowrap}
 .sig .who b{color:var(--navy);font-size:10.5pt}
 .sig .muted{color:var(--mute)}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ivory);border-radius:2mm;padding:2.5mm 4mm;gap:4mm;margin:2mm 0 0}
@@ -163,6 +169,16 @@ def build_html(q: dict) -> str:
         boxes = "".join(f'<div><span class="lab">{i["label"]}</span><b>₹{inr(i["amount"])[:-3]}</b><small>{i["due"]}</small></div>' for i in inst)
         inst_html = f'<h2>Payment Schedule</h2><div class="inst">{boxes}</div>'
     terms = "".join(f"<li><b>{k}:</b> {v}</li>" for k, v in q["terms"])
+    contact = f'<div class="muted">For any clarification, please contact<br><b style="color:var(--navy)">{ORG["email"]}</b><br>{ORG["phone"]}</div>'
+    if q.get("joint_signature"):
+        signers = "".join(f'<div class="who"><div class="box sigbox" data-name="{html.unescape(n)}"></div><b>{n}</b><br><span class="muted">{r}</span></div>'
+                          for n, r in (CO_SIGNATORY, SIGNATORY))
+        sig_html = (f'<div class="sig joint">{contact}<div><div class="who">For <b>Data Science Academia</b></div>'
+                    f'<div class="pair">{signers}</div></div></div>')
+    else:
+        sig_html = (f'<div class="sig">{contact}<div class="who">For <b>Data Science Academia</b>'
+                    f'<div class="box sigbox" id="sigbox" data-name="{html.unescape(SIGNATORY[0])}"></div><b>{SIGNATORY[0]}</b><br>'
+                    f'<span class="muted">{SIGNATORY[1]}</span></div></div>')
     value_html = f'<p class="value">{q["value_note"]}</p>' if q.get("value_note") else ""
     cust = "<br>".join([f'<b>{c["name"]}</b>'] + c.get("lines", []))
 
@@ -186,10 +202,7 @@ def build_html(q: dict) -> str:
   {value_html}
   {inst_html}
   <h2>Terms &amp; Conditions</h2><ol>{terms}</ol>
-  <div class="sig">
-    <div class="muted">For any clarification, please contact<br><b style="color:var(--navy)">{ORG["email"]}</b><br>{ORG["phone"]}</div>
-    <div class="who">For <b>Data Science Academia</b><div class="box" id="sigbox"></div><b>{SIGNATORY[0]}</b><br><span class="muted">{SIGNATORY[1]}</span></div>
-  </div>
+  {sig_html}
 </div>{footer(ref, 1, pages)}</div>"""
 
     page2 = ""
@@ -223,26 +236,33 @@ def is_signed(pdf: Path) -> bool:
 
 
 def add_signature_field(pdf: Path, box: list, ref: str, meta: dict) -> None:
-    """Empty /FT /Sig field over the signature space on page 1 (CSS px at 96 dpi → PDF points, origin bottom-left)."""
+    """One empty signature field for Ajay Mukund S (quotations and receipts)."""
+    add_signature_fields(pdf, [(SIGNATORY[0].replace("&amp;", "&"), box)], ref, meta)
+
+
+def add_signature_fields(pdf: Path, signers: list, ref: str, meta: dict) -> None:
+    """Empty /FT /Sig field per (name, box) over the signature spaces on page 1 (CSS px at 96 dpi → PDF points)."""
     from pypdf import PdfReader, PdfWriter
     from pypdf.generic import ArrayObject, DictionaryObject, NameObject, NumberObject, TextStringObject
     w = PdfWriter(clone_from=PdfReader(pdf))
     page = w.pages[0]
     ph = float(page.mediabox.height)
     k = 72 / 96
-    x1, y1, x2, y2 = box
-    rect = [x1 * k, ph - y2 * k, x2 * k, ph - y1 * k]
-    field = DictionaryObject({
-        NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/Widget"),
-        NameObject("/FT"): NameObject("/Sig"),
-        NameObject("/T"): TextStringObject(SIG_FIELD),
-        NameObject("/TU"): TextStringObject(f"Ajay Mukund S - digitally sign quotation {ref}"),
-        NameObject("/Rect"): ArrayObject(NumberObject(round(v)) for v in rect),
-        NameObject("/F"): NumberObject(4), NameObject("/P"): page.indirect_reference,
-    })
-    ref_obj = w._add_object(field)
-    page.setdefault(NameObject("/Annots"), ArrayObject()).append(ref_obj)
-    w._root_object[NameObject("/AcroForm")] = DictionaryObject({NameObject("/Fields"): ArrayObject([ref_obj])})
+    refs = []
+    for name, (x1, y1, x2, y2) in signers:
+        rect = [x1 * k, ph - y2 * k, x2 * k, ph - y1 * k]
+        field = DictionaryObject({
+            NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/Widget"),
+            NameObject("/FT"): NameObject("/Sig"),
+            NameObject("/T"): TextStringObject(f"Signature - {name}"),
+            NameObject("/TU"): TextStringObject(f"{name} - digitally sign {ref}"),
+            NameObject("/Rect"): ArrayObject(NumberObject(round(v)) for v in rect),
+            NameObject("/F"): NumberObject(4), NameObject("/P"): page.indirect_reference,
+        })
+        ref_obj = w._add_object(field)
+        page.setdefault(NameObject("/Annots"), ArrayObject()).append(ref_obj)
+        refs.append(ref_obj)
+    w._root_object[NameObject("/AcroForm")] = DictionaryObject({NameObject("/Fields"): ArrayObject(refs)})
     w.add_metadata(meta)
     with open(pdf, "wb") as f:
         w.write(f)
@@ -262,11 +282,12 @@ def make(spec: Path, pg) -> None:
         const w = p.querySelector('.wrap'), f = p.querySelector('.ft');
         const last = [...w.querySelectorAll('*')].reduce((m, e) => Math.max(m, e.getBoundingClientRect().bottom), 0);
         return last > f.getBoundingClientRect().top - 2 ? i + 1 : 0; }).filter(Boolean)""")
-    box = pg.evaluate("(() => { const r = document.getElementById('sigbox').getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; })()")
+    boxes = pg.evaluate("[...document.querySelectorAll('.sigbox')].map(e => { const r = e.getBoundingClientRect(); "
+                        "return [e.dataset.name, [r.left, r.top, r.right, r.bottom]]; })")
     pg.pdf(path=str(pdf), format="A4", print_background=True, prefer_css_page_size=True)
     title = (q.get("course", {}).get("title") or q["subject"]).split("—")[-1].strip()
-    add_signature_field(pdf, box, q["ref"], {"/Title": f"Quotation {q['ref']}: {title}".replace("—", "-"),
-                                             "/Author": "Data Science Academia", "/Subject": f"Quotation {q['ref']}"})
+    add_signature_fields(pdf, boxes, q["ref"], {"/Title": f"Quotation {q['ref']}: {title}".replace("—", "-"),
+                                         "/Author": "Data Science Academia", "/Subject": f"Quotation {q['ref']}"})
     pg.screenshot(path=str(spec.with_name(q["file"] + ".png")), full_page=True)
     src.unlink()
     note = f"   ⚠ content runs into the footer on page {', '.join(map(str, overflow))}: shorten the text" if overflow else ""
