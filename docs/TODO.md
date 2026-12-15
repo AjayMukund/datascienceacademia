@@ -54,7 +54,9 @@ errors. This file tracks what is still worth doing._
   ☐ client to confirm final count (~22 Dec); 6+ participants → revised quotation; ☐ group demo class if requested
   (free — tell the client on WhatsApp; the signed quotation doesn't say "free").
 - ◐ **One-to-one Pre-MSc AI Bridge Programme (MSC-001)** — details in `docs/private/quotations/`. ☑ quotation
-  (60 h, Jan–Mar 2027, April buffer, 3 instalments, free demo class) signed 2026-12-15; ☐ student's decision; ☐ demo class.
+  (60 h, Jan–Mar 2027, April buffer, 3 instalments, free demo class) signed 2026-12-15, superseded the same day by
+  ☑ revision MSC-001-R1 (80 h covering the student's MSc module list, ~16 weeks, no fixed dates — start as soon as he
+  confirms, 4 monthly instalments, free demo class) signed and sent; ☐ student's decision; ☐ demo class.
 - ☐ **Designer · small-size logo** — simplified tab icon (512 px PNG + SVG), app icon (1024 px), round-safe profile
   picture (1080 px); WhatsApp brief sent 2026-12-08. Claude then regenerates every icon (site, HR site, app, brand kit).
 - ☐ **Search Console** — paste the 2 "Crawled – currently not indexed" URLs so Claude can check them.
