@@ -49,6 +49,9 @@ errors. This file tracks what is still worth doing._
   (Chrome window + Chrome audio). ☑ view-only Drive folder for recordings shared + 1st class recording uploaded
   2026-12-15 (after each class: trim the end, upload same day); ☐ 2nd instalment due
   15 Jan 2027 → receipt PY-002.
+- ◐ **Group AI Engineer Programme enquiry (AIE-001)** — details in `docs/private/quotations/`. ☑ quotation (per-participant
+  fee, batch of 5, 120 h Mon–Fri 1 h/day, ~6 months) jointly DSC-signed by both directors and sent 2026-12-15.
+  ☐ client to confirm final count (~22 Dec); 6+ participants → revised quotation; ☐ group demo class if requested.
 - ☐ **Designer · small-size logo** — simplified tab icon (512 px PNG + SVG), app icon (1024 px), round-safe profile
   picture (1080 px); WhatsApp brief sent 2026-12-08. Claude then regenerates every icon (site, HR site, app, brand kit).
 - ☐ **Search Console** — paste the 2 "Crawled – currently not indexed" URLs so Claude can check them.
