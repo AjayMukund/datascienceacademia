@@ -198,7 +198,7 @@ def build_html(q: dict) -> str:
   <p style="color:var(--mute)">{k["intro"]}</p>
   <div class="chips">{chips}</div>
   <h2>{k.get("syllabus_title", "Syllabus")}</h2>
-  <table class="syl"><tr><th>Week</th><th>Module</th><th>Topics</th></tr>{syl}</table>
+  <table class="syl"><tr><th>{k.get("syllabus_col", "Week")}</th><th>Module</th><th>Topics</th></tr>{syl}</table>
   {project}
   <h2>Learning Outcomes</h2><ul class="out">{outs}</ul>
   <p class="note">{k.get("note", "")}</p>
