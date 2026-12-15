@@ -46,7 +46,8 @@ errors. This file tracks what is still worth doing._
   Coordinator (keeps access). Batch attendance counts from 7 Dec 2026. 11 test students + 4 demo batches removed 2026-12-10.
 - ◐ **One-to-one Python course (PY-001)** — details in `docs/private/quotations/`. ☑ quotation + 1st-instalment receipt
   signed and emailed 2026-12-14; ☑ Calendar Mon–Fri 7–8 AM IST to 12 Feb 2027 with Meet; ☑ OBS "DSA Classes" profile
-  (Chrome window + Chrome audio). ☐ view-only Drive folder for recordings (share same day); ☐ 2nd instalment due
+  (Chrome window + Chrome audio). ☑ view-only Drive folder for recordings shared + 1st class recording uploaded
+  2026-12-15 (after each class: trim the end, upload same day); ☐ 2nd instalment due
   15 Jan 2027 → receipt PY-002.
 - ☐ **Designer · small-size logo** — simplified tab icon (512 px PNG + SVG), app icon (1024 px), round-safe profile
   picture (1080 px); WhatsApp brief sent 2026-12-08. Claude then regenerates every icon (site, HR site, app, brand kit).
