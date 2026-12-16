@@ -68,6 +68,10 @@ errors. This file tracks what is still worth doing._
 - ☑ **Careers page** live 2026-12-16 (careers.html + 10 role pages with JobPosting markup, CV upload, Admin → Careers;
   SQL careers.sql run). ☑ test application deleted (end-to-end test passed); roles/pay in
   `content/careers-data.js` (open: false closes a role); all roles valid until 31 Mar 2027 (`CAREERS_META.validThrough`).
+- ☑ **Journal & Publishing Support** page live 2026-12-16 (programmes/publishing-support.html, 8th programme, no prices on site).
+  ☑ one-page brochure with "from ₹" prices (marketing/brochures/publishing-support/, kept out of git). ☐ unique page image
+  (still reuses Research Assistance image). ☐ demo OJS journal: owner to decide on a VPS. ☐ Research Assistance page wording
+  vs red lines (paper drafting, impact factor, UGC Care): awaiting owner.
 - ☐ **App signing key backup** — copy `docs/private/app-signing/` somewhere private (Drive / USB); losing it means no
   more Play updates under the same key. (App builds: GitHub Actions → Build student app; build 8 = Materials screen.)
 
