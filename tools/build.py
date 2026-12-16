@@ -115,16 +115,27 @@ SITE["legal"] = "Data Science Academia Private Limited" if SITE["incorporated"] 
 SITE["batch"]["open"] = dt.date.today().isoformat() <= SITE["batch"]["apply_by"]   # strip + form option shown only while open
 SITE["name_sub"] = "Pvt. Ltd. · Chennai" if SITE["incorporated"] else "Chennai · Est. " + SITE["founded"]
 
+# Header menu. Items with "children" (a list) or "columns" (a mega menu) open a dropdown on desktop and fold
+# open on the phone menu; the label still links to "href" when there is one. Course/programme/level links are
+# filled in from the data files further down (fill_nav).
 NAV_ITEMS = [
-    ("courses", "Courses", "courses.html"),
-    ("programmes", "Programmes", "programmes.html"),
-    ("codechamps", "Code Champs", "codechamps.html"),
-    ("projects", "Projects", "projects.html"),
-    ("testimonials", "Testimonials", "testimonials.html"),
-    ("blog", "Blog", "blog.html"),
-    ("about", "About", "about.html"),
-    ("contact", "Contact", "contact.html"),
+    {"key": "courses", "label": "Courses", "href": "courses.html", "columns": [], "all": ("All 18 courses", "courses.html")},
+    {"key": "programmes", "label": "Programmes", "href": "programmes.html", "children": [], "all": ("All programmes", "programmes.html")},
+    {"key": "codechamps", "label": "Code Champs", "href": "codechamps.html", "children": []},
+    {"key": "explore", "label": "Explore", "children": [
+        {"key": "projects", "label": "Student projects", "href": "projects.html"},
+        {"key": "blog", "label": "Blog", "href": "blog.html"},
+        {"key": "testimonials", "label": "Testimonials", "href": "testimonials.html"},
+    ]},
+    {"key": "about", "label": "About", "href": "about.html"},
+    {"key": "careers", "label": "Careers", "href": "careers.html"},
+    {"key": "contact", "label": "Contact", "href": "contact.html"},
 ]
+NAV_PROGRAMME_LABELS = {   # short menu labels, in menu order (code-champs lives under Code Champs)
+    "ai-mastery": "12-Month AI Mastery Track", "internship": "Internships", "microsoft-certification": "Microsoft Certification",
+    "fdp": "Corporate & Faculty Development", "exam-coaching": "UGC NET / GATE Coaching",
+    "research-assistance": "Research Assistance", "language-communication": "Language & Communication",
+}
 
 LEVEL_BADGE = {"Beginner": "badge-beginner", "Intermediate": "badge-intermediate", "Advanced": "badge-advanced"}
 CATEGORY_SLUG = {"Foundation": "foundation", "Core ML": "core-ml", "Advanced AI": "advanced-ai", "Analytics": "analytics", "Cloud & BI": "cloud-bi"}
@@ -416,6 +427,20 @@ env.globals.update(course_faqs=faqs.course_faqs, programme_faqs=faqs.programme_f
 CATEGORIES = []
 for cat in ["Foundation", "Core ML", "Advanced AI", "Analytics", "Cloud & BI"]:
     CATEGORIES.append({"name": cat, "slug": CATEGORY_SLUG[cat], "courses": [c for c in COURSES.values() if c["category"] == cat]})
+
+def fill_nav() -> None:
+    nav = {i["key"]: i for i in NAV_ITEMS}
+    nav["courses"]["columns"] = [{"title": cat["name"], "links": [{"key": "courses", "label": c["title"], "href": c["url"]} for c in cat["courses"]]}
+                                 for cat in CATEGORIES]
+    nav["courses"]["all"] = (f"All {len(COURSES)} courses", "courses.html")
+    nav["programmes"]["children"] = [{"key": "programmes", "label": lbl, "href": PROGRAMMES[pid]["url"]}
+                                     for pid, lbl in NAV_PROGRAMME_LABELS.items() if pid in PROGRAMMES]
+    nav["codechamps"]["children"] = ([{"key": "codechamps", "label": "Code Champs overview", "href": "codechamps.html"}] +
+                                     [{"key": "codechamps", "label": lv.get("name") or lv["title"], "href": lv["url"]} for lv in LEVELS.values()] +
+                                     ([{"key": "codechamps", "label": "School partnerships", "href": PROGRAMMES["code-champs"]["url"]}] if "code-champs" in PROGRAMMES else []))
+
+
+fill_nav()
 
 COMMON = dict(
     courses=COURSES, courses_list=list(COURSES.values()), categories=CATEGORIES,

@@ -198,6 +198,29 @@ p a:not(.btn):hover{text-decoration-color:var(--champ2)}
 .nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--champ);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
 .nav-links a:hover,.nav-links a.active{color:var(--champ2)}
 .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-inner{position:relative}
+.nav-group{position:relative;display:flex;align-items:center;gap:.1rem}
+.nav-group.mega{position:static}
+.nav-drop{display:inline-flex;align-items:center;gap:.3rem;font:inherit;font-size:.84rem;font-weight:500;color:var(--fog);background:none;border:0;padding:.3rem 0;cursor:pointer;white-space:nowrap;transition:color .25s}
+.nav-drop-ico{padding:.3rem .15rem}
+.nav-drop:hover,.nav-drop.active,.nav-group.open .nav-drop{color:var(--champ2)}
+.nav-chev{width:13px;height:13px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.nav-group.open .nav-chev{transform:rotate(180deg)}
+.nav-dd{position:absolute;top:calc(100% + .7rem);left:50%;min-width:220px;padding:.45rem;background:var(--ink2);border:1px solid var(--border);border-radius:12px;box-shadow:var(--sd);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .2s,transform .2s,visibility .2s;z-index:600}
+.nav-group.mega .nav-dd{top:calc(100% - .4rem);width:min(980px,calc(100vw - 2rem));padding:1.1rem 1.1rem .8rem}
+.nav-dd::before{content:'';position:absolute;left:0;right:0;top:-.8rem;height:.8rem}
+.nav-group.open .nav-dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media (hover:hover) and (min-width:1025px){.nav-group:hover .nav-dd{opacity:1;visibility:visible;transform:translate(-50%,0)}.nav-group:hover .nav-chev{transform:rotate(180deg)}.nav-group:hover .nav-top,.nav-group:hover .nav-drop{color:var(--champ2)}}
+.nav-dd ul{display:flex;flex-direction:column}
+.nav-dd li{display:block}
+.nav-links .nav-dd a{display:block;padding:.5rem .8rem;border-radius:8px;white-space:nowrap}
+.nav-links .nav-dd a::after{display:none}
+.nav-links .nav-dd a:hover,.nav-links .nav-dd a.active{background:var(--tint)}
+.nav-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem 1rem}
+.nav-col-h{font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--champ);padding:.2rem .8rem .45rem}
+.nav-group.mega .nav-dd a{white-space:normal;line-height:1.35}
+.nav-links .nav-dd .nav-all{margin-top:.35rem;padding:.6rem .8rem .35rem;border-top:1px solid var(--border);border-radius:0;font-size:.8rem;font-weight:600;color:var(--champ2)}
+.nav-links .nav-dd .nav-all:hover{background:none;color:var(--champ)}
 .nav-actions{display:flex;align-items:center;gap:1rem;flex-shrink:0}
 .nav-signin{font-size:.8rem;font-weight:500;color:var(--fog);white-space:nowrap}
 .nav-signin:hover{color:var(--cream)}
@@ -220,8 +243,12 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
 .nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:490;opacity:0;pointer-events:none;transition:opacity .3s}
 .nav-overlay.show{opacity:1;pointer-events:auto}
 body.nav-open{overflow:hidden}
-@media (max-width:1140px){
-.nav-links{gap:1.1rem}.nav-links a{font-size:.8rem}.nav-menu{gap:1.25rem}.nav-actions{gap:.7rem}
+@media (max-width:1280px){
+.nav-links{gap:1.1rem}.nav-links a,.nav-drop{font-size:.8rem}.nav-menu{gap:1.25rem}.nav-actions{gap:.7rem}
+}
+@media (max-width:1200px){
+.nav-inner{gap:1rem}.nav-links{gap:.75rem}.nav-menu{gap:.9rem}.nav-chev{width:11px;height:11px}.nav-drop-ico{padding:.3rem .05rem}
+.nav-brand .brand-logo{width:200px;height:auto}
 }
 @media (max-width:1024px){
 .nav{background:var(--nav-bg2);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -232,6 +259,19 @@ body.nav-open{overflow:hidden}
 .nav-links a{display:block;font-size:1.02rem;line-height:1.4;padding:.85rem .25rem;border-bottom:1px solid var(--border)}
 .nav-links a.active{color:var(--champ2);font-weight:600}
 .nav-links a::after{display:none}
+.nav-links .nav-group,.nav-links .nav-group.mega{display:grid;grid-template-columns:1fr auto;align-items:center;position:static;border-bottom:1px solid var(--border)}
+.nav-links .nav-group > a.nav-top{border-bottom:0}
+.nav-drop{font-size:1.02rem;padding:.85rem .25rem;color:var(--fog);justify-content:space-between;width:100%}
+.nav-drop-ico{width:44px;justify-content:center;padding:.85rem 0}
+.nav-chev{width:18px;height:18px}
+.nav-dd,.nav-group.mega .nav-dd{grid-column:1/-1;position:static;display:none;width:auto;min-width:0;padding:0 0 .6rem .9rem;background:none;border:0;border-radius:0;box-shadow:none;opacity:1;visibility:visible;transform:none;transition:none}
+.nav-group.open .nav-dd{display:block;transform:none}
+.nav-dd::before{display:none}
+.nav-cols{display:block}
+.nav-col-h{padding:.7rem .25rem .2rem}
+.nav-links .nav-dd a{font-size:.95rem;padding:.55rem .25rem;border-bottom:0;border-radius:0;white-space:normal}
+.nav-links .nav-dd a:hover,.nav-links .nav-dd a.active{background:none}
+.nav-links .nav-dd .nav-all{border-top:0;padding:.55rem .25rem}
 .nav-actions{flex-direction:column;align-items:stretch;gap:.7rem;margin-top:1.5rem}
 .nav-actions .btn{width:100%}
 .nav-signin{display:block;text-align:center;padding:.75rem;font-size:.95rem;border:1px solid var(--border2);border-radius:var(--r)}
@@ -761,13 +801,100 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
     </a>
     <nav class="nav-menu" id="nav-menu" aria-label="Primary">
       <ul class="nav-links">
-        <li><a href="../courses.html" class="active" aria-current="page">Courses</a></li>
-        <li><a href="../programmes.html">Programmes</a></li>
-        <li><a href="../codechamps.html">Code Champs</a></li>
-        <li><a href="../projects.html">Projects</a></li>
-        <li><a href="../testimonials.html">Testimonials</a></li>
-        <li><a href="../blog.html">Blog</a></li>
+        <li class="nav-group mega">
+          <a class="nav-top active" href="../courses.html">Courses</a>
+          <button type="button" class="nav-drop nav-drop-ico" aria-expanded="false" aria-controls="dd-courses" aria-label="Show the Courses menu"><svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-dd" id="dd-courses">
+            <div class="nav-cols">
+              <div class="nav-col">
+                <div class="nav-col-h">Foundation</div>
+                <ul>
+                  <li><a href="../courses/python.html">Python Programming</a></li>
+                  <li><a href="../courses/sql.html">SQL for Data Science</a></li>
+                  <li><a href="../courses/r-programming.html" class="active" aria-current="page">R Programming</a></li>
+                </ul>
+              </div>
+              <div class="nav-col">
+                <div class="nav-col-h">Core ML</div>
+                <ul>
+                  <li><a href="../courses/machine-learning.html">Machine Learning</a></li>
+                  <li><a href="../courses/nlp.html">Natural Language Processing</a></li>
+                  <li><a href="../courses/feature-engineering.html">Feature Engineering &amp; Model Selection</a></li>
+                </ul>
+              </div>
+              <div class="nav-col">
+                <div class="nav-col-h">Advanced AI</div>
+                <ul>
+                  <li><a href="../courses/deep-learning.html">Deep Learning</a></li>
+                  <li><a href="../courses/computer-vision.html">Computer Vision</a></li>
+                  <li><a href="../courses/llm.html">Large Language Models</a></li>
+                  <li><a href="../courses/generative-ai.html">Generative AI</a></li>
+                  <li><a href="../courses/reinforcement-learning.html">Reinforcement Learning</a></li>
+                  <li><a href="../courses/mlops.html">MLOps &amp; Model Deployment</a></li>
+                </ul>
+              </div>
+              <div class="nav-col">
+                <div class="nav-col-h">Analytics</div>
+                <ul>
+                  <li><a href="../courses/data-visualization.html">Data Visualization</a></li>
+                  <li><a href="../courses/excel.html">Excel for Data Analysis</a></li>
+                  <li><a href="../courses/tableau.html">Tableau</a></li>
+                </ul>
+              </div>
+              <div class="nav-col">
+                <div class="nav-col-h">Cloud &amp; BI</div>
+                <ul>
+                  <li><a href="../courses/power-bi.html">Power BI</a></li>
+                  <li><a href="../courses/azure.html">Microsoft Azure</a></li>
+                  <li><a href="../courses/aws.html">AWS for Data Science</a></li>
+                </ul>
+              </div>
+            </div>
+            <a class="nav-all" href="../courses.html">All 18 courses <span class="arr">&rarr;</span></a>
+          </div>
+        </li>
+        <li class="nav-group">
+          <a class="nav-top" href="../programmes.html">Programmes</a>
+          <button type="button" class="nav-drop nav-drop-ico" aria-expanded="false" aria-controls="dd-programmes" aria-label="Show the Programmes menu"><svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-dd" id="dd-programmes">
+            <ul>
+              <li><a href="../programmes/ai-mastery.html">12⁠-⁠Month AI Mastery Track</a></li>
+              <li><a href="../programmes/internship.html">Internships</a></li>
+              <li><a href="../programmes/microsoft-certification.html">Microsoft Certification</a></li>
+              <li><a href="../programmes/fdp.html">Corporate &amp; Faculty Development</a></li>
+              <li><a href="../programmes/exam-coaching.html">UGC NET / GATE Coaching</a></li>
+              <li><a href="../programmes/research-assistance.html">Research Assistance</a></li>
+              <li><a href="../programmes/language-communication.html">Language &amp; Communication</a></li>
+            </ul>
+            <a class="nav-all" href="../programmes.html">All programmes <span class="arr">&rarr;</span></a>
+          </div>
+        </li>
+        <li class="nav-group">
+          <a class="nav-top" href="../codechamps.html">Code Champs</a>
+          <button type="button" class="nav-drop nav-drop-ico" aria-expanded="false" aria-controls="dd-codechamps" aria-label="Show the Code Champs menu"><svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-dd" id="dd-codechamps">
+            <ul>
+              <li><a href="../codechamps.html">Code Champs overview</a></li>
+              <li><a href="../codechamps/explorers.html">Code Explorers</a></li>
+              <li><a href="../codechamps/builders.html">Code Builders</a></li>
+              <li><a href="../codechamps/innovators.html">Code Innovators</a></li>
+              <li><a href="../codechamps/pioneers.html">Code Pioneers</a></li>
+              <li><a href="../programmes/code-champs.html">School partnerships</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-group">
+          <button type="button" class="nav-drop" aria-expanded="false" aria-controls="dd-explore">Explore<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-dd" id="dd-explore">
+            <ul>
+              <li><a href="../projects.html">Student projects</a></li>
+              <li><a href="../blog.html">Blog</a></li>
+              <li><a href="../testimonials.html">Testimonials</a></li>
+            </ul>
+          </div>
+        </li>
         <li><a href="../about.html">About</a></li>
+        <li><a href="../careers.html">Careers</a></li>
         <li><a href="../contact.html">Contact</a></li>
       </ul>
       <div class="nav-actions">
@@ -1279,7 +1406,7 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
       <div class="links"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../sitemap.xml">Sitemap</a><a href="../contact.html">Contact</a><a href="https://wa.me/919176498814" target="_blank" rel="noopener">WhatsApp</a></div>
     </div>
   </div>
-</footer><script src="../assets/js/script.js?v=13c3b2c3" defer></script>
+</footer><script src="../assets/js/script.js?v=1fca2278" defer></script>
 <script>
 (function () {
   var btn = document.getElementById('toggle-all'), wrap = document.getElementById('modules');

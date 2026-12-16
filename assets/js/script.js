@@ -192,6 +192,25 @@
     }
   }
 
+  /* ── 4b. Header dropdowns: the arrow (or label without a link) toggles; outside click or Escape closes.
+     Desktop also opens them on hover (CSS); on the phone menu they fold open in place. ── */
+  var groups = d.querySelectorAll('.nav-group');
+  if (groups.length) {
+    var closeAll = function (except) {
+      groups.forEach(function (g) { if (g !== except) { g.classList.remove('open'); g.querySelector('.nav-drop').setAttribute('aria-expanded', 'false'); } });
+    };
+    groups.forEach(function (g) {
+      var b = g.querySelector('.nav-drop');
+      b.addEventListener('click', function () {
+        var open = !g.classList.contains('open');
+        closeAll(g); g.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      g.addEventListener('focusout', function (e) { if (w.innerWidth > 1024 && !g.contains(e.relatedTarget)) closeAll(); });
+    });
+    d.addEventListener('click', function (e) { if (w.innerWidth > 1024 && !e.target.closest('.nav-group')) closeAll(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+  }
+
   /* ── 5. Scroll reveal ─────────────────────────────────────────────────── */
   var revealEls = d.querySelectorAll('[data-r]');
   if (revealEls.length) {

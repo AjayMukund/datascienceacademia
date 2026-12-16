@@ -6,8 +6,46 @@
     </a>
     <nav class="nav-menu" id="nav-menu" aria-label="Primary">
       <ul class="nav-links">
-        {% for key, label, href in nav_items %}
-        <li><a href="{{ rel }}{{ href }}"{% if nav_active == key %} class="active" aria-current="page"{% endif %}>{{ label }}</a></li>
+        {% for item in nav_items %}
+        {% if item.children is defined or item.columns is defined %}
+        {% set kid_keys = (item.children | map(attribute='key') | list) if item.children is defined else [] %}
+        {% set is_active = nav_active == item.key or nav_active in kid_keys %}
+        <li class="nav-group{% if item.columns is defined %} mega{% endif %}">
+          {% if item.href is defined %}
+          <a class="nav-top{% if is_active %} active{% endif %}" href="{{ rel }}{{ item.href }}"{% if nav_active == item.key and out_path == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          <button type="button" class="nav-drop nav-drop-ico" aria-expanded="false" aria-controls="dd-{{ item.key }}" aria-label="Show the {{ item.label }} menu"><svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          {% else %}
+          <button type="button" class="nav-drop{% if is_active %} active{% endif %}" aria-expanded="false" aria-controls="dd-{{ item.key }}">{{ item.label }}<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          {% endif %}
+          <div class="nav-dd" id="dd-{{ item.key }}">
+            {% if item.columns is defined %}
+            <div class="nav-cols">
+              {% for col in item.columns %}
+              <div class="nav-col">
+                <div class="nav-col-h">{{ col.title }}</div>
+                <ul>
+                  {% for c in col.links %}
+                  <li><a href="{{ rel }}{{ c.href }}"{% if out_path == c.href %} class="active" aria-current="page"{% endif %}>{{ c.label }}</a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% endfor %}
+            </div>
+            {% else %}
+            <ul>
+              {% for c in item.children %}
+              <li><a href="{{ rel }}{{ c.href }}"{% if out_path == c.href %} class="active" aria-current="page"{% endif %}>{{ c.label }}</a></li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+            {% if item.all is defined %}
+            <a class="nav-all" href="{{ rel }}{{ item.all[1] }}">{{ item.all[0] }} <span class="arr">&rarr;</span></a>
+            {% endif %}
+          </div>
+        </li>
+        {% else %}
+        <li><a href="{{ rel }}{{ item.href }}"{% if nav_active == item.key %} class="active" aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endif %}
         {% endfor %}
       </ul>
       <div class="nav-actions">
