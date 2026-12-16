@@ -87,6 +87,50 @@
   "hash": "de7ff17d9b5a7df3",
   "date": "2026-12-07"
  },
+ "careers.html": {
+  "hash": "deff0568b94eaa25",
+  "date": "2026-12-16"
+ },
+ "careers/admissions-counsellor.html": {
+  "hash": "c736226f08cb0ea3",
+  "date": "2026-12-16"
+ },
+ "careers/ai-ml-trainer.html": {
+  "hash": "0b3714e2293b3e91",
+  "date": "2026-12-16"
+ },
+ "careers/business-development-executive.html": {
+  "hash": "16aaac7d02c08241",
+  "date": "2026-12-16"
+ },
+ "careers/code-champs-trainer.html": {
+  "hash": "fa05c1c019ef652d",
+  "date": "2026-12-16"
+ },
+ "careers/data-analytics-trainer.html": {
+  "hash": "aa24f22d38c9e0fe",
+  "date": "2026-12-16"
+ },
+ "careers/data-scientist-ai-engineer.html": {
+  "hash": "594054f3e7d738f2",
+  "date": "2026-12-16"
+ },
+ "careers/digital-marketing-executive.html": {
+  "hash": "d186131b9e8eac73",
+  "date": "2026-12-16"
+ },
+ "careers/full-stack-flutter-developer.html": {
+  "hash": "6ac5bd394adab270",
+  "date": "2026-12-16"
+ },
+ "careers/python-data-science-trainer.html": {
+  "hash": "bd27e672293a47dc",
+  "date": "2026-12-16"
+ },
+ "careers/teaching-assistant.html": {
+  "hash": "37dcdc1b253c16d6",
+  "date": "2026-12-16"
+ },
  "codechamps.html": {
   "hash": "8be38f188606f522",
   "date": "2026-11-26"
@@ -196,8 +240,8 @@
   "date": "2026-11-25"
  },
  "privacy.html": {
-  "hash": "5ca9c68a24b61b3b",
-  "date": "2026-12-08"
+  "hash": "eebbeade038d0933",
+  "date": "2026-12-16"
  },
  "programmes.html": {
   "hash": "5f180f9613315438",

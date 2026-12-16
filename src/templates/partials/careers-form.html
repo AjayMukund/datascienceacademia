@@ -1,0 +1,314 @@
+{# Job application form (careers.html and careers/<id>.html).
+   Context: careers (open roles), preset (role id or ''), rel, site.
+   Submit: CV (+ optional document) → private Supabase bucket "job-applications", details → table job_applications
+   (RLS: anyone may insert, only admins read), then a Formspree email alert. SQL: docs/private/sql/careers.sql #}
+<style>
+.apply-panel .form-head{margin-bottom:1.5rem}
+.apply-panel .form-head p{font-size:.88rem;color:var(--fog);line-height:1.7}
+.apply-panel .req{color:var(--champ);margin-left:.15rem}
+.apply-panel .file-in{padding:.6rem .75rem;font-size:.85rem;cursor:pointer}
+.apply-panel .consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.84rem;color:var(--fog);line-height:1.6;margin:.4rem 0 .2rem;cursor:pointer}
+.apply-panel .consent input{margin-top:.3rem;width:1.05rem;height:1.05rem;flex-shrink:0;accent-color:var(--teal)}
+.apply-panel .consent a{color:var(--champ2)}
+.apply-panel .btn-block{margin-top:1rem}
+.apply-panel .form-note{font-size:.74rem;color:var(--fog3);margin-top:.9rem;line-height:1.55;text-align:center}
+.apply-panel .form-note a{color:var(--champ2)}
+.apply-panel .form-success{text-align:center;padding:2.5rem .5rem}
+.apply-panel .form-success:focus{outline:none}
+.apply-panel .form-success-icon{font-size:3rem;line-height:1;margin-bottom:1rem}
+.apply-panel .form-success p{color:var(--fog);max-width:440px;margin:0 auto 1.5rem;line-height:1.8;font-size:.92rem}
+</style>
+<div class="form-panel apply-panel" id="apply">
+  <div class="form-head">
+    <div class="eyebrow">Apply</div>
+    <h2 class="sh sh-sm">Send us your <em>application</em></h2>
+    <p>It takes about five minutes. Fields marked <span class="req">*</span> are required. We read every application and reply to shortlisted candidates within 7 working days.</p>
+  </div>
+
+  <form id="job-form" novalidate aria-label="Job application form">
+    <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="alert alert-error hidden" id="job-error" role="alert" tabindex="-1"></div>
+
+    <div class="form-group">
+      <label class="label" for="jf-role">Position<span class="req" aria-hidden="true">*</span></label>
+      <select class="input" id="jf-role" name="role" required data-err="jerr-role">
+        <option value="">Select a position</option>
+        {% for t in careers_meta.teams %}
+        {% set team_roles = careers | selectattr('team', 'equalto', t.id) | list %}
+        {% if team_roles %}
+        <optgroup label="{{ t.name }}">
+          {% for r in team_roles %}
+          <option value="{{ r.id }}" data-extra="{{ r.get('extra', '') }}"{% if preset == r.id %} selected{% endif %}>{{ r.title }}</option>
+          {% endfor %}
+        </optgroup>
+        {% endif %}
+        {% endfor %}
+        <optgroup label="Other">
+          <option value="general"{% if preset == 'general' %} selected{% endif %}>General application – a role not listed here</option>
+        </optgroup>
+      </select>
+      <p class="field-err" id="jerr-role">Please choose the position you're applying for.</p>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="label" for="jf-name">Full name<span class="req" aria-hidden="true">*</span></label>
+        <input class="input" type="text" id="jf-name" name="full_name" required minlength="2" maxlength="120" autocomplete="name" data-err="jerr-name">
+        <p class="field-err" id="jerr-name">Please enter your full name.</p>
+      </div>
+      <div class="form-group">
+        <label class="label" for="jf-email">Email<span class="req" aria-hidden="true">*</span></label>
+        <input class="input" type="email" id="jf-email" name="email" required maxlength="160" autocomplete="email" data-err="jerr-email">
+        <p class="field-err" id="jerr-email">Please enter a valid email address.</p>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="label" for="jf-phone">Phone / WhatsApp<span class="req" aria-hidden="true">*</span></label>
+        <input class="input" type="tel" id="jf-phone" name="phone" required placeholder="+91 9XXXX XXXXX" autocomplete="tel" inputmode="tel" data-err="jerr-phone">
+        <p class="field-err" id="jerr-phone">Please enter a valid phone number (10–15 digits).</p>
+      </div>
+      <div class="form-group">
+        <label class="label" for="jf-city">Current city<span class="req" aria-hidden="true">*</span></label>
+        <input class="input" type="text" id="jf-city" name="city" required maxlength="80" autocomplete="address-level2" data-err="jerr-city">
+        <p class="field-err" id="jerr-city">Please enter your city.</p>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="label" for="jf-current">Current role and organisation</label>
+        <input class="input" type="text" id="jf-current" name="current_position" maxlength="160" placeholder="e.g. Data Analyst, ABC Ltd · or Final-year B.E. student">
+      </div>
+      <div class="form-group">
+        <label class="label" for="jf-exp">Relevant experience<span class="req" aria-hidden="true">*</span></label>
+        <select class="input" id="jf-exp" name="experience" required data-err="jerr-exp">
+          <option value="">Select…</option>
+          <option>Fresher / student</option>
+          <option>Less than 1 year</option>
+          <option>1–3 years</option>
+          <option>3–5 years</option>
+          <option>5–10 years</option>
+          <option>More than 10 years</option>
+        </select>
+        <p class="field-err" id="jerr-exp">Please choose your experience.</p>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="label" for="jf-avail">Availability<span class="req" aria-hidden="true">*</span></label>
+        <select class="input" id="jf-avail" name="availability" required data-err="jerr-avail">
+          <option value="">Select…</option>
+          <option>Full-time</option>
+          <option>Part-time (weekdays)</option>
+          <option>Part-time (evenings)</option>
+          <option>Weekends only</option>
+          <option>Freelance / per project</option>
+        </select>
+        <p class="field-err" id="jerr-avail">Please choose your availability.</p>
+      </div>
+      <div class="form-group">
+        <label class="label" for="jf-start">Earliest start / notice period</label>
+        <input class="input" type="text" id="jf-start" name="earliest_start" maxlength="80" placeholder="e.g. Immediately · 30 days">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="label" for="jf-link">LinkedIn, GitHub or portfolio link</label>
+        <input class="input" type="url" id="jf-link" name="profile_url" maxlength="300" placeholder="https://" data-err="jerr-link">
+        <p class="field-err" id="jerr-link">Please enter a full link starting with https://</p>
+      </div>
+      <div class="form-group">
+        <label class="label" for="jf-ctc">Expected pay <span class="muted">(optional)</span></label>
+        <input class="input" type="text" id="jf-ctc" name="expected_pay" maxlength="80" placeholder="e.g. ₹ per month, per session or per project">
+      </div>
+    </div>
+
+    <div class="form-group hidden" id="jf-demo-wrap">
+      <label class="label" for="jf-demo">Link to a teaching sample <span class="muted">(optional)</span></label>
+      <input class="input" type="url" id="jf-demo" name="sample_url" maxlength="300" placeholder="YouTube / Google Drive link to a class or explainer you recorded" data-err="jerr-demo">
+      <p class="field-err" id="jerr-demo">Please enter a full link starting with https://</p>
+      <p class="help">Shortlisted trainers also teach a short demo class with us.</p>
+    </div>
+
+    <div class="form-group">
+      <label class="label" for="jf-msg">Why DSA, and why you?<span class="req" aria-hidden="true">*</span></label>
+      <textarea class="input" id="jf-msg" name="message" rows="5" required minlength="30" maxlength="3000" placeholder="A few lines on your experience, what you'd bring to this role and anything else we should know." data-err="jerr-msg"></textarea>
+      <p class="field-err" id="jerr-msg">Please write at least a couple of sentences (30+ characters).</p>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="label" for="jf-cv">Resume / CV<span class="req" aria-hidden="true">*</span></label>
+        <input class="input file-in" type="file" id="jf-cv" name="cv" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-err="jerr-cv">
+        <p class="field-err" id="jerr-cv">Please attach your CV as PDF, DOC or DOCX, up to 5 MB.</p>
+        <p class="help">PDF, DOC or DOCX · up to 5 MB</p>
+      </div>
+      <div class="form-group">
+        <label class="label" for="jf-doc">Other document <span class="muted">(optional)</span></label>
+        <input class="input file-in" type="file" id="jf-doc" name="doc" accept=".pdf,application/pdf" data-err="jerr-doc">
+        <p class="field-err" id="jerr-doc">Please attach a PDF up to 5 MB.</p>
+        <p class="help">Cover letter, portfolio or certificates · PDF up to 5 MB</p>
+      </div>
+    </div>
+
+    <label class="consent">
+      <input type="checkbox" id="jf-consent" name="consent" required data-err="jerr-consent">
+      <span>I agree that Data Science Academia may store my application and CV to consider me for this and future roles, as described in the <a href="{{ rel }}privacy.html">privacy policy</a>.</span>
+    </label>
+    <p class="field-err" id="jerr-consent">Please tick the box so we can store your application.</p>
+
+    <button class="btn btn-primary btn-block" type="submit" id="job-submit">Submit application <span class="arr">&rarr;</span></button>
+    <p class="form-note">We never charge a fee to apply, to interview or to join. If anyone asks you to pay in DSA's name, please tell us at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </form>
+
+  <div class="form-success hidden" id="job-success" tabindex="-1" aria-live="polite">
+    <div class="form-success-icon" aria-hidden="true">✅</div>
+    <h3 class="sh sh-sm">Application <em>received</em></h3>
+    <p>Thank you for applying to Data Science Academia. We review every application, and if your profile matches the role we'll contact you by phone or email within 7 working days.</p>
+    <div class="row" style="justify-content:center">
+      <a class="btn btn-outline" href="{{ rel }}careers.html#roles">See other roles</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var URL_ = {{ site.supabase_url | tojson }}, KEY = {{ site.supabase_anon | tojson }};
+  var FORMSPREE = {{ site.formspree | tojson }};
+  var BUCKET = 'job-applications', MAX = 5 * 1024 * 1024;
+  var form = document.getElementById('job-form');
+  if (!form) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var roleSel = $('jf-role'), demoWrap = $('jf-demo-wrap'), errBox = $('job-error'), btn = $('job-submit');
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, phoneRe = /^[+]?[\d\s\-]{10,15}$/, urlRe = /^https?:\/\/\S+\.\S+/i;
+  var CV_TYPES = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+
+  /* ?role=<id> preselects a position (links from the role cards) */
+  try {
+    var want = new URLSearchParams(location.search).get('role');
+    if (want && roleSel.querySelector('option[value="' + want.replace(/[^a-z0-9-]/g, '') + '"]')) roleSel.value = want;
+  } catch (e) {}
+  function syncRole() {
+    var o = roleSel.options[roleSel.selectedIndex];
+    var isTrainer = o && o.getAttribute('data-extra') === 'demo';
+    demoWrap.classList.toggle('hidden', !isTrainer);
+  }
+  roleSel.addEventListener('change', syncRole);
+  syncRole();
+
+  /* the site's line-break post-processor puts word joiners / no-break spaces into visible text: strip them */
+  function clean(x) { return typeof x === 'string' ? x.replace(/\u2060/g, '').replace(/\u00a0/g, ' ') : x; }
+  function ext(f) { var m = /\.([a-z0-9]+)$/i.exec(f.name); return m ? m[1].toLowerCase() : ''; }
+  function mark(el, ok) {
+    var e = $(el.getAttribute('data-err'));
+    el.classList.toggle('invalid', !ok);
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (e) e.classList.toggle('show', !ok);
+    return ok;
+  }
+  function check() {
+    var v = function (id) { return $(id).value.trim(); };
+    var cv = $('jf-cv').files[0], doc = $('jf-doc').files[0];
+    var demoShown = !demoWrap.classList.contains('hidden');
+    var r = [
+      mark(roleSel, !!roleSel.value),
+      mark($('jf-name'), v('jf-name').length >= 2),
+      mark($('jf-email'), emailRe.test(v('jf-email'))),
+      mark($('jf-phone'), phoneRe.test(v('jf-phone'))),
+      mark($('jf-city'), v('jf-city').length >= 2),
+      mark($('jf-exp'), !!v('jf-exp')),
+      mark($('jf-avail'), !!v('jf-avail')),
+      mark($('jf-link'), !v('jf-link') || urlRe.test(v('jf-link'))),
+      mark($('jf-demo'), !demoShown || !v('jf-demo') || urlRe.test(v('jf-demo'))),
+      mark($('jf-msg'), v('jf-msg').length >= 30),
+      mark($('jf-cv'), !!cv && !!CV_TYPES[ext(cv)] && cv.size <= MAX && cv.size > 0),
+      mark($('jf-doc'), !doc || (ext(doc) === 'pdf' && doc.size <= MAX)),
+      mark($('jf-consent'), $('jf-consent').checked)
+    ];
+    return r.every(Boolean);
+  }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+    });
+  }
+  function upload(path, file, type) {
+    return fetch(URL_ + '/storage/v1/object/' + BUCKET + '/' + path, {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': type, 'x-upsert': 'false', 'cache-control': '3600' },
+      body: file
+    }).then(function (res) { if (!res.ok) return res.text().then(function (t) { throw new Error('upload ' + res.status + ' ' + t); }); });
+  }
+  function fail(text) {
+    errBox.innerHTML = text;
+    errBox.classList.remove('hidden');
+    errBox.focus();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errBox.classList.add('hidden');
+    if (form.elements.website.value) return;                 // bot filled the hidden field
+    if (!check()) { var f = form.querySelector('.invalid'); if (f) f.focus(); return; }
+    var id = uuid(), cv = $('jf-cv').files[0], doc = $('jf-doc').files[0];
+    var cvPath = 'cv/' + id + '.' + ext(cv), docPath = doc ? 'docs/' + id + '.pdf' : null;
+    var opt = roleSel.options[roleSel.selectedIndex];
+    var row = {
+      id: id, role_id: roleSel.value, role_title: opt.text.trim(),
+      full_name: $('jf-name').value.trim(), email: $('jf-email').value.trim(), phone: $('jf-phone').value.trim(),
+      city: $('jf-city').value.trim(), current_position: $('jf-current').value.trim() || null,
+      experience: $('jf-exp').value, availability: $('jf-avail').value,
+      earliest_start: $('jf-start').value.trim() || null, profile_url: $('jf-link').value.trim() || null,
+      sample_url: demoWrap.classList.contains('hidden') ? null : ($('jf-demo').value.trim() || null),
+      expected_pay: $('jf-ctc').value.trim() || null, message: $('jf-msg').value.trim(),
+      cv_path: cvPath, cv_name: cv.name.slice(0, 200), cv_size: cv.size,
+      doc_path: docPath, doc_name: doc ? doc.name.slice(0, 200) : null,
+      consent: true, source_page: location.pathname
+    };
+    Object.keys(row).forEach(function (k) { row[k] = clean(row[k]); });
+    var label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'Uploading your CV…';
+    upload(cvPath, cv, CV_TYPES[ext(cv)])
+      .then(function () { if (doc) { btn.textContent = 'Uploading your document…'; return upload(docPath, doc, 'application/pdf'); } })
+      .then(function () {
+        btn.textContent = 'Sending…';
+        return fetch(URL_ + '/rest/v1/job_applications', {
+          method: 'POST',
+          headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify(row)
+        }).then(function (res) {
+          if (!res.ok) return res.text().then(function (t) {
+            var m = t; try { m = JSON.parse(t).message || t; } catch (x) {}
+            throw new Error(m);
+          });
+        });
+      })
+      .then(function () {
+        /* email alert to the DSA inbox (best effort; the application is already saved) */
+        try {
+          var fd = new FormData();
+          fd.append('_subject', 'New job application — ' + row.role_title);
+          fd.append('name', row.full_name); fd.append('email', row.email); fd.append('phone', row.phone);
+          fd.append('position', row.role_title); fd.append('experience', row.experience); fd.append('city', row.city);
+          fd.append('message', 'CV and full details: Admin portal → Careers.\n\n' + row.message);
+          fetch(FORMSPREE, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }).catch(function () {});
+        } catch (x) {}
+        if (window.gtag) window.gtag('event', 'job_application', { role: row.role_id });
+        form.classList.add('hidden');
+        var ok = $('job-success'); ok.classList.remove('hidden'); ok.focus();
+      })
+      .catch(function (err) {
+        fail('Sorry, your application could not be sent (' + String(err.message || err).slice(0, 120).replace(/[<>&]/g, '') +
+             '). Please try again, or email your CV to <a href="mailto:{{ site.email }}?subject=Job%20application">{{ site.email }}</a>.');
+      })
+      .then(function () { btn.disabled = false; btn.innerHTML = label; });
+  });
+})();
+</script>

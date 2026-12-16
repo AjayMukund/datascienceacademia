@@ -130,6 +130,9 @@ def load_all(root: Path) -> dict:
     testimonials = load_var(root / "content" / "testimonials-data.js", "TESTIMONIALS")
     guides_file = root / "content" / "course-guides-data.js"
     guides = load_var(guides_file, "DSA_COURSE_GUIDES") if guides_file.exists() else {}
+    careers_file = root / "content" / "careers-data.js"
+    careers = load_var(careers_file, "CAREERS") if careers_file.exists() else []
+    careers_meta = load_var(careers_file, "CAREERS_META") if careers_file.exists() else {"teams": []}
     return {
         "courses": courses,
         "programmes": programmes,
@@ -140,6 +143,8 @@ def load_all(root: Path) -> dict:
         "project_cats": project_cats,
         "testimonials": testimonials,
         "course_guides": guides,
+        "careers": careers,
+        "careers_meta": careers_meta,
     }
 
 

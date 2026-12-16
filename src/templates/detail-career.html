@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{# One page per open role (context: role). Data: content/careers-data.js #}
+{% set r = role %}
+{% set team = careers_meta.teams | selectattr('id', 'equalto', r.team) | first %}
+{% set anywhere = 'anywhere' in r.location | lower or 'remote (india)' in r.location | lower %}
+{% block title %}{{ r.title.split(' – ')[0] }} Job | DSA Chennai{% endblock %}
+{% block description %}{{ ('Job: ' ~ r.title ~ ' at Data Science Academia (' ~ r.location ~ ', ' ~ r.type ~ '). ' ~ r.summary) | meta_desc }}{% endblock %}
+{% block og_title %}{{ r.title }} – Join Data Science Academia{% endblock %}
+{% block body_class %}page-career{% endblock %}
+
+{% block head_extra %}
+<style>
+.role-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.role-impact{border-left:3px solid var(--champ);padding:.2rem 0 .2rem 1rem;color:var(--fog);font-size:.95rem;line-height:1.75;margin-top:1rem}
+.role-block{margin-bottom:2.5rem}
+.role-block .section-label{margin-bottom:1rem}
+.hire-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.hire-step{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem 1rem;border:1px solid var(--border);border-radius:10px;background:var(--card);font-size:.86rem;color:var(--fog);line-height:1.55}
+.hire-step b{display:block;color:var(--cream);font-weight:600;margin-bottom:.15rem}
+.hire-n{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:var(--champ2);font-size:.85rem}
+.role-apply{margin-top:1rem}
+@media (max-width:640px){.hire-steps{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+
+{% block jsonld %}
+{{ jsonld(breadcrumb_ld([('Home',''),('Careers','careers.html'),(r.title,None)])) }}
+{% set desc %}<p>{{ r.summary }}</p><p>{{ r.impact }}</p><p><strong>What you'll do</strong></p><ul>{% for x in r.responsibilities %}<li>{{ x }}</li>{% endfor %}</ul><p><strong>What we're looking for</strong></p><ul>{% for x in r.requirements %}<li>{{ x }}</li>{% endfor %}</ul>{% if r.get('niceToHave') %}<p><strong>Nice to have</strong></p><ul>{% for x in r.niceToHave %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}<p><strong>Pay:</strong> {{ r.pay }}.</p>{% endset %}
+{% set place = {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": site.address.street, "addressLocality": site.address.locality,
+                "addressRegion": site.address.region, "postalCode": site.address.postal, "addressCountry": site.address.country}} %}
+{% set ld = {
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  "title": r.title,
+  "description": desc | string,
+  "identifier": {"@type": "PropertyValue", "name": site.name, "value": r.id},
+  "datePosted": careers_meta.datePosted,
+  "validThrough": careers_meta.validThrough ~ "T23:59:59+05:30",
+  "employmentType": r.employmentType,
+  "hiringOrganization": {"@type": "Organization", "name": site.legal, "sameAs": site.url ~ "/", "logo": site.url ~ "/assets/brand/emblem-light-600.png"},
+  "directApply": true,
+  "url": canonical
+} %}
+{% if not anywhere %}{% set _ = ld.update({"jobLocation": place}) %}{% endif %}
+{% if r.remote %}{% set _ = ld.update({"jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": {"@type": "Country", "name": "India"}}) %}{% endif %}
+{{ jsonld(ld) }}
+{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="{{ rel }}">Home</a></li>
+        <li><a href="{{ rel }}careers.html">Careers</a></li>
+        <li aria-current="page">{{ r.title }}</li>
+      </ol>
+    </nav>
+    <div class="eyebrow" data-r>{{ team.name }}</div>
+    <h1 class="sh sh-lg" id="page-title" data-r="1">{{ r.title }}</h1>
+    <p class="page-hero-sub" data-r="2">{{ r.summary }}</p>
+    <div class="role-meta" data-r="3">
+      <span class="badge badge-teal">{{ r.type }}</span>
+      <span class="badge badge-cream">{{ r.location }}</span>
+      <span class="badge">{{ r.pay }}</span>
+    </div>
+  </div>
+</section>
+
+<div class="container section-sm">
+  <div class="detail-layout">
+    <article class="detail-main">
+      <section class="role-block" aria-labelledby="why-title" data-r>
+        <h2 class="section-label" id="why-title">Why this role matters</h2>
+        <p class="role-impact">{{ r.impact }}</p>
+      </section>
+
+      <section class="role-block" aria-labelledby="do-title" data-r>
+        <h2 class="section-label" id="do-title">What you'll do</h2>
+        <ul class="check-list">
+          {% for x in r.responsibilities %}<li>{{ x }}</li>{% endfor %}
+        </ul>
+      </section>
+
+      <section class="role-block" aria-labelledby="need-title" data-r>
+        <h2 class="section-label" id="need-title">What we're looking for</h2>
+        <ul class="check-list">
+          {% for x in r.requirements %}<li>{{ x }}</li>{% endfor %}
+        </ul>
+      </section>
+
+      {% if r.get('niceToHave') %}
+      <section class="role-block" aria-labelledby="nice-title" data-r>
+        <h2 class="section-label" id="nice-title">Nice to have</h2>
+        <ul class="check-list gold">
+          {% for x in r.niceToHave %}<li>{{ x }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="role-block" aria-labelledby="hire-title" data-r>
+        <h2 class="section-label" id="hire-title">How we hire</h2>
+        <div class="hire-steps">
+          <div class="hire-step"><span class="hire-n">1</span><div><b>Apply</b>Send the form below with your CV.</div></div>
+          <div class="hire-step"><span class="hire-n">2</span><div><b>Call</b>A short phone or video call if your profile matches, within 7 working days.</div></div>
+          <div class="hire-step"><span class="hire-n">3</span><div><b>{{ 'Demo class' if r.team == 'training' else 'Practical task' }}</b>{{ 'Teach a short topic of your choice to our team.' if r.team == 'training' else 'A short practical task, or a walk-through of work you have done before.' }}</div></div>
+          <div class="hire-step"><span class="hire-n">4</span><div><b>Offer</b>A final conversation with the founders, then a written offer.</div></div>
+        </div>
+      </section>
+
+      <section class="role-block" aria-label="Application form">
+        {% with preset = r.id %}{% include "partials/careers-form.html" %}{% endwith %}
+      </section>
+    </article>
+
+    <aside class="detail-side" aria-label="Role summary">
+      <div class="info-card sticky" data-r="1">
+        <span class="icon-box lg" aria-hidden="true">{{ team.icon }}</span>
+        <div class="info-title">{{ r.title }}</div>
+        <div class="info-cat">{{ team.name }}</div>
+        <div class="info-rows">
+          <div class="info-row"><span class="info-row-label">Type</span><span class="info-row-val">{{ r.type }}</span></div>
+          <div class="info-row"><span class="info-row-label">Location</span><span class="info-row-val">{{ r.location }}</span></div>
+          <div class="info-row"><span class="info-row-label">Pay</span><span class="info-row-val">{{ r.pay }}</span></div>
+        </div>
+        <div class="info-actions role-apply">
+          <a class="btn btn-primary btn-block" href="#apply">Apply for this role <span class="arr">&rarr;</span></a>
+          <a class="btn btn-outline btn-block" href="{{ rel }}careers.html#roles">&larr; All open roles</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

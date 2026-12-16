@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers — Admin — Data Science Academia</title>
+<link rel="icon" href="../favicon.ico?v=8bbbc71a" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png?v=8bbbc71a">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/favicon-192.png?v=8bbbc71a">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png?v=8bbbc71a">
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
+<link rel="stylesheet" href="../assets/css/portal.css?v=7c31615e">
+</head>
+<body>
+<div class="cur" id="cur"></div><canvas id="fluid-canvas"></canvas>
+<div class="portal-body">
+<aside class="portal-sidebar" id="sidebar">
+  <div class="sidebar-brand"><a href="../"><img class="sidebar-logo" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x" width="216" height="40" alt="Data Science Academia" decoding="async"><div class="sidebar-brand-sub">Admin Panel</div></a></div>
+  <nav class="portal-nav">
+    <div class="portal-nav-section">Overview</div>
+    <a href="dashboard.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> Dashboard</a>
+    <a href="analytics.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span> Analytics</a>
+    <div class="portal-nav-section">Management</div>
+    <a href="students.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Students</a>
+    <a href="courses.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Courses</a>
+    <a href="batches.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span> Batches</a>
+    <a href="attendance.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span> Attendance</a>
+    <a href="materials.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg></span> Materials</a>
+    <a href="careers.html" class="active"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span> Careers</a>
+    <a href="content.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></span> Upload Content</a>
+    <div class="portal-nav-section">Communication</div>
+    <a href="announcements.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span> Announcements</a>
+    <a href="certificates.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span> Certificates</a>
+    <div class="portal-nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> My Profile</a>
+    <div class="portal-nav-section">Site</div>
+    <a href="../" target="_blank"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> View Website</a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="sidebar-user-info"><div class="sidebar-avatar portal-avatar">A</div><div><div class="sidebar-user-name portal-username">Loading…</div><div class="sidebar-user-role portal-role">Administrator</div></div></div>
+    <button class="portal-logout">→ Sign Out</button>
+  </div>
+</aside>
+<main class="portal-main">
+  <div class="portal-topbar">
+    <div><div class="portal-page-title">Careers</div><div class="portal-page-sub">Job applications from the website careers page, private to admins</div></div>
+    <button class="portal-mob-tog" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+  </div>
+
+  <div class="ja-chips" id="chips"></div>
+
+  <section class="editor-card">
+    <div class="ja-filters">
+      <select class="fi" id="f-role"><option value="">All positions</option></select>
+      <select class="fi" id="f-status"><option value="">All statuses</option></select>
+      <input class="fi" id="f-q" placeholder="Search name, email, city, message…">
+    </div>
+    <div id="list"><div class="ja-empty">Loading…</div></div>
+  </section>
+</main>
+</div>
+
+<style>
+.ja-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.ja-chip{font-family:var(--fb);font-size:.78rem;padding:.35rem .8rem;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--fog);cursor:pointer}
+.ja-chip b{color:var(--cream);margin-left:.3rem}
+.ja-chip.on{border-color:var(--champ);color:var(--champ)}
+.ja-filters{display:grid;grid-template-columns:1.2fr 1fr 1.6fr;gap:.75rem;margin-bottom:1rem}
+.ja-filters .fi{font-size:.85rem}
+@media(max-width:800px){.ja-filters{grid-template-columns:1fr}}
+.ja-empty{color:var(--fog2);text-align:center;padding:2rem;font-size:.9rem;font-family:var(--fb)}
+.ja-item{border:1px solid var(--border);border-radius:.6rem;margin-bottom:.6rem;overflow:hidden}
+.ja-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) auto auto;gap:.9rem;align-items:center;padding:.8rem 1rem;cursor:pointer;font-family:var(--fb)}
+.ja-row:hover{background:var(--card)}
+.ja-name{font-size:.92rem;color:var(--cream);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ja-sub{font-size:.75rem;color:var(--fog2);margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ja-date{font-size:.75rem;color:var(--fog2);white-space:nowrap}
+.ja-st{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.st-new{color:var(--teal)}.st-shortlisted{color:var(--champ)}.st-interview{color:#2E6FB0}.st-offer{color:#7a4fb5}
+.st-hired{color:#2E7D32}.st-rejected{color:var(--red)}.st-on_hold{color:var(--fog2)}
+@media(max-width:700px){.ja-row{grid-template-columns:1fr auto}.ja-row .ja-date,.ja-row .ja-role{display:none}}
+.ja-detail{display:none;border-top:1px solid var(--border);padding:1rem 1.1rem;font-family:var(--fb)}
+.ja-item.open .ja-detail{display:block}
+.ja-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem 1.2rem;margin-bottom:1rem}
+@media(max-width:800px){.ja-grid{grid-template-columns:1fr 1fr}}
+.ja-k{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fog2)}
+.ja-v{font-size:.86rem;color:var(--cream);word-break:break-word}
+.ja-v a{color:var(--champ)}
+.ja-msg{white-space:pre-wrap;font-size:.86rem;color:var(--fog);line-height:1.65;background:var(--card);border-radius:.5rem;padding:.8rem 1rem;margin-bottom:1rem}
+.ja-act{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.ja-act select{width:auto;font-size:.82rem;padding:6px 10px}
+.ja-notes{width:100%;min-height:70px;margin:.8rem 0 .5rem;font-size:.85rem}
+.ja-del{color:var(--red)!important;border-color:rgba(179,38,30,.35)!important}
+.ja-saved{font-size:.75rem;color:var(--teal)}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/supabase-client.js"></script>
+<script src="../assets/js/auth-guard.js"></script>
+<script src="../assets/js/portal.js"></script>
+<script src="../assets/js/script.js"></script>
+<script>
+const BUCKET = 'job-applications';
+const STATUS = { new: 'New', shortlisted: 'Shortlisted', interview: 'Interview', offer: 'Offer made', hired: 'Hired', rejected: 'Rejected', on_hold: 'On hold' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtSize = b => b == null ? '' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : null;
+let rows = [], statusFilter = '';
+
+$('f-status').innerHTML += Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+
+document.addEventListener('portal:ready', load);
+async function load() {
+  const { data, error } = await supa.from('job_applications').select('*').order('created_at', { ascending: false });
+  if (error) {
+    $('list').innerHTML = `<div class="auth-error" style="display:block">${esc(error.message)}${/relation|does not exist|schema cache/.test(error.message) ? ' — run docs/private/sql/careers.sql in Supabase first.' : ''}</div>`;
+    return;
+  }
+  rows = data || [];
+  const roles = [...new Map(rows.map(r => [r.role_id, r.role_title])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  const keep = $('f-role').value;
+  $('f-role').innerHTML = '<option value="">All positions</option>' + roles.map(([id, t]) => `<option value="${esc(id)}">${esc(t)}</option>`).join('');
+  $('f-role').value = keep;
+  render();
+}
+function render() {
+  const role = $('f-role').value, st = $('f-status').value || statusFilter, q = $('f-q').value.trim().toLowerCase();
+  const base = rows.filter(r => !role || r.role_id === role);
+  const counts = {}; base.forEach(r => counts[r.status] = (counts[r.status] || 0) + 1);
+  $('chips').innerHTML = `<button class="ja-chip${!st ? ' on' : ''}" data-s="">All<b>${base.length}</b></button>` +
+    Object.entries(STATUS).filter(([k]) => counts[k]).map(([k, v]) => `<button class="ja-chip${st === k ? ' on' : ''}" data-s="${k}">${v}<b>${counts[k]}</b></button>`).join('');
+  const list = base.filter(r => (!st || r.status === st) &&
+    (!q || [r.full_name, r.email, r.phone, r.city, r.current_position, r.message, r.role_title].join(' ').toLowerCase().includes(q)));
+  if (!list.length) { $('list').innerHTML = `<div class="ja-empty">${rows.length ? 'Nothing matches.' : 'No applications yet. They appear here as soon as someone applies on the careers page.'}</div>`; return; }
+  $('list').innerHTML = list.map(r => {
+    const day = new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+    const prof = safeUrl(r.profile_url), samp = safeUrl(r.sample_url);
+    return `<div class="ja-item" id="it-${r.id}">
+      <div class="ja-row" onclick="this.parentNode.classList.toggle('open')">
+        <div><div class="ja-name">${esc(r.full_name)}</div><div class="ja-sub">${esc(r.experience)} · ${esc(r.city)}</div></div>
+        <div class="ja-role"><div class="ja-sub" style="color:var(--fog)">${esc(r.role_title)}</div><div class="ja-sub">${esc(r.availability)}</div></div>
+        <span class="ja-date">${day}</span>
+        <span class="ja-st st-${r.status}">${STATUS[r.status] || r.status}</span>
+      </div>
+      <div class="ja-detail">
+        <div class="ja-grid">
+          <div><div class="ja-k">Email</div><div class="ja-v"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></div></div>
+          <div><div class="ja-k">Phone</div><div class="ja-v"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a> · <a href="https://wa.me/${esc(r.phone.replace(/\D/g, '').replace(/^(?=\d{10}$)/, '91'))}" target="_blank" rel="noopener">WhatsApp</a></div></div>
+          <div><div class="ja-k">Current role</div><div class="ja-v">${esc(r.current_position || '—')}</div></div>
+          <div><div class="ja-k">Earliest start</div><div class="ja-v">${esc(r.earliest_start || '—')}</div></div>
+          <div><div class="ja-k">Expected pay</div><div class="ja-v">${esc(r.expected_pay || '—')}</div></div>
+          <div><div class="ja-k">Links</div><div class="ja-v">${prof ? `<a href="${esc(prof)}" target="_blank" rel="noopener noreferrer">Profile</a>` : '—'}${samp ? ` · <a href="${esc(samp)}" target="_blank" rel="noopener noreferrer">Teaching sample</a>` : ''}</div></div>
+        </div>
+        <div class="ja-msg">${esc(r.message)}</div>
+        <div class="ja-act">
+          <button class="portal-btn" onclick="dl('${r.id}','cv')">Download CV${r.cv_size ? ' · ' + fmtSize(r.cv_size) : ''}</button>
+          ${r.doc_path ? `<button class="portal-btn-ghost" onclick="dl('${r.id}','doc')">Other document</button>` : ''}
+          <select class="fi" onchange="setStatus('${r.id}', this.value)" aria-label="Status">
+            ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${r.status === k ? ' selected' : ''}>${v}</option>`).join('')}
+          </select>
+          <button class="portal-btn-ghost ja-del" onclick="del('${r.id}')">Delete</button>
+        </div>
+        <textarea class="fi ja-notes" id="n-${r.id}" placeholder="Private notes (call outcome, demo feedback…)">${esc(r.admin_notes || '')}</textarea>
+        <div class="ja-act"><button class="portal-btn-ghost" onclick="saveNotes('${r.id}')">Save notes</button><span class="ja-saved" id="s-${r.id}"></span></div>
+      </div></div>`;
+  }).join('');
+}
+$('chips').addEventListener('click', e => { const b = e.target.closest('.ja-chip'); if (!b) return; statusFilter = b.dataset.s; $('f-status').value = statusFilter; render(); });
+['f-role', 'f-status'].forEach(id => $(id).addEventListener('change', () => { statusFilter = $('f-status').value; render(); }));
+$('f-q').addEventListener('input', render);
+
+async function dl(id, which) {
+  const r = rows.find(x => x.id === id);
+  const path = which === 'cv' ? r.cv_path : r.doc_path;
+  const name = (which === 'cv' ? r.cv_name : r.doc_name) || path.split('/').pop();
+  const { data, error } = await supa.storage.from(BUCKET).createSignedUrl(path, 120, { download: `${r.full_name} - ${name}` });
+  if (error) return alert(error.message);
+  location.href = data.signedUrl;
+}
+async function setStatus(id, status) {
+  const { error } = await supa.from('job_applications').update({ status, updated_at: new Date().toISOString() }).eq('id', id);
+  if (error) return alert(error.message);
+  const r = rows.find(x => x.id === id); r.status = status;
+  const open = document.getElementById('it-' + id)?.classList.contains('open');
+  render();
+  if (open) document.getElementById('it-' + id)?.classList.add('open');
+}
+async function saveNotes(id) {
+  const v = $('n-' + id).value.trim() || null;
+  const { error } = await supa.from('job_applications').update({ admin_notes: v, updated_at: new Date().toISOString() }).eq('id', id);
+  if (error) return alert(error.message);
+  rows.find(x => x.id === id).admin_notes = v;
+  $('s-' + id).textContent = 'Saved';
+  setTimeout(() => { const s = $('s-' + id); if (s) s.textContent = ''; }, 2000);
+}
+async function del(id) {
+  const r = rows.find(x => x.id === id);
+  if (!confirm(`Delete ${r.full_name}'s application and CV permanently?`)) return;
+  const files = [r.cv_path, r.doc_path].filter(Boolean);
+  const s = await supa.storage.from(BUCKET).remove(files);
+  if (s.error) return alert(s.error.message);
+  const { error } = await supa.from('job_applications').delete().eq('id', id);
+  if (error) return alert(error.message);
+  rows = rows.filter(x => x.id !== id); render();
+}
+</script>
+</body></html>

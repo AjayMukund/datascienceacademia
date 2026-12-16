@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}Careers at Data Science Academia | Jobs in Chennai &amp; Remote{% endblock %}
+{% block description %}Join Data Science Academia, Chennai: open roles for trainers, AI engineers, developers, admissions counsellors and marketing. Apply online with your CV.{% endblock %}
+{% block og_title %}Careers at Data Science Academia — Teach, Build and Grow AI Education{% endblock %}
+{% block body_class %}page-careers{% endblock %}
+
+{% set faqs = [
+  ('Do I have to pay anything to apply or to join?', 'No. Data Science Academia never charges a fee to apply, to interview or to join. If anyone asks you for money in our name, please report it to ' ~ site.email ~ '.'),
+  ('Can I work remotely?', 'Many roles can be done online from anywhere in India: trainers, the teaching assistant, developers and AI engineers. Admissions, business development and Code Champs school roles need you in Chennai. Each role lists its location.'),
+  ('I am a fresher or a DSA alumnus. Can I apply?', 'Yes. The Teaching Assistant role is designed for DSA alumni and strong interns, and freshers with excellent communication can apply for the Admissions Counsellor role. Tell us what you have built or learnt in your application.'),
+  ('How soon will I hear back?', 'We read every application. If your profile matches the role, we will call or email you within 7 working days. If we don\'t have a match now, we keep your application on file for future openings (you can ask us to delete it at any time).'),
+] %}
+
+{% block head_extra %}
+<style>
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.team-head{display:flex;align-items:center;gap:.9rem;margin:2.75rem 0 1.1rem}
+.team-head:first-of-type{margin-top:0}
+.team-head h3{font-family:var(--fd);font-size:1.45rem;color:var(--cream);line-height:1.2}
+.team-head p{font-size:.86rem;color:var(--fog2);margin-top:.15rem}
+.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.role-card{display:flex;flex-direction:column;gap:.75rem;padding:1.4rem 1.5rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);color:inherit;transition:border-color .3s,transform .35s var(--ease)}
+.role-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.role-title{font-family:var(--fb);font-size:1.05rem;font-weight:600;color:var(--cream);line-height:1.4}
+.role-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.role-tags .badge{font-size:.68rem}
+.role-sum{font-size:.86rem;color:var(--fog);line-height:1.65;flex:1}
+.role-card .link-arrow{font-size:.82rem}
+.apply-wrap{max-width:820px;margin:0 auto}
+.anti-scam{margin-top:2.5rem}
+@media (max-width:1024px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.roles{grid-template-columns:1fr}}
+@media (max-width:560px){.why-grid{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+
+{% block jsonld %}
+{{ jsonld(breadcrumb_ld([('Home',''),('Careers',None)])) }}
+{{ jsonld({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": canonical ~ "#webpage",
+  "url": canonical,
+  "name": "Careers at Data Science Academia",
+  "inLanguage": "en-IN",
+  "isPartOf": {"@id": site.url ~ "/#website"},
+  "about": {"@id": site.url ~ "/#organization"}
+}) }}
+{% set ns = namespace(items=[]) %}
+{% for q, a in faqs %}
+{% set ns.items = ns.items + [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}] %}
+{% endfor %}
+{{ jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ns.items}) }}
+{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="{{ rel or "./" }}">Home</a></li>
+        <li aria-current="page">Careers</li>
+      </ol>
+    </nav>
+    <div class="eyebrow" data-r>Careers</div>
+    <h1 class="sh sh-lg" id="page-title" data-r="1">Build the future of <em>AI education</em> with us</h1>
+    <p class="page-hero-sub" data-r="2">Data Science Academia is a Ph.D.-led AI and data science institute in Chennai, growing from the ground up. We are looking for trainers, AI engineers, developers and people who love helping learners choose the right path. Roles are full-time, part-time or freelance, in Chennai or online.</p>
+    <div class="hero-badges" data-r="3">
+      <span class="badge badge-teal">{{ careers | length }} open roles</span>
+      <span class="badge">Chennai &amp; remote</span>
+      <span class="badge badge-cream">Full-time · Part-time · Freelance</span>
+    </div>
+    <div class="hero-ctas" data-r="3" style="margin-top:1.5rem">
+      <a class="btn btn-primary" href="#roles">See open roles <span class="arr">&rarr;</span></a>
+      <a class="btn btn-outline" href="#apply">Send a general application</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY DSA -->
+<section class="section-sm" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-r>Why work with us</div>
+      <h2 class="sh" id="why-title" data-r="1">Small team, <em>real impact</em></h2>
+    </div>
+    <div class="why-grid">
+      <article class="feature" data-r>
+        <div class="feature-num" aria-hidden="true">01</div>
+        <div><h3 class="feature-title">Work that shows</h3><p class="feature-text">Every class you teach, feature you ship or partnership you close changes how many learners we reach. You'll see the results within weeks.</p></div>
+      </article>
+      <article class="feature" data-r="1">
+        <div class="feature-num" aria-hidden="true">02</div>
+        <div><h3 class="feature-title">Learn from practitioners</h3><p class="feature-text">Work alongside a practising AI engineer and Ph.D. scholar, on a curriculum that is kept current with real tools.</p></div>
+      </article>
+      <article class="feature" data-r="2">
+        <div class="feature-num" aria-hidden="true">03</div>
+        <div><h3 class="feature-title">Flexible by design</h3><p class="feature-text">Many roles are part-time, freelance or remote, so you can teach or build around your existing job or studies.</p></div>
+      </article>
+      <article class="feature" data-r="3">
+        <div class="feature-num" aria-hidden="true">04</div>
+        <div><h3 class="feature-title">Grow with the institute</h3><p class="feature-text">We are early. People who join now help shape new programmes, and grow into bigger roles as DSA grows.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN ROLES -->
+<section class="section section-tint" id="roles" aria-labelledby="roles-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-r>Open roles</div>
+      <h2 class="sh" id="roles-title" data-r="1">Find your <em>role</em></h2>
+      <p class="lead" data-r="2">Open a role to read the details and apply. Don't see a match? Send a <a href="#apply">general application</a>.</p>
+    </div>
+    {% for t in careers_meta.teams %}
+    {% set team_roles = careers | selectattr('team', 'equalto', t.id) | list %}
+    {% if team_roles %}
+    <div class="team-head" data-r>
+      <span class="icon-box" aria-hidden="true">{{ t.icon }}</span>
+      <div><h3>{{ t.name }}</h3><p>{{ t.blurb }}</p></div>
+    </div>
+    <div class="roles">
+      {% for r in team_roles %}
+      <a class="role-card" href="{{ rel }}{{ r.url }}" data-r="{{ loop.index0 % 2 }}">
+        <span class="role-title">{{ r.title }}</span>
+        <span class="role-tags">
+          <span class="badge badge-teal">{{ r.type }}</span>
+          <span class="badge badge-cream">{{ r.location }}</span>
+        </span>
+        <span class="role-sum">{{ r.summary }}</span>
+        <span class="link-arrow">View role &amp; apply <span class="arr">&rarr;</span></span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<!-- HOW WE HIRE -->
+<section class="section" aria-labelledby="hire-title">
+  <div class="container">
+    <div class="section-head center">
+      <div class="eyebrow center" data-r>How we hire</div>
+      <h2 class="sh" id="hire-title" data-r="1">Four steps, <em>no surprises</em></h2>
+    </div>
+    <div class="steps" data-r>
+      <div class="step"><div class="step-num">1</div><h3 class="step-title">Apply online</h3><p class="step-text">Choose a role and send the form with your CV. It takes about five minutes.</p></div>
+      <div class="step"><div class="step-num">2</div><h3 class="step-title">Short call</h3><p class="step-text">If your profile matches, we call or email you within 7 working days.</p></div>
+      <div class="step"><div class="step-num">3</div><h3 class="step-title">Demo or task</h3><p class="step-text">Trainers teach a short demo class; other roles do a small practical task or walk us through past work.</p></div>
+      <div class="step"><div class="step-num">4</div><h3 class="step-title">Offer</h3><p class="step-text">A final conversation with the founders, then a written offer with clear terms.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="section section-tint" aria-label="Application form">
+  <div class="container">
+    <div class="apply-wrap" data-r>
+      {% with preset = '' %}{% include "partials/careers-form.html" %}{% endwith %}
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" aria-labelledby="faq-title">
+  <div class="container container-narrow">
+    <div class="section-head center">
+      <div class="eyebrow center" data-r>Questions</div>
+      <h2 class="sh" id="faq-title" data-r="1">Before you <em>apply</em></h2>
+    </div>
+    <div data-r>
+      {% for q, a in faqs %}
+      <details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><div class="faq-a">{{ a }}</div></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

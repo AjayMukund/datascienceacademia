@@ -79,6 +79,9 @@ SITE = {
     "founded": "2019",
     "year": dt.date.today().year,
     "formspree": "https://formspree.io/f/xdaypadg",
+    # Careers form → Supabase (public anon key, same as assets/js/supabase-client.js; RLS allows insert only)
+    "supabase_url": "https://isoepiysqmqffwhroseh.supabase.co",
+    "supabase_anon": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlzb2VwaXlzcW1xZmZ3aHJvc2VoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcwMTcyNDQsImV4cCI6MjA5MjU5MzI0NH0.lv4IquTcYPY90TRSy1IZoLktt-yY-GDAPb4gF95Cn7k",
     "google_review": "https://g.page/r/CZYQoW1hzglDEBM/review",
     # Google Business Profile — update the rating/count when they change (as shown on the profile)
     "google_profile": "https://g.page/r/CZYQoW1hzglDEBM",
@@ -367,6 +370,12 @@ POSTS = [p for p in POSTS if not p.get("draft")]
 LEVELS = DATA["levels"]
 PROJECTS = DATA["projects"]
 TESTIMONIALS = DATA["testimonials"]
+# Careers: only open roles get a page (careers/<id>.html) and a card on careers.html
+CAREERS_META = DATA["careers_meta"]
+CAREERS = [r for r in DATA["careers"] if r.get("open")]
+for r in CAREERS:
+    r["url"] = f"careers/{r['id']}.html"
+    r["team_name"] = next((t["name"] for t in CAREERS_META["teams"] if t["id"] == r["team"]), r["team"])
 
 for cid, c in COURSES.items():
     for m in c["modules"]:                      # normalise optional keys so templates can rely on them
@@ -413,6 +422,7 @@ COMMON = dict(
     programmes=PROGRAMMES, programmes_list=list(PROGRAMMES.values()),
     posts=POSTS, cat_style=DATA["cat_style"], levels=LEVELS, levels_list=list(LEVELS.values()),
     projects=PROJECTS, project_cats=DATA["project_cats"], testimonials=TESTIMONIALS,
+    careers=CAREERS, careers_meta=CAREERS_META,
 )
 
 SITEMAP: list[tuple[str, str, str]] = []   # (root-relative path, changefreq, priority)
@@ -438,7 +448,8 @@ def build_pages() -> None:
     freq = {"index.html": ("weekly", "1.0"), "verify.html": ("yearly", "0.3"), "courses.html": ("weekly", "0.9"), "programmes.html": ("monthly", "0.9"),
             "codechamps.html": ("monthly", "0.8"), "about.html": ("monthly", "0.8"), "contact.html": ("monthly", "0.7"),
             "projects.html": ("monthly", "0.7"), "testimonials.html": ("monthly", "0.7"), "blog.html": ("weekly", "0.8"),
-            "privacy.html": ("yearly", "0.3"), "delete-account.html": ("yearly", "0.2"), "terms.html": ("yearly", "0.3"), "ml-internship.html": ("weekly", "0.8")}
+            "privacy.html": ("yearly", "0.3"), "delete-account.html": ("yearly", "0.2"), "terms.html": ("yearly", "0.3"), "ml-internship.html": ("weekly", "0.8"),
+            "careers.html": ("weekly", "0.6")}
     for page in sorted((SRC / "pages").glob("*.html")):
         name = page.name
         cf, pr = freq.get(name, (None if name == "404.html" else "monthly", "0.5"))
@@ -488,6 +499,15 @@ def build_details() -> None:
         if not have("detail-post.html"):
             break
         render("detail-post.html", post["url"], None, post=post, related=POSTS[:2], nav_active="blog")
+    print("Career pages")
+    if have("detail-career.html"):
+        live = {r["url"] for r in CAREERS}
+        for old in (ROOT / "careers").glob("*.html") if (ROOT / "careers").is_dir() else []:
+            if f"careers/{old.name}" not in live:      # role closed → remove its page
+                old.unlink()
+                print(f"  removed careers/{old.name} (role closed)")
+        for r in CAREERS:
+            render("detail-career.html", r["url"], "weekly", "0.5", role=r, nav_active="careers")
     print("Code Champs levels")
     for lid, lv in LEVELS.items():
         if not have("detail-level.html"):
@@ -616,7 +636,7 @@ def stamp_icons() -> None:
     full set of icon links with a ?v=hash, so a changed logo shows up on the next visit everywhere."""
     v = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ICON_FILES)).hexdigest()[:8]
     skip = {"admin/email-template-reset.html"}
-    pages = [p for d in ("", "student", "admin", "blog", "courses", "programmes", "codechamps")
+    pages = [p for d in ("", "student", "admin", "blog", "courses", "programmes", "codechamps", "careers")
              for p in sorted((ROOT / d).glob("*.html"))]
     n = 0
     for p in pages:
