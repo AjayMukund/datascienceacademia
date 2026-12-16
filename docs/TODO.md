@@ -70,8 +70,8 @@ errors. This file tracks what is still worth doing._
   `content/careers-data.js` (open: false closes a role); all roles valid until 31 Mar 2027 (`CAREERS_META.validThrough`).
 - ☑ **Journal & Publishing Support** page live 2026-12-16 (programmes/publishing-support.html, 8th programme, no prices on site).
   ☑ one-page brochure with "from ₹" prices (marketing/brochures/publishing-support/, kept out of git). ☐ unique page image
-  (still reuses Research Assistance image). ☐ demo OJS journal: owner chose ₹0 laptop route (offline, for in-person pitches;
-  spare laptop as server). ☑ Research Assistance reworded 2026-12-16 (guidance, no drafting/impact factor/UGC Care).
+  (still reuses Research Assistance image). ☑ demo OJS journal built 2026-12-16 at E:\dsa-ojs-demo (portable XAMPP + OJS 3.5.0-7,
+  localhost:8090, Start/Stop-Demo.bat, guide PDF inside); ☐ owner to copy it to the spare laptop as C:\DSA-Journal-Demo. ☑ Research Assistance reworded 2026-12-16 (guidance, no drafting/impact factor/UGC Care).
 - ☐ **App signing key backup** — copy `docs/private/app-signing/` somewhere private (Drive / USB); losing it means no
   more Play updates under the same key. (App builds: GitHub Actions → Build student app; build 8 = Materials screen.)
 
