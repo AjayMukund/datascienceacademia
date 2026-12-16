@@ -66,7 +66,7 @@ errors. This file tracks what is still worth doing._
 - ☐ **Supabase reset-password email template** — re-paste `admin/email-template-reset.html` (new logo).
 - ☐ **Review drive** — send the review card to past students now; interns around 18–19 Dec 2026.
 - ☑ **Careers page** live 2026-12-16 (careers.html + 10 role pages with JobPosting markup, CV upload, Admin → Careers;
-  SQL careers.sql run). ☐ delete the test application ("TEST – Claude") in Admin → Careers; roles/pay in
+  SQL careers.sql run). ☑ test application deleted (end-to-end test passed); roles/pay in
   `content/careers-data.js` (open: false closes a role); all roles valid until 31 Mar 2027 (`CAREERS_META.validThrough`).
 - ☐ **App signing key backup** — copy `docs/private/app-signing/` somewhere private (Drive / USB); losing it means no
   more Play updates under the same key. (App builds: GitHub Actions → Build student app; build 8 = Materials screen.)
