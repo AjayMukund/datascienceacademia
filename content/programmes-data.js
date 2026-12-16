@@ -428,10 +428,10 @@ const DSA_PROGRAMMES = {
     overview: 'End-to-end research support for scholars, faculty, and independent researchers — from the very first idea to final journal submission. Powered by AID VIRTUAL\'s proofreading arm, this programme offers a unique interdisciplinary edge: technical researchers get statistical and AI-driven analysis, while Humanities, Education, and Social Sciences scholars get expert technical support to strengthen their research with data science methodologies they could not otherwise access.',
     outcomes: [
       'Clear, structured research proposal or topic finalization',
-      'Well-drafted research paper ready for targeted journal submission',
+      'Your own manuscript, strengthened through expert feedback and review cycles',
       'Statistical analysis (SPSS, R, Python) with interpretation',
-      'Professionally proofread and publication-ready manuscript',
-      'Expert journal targeting — right journal, right impact factor',
+      'Professionally proofread manuscript in your target journal\'s format',
+      'Journal selection that matches your scope and indexing needs (no promises of acceptance)',
       'Interdisciplinary technical support for non-CS research scholars'
     ],
     sections: [
@@ -441,9 +441,9 @@ const DSA_PROGRAMMES = {
           'Domain Mapping — identifying the right research area and gap',
           'Topic Finalization — scoping a feasible, publishable research question',
           'Literature Review — systematic search, citation management, synthesis',
-          'Research Proposal Writing — structure, objectives, methodology',
-          'Paper Drafting — introduction, methodology, results, discussion, conclusion',
-          'Revision cycles and response to reviewer comments'
+          'Research Proposal Guidance — structure, objectives, methodology',
+          'Manuscript Guidance — structure and section-by-section feedback on your own drafts',
+          'Feedback on your revisions and your responses to reviewer comments'
         ]
       },
       {
@@ -451,7 +451,7 @@ const DSA_PROGRAMMES = {
         points: [
           'Descriptive and inferential statistics (mean, SD, t-test, ANOVA)',
           'Regression analysis — linear, logistic, multiple regression',
-          'SPSS analysis with interpreted output and report writing',
+          'SPSS analysis with interpreted output and a written analysis report',
           'Python and R for advanced data science research',
           'Survey data analysis — factor analysis, reliability (Cronbach\'s α)',
           'Visualisation of research findings — charts, heatmaps, plots'
@@ -460,11 +460,11 @@ const DSA_PROGRAMMES = {
       {
         title: 'Publication Support',
         points: [
-          'Journal targeting — Scopus, Web of Science, UGC Care, Q1–Q4',
+          'Journal selection — Scopus, Web of Science, UGC\'s suggestive parameters, Q1–Q4',
           'Manuscript formatting per journal guidelines (IEEE, APA, Vancouver)',
-          'Plagiarism check and reduction strategies',
+          'Plagiarism check with guidance on proper citation',
           'AID VIRTUAL proofreading — grammar, clarity, academic tone',
-          'Cover letter and author statement drafting',
+          'Review of your cover letter and author statements',
           'Submission support and post-submission revision assistance'
         ]
       },
@@ -483,7 +483,7 @@ const DSA_PROGRAMMES = {
     stats: [
       {n:'4', label:'Service Areas'},
       {n:'6+', label:'Disciplines'},
-      {n:'Scopus', label:'Journal Targeting'},
+      {n:'Scopus', label:'Journal Selection'},
       {n:'AID', label:'VIRTUAL Powered'}
     ],
     cards: {
@@ -491,9 +491,9 @@ const DSA_PROGRAMMES = {
       glowColor: 'rgba(232,149,110,.18)',
       items: [
         {icon:'🗺️', name:'Domain Mapping', desc:'Identify the right research gap, topic scope, and feasible methodology'},
-        {icon:'✍️', name:'Proposal & Paper Drafting', desc:'Structured writing for proposals, journal papers, and conference submissions'},
+        {icon:'✍️', name:'Proposal & Manuscript Guidance', desc:'Structure, feedback and language editing for proposals and papers you write'},
         {icon:'📊', name:'Statistical Analysis', desc:'SPSS, R, and Python — analysis, interpretation, and visualisation of findings'},
-        {icon:'📖', name:'Publication Support', desc:'Journal targeting, formatting, plagiarism check, and submission assistance'},
+        {icon:'📖', name:'Publication Support', desc:'Journal selection, formatting, plagiarism check, and submission assistance'},
         {icon:'🔍', name:'Literature Review', desc:'Systematic search, synthesis, and citation management with Mendeley / Zotero'},
         {icon:'🌐', name:'Interdisciplinary Aid', desc:'Technical support for Humanities, Education, and Social Sciences researchers'}
       ]
@@ -503,9 +503,9 @@ const DSA_PROGRAMMES = {
       items: [
         {icon:'💡', title:'Share Your Idea', desc:'Send a brief — your topic, field, stage of research, and deadline'},
         {icon:'🗺️', title:'Planning Session', desc:'A 1-on-1 call to map your research goals and agree on a work plan'},
-        {icon:'⚗️', title:'Execution', desc:'Analysis, writing, or statistical work is completed by the DSA team'},
+        {icon:'⚗️', title:'Execution', desc:'DSA completes the analysis and statistical work; you write, we review and edit'},
         {icon:'🔄', title:'Review Cycles', desc:'You review the work, provide feedback, and we refine until it is perfect'},
-        {icon:'📤', title:'Submit & Publish', desc:'Final manuscript, cover letter drafted, and submission supported end-to-end'}
+        {icon:'📤', title:'Submit', desc:'Formatting, cover letter review and submission support; the journal decides on acceptance'}
       ]
     },
     prereqs: 'Open to all research scholars, faculty, and independent researchers regardless of discipline or technical background. A brief research brief or topic idea is sufficient to begin.',

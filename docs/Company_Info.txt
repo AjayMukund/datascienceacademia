@@ -407,9 +407,11 @@ P6. Research Assistance & Interdisciplinary Guidance
   Delivery  : Online (Zoom/Teams); Asynchronous submission & feedback cycles
   Powered by: AID VIRTUAL's proofreading arm
   Services  : Domain mapping, topic finalisation, literature review, proposal
-              writing, paper drafting, statistical analysis (SPSS, R, Python),
-              journal targeting (Scopus, WoS, UGC Care), plagiarism check,
-              proofreading, submission support
+              and manuscript guidance (feedback on the scholar's own drafts),
+              statistical analysis (SPSS, R, Python), journal selection
+              (Scopus, WoS), plagiarism check, proofreading, submission support
+  Rule      : DSA never writes papers/theses for scholars and never promises
+              acceptance, indexing or impact factor
   Special   : Technical support for Humanities, Education, and Social Sciences
               researchers who need data science methodology
 
