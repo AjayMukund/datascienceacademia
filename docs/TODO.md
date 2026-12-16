@@ -34,7 +34,7 @@ errors. This file tracks what is still worth doing._
 - ◐ **Google Play (personal account)** — ☑ account verified (ID, device, trader Option A, phone); ☑ app created; ☑ all
   App content declarations; ☑ reviewer account (Demo Student, enrolled in Python); ☑ store listing (phone + Realme Pad X
   tablet screenshots, `marketing/play-store/out/`); ☑ store settings (Education). ☑ **Closed test "Interns" approved and published
-  2026-12-11 19:10** — build 7 (.aab), India, list "DSA interns Dec 2026" = 29 testers (`docs/private/play/`).
+  2026-12-11 19:10** — build 7 (.aab); ◐ build 8 (Materials screen) release created 2026-12-16 → send for review; India, list "DSA interns Dec 2026" = 29 testers (`docs/private/play/`).
   ☑ Opt-in link (`play.google.com/apps/testing/com.datascienceacademia.student`) WhatsApped to interns
   2026-12-11; owner opted in + installed from Play. ☑ **≥ 12 testers opted in by 2026-12-11 21:38** (Dashboard tick). **Next:** testers
   keep the app installed 14 days (earliest ~25 Dec) → apply for production (Claude drafts the answers). Extra non-intern testers need a portal account + Python
@@ -65,10 +65,8 @@ errors. This file tracks what is still worth doing._
 - ☐ **Supabase custom SMTP** (Authentication → Emails → SMTP, using the Zoho mailbox) → then turn *Confirm email* back on.
 - ☐ **Supabase reset-password email template** — re-paste `admin/email-template-reset.html` (new logo).
 - ☐ **Review drive** — send the review card to past students now; interns around 18–19 Dec 2026.
-- ☐ **Student app** — build it on GitHub: **Actions → Build student app → Run workflow**, ~10 min, then download the APK
-  under *Artifacts* (build 4 ready 2026-12-08). Install it on your phone, test Join with batch code + every screen, then
-  share it. Students with the old app must **uninstall it once** first (new permanent signing key; future updates install
-  over it). Back up `docs/private/app-signing/` somewhere private (Drive / USB) — losing it means students reinstall again.
+- ☐ **App signing key backup** — copy `docs/private/app-signing/` somewhere private (Drive / USB); losing it means no
+  more Play updates under the same key. (App builds: GitHub Actions → Build student app; build 8 = Materials screen.)
 
 ### Open — Claude
 
