@@ -134,7 +134,8 @@ NAV_ITEMS = [
 NAV_PROGRAMME_LABELS = {   # short menu labels, in menu order (code-champs lives under Code Champs)
     "ai-mastery": "12-Month AI Mastery Track", "internship": "Internships", "microsoft-certification": "Microsoft Certification",
     "fdp": "Corporate & Faculty Development", "exam-coaching": "UGC NET / GATE Coaching",
-    "research-assistance": "Research Assistance", "language-communication": "Language & Communication",
+    "research-assistance": "Research Assistance", "publishing-support": "Journal & Publishing Support",
+    "language-communication": "Language & Communication",
 }
 
 LEVEL_BADGE = {"Beginner": "badge-beginner", "Intermediate": "badge-intermediate", "Advanced": "badge-advanced"}

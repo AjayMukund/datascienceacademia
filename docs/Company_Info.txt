@@ -290,7 +290,7 @@ E3. AWS for Data Science
               SageMaker AI fundamentals & advanced, Amazon Bedrock, data pipelines, CLF-C02 prep
 
 --------------------------------------------------------------------------------
-5. SPECIAL PROGRAMMES (7 Programmes)
+5. SPECIAL PROGRAMMES (8 Programmes)
 --------------------------------------------------------------------------------
 
 P1. The Complete AI & Data Science Mastery Track (FLAGSHIP)
@@ -425,6 +425,30 @@ P7. Language & Communication for Tech Professionals
     - Presentation Skills: slide design, delivery confidence, storytelling
   Features  : 100% practical, every session includes real writing or speaking
               exercises, 1-on-1 recorded mock sessions with structured feedback
+
+P8. Journal & Publishing Support for Colleges
+  Page      : programmes/publishing-support.html
+  Audience  : Principals, research deans, IQAC coordinators, journal editors,
+              academic societies, conference committees
+  Delivery  : Online setup/training/support; campus workshops & FDPs in Chennai
+  Model     : DSA provides the technology and training; the journal always
+              belongs to the client institution (name, domain, ISSN, DOI prefix)
+              and its editors make every editorial decision. DSA never
+              publishes, accepts or edits papers for a client journal.
+  Services  : Journal Launch on OJS (branding, workflows, ORCID/Google Scholar
+              plugins, editor training, ISSN paperwork); Hosting & Care; Issue
+              Production with Crossref DOI deposit; DOI Setup; Indexing
+              Readiness (DOAJ, Google Scholar); Migration to current OJS;
+              Conference Portal; Proceedings Production
+  Workshops : Choosing journals after UGC-CARE (UGC suggestive parameters),
+              spotting predatory/clone journals, LaTeX & Overleaf, Zotero,
+              responsible AI in research writing, Python for research data,
+              running an institutional journal on OJS
+  Author support (author's own work only): LaTeX/template formatting,
+              language editing, data analysis and figures, pre-submission check
+  Principles: no writing papers/theses/reviews; no promises of publication,
+              acceptance, indexing or impact factor; no commissions
+  Fees      : quoted on request
 
 --------------------------------------------------------------------------------
 6. DSA CODE CHAMPS — SCHOOL OUTREACH WING

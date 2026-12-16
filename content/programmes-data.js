@@ -616,6 +616,116 @@ const DSA_PROGRAMMES = {
     ctaParam: 'DSA Code Champs (School Outreach)'
   },
 
+  /* ── Journal & Publishing Support (for institutions) ──────
+     DSA provides the technology and training; the journal always belongs to the client institution, which keeps
+     editorial control. DSA never publishes, edits or accepts papers itself. No prices on the site (quotation only). */
+  'publishing-support': {
+    id: 'publishing-support',
+    image: 'Website Images/Research Assistance Programme.jpeg',
+    title: 'Journal & Publishing Support for Colleges',
+    subtitle: 'OJS journals · Conference proceedings · Research-writing workshops',
+    tag: 'For Institutions',
+    tagClass: 'ptd',
+    icon: '📚',
+    iconClass: 'pi-res',
+    glowColor: '#e8956e',
+    audience: ['Principals, Research Deans & IQAC Coordinators', 'Journal Editors & Editorial Boards', 'Professional & Academic Societies', 'Conference Organising Committees'],
+    delivery: ['Online — setup, training & support', 'Offline — Campus Workshops & FDPs in Chennai', 'Hybrid'],
+    duration: 'Project-based (journal launch in about 3–6 weeks)',
+    certificate: 'Participation certificates for workshops & FDPs',
+    overview: 'We give colleges and societies the technology and training to run their own peer-reviewed journal or conference: an Open Journal Systems (OJS) site in your branding, the editorial workflow, DOIs, hosting and the skills your editors need. The journal always belongs to your institution — its name, domain, ISSN and DOI prefix are yours, and your editors make every editorial decision. Data Science Academia never publishes, accepts or edits papers for a client journal. Alongside, our workshops help faculty and scholars choose journals well now that the UGC-CARE list has been discontinued, avoid predatory journals and write with LaTeX, Zotero and Python.',
+    outcomes: [
+      'Your own journal on OJS, in your college\'s branding, with author, reviewer and editor workflows',
+      'Editors trained to run submissions, peer review and issue publishing themselves',
+      'Crossref DOIs, ORCID and Google Scholar-ready article pages',
+      'Policies and pages prepared against DOAJ and Google Scholar requirements',
+      'A submission and peer-review portal and a formatted proceedings volume for your conference',
+      'Faculty and scholars who can choose journals wisely and write with LaTeX, Zotero and Python',
+    ],
+    sections: [
+      {
+        title: 'Journal services',
+        points: [
+          'Journal Launch — OJS installation, branded theme, sections, policies and author guidelines, email notifications, ORCID and Google Scholar plugins, editor training, and help with the ISSN application paperwork',
+          'Hosting & Care — server, SSL, daily backups, OJS upgrades, security patches and email support',
+          'Issue Production — typesetting accepted articles (Word or LaTeX to PDF), metadata entry and Crossref DOI deposit',
+          'DOI Setup — help with the Crossref membership application, then DOI configuration inside OJS',
+          'Indexing Readiness — an audit of your policies and pages against DOAJ and Google Scholar requirements, and preparing the DOAJ application',
+          'Migration — moving an existing journal (website, PDFs or an old OJS) onto current OJS, back issues included',
+        ],
+      },
+      {
+        title: 'Conference proceedings',
+        points: [
+          'Conference Portal — online submission and peer review, reviewer assignment and decision emails',
+          'Proceedings Production — formatting papers to a template, compiling the volume with front matter, and optional DOIs',
+        ],
+      },
+      {
+        title: 'Workshops & FDPs',
+        points: [
+          'Choosing journals after UGC-CARE: working with UGC\'s suggestive parameters',
+          'Spotting predatory and clone journals',
+          'Writing research papers with LaTeX and Overleaf',
+          'Reference management with Zotero',
+          'Responsible use of AI tools in research writing',
+          'Python for research data analysis',
+          'Setting up and running an institutional journal on OJS (for editors)',
+        ],
+      },
+      {
+        title: 'Author support (the author\'s own work only)',
+        points: [
+          'LaTeX or template formatting for a target journal',
+          'Language and clarity editing of the author\'s own text',
+          'Data analysis, code and figures for the author\'s own research',
+          'Pre-submission check: plagiarism report, journal-fit review and reference formatting',
+        ],
+      },
+      {
+        title: 'Our principles',
+        points: [
+          'We never write papers, theses or peer reviews for anyone',
+          'We never promise publication, acceptance, indexing or an impact factor',
+          'We do not make editorial decisions for client journals',
+          'Your institution owns the journal, its domain, its ISSN and its DOI prefix',
+          'We take no commissions for steering authors to particular journals',
+        ],
+      },
+    ],
+    stats: [
+      { n: 'OJS', label: 'Open Journal Systems' },
+      { n: '100%', label: 'Owned by your institution' },
+      { n: 'DOI', label: 'Crossref-ready' },
+      { n: '7', label: 'Workshop topics' },
+    ],
+    cards: {
+      sectionTitle: 'What we offer',
+      glowColor: 'rgba(232,149,110,.18)',
+      items: [
+        { icon: '📚', name: 'Journal Launch', desc: 'Your own peer-reviewed journal on OJS, branded, configured and with trained editors' },
+        { icon: '🔐', name: 'Hosting & Care', desc: 'Server, SSL, backups, upgrades and security patches, with email support' },
+        { icon: '📄', name: 'Issue Production & DOIs', desc: 'Typesetting, metadata and Crossref DOI deposit for every accepted article' },
+        { icon: '🔍', name: 'Indexing Readiness', desc: 'Policies and pages checked against DOAJ and Google Scholar requirements' },
+        { icon: '🎤', name: 'Conference Proceedings', desc: 'Submission and peer-review portal, then a formatted proceedings volume' },
+        { icon: '🧑‍🏫', name: 'Workshops & FDPs', desc: 'Journal selection after UGC-CARE, predatory journals, LaTeX, Zotero, AI and Python' },
+      ],
+    },
+    steps: {
+      sectionTitle: 'How a journal launch works',
+      items: [
+        { icon: '💬', title: 'Discovery call', desc: 'We understand your journal\'s scope, editorial board and timeline' },
+        { icon: '🗺️', title: 'Plan & quotation', desc: 'A written scope, timeline and quotation; the journal stays yours throughout' },
+        { icon: '⚙️', title: 'Build & configure', desc: 'OJS set up in your branding, with policies, workflows, DOIs and plugins' },
+        { icon: '🧑‍🏫', title: 'Train your editors', desc: 'Hands-on sessions so your team runs submissions and peer review independently' },
+        { icon: '🚀', title: 'Launch & support', desc: 'Your call for papers goes live, with hosting, upgrades and support as you need' },
+      ],
+    },
+    prereqs: 'For colleges, universities, societies and conference committees. You need an editorial board and a journal scope; we handle the technology, the setup and the training. Workshops are open to faculty, research scholars and postgraduate students.',
+    cta: 'Talk to Us About Your Journal',
+    ctaParam: 'Journal & Publishing Support',
+  },
+
   /* ── 7. Language & Communication ───────────────────────── */
   'language-communication': {
     id: 'language-communication',

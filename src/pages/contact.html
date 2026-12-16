@@ -12,7 +12,7 @@
   ('Do you offer online sessions?', 'Yes — live online, recorded and hybrid options are all available. Every session is fully interactive, faculty-led and recorded for enrolled students to replay.'),
 ] %}
 {# "Programme of interest" — special programmes list from the previous page (values match each programme's ctaParam used in ?course= links) #}
-{% set special = ([site.batch.name] if site.batch.open else []) + ['AI Mastery Track (12-Month Programme)', 'Student Internship Programme', 'Microsoft Certification Program', 'Competitive Examination Training', 'DSA Code Champs (School Outreach)', 'Research Assistance & Interdisciplinary Guidance', 'Language & Communication for Tech Professionals', 'Corporate Training', 'Faculty Development Programme'] %}
+{% set special = ([site.batch.name] if site.batch.open else []) + ['AI Mastery Track (12-Month Programme)', 'Student Internship Programme', 'Microsoft Certification Program', 'Competitive Examination Training', 'DSA Code Champs (School Outreach)', 'Research Assistance & Interdisciplinary Guidance', 'Journal & Publishing Support', 'Language & Communication for Tech Professionals', 'Corporate Training', 'Faculty Development Programme'] %}
 
 {% block head_extra %}
 <style>
@@ -346,7 +346,7 @@
     <div class="cta-banner" data-r>
       <div class="eyebrow center">Explore first</div>
       <h2 class="cta-title" id="cta-title">Not sure what to <em>ask about?</em></h2>
-      <p class="cta-text">Browse our 18 specialised courses, 7 special programmes and the DSA Code Champs school wing — then tell us where you want to go. We will recommend a path within one business day.</p>
+      <p class="cta-text">Browse our 18 specialised courses, 8 special programmes and the DSA Code Champs school wing — then tell us where you want to go. We will recommend a path within one business day.</p>
       <div class="cta-actions">
         <a class="btn btn-primary btn-lg" href="{{ rel }}courses.html">Browse all 18 courses <span class="arr">&rarr;</span></a>
         <a class="btn btn-outline btn-lg" href="{{ rel }}programmes.html">See the programmes</a>
