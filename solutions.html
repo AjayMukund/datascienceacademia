@@ -763,10 +763,6 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 .ls-btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(201,169,112,.85)}
 .ls-btn-ghost{border:1px solid rgba(246,243,236,.35);color:var(--ls-ivory)!important}
 .ls-btn-ghost:hover{background:rgba(246,243,236,.08);transform:translateY(-2px)}
-.ls-client{display:flex;align-items:center;gap:.8rem;margin-left:auto;padding:.7rem 1rem;border-radius:14px;background:rgba(246,243,236,.06);border:1px solid rgba(246,243,236,.12);font-size:.8rem;color:rgba(246,243,236,.7)}
-.ls-client b{display:block;color:var(--ls-ivory);font-size:.95rem}
-.ls-scroll{position:absolute;left:50%;bottom:1.2rem;width:22px;height:36px;border:1.5px solid rgba(246,243,236,.4);border-radius:12px;transform:translateX(-50%)}
-.ls-scroll::after{content:'';position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--ls-gold);transform:translateX(-50%);animation:ls-scroll 1.8s infinite}
 
 /* TICKER */
 .ls-ticker{background:var(--ls-gold);color:var(--ls-navy);overflow:hidden;transform:rotate(-1.2deg);margin:-1.3rem -2% 0;width:104%;position:relative;z-index:2;box-shadow:0 14px 30px -18px rgba(16,38,61,.5)}
@@ -790,7 +786,7 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 .ls-step-ic{position:relative;width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:var(--ls-navy);color:var(--ls-gold);box-shadow:0 0 0 8px var(--card)}
 .ls-step-ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ls-step:nth-child(2) .ls-step-ic{background:linear-gradient(135deg,var(--ls-teal),#2E7A72);color:#fff}
-.ls-step-n{position:absolute;top:1.4rem;right:1.6rem;font-family:var(--fd);font-weight:800;font-size:3.2rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(201,169,112,.45)}
+.ls-step-n{position:absolute;top:1.6rem;right:1.6rem;padding:.38rem .75rem;border-radius:999px;border:1px solid rgba(201,169,112,.55);background:rgba(201,169,112,.1);font-family:'Fira Code',monospace;font-size:.72rem;font-weight:600;letter-spacing:.14em;line-height:1;color:#9A7B45}
 .ls-step h3{font-family:var(--fd);font-size:1.35rem;font-weight:700;color:var(--cream);margin:1.4rem 0 .5rem}
 .ls-step p{font-size:.93rem;line-height:1.7;color:var(--fog)}
 
@@ -854,6 +850,10 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 .ls-tl-logo{display:inline-block;width:28px;height:28px;border-radius:7px;vertical-align:-6px;margin-right:.45rem}
 .ls-tl-v{display:inline-block;margin-left:.35rem;padding:.12rem .5rem;border-radius:99px;background:rgba(201,169,112,.16);color:#9C7B3E;font:600 .68rem 'Fira Code',monospace;vertical-align:middle}
 [data-theme="dark"] .ls-tl-v{color:var(--ls-gold)}
+[data-theme="dark"] .ls-step-n{color:var(--ls-gold)}
+[data-theme="dark"] .ls-step{background:#13273B}
+[data-theme="dark"] .ls-step-ic{background:#1B3550;box-shadow:0 0 0 8px #13273B,inset 0 0 0 1px rgba(201,169,112,.35)}
+[data-theme="dark"] .ls-step:nth-child(2) .ls-step-ic{background:linear-gradient(135deg,var(--ls-teal),#2E7A72)}
 .ls-tl-i:last-child::before{border-color:var(--ls-gold);background:var(--ls-gold);box-shadow:0 0 0 6px rgba(201,169,112,.25)}
 .ls-tl-d{font-family:'Fira Code',monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
 .ls-tl-i h3{font-family:var(--fd);font-size:1.25rem;font-weight:700;color:var(--cream);margin:.45rem 0 .35rem}
@@ -882,16 +882,15 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 /* MOTION */
 @keyframes ls-zoom{to{transform:scale(1)}}
 @keyframes ls-pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-@keyframes ls-scroll{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
 @keyframes ls-marquee{to{transform:translateX(-50%)}}
 @keyframes ls-dash{to{background-position:40px 0}}
 @keyframes ls-bob{50%{transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){.ls-hero-img img,.ls-track,.ls-dot,.ls-scroll::after,.ls-flow::before{animation:none}.ls-hero-img img{transform:none}}
+@media (prefers-reduced-motion:reduce){.ls-hero-img img,.ls-track,.ls-dot,.ls-flow::before{animation:none}.ls-hero-img img{transform:none}}
 
 /* RESPONSIVE */
-@media (max-width:1024px){.ls-big,.ls-soft,.ls-cta{grid-template-columns:1fr}.ls-client{margin-left:0}}
+@media (max-width:1024px){.ls-big,.ls-soft,.ls-cta{grid-template-columns:1fr}}
 @media (max-width:760px){
-  .ls-hero{padding-top:9.5rem;min-height:auto}.ls-scroll{display:none}
+  .ls-hero{padding-top:9.5rem;min-height:auto}
   .ls-flow{grid-template-columns:1fr}.ls-flow::before{display:none}
   .ls-bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px;grid-template-areas:"a a" "a a" "b c" "b d" "e f" "e g"}
   .ls-sound{top:.55rem;right:.55rem;padding:.42rem .75rem .42rem .6rem;font-size:.74rem;gap:.4rem}.ls-sound svg{width:16px;height:16px}
@@ -1040,13 +1039,8 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
     <div class="ls-hero-row">
       <a class="ls-btn ls-btn-gold" href="#story">See how it works <span aria-hidden="true">&darr;</span></a>
       <a class="ls-btn ls-btn-ghost" href="contact.html?course=Custom%20software%20project">Build something like this</a>
-      <div class="ls-client">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C9A970" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
-        <div><b>Sai Sri Labels</b>Labels &amp; hangtags for Crocs</div>
-      </div>
     </div>
   </div>
-  <span class="ls-scroll" aria-hidden="true"></span>
 </section>
 
 <div class="ls-ticker" aria-hidden="true">
@@ -1061,19 +1055,19 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
     <p class="ls-lead" data-r="2">Every Crocs order used to be matched line by line against a master file of thousands of styles before anything could be printed. Now it takes a few clicks.</p>
     <div class="ls-flow">
       <article class="ls-step" data-r>
-        <span class="ls-step-n" aria-hidden="true">01</span>
+        <span class="ls-step-n" aria-hidden="true">STEP 01</span>
         <div class="ls-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></svg></div>
         <h3>The order arrives</h3>
         <p>A purchase order lands as an Excel file, in any of three different layouts.</p>
       </article>
       <article class="ls-step" data-r="1">
-        <span class="ls-step-n" aria-hidden="true">02</span>
+        <span class="ls-step-n" aria-hidden="true">STEP 02</span>
         <div class="ls-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
         <h3>Tagwright maps it</h3>
         <p>Colours, sizes, barcodes and hangtag text in four languages are matched automatically. Anything odd is flagged before it reaches the press.</p>
       </article>
       <article class="ls-step" data-r="2">
-        <span class="ls-step-n" aria-hidden="true">03</span>
+        <span class="ls-step-n" aria-hidden="true">STEP 03</span>
         <div class="ls-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6zM17.5 12h.01"/></svg></div>
         <h3>The press prints</h3>
         <p>A checked, print⁠-⁠ready workbook with packing slips goes straight to production.</p>
