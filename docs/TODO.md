@@ -34,7 +34,8 @@ errors. This file tracks what is still worth doing._
 - ◐ **Google Play (personal account)** — ☑ account verified (ID, device, trader Option A, phone); ☑ app created; ☑ all
   App content declarations; ☑ reviewer account (Demo Student, enrolled in Python); ☑ store listing (phone + Realme Pad X
   tablet screenshots, `marketing/play-store/out/`); ☑ store settings (Education). ☑ **Closed test "Interns" approved and published
-  2026-12-11 19:10** — build 7 (.aab); ◐ build 8 (Materials screen) sent for review 2026-12-16; India, list "DSA interns Dec 2026" = 29 testers (`docs/private/play/`).
+  2026-12-11 19:10** — build 7 (.aab); ☑ build 8 (Materials screen) **published 2026-12-16 09:24** (submitted 09:04); 14-day closed-test clock from
+  2026-12-11 → production access can be applied for from ~25 Dec 2026 if ≥12 testers stayed opted in; India, list "DSA interns Dec 2026" = 29 testers (`docs/private/play/`).
   ☑ Opt-in link (`play.google.com/apps/testing/com.datascienceacademia.student`) WhatsApped to interns
   2026-12-11; owner opted in + installed from Play. ☑ **≥ 12 testers opted in by 2026-12-11 21:38** (Dashboard tick). **Next:** testers
   keep the app installed 14 days (earliest ~25 Dec) → apply for production (Claude drafts the answers). Extra non-intern testers need a portal account + Python
