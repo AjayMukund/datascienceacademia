@@ -9,6 +9,7 @@
 {% set enquire_url = rel ~ 'contact.html?course=' ~ ('Custom software project' | urlencode) %}
 {% set wa_url = site.whatsapp ~ '?text=' ~ ("Hello DSA, I saw Tagwright and I'd like to discuss a software project.") | urlencode %}
 {% set img = rel ~ 'assets/img/' %}
+{% set vid = rel ~ 'assets/video/' %}
 
 {% block head_extra %}
 <link rel="preload" as="image" href="{{ img }}ssl-flexo-printing-press-1600.webp" imagesrcset="{{ img }}ssl-flexo-printing-press-800.webp 800w, {{ img }}ssl-flexo-printing-press-1600.webp 1600w, {{ img }}ssl-flexo-printing-press-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
@@ -102,23 +103,18 @@
 .ls-ticks li::before{content:none}
 .ls-ticks li svg{flex-shrink:0;width:24px;height:24px;padding:4px;border-radius:8px;background:rgba(73,154,145,.15);color:var(--teal);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ls-ticks b{color:var(--cream);font-weight:600}
-.ls-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:2rem}
-.ls-tab{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:.9rem .5rem .8rem;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--fog);font:600 .82rem/1.25 var(--fb);text-align:center;cursor:pointer;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
-.ls-tab img{display:block;width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(16,38,61,.18));transition:transform .35s}
-.ls-tab:hover{transform:translateY(-3px);border-color:var(--ls-gold)}
-.ls-tab:hover img{transform:rotate(-6deg) scale(1.06)}
-.ls-tab[aria-selected="true"]{background:var(--ls-navy);border-color:var(--ls-navy);color:var(--ls-ivory);box-shadow:0 16px 30px -18px rgba(16,38,61,.7)}
-.ls-soft-r{position:relative;isolation:isolate}
-.ls-browser{position:relative;border-radius:18px;background:#fff;box-shadow:0 50px 100px -40px rgba(16,38,61,.55),0 0 0 1px rgba(16,38,61,.08);overflow:hidden;transform:perspective(1600px) rotateY(-7deg) rotateX(3deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.ls-browser:hover{transform:perspective(1600px) rotateY(0) rotateX(0)}
-.ls-bar{display:flex;align-items:center;gap:.45rem;padding:.75rem 1rem;background:#EEF0F3;border-bottom:1px solid #E1E4E8}
-.ls-bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.ls-bar i:nth-child(2){background:#FEBC2E}.ls-bar i:nth-child(3){background:#28C840}
-.ls-url{margin-left:.8rem;flex:1;padding:.32rem .8rem;border-radius:8px;background:#fff;font:500 .72rem 'Fira Code',monospace;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ls-shot{display:none}.ls-shot.on{display:block}
-.ls-shot img{display:block;width:100%;height:auto}
-.ls-glow{position:absolute;inset:8% -6% -8% 10%;border-radius:40px;background:radial-gradient(closest-side,rgba(73,154,145,.4),transparent);filter:blur(30px);z-index:-1}
-.ls-float{position:absolute;left:-1.6rem;bottom:-1.4rem;display:flex;align-items:center;gap:.75rem;padding:.9rem 1.1rem;border-radius:16px;background:var(--ls-navy);color:var(--ls-ivory);box-shadow:0 20px 40px -18px rgba(16,38,61,.6);font-size:.82rem;line-height:1.3;animation:ls-bob 5s ease-in-out infinite}
-.ls-float b{display:block;font-family:var(--fd);font-size:1.2rem;color:var(--ls-gold)}
+.ls-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.ls-app{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1.3rem .8rem 1.2rem;border-radius:18px;border:1px solid var(--border);background:var(--card);text-align:center;transition:transform .25s,border-color .25s}
+.ls-app:hover{transform:translateY(-3px);border-color:var(--ls-gold)}
+.ls-app img{display:block;width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(16,38,61,.18))}
+.ls-app b{font:700 .98rem/1.2 var(--fd);color:var(--cream)}
+.ls-app span{display:block;margin-top:.35rem;font-size:.8rem;line-height:1.45;color:var(--fog)}
+.ls-film{position:relative;isolation:isolate;margin:3.2rem 0 0}
+.ls-film-frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0B1B2C;box-shadow:0 50px 100px -40px rgba(16,38,61,.55),0 0 0 1px rgba(16,38,61,.08)}
+.ls-film video{display:block;width:100%;height:100%;object-fit:cover;background:#0B1B2C}
+.ls-glow{position:absolute;inset:8% -3% -6% 3%;border-radius:40px;background:radial-gradient(closest-side,rgba(73,154,145,.4),transparent);filter:blur(30px);z-index:-1}
+.ls-film-cap{margin-top:1.1rem;font-size:.95rem;line-height:1.6;color:var(--fog)}
+.ls-film-cap b{color:var(--cream)}
 
 /* TIMELINE */
 .ls-tl{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.5rem;margin-top:3.2rem;position:relative}
@@ -162,15 +158,15 @@
 @keyframes ls-marquee{to{transform:translateX(-50%)}}
 @keyframes ls-dash{to{background-position:40px 0}}
 @keyframes ls-bob{50%{transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){.ls-hero-img img,.ls-track,.ls-dot,.ls-scroll::after,.ls-flow::before,.ls-float{animation:none}.ls-hero-img img{transform:none}.ls-browser{transform:none}}
+@media (prefers-reduced-motion:reduce){.ls-hero-img img,.ls-track,.ls-dot,.ls-scroll::after,.ls-flow::before{animation:none}.ls-hero-img img{transform:none}}
 
 /* RESPONSIVE */
-@media (max-width:1024px){.ls-big,.ls-soft,.ls-cta{grid-template-columns:1fr}.ls-browser{transform:none}.ls-client{margin-left:0}}
+@media (max-width:1024px){.ls-big,.ls-soft,.ls-cta{grid-template-columns:1fr}.ls-client{margin-left:0}}
 @media (max-width:760px){
   .ls-hero{padding-top:9.5rem;min-height:auto}.ls-scroll{display:none}
   .ls-flow{grid-template-columns:1fr}.ls-flow::before{display:none}
   .ls-bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px;grid-template-areas:"a a" "a a" "b c" "b d" "e f" "e g"}
-  .ls-float{left:.6rem;bottom:-1.2rem}
+  .ls-apps{grid-template-columns:1fr}.ls-app{flex-direction:row;text-align:left;padding:1rem}.ls-app img{width:56px;height:56px}
   .ls-tl{grid-template-columns:1fr;row-gap:1.6rem}.ls-tl::before{content:'';position:absolute;top:0;bottom:0;left:9px;width:2px;background:linear-gradient(180deg,var(--ls-teal),var(--ls-gold))}.ls-tl-i::after{display:none}
   .ls-tl-i{padding:0 0 0 2.4rem}.ls-tl-i::before{top:2px}
   .ls-team img{min-height:420px}.ls-team-cap{padding:4rem 1.2rem 1.2rem}
@@ -191,7 +187,13 @@
   "isPartOf": {"@id": site.url ~ "/#website"},
   "about": {"@type": "SoftwareApplication", "name": "Tagwright", "alternateName": "LabelSuite", "softwareVersion": "2.0.0", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows",
             "creator": {"@id": site.url ~ "/#organization"}},
-  "primaryImageOfPage": site.url ~ "/assets/img/ssl-flexo-printing-press-1600.webp"
+  "primaryImageOfPage": site.url ~ "/assets/img/ssl-flexo-printing-press-1600.webp",
+  "video": {"@type": "VideoObject", "name": "Tagwright workflow: from order file to printed QR hangtag",
+            "description": "How Tagwright, built by Data Science Academia, takes a Crocs order at Sai Sri Labels from master data and order file through automatic checks, the BSN Upload file and the anti-counterfeiting portal to a QR-Merged file that BarTender prints.",
+            "thumbnailUrl": site.url ~ "/assets/video/tagwright-workflow-poster.jpg",
+            "contentUrl": site.url ~ "/assets/video/tagwright-workflow.mp4",
+            "uploadDate": "2026-12-17T18:00:00+05:30", "duration": "PT1M32S",
+            "publisher": {"@id": site.url ~ "/#organization"}}
 }) }}
 {% endblock %}
 
@@ -317,23 +319,25 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>One-click Windows installer.</b> Runs on the factory's own PCs, no cloud needed.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Flags problems before printing,</b> so a wrong barcode never reaches the press.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Tested on real orders</b> before every update goes live.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Hands off to BarTender,</b> one row and one QR code per physical tag.</span></li>
       </ul>
-      <div class="ls-tabs" role="tablist" aria-label="Tagwright apps">
-        <button class="ls-tab" role="tab" aria-selected="true" aria-controls="shot-qr" id="tab-qr"><img src="{{ img }}tagwright-app-qr-hangtag-256.webp" alt="" width="64" height="64" loading="lazy">QR Hangtag</button>
-        <button class="ls-tab" role="tab" aria-selected="false" aria-controls="shot-vh" id="tab-vh"><img src="{{ img }}tagwright-app-variable-hangtag-256.webp" alt="" width="64" height="64" loading="lazy">Variable Hangtag</button>
-        <button class="ls-tab" role="tab" aria-selected="false" aria-controls="shot-pb" id="tab-pb"><img src="{{ img }}tagwright-app-polybag-label-256.webp" alt="" width="64" height="64" loading="lazy">Polybag Label</button>
-      </div>
     </div>
-    <div class="ls-soft-r" data-r="1">
+    <div class="ls-apps" data-r="1">
+      <div class="ls-app"><img src="{{ img }}tagwright-app-qr-hangtag-256.webp" alt="" width="76" height="76" loading="lazy"><div><b>QR Hangtag</b><span>JR1, TD1 and QR orders, QR merge for BarTender</span></div></div>
+      <div class="ls-app"><img src="{{ img }}tagwright-app-variable-hangtag-256.webp" alt="" width="76" height="76" loading="lazy"><div><b>Variable Hangtag</b><span>Multilingual hangtag text for JR1 and TD1 orders</span></div></div>
+      <div class="ls-app"><img src="{{ img }}tagwright-app-polybag-label-256.webp" alt="" width="76" height="76" loading="lazy"><div><b>Polybag Label</b><span>A lighter pipeline for polybag labels</span></div></div>
+    </div>
+  </div>
+  <div class="ls-wrap">
+    <figure class="ls-film" data-r="2">
       <div class="ls-glow" aria-hidden="true"></div>
-      <div class="ls-browser">
-        <div class="ls-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ls-url">Tagwright · Smart Hangtag Processing Engine</span></div>
-        <div class="ls-shot on" id="shot-qr" role="tabpanel" aria-labelledby="tab-qr"><img src="{{ img }}labelsuite-qr-hangtag-result-960.webp" srcset="{{ img }}labelsuite-qr-hangtag-result-960.webp 960w, {{ img }}labelsuite-qr-hangtag-result-1500.webp 1500w" sizes="(max-width:1024px) 100vw, 680px" alt="QR Hangtag app with an order mapped and ready to download" loading="lazy" width="960" height="832"></div>
-        <div class="ls-shot" id="shot-vh" role="tabpanel" aria-labelledby="tab-vh"><img src="{{ img }}labelsuite-variable-hangtag-result-960.webp" srcset="{{ img }}labelsuite-variable-hangtag-result-960.webp 960w, {{ img }}labelsuite-variable-hangtag-result-1500.webp 1500w" sizes="(max-width:1024px) 100vw, 680px" alt="Variable Hangtag app showing a mapped order" loading="lazy" width="960" height="832"></div>
-        <div class="ls-shot" id="shot-pb" role="tabpanel" aria-labelledby="tab-pb"><img src="{{ img }}labelsuite-polybag-label-result-960.webp" srcset="{{ img }}labelsuite-polybag-label-result-960.webp 960w, {{ img }}labelsuite-polybag-label-result-1500.webp 1500w" sizes="(max-width:1024px) 100vw, 680px" alt="Polybag Label app showing a parsed order" loading="lazy" width="960" height="832"></div>
+      <div class="ls-film-frame">
+        <video id="tw-film" controls muted playsinline preload="none" width="1280" height="720" poster="{{ vid }}tagwright-workflow-poster.jpg" aria-describedby="tw-film-cap">
+          <source src="{{ vid }}tagwright-workflow.mp4" type="video/mp4">
+        </video>
       </div>
-      <div class="ls-float" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6FC1B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg><div><b>Every line mapped</b>Ready for the press</div></div>
-    </div>
+      <figcaption class="ls-film-cap" id="tw-film-cap"><b>The whole workflow in 90 seconds:</b> upload the masters and the order file, automatic checks, the BSN Upload file, the brand's anti-counterfeiting portal, the QR-Merged file, and BarTender printing every tag.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -385,11 +389,16 @@
 {% block scripts %}
 <script>
 (function(){
-  var tabs=document.querySelectorAll('.ls-tab');
-  tabs.forEach(function(t){t.addEventListener('click',function(){
-    tabs.forEach(function(x){x.setAttribute('aria-selected','false');document.getElementById(x.getAttribute('aria-controls')).classList.remove('on')});
-    t.setAttribute('aria-selected','true');document.getElementById(t.getAttribute('aria-controls')).classList.add('on');
-  })});
+  var v=document.getElementById('tw-film');
+  if(v&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var auto=true,seen=false;
+    v.addEventListener('pause',function(){if(seen&&!v.ended)auto=false});
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      seen=e.isIntersecting;
+      if(seen&&auto&&v.paused&&!v.ended){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      else if(!seen&&!v.paused){v.pause();auto=true}
+    })},{threshold:.55}).observe(v);
+  }
   var el=document.querySelector('[data-count]');
   if(!el||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var target=+el.getAttribute('data-count'),done=false;
