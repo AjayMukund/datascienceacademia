@@ -837,6 +837,10 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 .ls-film-frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0B1B2C;box-shadow:0 50px 100px -40px rgba(16,38,61,.55),0 0 0 1px rgba(16,38,61,.08)}
 .ls-film video{display:block;width:100%;height:100%;object-fit:cover;background:#0B1B2C}
 .ls-glow{position:absolute;inset:8% -3% -6% 3%;border-radius:40px;background:radial-gradient(closest-side,rgba(73,154,145,.4),transparent);filter:blur(30px);z-index:-1}
+.ls-sound{position:absolute;top:1rem;right:1rem;z-index:2;display:inline-flex;align-items:center;gap:.55rem;padding:.6rem 1rem .6rem .8rem;border-radius:999px;border:1px solid rgba(201,169,112,.7);background:rgba(11,27,44,.82);color:var(--ls-ivory);font:600 .88rem/1 var(--fb);cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px -12px rgba(0,0,0,.6);transition:transform .2s,background .2s}
+.ls-sound:hover{transform:translateY(-2px);background:rgba(16,38,61,.95)}
+.ls-sound svg{width:20px;height:20px;fill:none;stroke:var(--ls-gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ls-sound[hidden]{display:none}
 .ls-film-cap{margin-top:1.1rem;font-size:.95rem;line-height:1.6;color:var(--fog)}
 .ls-film-cap b{color:var(--cream)}
 
@@ -890,6 +894,7 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
   .ls-hero{padding-top:9.5rem;min-height:auto}.ls-scroll{display:none}
   .ls-flow{grid-template-columns:1fr}.ls-flow::before{display:none}
   .ls-bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px;grid-template-areas:"a a" "a a" "b c" "b d" "e f" "e g"}
+  .ls-sound{top:.55rem;right:.55rem;padding:.42rem .75rem .42rem .6rem;font-size:.74rem;gap:.4rem}.ls-sound svg{width:16px;height:16px}
   .ls-apps{grid-template-columns:1fr}.ls-app{flex-direction:row;text-align:left;padding:1rem}.ls-app img{width:56px;height:56px}
   .ls-tl{grid-template-columns:1fr;row-gap:1.6rem}.ls-tl::before{content:'';position:absolute;top:0;bottom:0;left:9px;width:2px;background:linear-gradient(180deg,var(--ls-teal),var(--ls-gold))}.ls-tl-i::after{display:none}
   .ls-tl-i{padding:0 0 0 2.4rem}.ls-tl-i::before{top:2px}
@@ -1159,6 +1164,7 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
         <video id="tw-film" controls muted playsinline preload="none" width="1280" height="720" poster="assets/video/tagwright-workflow-poster.jpg" aria-describedby="tw-film-cap">
           <source src="assets/video/tagwright-workflow.mp4" type="video/mp4">
         </video>
+        <button type="button" class="ls-sound" id="tw-sound" aria-label="Play the film from the start with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Play with sound</button>
       </div>
       <figcaption class="ls-film-cap" id="tw-film-cap"><b>The whole workflow in 90 seconds:</b> upload the masters and the order file, automatic checks, the BSN Upload file, the brand's anti⁠-⁠counterfeiting portal, the QR⁠-⁠Merged file, and BarTender printing every tag.</figcaption>
     </figure>
@@ -1288,7 +1294,11 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 </footer><script src="assets/js/script.js?v=1fca2278" defer></script>
 <script>
 (function(){
-  var v=document.getElementById('tw-film');
+  var v=document.getElementById('tw-film'),snd=document.getElementById('tw-sound');
+  if(v&&snd){
+    snd.addEventListener('click',function(){v.muted=false;v.volume=1;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});snd.hidden=true});
+    v.addEventListener('volumechange',function(){if(!v.muted&&v.volume>0)snd.hidden=true});
+  }
   if(v&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     var auto=true,seen=false;
     v.addEventListener('pause',function(){if(seen&&!v.ended)auto=false});
