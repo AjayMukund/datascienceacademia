@@ -126,6 +126,7 @@ NAV_ITEMS = [
         {"key": "projects", "label": "Student projects", "href": "projects.html"},
         {"key": "blog", "label": "Blog", "href": "blog.html"},
         {"key": "testimonials", "label": "Testimonials", "href": "testimonials.html"},
+        {"key": "solutions", "label": "Software solutions", "href": "solutions.html"},
     ]},
     {"key": "about", "label": "About", "href": "about.html"},
     {"key": "careers", "label": "Careers", "href": "careers.html"},

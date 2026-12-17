@@ -1,0 +1,401 @@
+{% extends "base.html" %}
+{% block title %}1 Lakh Labels a Day with Tagwright | DSA Solutions{% endblock %}
+{% block description %}Tagwright, built by Data Science Academia, runs on the factory floor of Sai Sri Labels, Chennai. Over 1,00,000 Crocs labels a day are printed with it.{% endblock %}
+{% block og_title %}1,00,000+ labels a day, printed with software built by Data Science Academia{% endblock %}
+{% block og_image %}{{ site.url }}/assets/img/ssl-flexo-printing-press-1600.webp{% endblock %}
+{% block og_image_alt %}Flexo printing press on the factory floor at Sai Sri Labels, Chennai{% endblock %}
+{% block body_class %}page-solutions{% endblock %}
+
+{% set enquire_url = rel ~ 'contact.html?course=' ~ ('Custom software project' | urlencode) %}
+{% set wa_url = site.whatsapp ~ '?text=' ~ ("Hello DSA, I saw Tagwright and I'd like to discuss a software project.") | urlencode %}
+{% set img = rel ~ 'assets/img/' %}
+
+{% block head_extra %}
+<link rel="preload" as="image" href="{{ img }}ssl-flexo-printing-press-1600.webp" imagesrcset="{{ img }}ssl-flexo-printing-press-800.webp 800w, {{ img }}ssl-flexo-printing-press-1600.webp 1600w, {{ img }}ssl-flexo-printing-press-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<style>
+.page-solutions{--ls-navy:#10263D;--ls-navy2:#0B1B2C;--ls-teal:#499A91;--ls-teal2:#6FC1B7;--ls-gold:#C9A970;--ls-ivory:#F6F3EC}
+.page-solutions main{overflow:hidden}
+.ls-wrap{width:min(1200px,100% - 2.5rem);margin:0 auto;position:relative}
+
+/* HERO */
+.ls-hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:var(--ls-ivory);background:var(--ls-navy2);isolation:isolate;padding:9rem 0 4.5rem}
+.ls-hero-img{position:absolute;inset:0;z-index:-3;overflow:hidden}
+.ls-hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transform:scale(1.06);animation:ls-zoom 18s ease-out forwards}
+.ls-hero::before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(11,27,44,.55) 0%,rgba(11,27,44,.3) 30%,rgba(11,27,44,.88) 72%,#0B1B2C 100%),linear-gradient(90deg,rgba(11,27,44,.88) 0%,rgba(11,27,44,.2) 65%)}
+.ls-hero::after{content:'';position:absolute;inset:0;z-index:-1;opacity:.35;background-image:radial-gradient(rgba(246,243,236,.18) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 60%);mask-image:linear-gradient(180deg,transparent 0%,#000 60%)}
+.ls-crumb{position:absolute;top:-3.4rem;left:0;font-family:'Fira Code',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,243,236,.6)}
+.ls-crumb a{color:rgba(246,243,236,.8)}
+.ls-live{display:inline-flex;align-items:center;gap:.6rem;padding:.42rem .95rem .42rem .7rem;border:1px solid rgba(111,193,183,.45);border-radius:99px;background:rgba(73,154,145,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ls-teal2)}
+.ls-dot{width:9px;height:9px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:ls-pulse 1.8s infinite}
+.ls-hero h1{font-family:var(--fd);font-weight:800;font-size:clamp(2.5rem,6.2vw,5.4rem);line-height:1;letter-spacing:-.035em;margin:1.3rem 0 0;max-width:16ch;color:var(--ls-ivory)}
+.ls-hero h1 .ls-num{display:block;background:linear-gradient(92deg,#EBD7A9 0%,var(--ls-gold) 45%,#B08D4F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ls-hero h1 em{font-style:normal;color:var(--ls-teal2)}
+.ls-hero-sub{max-width:46rem;margin-top:1.5rem;font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.7;color:rgba(246,243,236,.84)}
+.ls-hero-sub b{color:var(--ls-ivory);font-weight:600}
+.ls-hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.25rem;margin-top:2rem}
+.ls-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.5rem;border-radius:12px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+.ls-btn-gold{background:var(--ls-gold);color:var(--ls-navy)!important;box-shadow:0 10px 30px -10px rgba(201,169,112,.7)}
+.ls-btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(201,169,112,.85)}
+.ls-btn-ghost{border:1px solid rgba(246,243,236,.35);color:var(--ls-ivory)!important}
+.ls-btn-ghost:hover{background:rgba(246,243,236,.08);transform:translateY(-2px)}
+.ls-client{display:flex;align-items:center;gap:.8rem;margin-left:auto;padding:.7rem 1rem;border-radius:14px;background:rgba(246,243,236,.06);border:1px solid rgba(246,243,236,.12);font-size:.8rem;color:rgba(246,243,236,.7)}
+.ls-client b{display:block;color:var(--ls-ivory);font-size:.95rem}
+.ls-scroll{position:absolute;left:50%;bottom:1.2rem;width:22px;height:36px;border:1.5px solid rgba(246,243,236,.4);border-radius:12px;transform:translateX(-50%)}
+.ls-scroll::after{content:'';position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--ls-gold);transform:translateX(-50%);animation:ls-scroll 1.8s infinite}
+
+/* TICKER */
+.ls-ticker{background:var(--ls-gold);color:var(--ls-navy);overflow:hidden;transform:rotate(-1.2deg);margin:-1.3rem -2% 0;width:104%;position:relative;z-index:2;box-shadow:0 14px 30px -18px rgba(16,38,61,.5)}
+.ls-track{display:flex;width:max-content;animation:ls-marquee 40s linear infinite}
+.ls-track span{display:inline-flex;align-items:center;gap:1.6rem;padding:.95rem 0 .95rem 1.6rem;font-family:var(--fd);font-weight:700;font-size:1.05rem;white-space:nowrap}
+.ls-track span::after{content:'';width:8px;height:8px;background:var(--ls-navy);transform:rotate(45deg);opacity:.55}
+
+/* HEADINGS */
+.ls-sec{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.ls-kicker{display:inline-flex;align-items:center;gap:.75rem;font-family:'Fira Code',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.ls-kicker b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--ls-gold);color:var(--ls-gold);font-weight:600}
+.ls-h2{font-family:var(--fd);font-weight:800;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.05;letter-spacing:-.03em;color:var(--cream);margin:.9rem 0 0;max-width:20ch}
+.ls-h2 em{font-style:normal;color:var(--teal)}
+.ls-lead{max-width:40rem;margin-top:1.1rem;font-size:1.05rem;line-height:1.75;color:var(--fog)}
+
+/* FLOW */
+.ls-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;position:relative}
+.ls-flow::before{content:'';position:absolute;top:66px;left:14%;right:14%;height:2px;background:repeating-linear-gradient(90deg,var(--ls-gold) 0 10px,transparent 10px 20px);background-size:40px 2px;animation:ls-dash 1.2s linear infinite;opacity:.7}
+.ls-step{position:relative;padding:2rem 1.7rem 1.8rem;background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:0 30px 60px -40px rgba(16,38,61,.35);transition:transform .35s,border-color .35s}
+.ls-step:hover{transform:translateY(-6px);border-color:var(--ls-gold)}
+.ls-step-ic{position:relative;width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:var(--ls-navy);color:var(--ls-gold);box-shadow:0 0 0 8px var(--card)}
+.ls-step-ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ls-step:nth-child(2) .ls-step-ic{background:linear-gradient(135deg,var(--ls-teal),#2E7A72);color:#fff}
+.ls-step-n{position:absolute;top:1.4rem;right:1.6rem;font-family:var(--fd);font-weight:800;font-size:3.2rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(201,169,112,.45)}
+.ls-step h3{font-family:var(--fd);font-size:1.35rem;font-weight:700;color:var(--cream);margin:1.4rem 0 .5rem}
+.ls-step p{font-size:.93rem;line-height:1.7;color:var(--fog)}
+
+/* NUMBERS */
+.ls-band{position:relative;background:var(--ls-navy);color:var(--ls-ivory);isolation:isolate;overflow:hidden}
+.ls-band::before{content:'';position:absolute;top:-40%;right:-10%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(73,154,145,.35),transparent 62%);z-index:-1}
+.ls-band::after{content:'';position:absolute;left:-12%;bottom:-60%;width:50%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,169,112,.2);box-shadow:0 0 0 60px rgba(201,169,112,.03),0 0 0 120px rgba(201,169,112,.02);z-index:-1}
+.ls-big{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
+.ls-big-n{font-family:var(--fd);font-weight:800;font-size:clamp(3.6rem,10.5vw,9rem);line-height:.95;letter-spacing:-.05em;margin-top:1rem;background:linear-gradient(180deg,#F3E4C2,var(--ls-gold) 70%,#A9874A);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.ls-big-l{font-size:1.15rem;margin-top:1rem;color:rgba(246,243,236,.85);max-width:28rem;line-height:1.6}
+.ls-big-l b{color:var(--ls-teal2)}
+.ls-minis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(246,243,236,.12);border:1px solid rgba(246,243,236,.12);border-radius:20px;overflow:hidden}
+.ls-mini{padding:1.6rem 1.4rem;background:var(--ls-navy)}
+.ls-mini b{display:block;font-family:var(--fd);font-size:2.6rem;font-weight:800;color:var(--ls-ivory);line-height:1;letter-spacing:-.03em}
+.ls-mini span{display:block;margin-top:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,243,236,.62)}
+.ls-langs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2.2rem}
+.ls-langs span{padding:.45rem .9rem;border-radius:99px;border:1px solid rgba(246,243,236,.2);font-size:.85rem;color:rgba(246,243,236,.88)}
+
+/* BENTO */
+.ls-bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:118px;gap:14px;margin-top:3rem;grid-template-areas:"a a a a b b" "a a a a b b" "a a a a b b" "c c d d b b" "c c d d e e" "f f g g e e" "f f g g e e"}
+.ls-tile{position:relative;overflow:hidden;border-radius:20px;background:var(--ls-navy);margin:0}
+.ls-tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ls-tile:hover img{transform:scale(1.06)}
+.ls-tile figcaption{position:absolute;inset:auto 0 0 0;padding:2.6rem 1.1rem 1rem;background:linear-gradient(180deg,transparent,rgba(11,27,44,.9));color:var(--ls-ivory);font-size:.86rem;line-height:1.45}
+.ls-tile figcaption b{display:block;font-family:var(--fd);font-size:1.02rem;font-weight:700;margin-bottom:.1rem}
+.ls-tile-tag{position:absolute;top:1rem;left:1rem;padding:.35rem .7rem;border-radius:99px;background:rgba(246,243,236,.93);color:var(--ls-navy);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.ls-a{grid-area:a}.ls-b{grid-area:b}.ls-c{grid-area:c}.ls-d{grid-area:d}.ls-e{grid-area:e}.ls-f{grid-area:f}.ls-g{grid-area:g}
+
+/* SOFTWARE */
+.ls-soft{display:grid;grid-template-columns:.85fr 1.15fr;gap:3.5rem;align-items:center}
+.ls-soft>*,.ls-big>*,.ls-cta>*{min-width:0}
+.ls-ticks{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:.9rem}
+.ls-ticks li{display:flex;gap:.85rem;align-items:flex-start;font-size:.97rem;line-height:1.6;color:var(--fog)}
+.ls-ticks li::before{content:none}
+.ls-ticks li svg{flex-shrink:0;width:24px;height:24px;padding:4px;border-radius:8px;background:rgba(73,154,145,.15);color:var(--teal);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ls-ticks b{color:var(--cream);font-weight:600}
+.ls-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:2rem}
+.ls-tab{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:.9rem .5rem .8rem;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--fog);font:600 .82rem/1.25 var(--fb);text-align:center;cursor:pointer;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+.ls-tab img{display:block;width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(16,38,61,.18));transition:transform .35s}
+.ls-tab:hover{transform:translateY(-3px);border-color:var(--ls-gold)}
+.ls-tab:hover img{transform:rotate(-6deg) scale(1.06)}
+.ls-tab[aria-selected="true"]{background:var(--ls-navy);border-color:var(--ls-navy);color:var(--ls-ivory);box-shadow:0 16px 30px -18px rgba(16,38,61,.7)}
+.ls-soft-r{position:relative;isolation:isolate}
+.ls-browser{position:relative;border-radius:18px;background:#fff;box-shadow:0 50px 100px -40px rgba(16,38,61,.55),0 0 0 1px rgba(16,38,61,.08);overflow:hidden;transform:perspective(1600px) rotateY(-7deg) rotateX(3deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ls-browser:hover{transform:perspective(1600px) rotateY(0) rotateX(0)}
+.ls-bar{display:flex;align-items:center;gap:.45rem;padding:.75rem 1rem;background:#EEF0F3;border-bottom:1px solid #E1E4E8}
+.ls-bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.ls-bar i:nth-child(2){background:#FEBC2E}.ls-bar i:nth-child(3){background:#28C840}
+.ls-url{margin-left:.8rem;flex:1;padding:.32rem .8rem;border-radius:8px;background:#fff;font:500 .72rem 'Fira Code',monospace;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-shot{display:none}.ls-shot.on{display:block}
+.ls-shot img{display:block;width:100%;height:auto}
+.ls-glow{position:absolute;inset:8% -6% -8% 10%;border-radius:40px;background:radial-gradient(closest-side,rgba(73,154,145,.4),transparent);filter:blur(30px);z-index:-1}
+.ls-float{position:absolute;left:-1.6rem;bottom:-1.4rem;display:flex;align-items:center;gap:.75rem;padding:.9rem 1.1rem;border-radius:16px;background:var(--ls-navy);color:var(--ls-ivory);box-shadow:0 20px 40px -18px rgba(16,38,61,.6);font-size:.82rem;line-height:1.3;animation:ls-bob 5s ease-in-out infinite}
+.ls-float b{display:block;font-family:var(--fd);font-size:1.2rem;color:var(--ls-gold)}
+
+/* TIMELINE */
+.ls-tl{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.5rem;margin-top:3.2rem;position:relative}
+.ls-tl-i{position:relative;padding-top:2.6rem}
+.ls-tl-i::after{content:'';position:absolute;top:13px;left:0;right:-1.5rem;height:2px;background:var(--ls-teal)}
+.ls-tl-i:nth-child(3n)::after{right:0}
+.ls-tl-i:nth-child(n+4)::after{background:linear-gradient(90deg,var(--ls-teal),var(--ls-gold))}
+.ls-tl-i::before{content:'';position:absolute;z-index:1;top:4px;left:0;width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--ls-teal)}
+.ls-tl-logo{display:inline-block;width:28px;height:28px;border-radius:7px;vertical-align:-6px;margin-right:.45rem}
+.ls-tl-v{display:inline-block;margin-left:.35rem;padding:.12rem .5rem;border-radius:99px;background:rgba(201,169,112,.16);color:#9C7B3E;font:600 .68rem 'Fira Code',monospace;vertical-align:middle}
+[data-theme="dark"] .ls-tl-v{color:var(--ls-gold)}
+.ls-tl-i:last-child::before{border-color:var(--ls-gold);background:var(--ls-gold);box-shadow:0 0 0 6px rgba(201,169,112,.25)}
+.ls-tl-d{font-family:'Fira Code',monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.ls-tl-i h3{font-family:var(--fd);font-size:1.25rem;font-weight:700;color:var(--cream);margin:.45rem 0 .35rem}
+.ls-tl-i p{font-size:.92rem;line-height:1.65;color:var(--fog);max-width:30ch}
+
+/* TEAM */
+.ls-team{position:relative;border-radius:28px;overflow:hidden;background:var(--ls-navy);margin:0}
+.ls-team img{display:block;width:100%;height:auto;aspect-ratio:1525/1030;object-fit:cover;object-position:center bottom}
+.ls-team-cap{position:absolute;inset:auto 0 0 0;padding:6rem 2.2rem 2rem;background:linear-gradient(180deg,transparent,rgba(11,27,44,.92));color:var(--ls-ivory);display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.ls-team-cap h3{font-family:var(--fd);font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em;max-width:26ch;line-height:1.15;color:var(--ls-ivory)}
+.ls-team-cap p{font-size:.9rem;color:rgba(246,243,236,.8);margin-top:.4rem}
+.ls-flag{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .9rem;border-radius:99px;background:rgba(246,243,236,.12);border:1px solid rgba(246,243,236,.25);font-size:.78rem;font-weight:600;letter-spacing:.06em}
+.ls-flag i{display:inline-block;width:18px;height:12px;border-radius:2px;background:linear-gradient(180deg,#FF9933 33%,#fff 33% 66%,#138808 66%)}
+
+/* CTA */
+.ls-cta{position:relative;border-radius:32px;overflow:hidden;color:var(--ls-ivory);background:var(--ls-navy);isolation:isolate;padding:clamp(3rem,7vw,5.5rem) clamp(1.6rem,5vw,4.5rem);display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+.ls-cta-bg{position:absolute;inset:0;z-index:-2}
+.ls-cta-bg img{width:100%;height:100%;object-fit:cover;opacity:.3}
+.ls-cta::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#10263D 35%,rgba(16,38,61,.5))}
+.ls-cta h2{font-family:var(--fd);font-weight:800;font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;letter-spacing:-.03em;color:var(--ls-ivory)}
+.ls-cta h2 em{font-style:normal;color:var(--ls-gold)}
+.ls-cta p{margin-top:1rem;color:rgba(246,243,236,.82);line-height:1.7;max-width:34rem}
+.ls-cta-acts{display:flex;flex-direction:column;gap:.8rem;align-items:flex-start}
+.ls-cta-note{font-size:.8rem;color:rgba(246,243,236,.65)}
+
+/* MOTION */
+@keyframes ls-zoom{to{transform:scale(1)}}
+@keyframes ls-pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@keyframes ls-scroll{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+@keyframes ls-marquee{to{transform:translateX(-50%)}}
+@keyframes ls-dash{to{background-position:40px 0}}
+@keyframes ls-bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.ls-hero-img img,.ls-track,.ls-dot,.ls-scroll::after,.ls-flow::before,.ls-float{animation:none}.ls-hero-img img{transform:none}.ls-browser{transform:none}}
+
+/* RESPONSIVE */
+@media (max-width:1024px){.ls-big,.ls-soft,.ls-cta{grid-template-columns:1fr}.ls-browser{transform:none}.ls-client{margin-left:0}}
+@media (max-width:760px){
+  .ls-hero{padding-top:9.5rem;min-height:auto}.ls-scroll{display:none}
+  .ls-flow{grid-template-columns:1fr}.ls-flow::before{display:none}
+  .ls-bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px;grid-template-areas:"a a" "a a" "b c" "b d" "e f" "e g"}
+  .ls-float{left:.6rem;bottom:-1.2rem}
+  .ls-tl{grid-template-columns:1fr;row-gap:1.6rem}.ls-tl::before{content:'';position:absolute;top:0;bottom:0;left:9px;width:2px;background:linear-gradient(180deg,var(--ls-teal),var(--ls-gold))}.ls-tl-i::after{display:none}
+  .ls-tl-i{padding:0 0 0 2.4rem}.ls-tl-i::before{top:2px}
+  .ls-team img{min-height:420px}.ls-team-cap{padding:4rem 1.2rem 1.2rem}
+}
+@media (max-width:520px){.ls-mini b{font-size:2rem}}
+</style>
+{% endblock %}
+
+{% block jsonld %}
+{{ jsonld(breadcrumb_ld([('Home',''),('Software solutions',None)])) }}
+{{ jsonld({
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": canonical ~ "#webpage",
+  "url": canonical,
+  "name": "Tagwright at Sai Sri Labels: 1,00,000+ labels a day, printed with software built by Data Science Academia",
+  "inLanguage": "en-IN",
+  "isPartOf": {"@id": site.url ~ "/#website"},
+  "about": {"@type": "SoftwareApplication", "name": "Tagwright", "alternateName": "LabelSuite", "softwareVersion": "2.0.0", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows",
+            "creator": {"@id": site.url ~ "/#organization"}},
+  "primaryImageOfPage": site.url ~ "/assets/img/ssl-flexo-printing-press-1600.webp"
+}) }}
+{% endblock %}
+
+{% block content %}
+<section class="ls-hero" aria-labelledby="page-title">
+  <div class="ls-hero-img" aria-hidden="true">
+    <img src="{{ img }}ssl-flexo-printing-press-1600.webp" srcset="{{ img }}ssl-flexo-printing-press-800.webp 800w, {{ img }}ssl-flexo-printing-press-1600.webp 1600w, {{ img }}ssl-flexo-printing-press-2400.webp 2400w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high">
+  </div>
+  <div class="ls-wrap">
+    <nav class="ls-crumb" aria-label="Breadcrumb"><a href="{{ rel or './' }}">Home</a> / Software solutions</nav>
+    <span class="ls-live"><span class="ls-dot" aria-hidden="true"></span>Live in production · Chennai</span>
+    <h1 id="page-title"><span class="ls-num">1,00,000+ labels a day.</span> Printed with software <em>we built.</em></h1>
+    <p class="ls-hero-sub"><b>Tagwright</b> (formerly LabelSuite), built by Data Science Academia, runs on the factory floor of <b>Sai Sri Labels India Pvt. Ltd.</b> It turns Crocs purchase orders into print-ready hangtags and labels, and more than one lakh of them come off the presses every day.</p>
+    <div class="ls-hero-row">
+      <a class="ls-btn ls-btn-gold" href="#story">See how it works <span aria-hidden="true">&darr;</span></a>
+      <a class="ls-btn ls-btn-ghost" href="{{ enquire_url }}">Build something like this</a>
+      <div class="ls-client">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C9A970" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+        <div><b>Sai Sri Labels</b>Labels &amp; hangtags for Crocs</div>
+      </div>
+    </div>
+  </div>
+  <span class="ls-scroll" aria-hidden="true"></span>
+</section>
+
+<div class="ls-ticker" aria-hidden="true">
+  <div class="ls-track">
+    {% for _ in range(2) %}<span>QR hangtags</span><span>Variable hangtags</span><span>Polybag labels</span><span>UPC barcodes</span><span>한국어</span><span>中文</span><span>日本語</span><span>Русский</span><span>Packing slips</span><span>Built in Chennai</span>{% endfor %}
+  </div>
+</div>
+
+<section class="ls-sec" id="story" aria-labelledby="nut-title">
+  <div class="ls-wrap">
+    <span class="ls-kicker" data-r><b>01</b>In a nutshell</span>
+    <h2 class="ls-h2" id="nut-title" data-r="1">From a buyer's order to the <em>printing press</em></h2>
+    <p class="ls-lead" data-r="2">Every Crocs order used to be matched line by line against a master file of thousands of styles before anything could be printed. Now it takes a few clicks.</p>
+    <div class="ls-flow">
+      <article class="ls-step" data-r>
+        <span class="ls-step-n" aria-hidden="true">01</span>
+        <div class="ls-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></svg></div>
+        <h3>The order arrives</h3>
+        <p>A purchase order lands as an Excel file, in any of three different layouts.</p>
+      </article>
+      <article class="ls-step" data-r="1">
+        <span class="ls-step-n" aria-hidden="true">02</span>
+        <div class="ls-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+        <h3>Tagwright maps it</h3>
+        <p>Colours, sizes, barcodes and hangtag text in four languages are matched automatically. Anything odd is flagged before it reaches the press.</p>
+      </article>
+      <article class="ls-step" data-r="2">
+        <span class="ls-step-n" aria-hidden="true">03</span>
+        <div class="ls-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6zM17.5 12h.01"/></svg></div>
+        <h3>The press prints</h3>
+        <p>A checked, print-ready workbook with packing slips goes straight to production.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ls-band ls-sec" aria-labelledby="num-title">
+  <div class="ls-wrap ls-big">
+    <div>
+      <span class="ls-kicker" style="color:#6FC1B7"><b>02</b>By the numbers</span>
+      <h2 id="num-title" class="sr-only">Tagwright by the numbers</h2>
+      <div class="ls-big-n" data-count="100000">1,00,000+</div>
+      <p class="ls-big-l">labels printed <b>every day</b> in production with <b>Tagwright</b>.</p>
+      <div class="ls-langs"><span>English</span><span>한국어 Korean</span><span>中文 Chinese</span><span>日本語 Japanese</span><span>Русский Russian</span></div>
+    </div>
+    <div class="ls-minis">
+      <div class="ls-mini"><b>3</b><span>Apps in the suite</span></div>
+      <div class="ls-mini"><b>3</b><span>Order layouts read</span></div>
+      <div class="ls-mini"><b>4</b><span>Label languages</span></div>
+      <div class="ls-mini"><b>22×</b><span>Faster processing</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ls-sec" aria-labelledby="floor-title">
+  <div class="ls-wrap">
+    <span class="ls-kicker" data-r><b>03</b>On the factory floor</span>
+    <h2 class="ls-h2" id="floor-title" data-r="1">Where our code meets <em>ink and paper</em></h2>
+    <div class="ls-bento">
+      <figure class="ls-tile ls-a" data-r>
+        <img src="{{ img }}ssl-digital-label-press-1600.webp" srcset="{{ img }}ssl-digital-label-press-800.webp 800w, {{ img }}ssl-digital-label-press-1600.webp 1600w" sizes="(max-width:760px) 100vw, 66vw" alt="Digital label press at Sai Sri Labels" loading="lazy" width="1600" height="900">
+        <span class="ls-tile-tag">Press room</span>
+        <figcaption><b>Digital label press</b>Label jobs run here every shift.</figcaption>
+      </figure>
+      <figure class="ls-tile ls-b" data-r="1">
+        <img src="{{ img }}ssl-crocs-hangtag-sheet-800.webp" srcset="{{ img }}ssl-crocs-hangtag-sheet-800.webp 450w, {{ img }}ssl-crocs-hangtag-sheet-1600.webp 900w" sizes="(max-width:760px) 50vw, 33vw" alt="A printed sheet of Crocs hangtags with barcodes" loading="lazy" width="450" height="800">
+        <span class="ls-tile-tag">The output</span>
+        <figcaption><b>Crocs hangtags</b>Barcodes, sizes and multilingual text, all mapped by Tagwright.</figcaption>
+      </figure>
+      <figure class="ls-tile ls-c" data-r>
+        <img src="{{ img }}ssl-label-roll-warehouse-800.webp" alt="Warehouse stacked with finished label rolls" loading="lazy" width="800" height="450">
+        <figcaption><b>Finished rolls</b></figcaption>
+      </figure>
+      <figure class="ls-tile ls-d" data-r="1">
+        <img src="{{ img }}ssl-label-proof-sheet-800.webp" alt="A printed label proof sheet on the cutting table" loading="lazy" width="450" height="800" style="object-position:center 35%">
+        <figcaption><b>Proof sheet, checked</b></figcaption>
+      </figure>
+      <figure class="ls-tile ls-e" data-r="2">
+        <img src="{{ img }}ssl-production-line-800.webp" alt="Production line with label finishing machines" loading="lazy" width="450" height="800">
+        <figcaption><b>Finishing line</b></figcaption>
+      </figure>
+      <figure class="ls-tile ls-f" data-r>
+        <img src="{{ img }}ssl-digital-press-room-800.webp" alt="Digital press room" loading="lazy" width="450" height="800">
+        <figcaption><b>Digital press room</b></figcaption>
+      </figure>
+      <figure class="ls-tile ls-g" data-r="1">
+        <img src="{{ img }}ssl-production-corridor-800.webp" alt="Production corridor lined with label rolls" loading="lazy" width="450" height="800">
+        <figcaption><b>Production corridor</b></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="ls-sec" style="padding-top:0" aria-labelledby="soft-title">
+  <div class="ls-wrap ls-soft">
+    <div>
+      <span class="ls-kicker" data-r><b>04</b>The software · Tagwright v2.0.0</span>
+      <h2 class="ls-h2" id="soft-title" data-r="1">Three apps, <em>one engine</em></h2>
+      <ul class="ls-ticks" data-r="2">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>One-click Windows installer.</b> Runs on the factory's own PCs, no cloud needed.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Flags problems before printing,</b> so a wrong barcode never reaches the press.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Tested on real orders</b> before every update goes live.</span></li>
+      </ul>
+      <div class="ls-tabs" role="tablist" aria-label="Tagwright apps">
+        <button class="ls-tab" role="tab" aria-selected="true" aria-controls="shot-qr" id="tab-qr"><img src="{{ img }}tagwright-app-qr-hangtag-256.webp" alt="" width="64" height="64" loading="lazy">QR Hangtag</button>
+        <button class="ls-tab" role="tab" aria-selected="false" aria-controls="shot-vh" id="tab-vh"><img src="{{ img }}tagwright-app-variable-hangtag-256.webp" alt="" width="64" height="64" loading="lazy">Variable Hangtag</button>
+        <button class="ls-tab" role="tab" aria-selected="false" aria-controls="shot-pb" id="tab-pb"><img src="{{ img }}tagwright-app-polybag-label-256.webp" alt="" width="64" height="64" loading="lazy">Polybag Label</button>
+      </div>
+    </div>
+    <div class="ls-soft-r" data-r="1">
+      <div class="ls-glow" aria-hidden="true"></div>
+      <div class="ls-browser">
+        <div class="ls-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ls-url">Tagwright · Smart Hangtag Processing Engine</span></div>
+        <div class="ls-shot on" id="shot-qr" role="tabpanel" aria-labelledby="tab-qr"><img src="{{ img }}labelsuite-qr-hangtag-result-960.webp" srcset="{{ img }}labelsuite-qr-hangtag-result-960.webp 960w, {{ img }}labelsuite-qr-hangtag-result-1500.webp 1500w" sizes="(max-width:1024px) 100vw, 680px" alt="QR Hangtag app with an order mapped and ready to download" loading="lazy" width="960" height="832"></div>
+        <div class="ls-shot" id="shot-vh" role="tabpanel" aria-labelledby="tab-vh"><img src="{{ img }}labelsuite-variable-hangtag-result-960.webp" srcset="{{ img }}labelsuite-variable-hangtag-result-960.webp 960w, {{ img }}labelsuite-variable-hangtag-result-1500.webp 1500w" sizes="(max-width:1024px) 100vw, 680px" alt="Variable Hangtag app showing a mapped order" loading="lazy" width="960" height="832"></div>
+        <div class="ls-shot" id="shot-pb" role="tabpanel" aria-labelledby="tab-pb"><img src="{{ img }}labelsuite-polybag-label-result-960.webp" srcset="{{ img }}labelsuite-polybag-label-result-960.webp 960w, {{ img }}labelsuite-polybag-label-result-1500.webp 1500w" sizes="(max-width:1024px) 100vw, 680px" alt="Polybag Label app showing a parsed order" loading="lazy" width="960" height="832"></div>
+      </div>
+      <div class="ls-float" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6FC1B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg><div><b>Every line mapped</b>Ready for the press</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ls-sec" style="padding-top:2rem" aria-labelledby="tl-title">
+  <div class="ls-wrap">
+    <span class="ls-kicker" data-r><b>05</b>The journey</span>
+    <h2 class="ls-h2" id="tl-title" data-r="1">Built side by side with the <em>people who use it</em></h2>
+    <div class="ls-tl" data-r="2">
+      <div class="ls-tl-i"><div class="ls-tl-d">April 2025</div><h3>The brief</h3><p>Sai Sri Labels asks us for software to manage its Crocs label data.</p></div>
+      <div class="ls-tl-i"><div class="ls-tl-d">June 2025</div><h3>The first app goes live</h3><p>A standalone Streamlit app is delivered and starts handling real orders on the factory floor.</p></div>
+      <div class="ls-tl-i"><div class="ls-tl-d">26 August 2026</div><h3><img class="ls-tl-logo" src="{{ img }}labelsuite-icon-128.webp" alt="" width="28" height="28">LabelSuite <span class="ls-tl-v">v1.0.0</span></h3><p>All three apps ship as one suite, with a one-click installer for the factory PCs.</p></div>
+      <div class="ls-tl-i"><div class="ls-tl-d">Aug – Dec 2026</div><h3>Five iterations <span class="ls-tl-v">v1.1 → v1.5</span></h3><p>Five releases in under four months, each shaped by feedback from the people who use it every day.</p></div>
+      <div class="ls-tl-i"><div class="ls-tl-d">16 December 2026</div><h3><img class="ls-tl-logo" src="{{ img }}tagwright-icon-128.webp" alt="" width="28" height="28">Tagwright <span class="ls-tl-v">v2.0.0</span></h3><p>The suite is reborn as Tagwright, a Data Science Academia product: a new name and a new look on the same proven engine.</p></div>
+      <div class="ls-tl-i"><div class="ls-tl-d">Today</div><h3>1,00,000+ labels a day</h3><p>More than one lakh labels printed every working day with our software.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ls-sec" style="padding-top:1rem" aria-label="The Sai Sri Labels team">
+  <div class="ls-wrap">
+    <figure class="ls-team" data-r>
+      <img src="{{ img }}ssl-team-independence-day-1600.webp" srcset="{{ img }}ssl-team-independence-day-800.webp 800w, {{ img }}ssl-team-independence-day-1600.webp 1525w" sizes="(max-width:1240px) 100vw, 1200px" alt="The Sai Sri Labels team in front of the factory on Independence Day" loading="lazy" width="1525" height="1090">
+      <figcaption class="ls-team-cap">
+        <div><h3>The people behind every label</h3><p>The Sai Sri Labels team, Independence Day 2026</p></div>
+        <span class="ls-flag"><i aria-hidden="true"></i>15 August 2026</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="ls-sec" style="padding-top:1rem" aria-labelledby="cta-title">
+  <div class="ls-wrap">
+    <div class="ls-cta" data-r>
+      <div class="ls-cta-bg" aria-hidden="true"><img src="{{ img }}ssl-label-roll-warehouse-1600.webp" alt="" loading="lazy" width="1600" height="900"></div>
+      <div>
+        <h2 id="cta-title">Your factory could be <em>next.</em></h2>
+        <p>If your team spends hours matching spreadsheets, orders or reports by hand, we can build the software that does it for them, and install it where the work happens.</p>
+      </div>
+      <div class="ls-cta-acts">
+        <a class="ls-btn ls-btn-gold" href="{{ enquire_url }}">Talk to us about your project <span aria-hidden="true">&rarr;</span></a>
+        <a class="ls-btn ls-btn-ghost" href="{{ wa_url }}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <span class="ls-cta-note">{{ site.phone }} · {{ site.email }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.ls-tab');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected','false');document.getElementById(x.getAttribute('aria-controls')).classList.remove('on')});
+    t.setAttribute('aria-selected','true');document.getElementById(t.getAttribute('aria-controls')).classList.add('on');
+  })});
+  var el=document.querySelector('[data-count]');
+  if(!el||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var target=+el.getAttribute('data-count'),done=false;
+  new IntersectionObserver(function(es,o){es.forEach(function(e){if(!e.isIntersecting||done)return;done=true;o.disconnect();
+    var t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1800,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString('en-IN')+'+';if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step)})},{threshold:.4}).observe(el);
+})();
+</script>
+{% endblock %}
