@@ -60,7 +60,7 @@ final _router = GoRouter(
     GoRoute(path: '/splash', builder: (_, __) => const SplashScreen()),
     GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
 
-    // Main shell — 5 tabs
+    // Main shell — 6 tabs
     StatefulShellRoute.indexedStack(
       builder: (ctx, state, shell) => AppShell(navigationShell: shell),
       branches: [
@@ -78,6 +78,11 @@ final _router = GoRouter(
           GoRoute(
               path: '/attendance',
               builder: (_, __) => const AttendanceScreen()),
+        ]),
+        StatefulShellBranch(routes: [
+          GoRoute(
+              path: '/materials',
+              builder: (_, __) => const MaterialsScreen()),
         ]),
         StatefulShellBranch(routes: [
           GoRoute(
@@ -99,10 +104,6 @@ final _router = GoRouter(
         state,
         CourseScreen(courseId: state.pathParameters['id']!),
       ),
-    ),
-    GoRoute(
-      path: '/materials',
-      pageBuilder: (_, state) => _slidePage(state, const MaterialsScreen()),
     ),
     GoRoute(
       path: '/lesson/:id',

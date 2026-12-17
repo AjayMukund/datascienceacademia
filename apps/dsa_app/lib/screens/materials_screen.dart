@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -89,10 +88,8 @@ class _MaterialsScreenState extends State<MaterialsScreen> {
       appBar: AppBar(
         backgroundColor: AppTheme.bg,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: AppTheme.cream),
-          onPressed: () => context.canPop() ? context.pop() : context.go('/attendance'),
-        ),
+        // a bottom-bar tab: no back arrow
+        automaticallyImplyLeading: false,
         title: Text('Materials',
             style: GoogleFonts.outfit(color: AppTheme.cream, fontSize: 20, fontWeight: FontWeight.w600)),
       ),

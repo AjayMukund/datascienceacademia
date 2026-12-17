@@ -72,13 +72,13 @@ class AppShell extends StatelessWidget {
                 labelTextStyle: WidgetStateProperty.resolveWith((states) {
                   if (states.contains(WidgetState.selected)) {
                     return GoogleFonts.outfit(
-                      fontSize: 10,
+                      fontSize: 9.5,
                       fontWeight: FontWeight.w600,
                       color: AppTheme.gold,
                     );
                   }
                   return GoogleFonts.outfit(
-                    fontSize: 10,
+                    fontSize: 9.5,
                     color: AppTheme.fog2,
                   );
                 }),
@@ -115,6 +115,11 @@ class AppShell extends StatelessWidget {
                   icon: Icon(Icons.event_available_outlined),
                   selectedIcon: Icon(Icons.event_available_rounded),
                   label: 'Attendance',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.folder_outlined),
+                  selectedIcon: Icon(Icons.folder_rounded),
+                  label: 'Materials',
                 ),
                 NavigationDestination(
                   icon: Icon(Icons.workspace_premium_outlined),

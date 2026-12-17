@@ -316,7 +316,7 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
           minimumSize: const Size(double.infinity, 46),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
-        onPressed: () => context.push('/materials'),
+        onPressed: () => context.go('/materials'),
         icon: const Icon(Icons.folder_open_rounded, size: 18),
         label: Text('Notebooks & slides', style: GoogleFonts.outfit(fontWeight: FontWeight.w600)),
       ),
