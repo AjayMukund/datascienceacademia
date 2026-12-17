@@ -73,8 +73,9 @@ errors. This file tracks what is still worth doing._
   (still reuses Research Assistance image). ☑ demo OJS journal built 2026-12-16 at E:\dsa-ojs-demo (portable XAMPP + OJS 3.5.0-7,
   localhost:8090, Start/Stop-Demo.bat, guide PDF inside); ☐ owner to copy it to the spare laptop as C:\DSA-Journal-Demo. ☑ Research Assistance reworded 2026-12-16 (guidance, no drafting/impact factor/UGC Care).
 - ☑ **Software solutions** page live 2026-12-17 (solutions.html, Explore menu + footer): Tagwright (ex-LabelSuite) at
-  Sai Sri Labels, 1 lakh labels/day, factory photos, timeline from CHANGELOG. ☐ swap in Tagwright 2.0.0 screenshots
-  (current ones show the old LabelSuite look) once the owner takes them.
+  Sai Sri Labels, 1 lakh labels/day, factory photos, timeline from CHANGELOG. ☑ 90 s workflow film (assets/video/, 6.9 MB) replaced the old
+  LabelSuite screenshots 2026-12-17. The masters are in exports/tagwright-film/ (git-ignored). The film source is in
+  E:\dsa-scratch\tagwright\film (film.html + render.py; uses the owner's AI clips, real app captures and demo QR codes only).
 - ☐ **App signing key backup** — copy `docs/private/app-signing/` somewhere private (Drive / USB); losing it means no
   more Play updates under the same key. (App builds: GitHub Actions → Build student app; build 8 = Materials screen.)
 
