@@ -4,7 +4,7 @@
 {% set team = careers_meta.teams | selectattr('id', 'equalto', r.team) | first %}
 {% set anywhere = 'anywhere' in r.location | lower or 'remote (india)' in r.location | lower %}
 {% block title %}{{ r.title.split(' – ')[0] }} Job | DSA Chennai{% endblock %}
-{% block description %}{{ ('Job: ' ~ r.title ~ ' at Data Science Academia (' ~ r.location ~ ', ' ~ r.type ~ '). ' ~ r.summary) | meta_desc }}{% endblock %}
+{% block description %}{{ ('Job: ' ~ r.title ~ ' at Data Science Academia (' ~ r.location ~ ', ' ~ r.type ~ '). ' ~ r.summary|replace('\n',' ')) | meta_desc }}{% endblock %}
 {% block og_title %}{{ r.title }} – Join Data Science Academia{% endblock %}
 {% block body_class %}page-career{% endblock %}
 
@@ -25,7 +25,7 @@
 
 {% block jsonld %}
 {{ jsonld(breadcrumb_ld([('Home',''),('Careers','careers.html'),(r.title,None)])) }}
-{% set desc %}<p>{{ r.summary }}</p><p>{{ r.impact }}</p><p><strong>What you'll do</strong></p><ul>{% for x in r.responsibilities %}<li>{{ x }}</li>{% endfor %}</ul><p><strong>What we're looking for</strong></p><ul>{% for x in r.requirements %}<li>{{ x }}</li>{% endfor %}</ul>{% if r.get('niceToHave') %}<p><strong>Nice to have</strong></p><ul>{% for x in r.niceToHave %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}<p><strong>Pay:</strong> {{ r.pay }}.</p>{% endset %}
+{% set desc %}<p>{{ r.summary|replace('\n',' ') }}</p><p>{{ r.impact }}</p><p><strong>What you'll do</strong></p><ul>{% for x in r.responsibilities %}<li>{{ x }}</li>{% endfor %}</ul><p><strong>What we're looking for</strong></p><ul>{% for x in r.requirements %}<li>{{ x }}</li>{% endfor %}</ul>{% if r.get('niceToHave') %}<p><strong>Nice to have</strong></p><ul>{% for x in r.niceToHave %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}<p><strong>Pay:</strong> {{ r.pay }}.</p>{% endset %}
 {% set place = {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": site.address.street, "addressLocality": site.address.locality,
                 "addressRegion": site.address.region, "postalCode": site.address.postal, "addressCountry": site.address.country}} %}
 {% set ld = {
@@ -59,7 +59,7 @@
     </nav>
     <div class="eyebrow" data-r>{{ team.name }}</div>
     <h1 class="sh sh-lg" id="page-title" data-r="1">{{ r.title }}</h1>
-    <p class="page-hero-sub" data-r="2">{{ r.summary }}</p>
+    <p class="page-hero-sub" data-r="2">{{ r.summary|replace('\n',' ') }}</p>
     <div class="role-meta" data-r="3">
       <span class="badge badge-teal">{{ r.type }}</span>
       <span class="badge badge-cream">{{ r.location }}</span>

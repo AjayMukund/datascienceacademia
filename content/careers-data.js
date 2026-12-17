@@ -60,7 +60,7 @@ const CAREERS = [
     remote: false,
     pay: 'Fixed pay plus a share of every deal, or commission-only for experienced partners',
     open: true,
-    summary: 'Open doors at engineering colleges, schools and companies: internship partnerships, Faculty Development Programmes, Code Champs in schools and corporate AI training.',
+    summary: 'Open doors at engineering colleges, schools and companies: internship partnerships, Faculty Development Programmes, Code Champs in schools\nand corporate AI training.',
     impact: 'One college or school partnership brings a whole batch at a time. This is the highest-value growth role at DSA.',
     responsibilities: [
       'Build a pipeline of colleges, schools and companies across Chennai and Tamil Nadu',
@@ -122,7 +122,7 @@ const CAREERS = [
     remote: true,
     pay: 'Per-session or per-batch fee',
     open: true,
-    summary: 'Teach live batches and one-to-one learners in Python, NumPy, Pandas, statistics and machine-learning foundations, using our curriculum, notebooks and student portal.',
+    summary: 'Teach live batches and one-to-one learners in Python, NumPy, Pandas, statistics and ML foundations, using our curriculum, notebooks and portal.',
     impact: 'More trainers means more batches running at once, in more time slots, for more learners.',
     responsibilities: [
       'Deliver live online or classroom sessions from DSA\'s curriculum, notebooks and slides',
@@ -153,7 +153,7 @@ const CAREERS = [
     remote: true,
     pay: 'Per-session or per-batch fee',
     open: true,
-    summary: 'Teach the analytics stack companies hire for: advanced Excel, SQL, Power BI and Tableau, built around business case studies and dashboards.',
+    summary: 'Teach the analytics stack companies hire for: advanced Excel, SQL, Power BI\nand Tableau, built around business case studies and dashboards.',
     impact: 'Analytics courses are our biggest draw for working professionals and corporate teams. A dedicated trainer lets us run weekend and corporate batches.',
     responsibilities: [
       'Deliver live sessions in Excel, SQL, Power BI and/or Tableau from DSA\'s curriculum',
@@ -182,7 +182,7 @@ const CAREERS = [
     remote: true,
     pay: 'Per-session, per-batch or per-project fee',
     open: true,
-    summary: 'Teach advanced modules and mentor student projects in deep learning, computer vision, NLP, generative AI, LLMs and MLOps for our internships and the AI Mastery Track.',
+    summary: 'Teach advanced modules and mentor projects in deep learning, computer vision, NLP, generative AI, LLMs and MLOps for internships and the AI Mastery Track.',
     impact: 'Advanced learners stay with us for longer programmes and stronger projects, which builds DSA\'s reputation.',
     responsibilities: [
       'Teach advanced modules: PyTorch, CNNs, Transformers, LLMs, RAG, agents and MLOps',

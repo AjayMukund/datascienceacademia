@@ -25,6 +25,7 @@
 .role-tags{display:flex;flex-wrap:wrap;gap:.4rem}
 .role-tags .badge{font-size:.68rem}
 .role-sum{font-size:.86rem;color:var(--fog);line-height:1.65;flex:1}
+@media (max-width:700px){.rbr{display:none}}
 .role-card .link-arrow{font-size:.82rem}
 .apply-wrap{max-width:820px;margin:0 auto}
 .anti-scam{margin-top:2.5rem}
@@ -129,7 +130,7 @@
           <span class="badge badge-teal">{{ r.type }}</span>
           <span class="badge badge-cream">{{ r.location }}</span>
         </span>
-        <span class="role-sum">{{ r.summary }}</span>
+        <span class="role-sum">{% for part in r.summary.split('\n') %}{% if not loop.first %} <br class="rbr">{% endif %}{{ part }}{% endfor %}</span>
         <span class="link-arrow">View role &amp; apply <span class="arr">&rarr;</span></span>
       </a>
       {% endfor %}

@@ -126,11 +126,10 @@ NAV_ITEMS = [
         {"key": "projects", "label": "Student projects", "href": "projects.html"},
         {"key": "blog", "label": "Blog", "href": "blog.html"},
         {"key": "testimonials", "label": "Testimonials", "href": "testimonials.html"},
-        {"key": "solutions", "label": "Software solutions", "href": "solutions.html"},
     ]},
     {"key": "about", "label": "About", "href": "about.html"},
     {"key": "careers", "label": "Careers", "href": "careers.html"},
-    {"key": "contact", "label": "Contact", "href": "contact.html"},
+    {"key": "solutions", "label": "Software Solutions", "href": "solutions.html"},
 ]
 NAV_PROGRAMME_LABELS = {   # short menu labels, in menu order (code-champs lives under Code Champs)
     "ai-mastery": "12-Month AI Mastery Track", "internship": "Internships", "microsoft-certification": "Microsoft Certification",
