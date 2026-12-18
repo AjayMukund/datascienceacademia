@@ -742,10 +742,17 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 .story-visual{position:relative}
 .story-visual .float-badge{bottom:-1rem;left:auto;right:1rem}
 .lead-top{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;margin-bottom:1.2rem}
+.lead-at{font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--fog2,var(--fog));margin:0 0 .55rem}
 .lead-sub{font-size:.82rem;color:var(--fog);margin-top:.35rem}
-.lead-link{display:inline-flex;align-items:center;gap:.45rem;margin-top:1rem;font-size:.85rem;font-weight:600;color:var(--champ)}
-.lead-link:hover{text-decoration:underline}
-.lead-grid .card{display:flex;flex-direction:column}
+.lead-grid .card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;text-align:center;justify-items:center}
+.lead-grid .lead-top{display:contents}
+.lead-grid .avatar.lg{margin-bottom:1.2rem}
+.lead-grid .lead-top>div{margin-bottom:1.1rem;align-self:start}
+.lead-grid .lead-bio{align-self:start}
+.lead-grid .lead-at{align-self:end}
+.lead-grid .tag-list{justify-content:center;align-self:start}
+@media (max-width:1259px){.lead-grid{grid-template-columns:1fr;max-width:540px;margin-inline:auto}}
+@media (max-width:420px){.lead-grid .card-pad{padding:1.5rem 1.1rem}.lead-grid .tag{font-size:.6rem;padding:.26rem .45rem}.lead-grid .tag-list{gap:.3rem}}
 .lead-name{font-family:var(--fd);font-size:1.45rem;font-weight:600;line-height:1.2;color:var(--cream);margin:0}
 .lead-role{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--champ);margin-top:.3rem}
 .lead-bio{font-size:.9rem;color:var(--fog);line-height:1.75;margin-bottom:1.1rem}
@@ -1001,11 +1008,12 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
       <article class="card static card-pad" data-r>
         <div class="lead-top">
           <img class="avatar avatar-photo lg" src="assets/img/chamundeeswari-336.webp" srcset="assets/img/chamundeeswari-336.webp 336w, assets/img/chamundeeswari-504.webp 504w" sizes="168px" width="168" height="168" alt="Advocate Chamundeeswari" loading="lazy" decoding="async">
-          <div><h3 class="lead-name">Advocate Chamundeeswari</h3><div class="lead-role">Managing Director</div></div>
+          <div><h3 class="lead-name">Advocate Chamundeeswari</h3><div class="lead-role">Managing Director</div><div class="lead-sub">Public Notary, Government of India</div></div>
         </div>
-        <p class="lead-bio">Legal professional and institutional administrator overseeing all operations, compliance and strategic partnerships. Brings a deep understanding of the legal frameworks critical to running an academic institution.</p>
-        <ul class="tag-list" aria-label="Areas of responsibility">
-          <li class="tag">Advocate</li><li class="tag">Managing Director</li><li class="tag">Legal &amp; Compliance</li><li class="tag">Institutional Operations</li>
+        <p class="lead-bio">Advocate of the Madras High Court since 2007, practising civil, criminal and banking law. Panel advocate for SBI, Tamilnad Mercantile Bank and Bank of Maharashtra and a Lok Adalat member, she oversees DSA's operations and compliance.</p>
+        <div class="lead-at">At DSA</div>
+        <ul class="tag-list" aria-label="Role at DSA">
+          <li class="tag">Operations</li><li class="tag">Legal &amp; Compliance</li><li class="tag">Partnerships</li><li class="tag">Administration</li>
         </ul>
       </article>
       <article class="card static card-pad" data-r="1">
@@ -1013,11 +1021,11 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
           <img class="avatar avatar-photo lg" src="assets/img/ajay-mukund-portrait-336.webp" srcset="assets/img/ajay-mukund-portrait-336.webp 336w, assets/img/ajay-mukund-portrait-504.webp 504w" sizes="168px" width="168" height="168" alt="Ajay Mukund S" loading="lazy" decoding="async">
           <div><h3 class="lead-name">Ajay Mukund S</h3><div class="lead-role">Founder &amp; Director — Academic &amp; Technology</div></div>
         </div>
-        <p class="lead-bio">Doctoral researcher in Legal AI at Anna University and former AI Engineering Lead at Hotfoot Technology Solutions. A UGC NET⁠-⁠JRF holder (99.83 percentile) with 8 peer⁠-⁠reviewed papers and an IEEE Best Paper Award, he has taught at CEG and Sri Sathya Sai Institute of Higher Learning, and now designs DSA's curriculum and mentors its student projects.</p>
-        <ul class="tag-list" aria-label="Credentials">
-          <li class="tag">Ph.D. — Legal AI, Anna University</li><li class="tag">UGC NET⁠-⁠JRF</li><li class="tag">IEEE Best Paper 2025</li><li class="tag">MSME Founder</li>
+        <p class="lead-bio">Doctoral researcher in Legal AI at Anna University with 7+ years across industry, academia and research. A UGC NET⁠-⁠JRF holder and IEEE Best Paper Award winner, he designs DSA's curriculum and mentors its student projects.</p>
+        <div class="lead-at">At DSA</div>
+        <ul class="tag-list" aria-label="Role at DSA">
+          <li class="tag">Curriculum Design</li><li class="tag">Teaching &amp; Mentoring</li><li class="tag">Student Projects</li><li class="tag">Technology &amp; Platform</li>
         </ul>
-        <a class="lead-link" href="https://www.linkedin.com/in/ajaymukunds/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
       </article>
       <article class="card static card-pad" data-r="2">
         <div class="lead-top">
@@ -1025,10 +1033,10 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
           <div><h3 class="lead-name">Dr. Amrutha Varshini</h3><div class="lead-role">Head — Language &amp; Communication</div><div class="lead-sub">Founder, Linguistree English Studio</div></div>
         </div>
         <p class="lead-bio">Ph.D. in English and founder of Linguistree English Studio. Leads DSA's Language &amp; Communication training, helping students and professionals speak and write English with confidence. Followed by 100K+ learners on Instagram.</p>
-        <ul class="tag-list" aria-label="Credentials">
-          <li class="tag">Ph.D. — English</li><li class="tag">Founder, Linguistree English Studio</li><li class="tag">Communication Skills</li><li class="tag">100K+ on Instagram</li>
+        <div class="lead-at">At DSA</div>
+        <ul class="tag-list" aria-label="Role at DSA">
+          <li class="tag">Interview Readiness</li><li class="tag">Research Writing</li><li class="tag">Presentation Skills</li><li class="tag">Professional Writing</li>
         </ul>
-        <a class="lead-link" href="https://www.instagram.com/aidvirtual_english/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>@aidvirtual_english</a>
       </article>
     </div>
   </div>
