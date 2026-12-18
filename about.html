@@ -741,11 +741,12 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 .story p strong{color:var(--cream)}
 .story-visual{position:relative}
 .story-visual .float-badge{bottom:-1rem;left:auto;right:1rem}
-.lead-top{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.lead-top{display:flex;align-items:center;gap:1.4rem;margin-bottom:1.2rem}
 .lead-name{font-family:var(--fd);font-size:1.45rem;font-weight:600;line-height:1.2;color:var(--cream);margin:0}
 .lead-role{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--champ);margin-top:.3rem}
 .lead-bio{font-size:.9rem;color:var(--fog);line-height:1.75;margin-bottom:1.1rem}
-.avatar.lg{width:58px;height:58px;font-size:1.25rem}
+.avatar.lg{width:132px;height:132px;font-size:1.25rem;border-width:3px}
+@media (max-width:560px){.avatar.lg{width:104px;height:104px}}
 .avatar.teal{background:linear-gradient(135deg,var(--teal2),var(--teal))}
 .recog{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;padding:1.5rem 2rem;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--card)}
 .recog .label{margin:0;flex-shrink:0}
@@ -995,7 +996,7 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
     <div class="grid grid-2">
       <article class="card static card-pad" data-r>
         <div class="lead-top">
-          <span class="avatar lg" aria-hidden="true">AC</span>
+          <img class="avatar avatar-photo lg" src="assets/img/chamundeeswari-264.webp" srcset="assets/img/chamundeeswari-264.webp 264w, assets/img/chamundeeswari-440.webp 440w" sizes="132px" width="132" height="132" alt="Advocate Chamundeeswari" loading="lazy" decoding="async">
           <div><h3 class="lead-name">Advocate Chamundeeswari</h3><div class="lead-role">Managing Director</div></div>
         </div>
         <p class="lead-bio">Legal professional and institutional administrator overseeing all operations, compliance and strategic partnerships. Brings a deep understanding of the legal frameworks critical to running an academic institution.</p>
@@ -1005,7 +1006,8 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
       </article>
       <article class="card static card-pad" data-r="1">
         <div class="lead-top">
-<img class="avatar avatar-photo lg" src="assets/img/ajay-mukund-192.webp" srcset="assets/img/ajay-mukund-96.webp 96w, assets/img/ajay-mukund-192.webp 192w, assets/img/ajay-mukund-384.webp 384w" sizes="58px" width="58" height="58" alt="Ajay Mukund S" loading="lazy" decoding="async">          <div><h3 class="lead-name">Ajay Mukund S</h3><div class="lead-role">Founder &amp; Director — Academic &amp; Technology</div></div>
+          <img class="avatar avatar-photo lg" src="assets/img/ajay-mukund-portrait-264.webp" srcset="assets/img/ajay-mukund-portrait-264.webp 264w, assets/img/ajay-mukund-portrait-440.webp 440w" sizes="132px" width="132" height="132" alt="Ajay Mukund S" loading="lazy" decoding="async">
+          <div><h3 class="lead-name">Ajay Mukund S</h3><div class="lead-role">Founder &amp; Director — Academic &amp; Technology</div></div>
         </div>
         <p class="lead-bio">Active AI Engineer at Hotfoot Technology Solutions, Ph.D. candidate at Anna University and TN⁠-⁠TRB 2026 Computer Science applicant. Bridges the frontier of AI research with structured, accessible curriculum design.</p>
         <ul class="tag-list" aria-label="Credentials">
