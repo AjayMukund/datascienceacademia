@@ -11,7 +11,11 @@
 .story p strong{color:var(--cream)}
 .story-visual{position:relative}
 .story-visual .float-badge{bottom:-1rem;left:auto;right:1rem}
-.lead-top{display:flex;align-items:center;gap:1.4rem;margin-bottom:1.2rem}
+.lead-top{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;margin-bottom:1.2rem}
+.lead-sub{font-size:.82rem;color:var(--fog);margin-top:.35rem}
+.lead-link{display:inline-flex;align-items:center;gap:.45rem;margin-top:1rem;font-size:.85rem;font-weight:600;color:var(--champ)}
+.lead-link:hover{text-decoration:underline}
+.lead-grid .card{display:flex;flex-direction:column}
 .lead-name{font-family:var(--fd);font-size:1.45rem;font-weight:600;line-height:1.2;color:var(--cream);margin:0}
 .lead-role{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--champ);margin-top:.3rem}
 .lead-bio{font-size:.9rem;color:var(--fog);line-height:1.75;margin-bottom:1.1rem}
@@ -155,10 +159,10 @@
   <div class="container">
     <div class="section-head">
       <div class="eyebrow" data-r>Leadership</div>
-      <h2 class="sh" id="lead-title" data-r="1">Legal rigour and <em>engineering depth</em> at the top</h2>
-      <p class="lead" data-r="2">DSA is led by a legal professional who runs operations and compliance, and an AI engineer and Ph.D. scholar who designs and teaches the curriculum.</p>
+      <h2 class="sh" id="lead-title" data-r="1">Legal rigour, engineering depth and <em>language expertise</em> at the top</h2>
+      <p class="lead" data-r="2">DSA is led by a legal professional who runs operations and compliance, an AI engineer and Ph.D. scholar who designs and teaches the curriculum, and a Ph.D. in English who heads language and communication training.</p>
     </div>
-    <div class="grid grid-2">
+    <div class="grid grid-3 lead-grid">
       <article class="card static card-pad" data-r>
         <div class="lead-top">
           <img class="avatar avatar-photo lg" src="{{ rel }}assets/img/chamundeeswari-336.webp" srcset="{{ rel }}assets/img/chamundeeswari-336.webp 336w, {{ rel }}assets/img/chamundeeswari-504.webp 504w" sizes="168px" width="168" height="168" alt="Advocate Chamundeeswari" loading="lazy" decoding="async">
@@ -178,6 +182,17 @@
         <ul class="tag-list" aria-label="Credentials">
           <li class="tag">Ph.D. — Anna University</li><li class="tag">AI Engineer</li><li class="tag">TN-TRB 2026</li><li class="tag">MSME Founder</li>
         </ul>
+      </article>
+      <article class="card static card-pad" data-r="2">
+        <div class="lead-top">
+          <img class="avatar avatar-photo lg" src="{{ rel }}assets/img/amrutha-varshini-336.webp" srcset="{{ rel }}assets/img/amrutha-varshini-336.webp 336w, {{ rel }}assets/img/amrutha-varshini-504.webp 504w" sizes="168px" width="168" height="168" alt="Dr. Amrutha Varshini" loading="lazy" decoding="async">
+          <div><h3 class="lead-name">Dr. Amrutha Varshini</h3><div class="lead-role">Head — Language &amp; Communication</div><div class="lead-sub">Founder, Linguistree English Studio</div></div>
+        </div>
+        <p class="lead-bio">Ph.D. in English and founder of Linguistree English Studio. Leads DSA's Language &amp; Communication training, helping students and professionals speak and write English with confidence. Followed by 100K+ learners on Instagram.</p>
+        <ul class="tag-list" aria-label="Credentials">
+          <li class="tag">Ph.D. — English</li><li class="tag">Founder, Linguistree English Studio</li><li class="tag">Communication Skills</li><li class="tag">100K+ on Instagram</li>
+        </ul>
+        <a class="lead-link" href="https://www.instagram.com/aidvirtual_english/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>@aidvirtual_english</a>
       </article>
     </div>
   </div>
