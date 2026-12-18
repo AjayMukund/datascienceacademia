@@ -125,21 +125,39 @@ def web_logos() -> dict:
         save(by_height(load(f"full-{theme}"), 240), BRAND / f"logo-full-{theme}-master.png")
         em = load(f"emblem-{theme}")
         save(fit(em, 600, 600), BRAND / f"emblem-{theme}-600.png")
-        save(fit(icon(f"icon-{theme}"), 512, 512), BRAND / f"mark-{theme}-512.png")
+        # wide DSA mark: certificate seal, OG fallback, brochures (kept as issued)
+        save(fit(mark_from_emblem(em), 512, 512), BRAND / f"mark-{theme}-512.png")
+        save(fit(icon(f"icon-{theme}"), 512, 512), BRAND / f"icon-a-{theme}-512.png")   # square "A" mark (Dec 2026 pack)
         out[theme] = hz.width / hz.height
     return out
 
 
 def favicons() -> None:
-    mk = icon("icon-dark")                                          # ivory/gold mark on a navy tile
+    mk = icon("icon-dark")                                          # ivory/gold "A" mark on a navy tile
     tile = lambda s, frac, r: canvas(s, s, NAVY, mk, frac, radius=r)
-    save(tile(32, .9, 6), ICONS / "favicon-32.png")
-    save(tile(192, .82, 36), ICONS / "favicon-192.png")
-    save(canvas(180, 180, NAVY, mk, .78), ICONS / "apple-touch-icon.png")        # iOS rounds the corners itself
+    save(tile(32, .84, 6), ICONS / "favicon-32.png")
+    save(tile(192, .74, 36), ICONS / "favicon-192.png")
+    save(canvas(180, 180, NAVY, mk, .7), ICONS / "apple-touch-icon.png")         # iOS rounds the corners itself
     for s in (192, 512):                                            # maskable: keep art inside the 80 % safe circle
-        save(canvas(s, s, NAVY, mk, .66), ICONS / f"icon-{s}.png")
-    ico = tile(256, .9, 44)
+        save(canvas(s, s, NAVY, mk, .56), ICONS / f"icon-{s}.png")
+    ico = tile(256, .84, 44)
     ico.save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+
+
+APP = ROOT / "apps" / "dsa_app"
+RES = APP / "android" / "app" / "src" / "main" / "res"
+DENSITY = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
+
+
+def app_icons() -> None:
+    """Student app: legacy + adaptive launcher icons, in-app logo, Play Store icon."""
+    mk = icon("icon-dark")
+    for d, k in DENSITY.items():
+        save(canvas(round(48 * k), round(48 * k), NAVY, mk, .66), RES / f"mipmap-{d}" / "ic_launcher.png")
+        # adaptive foreground: 108 dp canvas, launchers show the middle 72 dp and may cut to a 66 dp circle
+        save(canvas(round(108 * k), round(108 * k), (0, 0, 0, 0), mk, .44), RES / f"mipmap-{d}" / "ic_launcher_foreground.png")
+    save(canvas(512, 512, NAVY, mk, .66), APP / "assets" / "dsa_icon.png")              # splash + login (rounded in code)
+    save(canvas(512, 512, NAVY, mk, .62), ROOT / "marketing" / "play-store" / "out" / "play-icon-512.png")
 
 
 def brand_kit() -> None:
@@ -147,13 +165,14 @@ def brand_kit() -> None:
     full_d, full_l = load("full-dark"), load("full-light")
     vert_d = load("vertical-dark")
     # square profile pictures — art kept inside the circle crop most platforms apply
-    save(canvas(800, 800, NAVY, mk_d, .66), KIT / "profile-navy-800.png")
-    save(canvas(800, 800, IVORY, mk_l, .66), KIT / "profile-ivory-800.png")
+    save(canvas(1080, 1080, NAVY, mk_d, .6), KIT / "profile-navy-1080.png")             # the one to use everywhere
+    save(canvas(800, 800, NAVY, mk_d, .6), KIT / "profile-navy-800.png")
+    save(canvas(800, 800, IVORY, mk_l, .6), KIT / "profile-ivory-800.png")
     save(canvas(800, 800, NAVY, vert_d, .62), KIT / "profile-navy-vertical-800.png")
-    save(canvas(720, 720, NAVY, mk_d, .66), KIT / "google-business-logo-720.png")
-    save(canvas(640, 640, NAVY, mk_d, .62), KIT / "whatsapp-profile-640.png")
-    save(canvas(400, 400, NAVY, mk_d, .7), KIT / "linkedin-logo-400.png")
-    save(canvas(800, 800, NAVY, mk_d, .62), KIT / "youtube-avatar-800.png")
+    save(canvas(720, 720, NAVY, mk_d, .6), KIT / "google-business-logo-720.png")
+    save(canvas(640, 640, NAVY, mk_d, .6), KIT / "whatsapp-profile-640.png")
+    save(canvas(400, 400, NAVY, mk_d, .62), KIT / "linkedin-logo-400.png")
+    save(canvas(800, 800, NAVY, mk_d, .6), KIT / "youtube-avatar-800.png")
     save(canvas(800, 800, IVORY, load("vertical-light"), .8), KIT / "aicte-portal-logo-800.png")
     # covers / banners
     save(canvas(1080, 608, NAVY, full_d, .7, .4), KIT / "google-business-cover-1080x608.jpg")
@@ -175,6 +194,7 @@ def main() -> None:
         raise SystemExit(f"Logo source folder not found: {SRC}")
     ratios = web_logos()
     favicons()
+    app_icons()
     brand_kit()
     print("Used:")
     for role, f in sorted(USED.items()):
