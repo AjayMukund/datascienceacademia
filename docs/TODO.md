@@ -60,7 +60,7 @@ errors. This file tracks what is still worth doing._
   (60 h, Jan–Mar 2027, April buffer, 3 instalments, free demo class) signed 2026-12-15, superseded the same day by
   ☑ revision MSC-001-R1 (80 h covering the student's MSc module list, ~16 weeks, no fixed dates — start as soon as he
   confirms, 4 monthly instalments, free demo class) signed and sent; ☐ student's decision; ☐ demo class.
-- ☑ **Designer · small-size logo** received 2026-12-18 (Logo Design/Small-Size-Pack-2026-12-18): site, portal, HR site, app (build 10, adaptive icon) and brand kit regenerated; profile picture `exports/brand-kit/profile-navy-1080.png` for you to upload to WhatsApp/Instagram/LinkedIn/YouTube/Google Business.
+- ☑ **Designer · small-size logo** received 2026-12-18 (Logo Design/Small-Size-Pack-2026-12-18): site, portal, HR site, app (build 10, adaptive icon) and brand kit regenerated; ☐ profile picture `exports/brand-kit/profile-navy-1080.png` still to upload (WhatsApp, Instagram, LinkedIn, YouTube, Google Business logo). ☑ Build 10 + new Play icon sent for review 2026-12-21; ☑ Chatbase re-synced 2026-12-21.
 - ☐ **Search Console** — paste the 2 "Crawled – currently not indexed" URLs so Claude can check them.
 - ☐ **Supabase custom SMTP** (Authentication → Emails → SMTP, using the Zoho mailbox) → then turn *Confirm email* back on.
 - ☐ **Supabase reset-password email template** — re-paste `admin/email-template-reset.html` (new logo).
@@ -76,7 +76,7 @@ errors. This file tracks what is still worth doing._
   Sai Sri Labels, 1 lakh labels/day, factory photos, timeline from CHANGELOG. ☑ 90 s workflow film (assets/video/, 6.9 MB) replaced the old
   LabelSuite screenshots 2026-12-17. The masters are in exports/tagwright-film/ (git-ignored). The film source is in
   E:\dsa-scratch\tagwright\film (film.html + render.py; uses the owner's AI clips, real app captures and demo QR codes only).
-- ☐ **Chatbase** — re-upload `docs/Company_Info.txt` (leadership updated 2026-12-18: Ajay bio, Dr. Amrutha Varshini added, Chamundeeswari notary/roles).
+- ☑ **Chatbase** — `docs/Company_Info.txt` re-uploaded 2026-12-21 (leadership answer checked).
 - ☐ **App signing key backup** — copy `docs/private/app-signing/` somewhere private (Drive / USB); losing it means no
   more Play updates under the same key. (App builds: GitHub Actions → Build student app; build 8 = Materials screen.)
 
