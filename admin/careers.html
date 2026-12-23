@@ -91,6 +91,13 @@
 .ja-notes{width:100%;min-height:70px;margin:.8rem 0 .5rem;font-size:.85rem}
 .ja-del{color:var(--red)!important;border-color:rgba(179,38,30,.35)!important}
 .ja-saved{font-size:.75rem;color:var(--teal)}
+.st-mixed{color:var(--fog)}
+.ja-count{font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--champ);border:1px solid var(--champ);border-radius:999px;padding:.05rem .45rem;margin-left:.35rem;vertical-align:middle}
+.ja-app{border-top:1px dashed var(--border);padding-top:.9rem;margin-top:.9rem}
+.ja-grid+.ja-app{border-top:0;margin-top:0;padding-top:0}
+.ja-app-h{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;margin-bottom:.6rem;font-size:.9rem;color:var(--cream)}
+.ja-app-h .ja-sub{margin:0}
+.ja-also{font-size:.8rem;color:var(--champ);margin:-.2rem 0 .6rem}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -117,7 +124,7 @@ async function load() {
     return;
   }
   rows = data || [];
-  const roles = [...new Map(rows.map(r => [r.role_id, r.role_title])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  const roles = [...new Map(rows.flatMap(r => [[r.role_id, r.role_title], ...(r.also_roles || []).map((id, i) => [id, (r.also_role_titles || [])[i] || id])])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
   const keep = $('f-role').value;
   $('f-role').innerHTML = '<option value="">All positions</option>' + roles.map(([id, t]) => `<option value="${esc(id)}">${esc(t)}</option>`).join('');
   $('f-role').value = keep;
@@ -125,22 +132,50 @@ async function load() {
 }
 function render() {
   const role = $('f-role').value, st = $('f-status').value || statusFilter, q = $('f-q').value.trim().toLowerCase();
-  const base = rows.filter(r => !role || r.role_id === role);
+  const base = rows.filter(r => !role || r.role_id === role || (r.also_roles || []).includes(role));
   const counts = {}; base.forEach(r => counts[r.status] = (counts[r.status] || 0) + 1);
   $('chips').innerHTML = `<button class="ja-chip${!st ? ' on' : ''}" data-s="">All<b>${base.length}</b></button>` +
     Object.entries(STATUS).filter(([k]) => counts[k]).map(([k, v]) => `<button class="ja-chip${st === k ? ' on' : ''}" data-s="${k}">${v}<b>${counts[k]}</b></button>`).join('');
   const list = base.filter(r => (!st || r.status === st) &&
-    (!q || [r.full_name, r.email, r.phone, r.city, r.current_position, r.message, r.role_title].join(' ').toLowerCase().includes(q)));
+    (!q || [r.full_name, r.email, r.phone, r.city, r.current_position, r.message, r.role_title, ...(r.also_role_titles || [])].join(' ').toLowerCase().includes(q)));
   if (!list.length) { $('list').innerHTML = `<div class="ja-empty">${rows.length ? 'Nothing matches.' : 'No applications yet. They appear here as soon as someone applies on the careers page.'}</div>`; return; }
-  $('list').innerHTML = list.map(r => {
-    const day = new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
-    const prof = safeUrl(r.profile_url), samp = safeUrl(r.sample_url);
+  /* one card per person (same email), newest application first; each application keeps its own status, CV and notes */
+  const groups = new Map();
+  list.forEach(r => { const k = (r.email || r.id).trim().toLowerCase(); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+  const fmtDay = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+  const titles = r => [r.role_title, ...(r.also_role_titles || [])];
+  $('list').innerHTML = [...groups.values()].map(apps => {
+    const r = apps[0], prof = safeUrl(r.profile_url), samp = safeUrl(r.sample_url);
+    const allTitles = apps.flatMap(titles);
+    const sts = [...new Set(apps.map(a => a.status))];
+    const pill = sts.length === 1 ? `<span class="ja-st st-${sts[0]}">${STATUS[sts[0]] || sts[0]}</span>` : `<span class="ja-st st-mixed">${apps.length} decisions</span>`;
+    const roleLine = allTitles.length > 1 ? `${allTitles.length} roles · ${esc(allTitles.join(' · '))}` : esc(allTitles[0]);
+    let lastMsg = null;
+    const blocks = apps.map(a => {
+      const msg = a.message !== lastMsg ? `<div class="ja-msg">${esc(a.message)}</div>` : '';
+      lastMsg = a.message;
+      const also = (a.also_role_titles || []).length ? `<div class="ja-also">Also consider for: ${esc(a.also_role_titles.join(' · '))}</div>` : '';
+      return `<div class="ja-app" id="ap-${a.id}">
+        <div class="ja-app-h"><b>${esc(a.role_title)}</b><span class="ja-sub">${esc(a.availability)} · applied ${fmtDay(a.created_at)}</span><span class="ja-st st-${a.status}">${STATUS[a.status] || a.status}</span></div>
+        ${also}${msg}
+        <div class="ja-act">
+          <button class="portal-btn" onclick="dl('${a.id}','cv')">Download CV${a.cv_size ? ' · ' + fmtSize(a.cv_size) : ''}</button>
+          ${a.doc_path ? `<button class="portal-btn-ghost" onclick="dl('${a.id}','doc')">Other document</button>` : ''}
+          <select class="fi" onchange="setStatus('${a.id}', this.value)" aria-label="Status for ${esc(a.role_title)}">
+            ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${a.status === k ? ' selected' : ''}>${v}</option>`).join('')}
+          </select>
+          <button class="portal-btn-ghost ja-del" onclick="del('${a.id}')">Delete</button>
+        </div>
+        <textarea class="fi ja-notes" id="n-${a.id}" placeholder="Private notes (call outcome, demo feedback…)">${esc(a.admin_notes || '')}</textarea>
+        <div class="ja-act"><button class="portal-btn-ghost" onclick="saveNotes('${a.id}')">Save notes</button><span class="ja-saved" id="s-${a.id}"></span></div>
+      </div>`;
+    }).join('');
     return `<div class="ja-item" id="it-${r.id}">
       <div class="ja-row" onclick="this.parentNode.classList.toggle('open')">
-        <div><div class="ja-name">${esc(r.full_name)}</div><div class="ja-sub">${esc(r.experience)} · ${esc(r.city)}</div></div>
-        <div class="ja-role"><div class="ja-sub" style="color:var(--fog)">${esc(r.role_title)}</div><div class="ja-sub">${esc(r.availability)}</div></div>
-        <span class="ja-date">${day}</span>
-        <span class="ja-st st-${r.status}">${STATUS[r.status] || r.status}</span>
+        <div><div class="ja-name">${esc(r.full_name)}${apps.length > 1 ? ` <span class="ja-count">${apps.length} applications</span>` : ''}</div><div class="ja-sub">${esc(r.experience)} · ${esc(r.city)}</div></div>
+        <div class="ja-role"><div class="ja-sub" style="color:var(--fog)">${roleLine}</div><div class="ja-sub">${esc(r.availability)}</div></div>
+        <span class="ja-date">${fmtDay(r.created_at)}</span>
+        ${pill}
       </div>
       <div class="ja-detail">
         <div class="ja-grid">
@@ -151,17 +186,7 @@ function render() {
           <div><div class="ja-k">Expected pay</div><div class="ja-v">${esc(r.expected_pay || '—')}</div></div>
           <div><div class="ja-k">Links</div><div class="ja-v">${prof ? `<a href="${esc(prof)}" target="_blank" rel="noopener noreferrer">Profile</a>` : '—'}${samp ? ` · <a href="${esc(samp)}" target="_blank" rel="noopener noreferrer">Teaching sample</a>` : ''}</div></div>
         </div>
-        <div class="ja-msg">${esc(r.message)}</div>
-        <div class="ja-act">
-          <button class="portal-btn" onclick="dl('${r.id}','cv')">Download CV${r.cv_size ? ' · ' + fmtSize(r.cv_size) : ''}</button>
-          ${r.doc_path ? `<button class="portal-btn-ghost" onclick="dl('${r.id}','doc')">Other document</button>` : ''}
-          <select class="fi" onchange="setStatus('${r.id}', this.value)" aria-label="Status">
-            ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${r.status === k ? ' selected' : ''}>${v}</option>`).join('')}
-          </select>
-          <button class="portal-btn-ghost ja-del" onclick="del('${r.id}')">Delete</button>
-        </div>
-        <textarea class="fi ja-notes" id="n-${r.id}" placeholder="Private notes (call outcome, demo feedback…)">${esc(r.admin_notes || '')}</textarea>
-        <div class="ja-act"><button class="portal-btn-ghost" onclick="saveNotes('${r.id}')">Save notes</button><span class="ja-saved" id="s-${r.id}"></span></div>
+        ${blocks}
       </div></div>`;
   }).join('');
 }
@@ -181,9 +206,9 @@ async function setStatus(id, status) {
   const { error } = await supa.from('job_applications').update({ status, updated_at: new Date().toISOString() }).eq('id', id);
   if (error) return alert(error.message);
   const r = rows.find(x => x.id === id); r.status = status;
-  const open = document.getElementById('it-' + id)?.classList.contains('open');
+  const open = document.getElementById('ap-' + id)?.closest('.ja-item')?.classList.contains('open');
   render();
-  if (open) document.getElementById('it-' + id)?.classList.add('open');
+  if (open) document.getElementById('ap-' + id)?.closest('.ja-item')?.classList.add('open');
 }
 async function saveNotes(id) {
   const v = $('n-' + id).value.trim() || null;
@@ -201,7 +226,10 @@ async function del(id) {
   if (s.error) return alert(s.error.message);
   const { error } = await supa.from('job_applications').delete().eq('id', id);
   if (error) return alert(error.message);
+  const open = document.getElementById('ap-' + id)?.closest('.ja-item');
+  const keepId = open && open.classList.contains('open') ? [...open.querySelectorAll('.ja-app')].map(e => e.id.slice(3)).find(x => x !== id) : null;
   rows = rows.filter(x => x.id !== id); render();
+  if (keepId) document.getElementById('ap-' + keepId)?.closest('.ja-item')?.classList.add('open');
 }
 </script>
 </body></html>
