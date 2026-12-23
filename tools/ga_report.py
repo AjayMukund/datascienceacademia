@@ -98,6 +98,7 @@ def fmt(v: float, kind: str = "n") -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=7)
+    ap.add_argument("--open", action="store_true", help="open the report in the default browser when done")
     a = ap.parse_args()
     end = date.today() - timedelta(days=1)
     start = end - timedelta(days=a.days - 1)
@@ -173,6 +174,9 @@ td{{padding:6px 4px;border-bottom:1px solid #f1ece1;word-break:break-all}} td.n{
         print(f"  {lbl:20s} {fmt(e[0]):>10s}  {pct(*e)}")
     print("  Top pages:", ", ".join(f"{d[0]} ({m[0]:.0f})" for d, m in pages[:5]))
     print(f"Report: {out}")
+    if a.open:
+        import os
+        os.startfile(str(out))
 
 
 if __name__ == "__main__":
