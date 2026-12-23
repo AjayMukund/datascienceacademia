@@ -86,6 +86,7 @@ errors. This file tracks what is still worth doing._
 - ☑ Portal icons: emoji → brand outline SVG icons (2026-12-05); app emoji → Material outline icons (2026-12-06).
 - ☐ **January posts** — "Your first data science portfolio" and "Python interview questions for freshers" are written and
   approved, held as drafts (not deployed). Publish on your word, portfolio first (the Python post links to it).
+- ☑ **Weekly website report** (2026-12-23): `tools/ga_report.py` (GA4 property 565579549, signed in as the owner, read-only; files in docs/private/analytics) runs every Monday 09:00 via Windows task "DSA weekly website report" → opens `exports/analytics/ga-report-<date>.html`. ☐ You: define internal traffic (office IP) in GA; ☐ delete unused service account `dsa-ga-report` in Google Cloud.
 - ☐ **Search Console recheck** ~25 Dec 2026; **PageSpeed** re-run early January (free quota used up on 2026-12-07).
 
 **On hold (your call):** HR / fingerprint attendance site (hr.datascienceacademia.in) stays idle while there are no offline
