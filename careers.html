@@ -1087,6 +1087,12 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 .apply-panel .form-note a{color:var(--champ2)}
 .apply-panel .form-success{text-align:center;padding:2.5rem .5rem}
 .apply-panel .form-success:focus{outline:none}
+.apply-panel .also-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .9rem;margin-top:.5rem}
+.apply-panel .also-opt{display:flex;gap:.55rem;align-items:flex-start;font-size:.84rem;color:var(--fog);line-height:1.45;cursor:pointer}
+.apply-panel .also-opt input{margin-top:.15rem;width:1rem;height:1rem;flex-shrink:0;accent-color:var(--teal)}
+.apply-panel .also-opt.off{opacity:.45;cursor:not-allowed}
+.apply-panel .also-opt[hidden]{display:none}
+@media (max-width:600px){.apply-panel .also-grid{grid-template-columns:1fr}}
 .apply-panel .form-success-icon{font-size:3rem;line-height:1;margin-bottom:1rem}
 .apply-panel .form-success p{color:var(--fog);max-width:440px;margin:0 auto 1.5rem;line-height:1.8;font-size:.92rem}
 </style>
@@ -1127,6 +1133,23 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
         </optgroup>
       </select>
       <p class="field-err" id="jerr-role">Please choose the position you're applying for.</p>
+    </div>
+
+    <div class="form-group" id="jf-also-wrap">
+      <span class="label" id="jf-also-lbl">Also consider me for <span class="muted">(optional, up to 2)</span></span>
+      <p class="help">Interested in more than one role? One application is enough: choose your main role above and tick up to 2 more here.</p>
+      <div class="also-grid" role="group" aria-labelledby="jf-also-lbl">
+        <label class="also-opt" data-role="admissions-counsellor"><input type="checkbox" name="also" value="admissions-counsellor" data-title="Admissions Counsellor" data-extra=""><span>Admissions Counsellor</span></label>
+        <label class="also-opt" data-role="business-development-executive"><input type="checkbox" name="also" value="business-development-executive" data-title="Business Development Executive – Colleges, Schools &amp; Corporates" data-extra=""><span>Business Development Executive – Colleges, Schools &amp; Corporates</span></label>
+        <label class="also-opt" data-role="digital-marketing-executive"><input type="checkbox" name="also" value="digital-marketing-executive" data-title="Digital Marketing &amp; Content Executive" data-extra="portfolio"><span>Digital Marketing &amp; Content Executive</span></label>
+        <label class="also-opt" data-role="python-data-science-trainer"><input type="checkbox" name="also" value="python-data-science-trainer" data-title="Python &amp; Data Science Trainer" data-extra="demo"><span>Python &amp; Data Science Trainer</span></label>
+        <label class="also-opt" data-role="data-analytics-trainer"><input type="checkbox" name="also" value="data-analytics-trainer" data-title="Data Analytics Trainer – Excel, SQL, Power BI &amp; Tableau" data-extra="demo"><span>Data Analytics Trainer – Excel, SQL, Power BI &amp; Tableau</span></label>
+        <label class="also-opt" data-role="ai-ml-trainer"><input type="checkbox" name="also" value="ai-ml-trainer" data-title="AI / ML Trainer &amp; Project Mentor – Deep Learning, Generative AI &amp; LLMs" data-extra="demo"><span>AI / ML Trainer &amp; Project Mentor – Deep Learning, Generative AI &amp; LLMs</span></label>
+        <label class="also-opt" data-role="code-champs-trainer"><input type="checkbox" name="also" value="code-champs-trainer" data-title="Code Champs Coding Trainer – Schools (Ages 8–17)" data-extra="demo"><span>Code Champs Coding Trainer – Schools (Ages 8–17)</span></label>
+        <label class="also-opt" data-role="teaching-assistant"><input type="checkbox" name="also" value="teaching-assistant" data-title="Teaching Assistant / Lab Mentor" data-extra=""><span>Teaching Assistant / Lab Mentor</span></label>
+        <label class="also-opt" data-role="full-stack-flutter-developer"><input type="checkbox" name="also" value="full-stack-flutter-developer" data-title="Full-Stack &amp; Flutter Developer" data-extra="portfolio"><span>Full⁠-⁠Stack &amp; Flutter Developer</span></label>
+        <label class="also-opt" data-role="data-scientist-ai-engineer"><input type="checkbox" name="also" value="data-scientist-ai-engineer" data-title="Data Scientist / AI Engineer – Projects &amp; Research" data-extra="portfolio"><span>Data Scientist / AI Engineer – Projects &amp; Research</span></label>
+      </div>
     </div>
 
     <div class="form-row">
@@ -1249,7 +1272,7 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
     <h3 class="sh sh-sm">Application <em>received</em></h3>
     <p>Thank you for applying to Data Science Academia. We review every application, and if your profile matches the role we'll contact you by phone or email within 7 working days.</p>
     <div class="row" style="justify-content:center">
-      <a class="btn btn-outline" href="careers.html#roles">See other roles</a>
+      <a class="btn btn-outline" href="index.html">Back to the home page</a>
     </div>
   </div>
 </div>
@@ -1273,11 +1296,24 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
   } catch (e) {}
   function syncRole() {
     var o = roleSel.options[roleSel.selectedIndex];
-    var isTrainer = o && o.getAttribute('data-extra') === 'demo';
+    var isTrainer = (o && o.getAttribute('data-extra') === 'demo') ||
+      !!form.querySelector('input[name="also"][data-extra="demo"]:checked');
     demoWrap.classList.toggle('hidden', !isTrainer);
   }
-  roleSel.addEventListener('change', syncRole);
-  syncRole();
+  var alsoBoxes = Array.prototype.slice.call(form.querySelectorAll('input[name="also"]'));
+  function syncAlso() {
+    var chosen = alsoBoxes.filter(function (b) { return b.checked && !b.parentNode.hidden; }).length;
+    alsoBoxes.forEach(function (b) {
+      var lab = b.parentNode, isMain = b.value === roleSel.value;
+      lab.hidden = isMain;
+      if (isMain) b.checked = false;
+      b.disabled = !b.checked && chosen >= 2;
+      lab.classList.toggle('off', b.disabled);
+    });
+  }
+  alsoBoxes.forEach(function (b) { b.addEventListener('change', function () { syncAlso(); syncRole(); }); });
+  roleSel.addEventListener('change', function () { syncRole(); syncAlso(); });
+  syncRole(); syncAlso();
 
   /* the site's line-break post-processor puts word joiners / no-break spaces into visible text: strip them */
   function clean(x) { return typeof x === 'string' ? x.replace(/\u2060/g, '').replace(/\u00a0/g, ' ') : x; }
@@ -1349,7 +1385,12 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
       doc_path: docPath, doc_name: doc ? doc.name.slice(0, 200) : null,
       consent: true, source_page: location.pathname
     };
-    Object.keys(row).forEach(function (k) { row[k] = clean(row[k]); });
+    var also = alsoBoxes.filter(function (b) { return b.checked && b.value !== roleSel.value; }).slice(0, 2);
+    if (also.length) {
+      row.also_roles = also.map(function (b) { return b.value; });
+      row.also_role_titles = also.map(function (b) { return clean(b.getAttribute('data-title')); });
+    }
+    Object.keys(row).forEach(function (k) { if (!Array.isArray(row[k])) row[k] = clean(row[k]); });
     var label = btn.innerHTML;
     btn.disabled = true; btn.textContent = 'Uploading your CV…';
     upload(cvPath, cv, CV_TYPES[ext(cv)])
