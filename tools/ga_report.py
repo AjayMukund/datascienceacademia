@@ -4,11 +4,15 @@
     E:\\dsa-scratch\\gavenv\\Scripts\\python tools/ga_report.py --days 28  # any window
 
 Reads (never committed — docs/private is git-ignored):
-  docs/private/analytics/ga-service-account.json   read-only service-account key (Viewer on the GA4 property)
   docs/private/analytics/ga.json                   {"property_id": "123456789"}  (numeric ID, not G-KK7SGHVKSE)
+  and ONE way to sign in:
+  docs/private/analytics/ga-oauth-client.json      OAuth "Desktop app" client → first run opens a browser to sign in
+                                                   with the GA account (read-only); token saved to ga-token.json
+  docs/private/analytics/ga-service-account.json   service-account key with Viewer on the property (GA refused to add
+                                                   ours in Dec 2026: "doesn't match a Google Account")
 
 Writes exports/analytics/ga-report-<end date>.html (git-ignored) and prints a short summary.
-Venv: python -m venv E:\\dsa-scratch\\gavenv && E:\\dsa-scratch\\gavenv\\Scripts\\pip install google-analytics-data
+Venv: python -m venv E:\\dsa-scratch\\gavenv && E:\\dsa-scratch\\gavenv\\Scripts\\pip install google-analytics-data google-auth-oauthlib
 """
 from __future__ import annotations
 
@@ -25,16 +29,36 @@ from google.analytics.data_v1beta.types import (DateRange, Dimension, Filter, Fi
 ROOT = Path(__file__).resolve().parent.parent
 PRIV = ROOT / "docs" / "private" / "analytics"
 KEY = PRIV / "ga-service-account.json"
+OAUTH = PRIV / "ga-oauth-client.json"
+TOKEN = PRIV / "ga-token.json"
+SCOPES = ["https://www.googleapis.com/auth/analytics.readonly"]
 CONF = PRIV / "ga.json"
 OUT = ROOT / "exports" / "analytics"
 KEY_EVENTS = {"generate_lead": "Enquiry form sent", "whatsapp_click": "WhatsApp clicks", "phone_click": "Phone taps"}
 
 
 def client() -> tuple[BetaAnalyticsDataClient, str]:
-    if not KEY.exists() or not CONF.exists():
-        raise SystemExit(f"Missing {KEY.name} or {CONF.name} in {PRIV} — see the setup steps in this file's docstring.")
+    if not CONF.exists():
+        raise SystemExit(f"Missing {CONF} — it holds the numeric GA4 property ID.")
     pid = str(json.loads(CONF.read_text(encoding="utf-8"))["property_id"]).strip()
-    return BetaAnalyticsDataClient.from_service_account_file(str(KEY)), f"properties/{pid}"
+    if OAUTH.exists():
+        from google.auth.transport.requests import Request
+        from google.oauth2.credentials import Credentials
+        creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES) if TOKEN.exists() else None
+        if creds and creds.expired and creds.refresh_token:
+            try:
+                creds.refresh(Request())
+            except Exception:
+                creds = None
+        if not creds or not creds.valid:
+            from google_auth_oauthlib.flow import InstalledAppFlow
+            print("Opening your browser: sign in with the Google account that owns Analytics and allow read-only access.")
+            creds = InstalledAppFlow.from_client_secrets_file(str(OAUTH), SCOPES).run_local_server(port=0, open_browser=True)
+        TOKEN.write_text(creds.to_json(), encoding="utf-8")
+        return BetaAnalyticsDataClient(credentials=creds), f"properties/{pid}"
+    if KEY.exists():
+        return BetaAnalyticsDataClient.from_service_account_file(str(KEY)), f"properties/{pid}"
+    raise SystemExit(f"No sign-in file in {PRIV}: add ga-oauth-client.json (or ga-service-account.json).")
 
 
 def run(c, prop, ranges, dims=(), mets=(), order=None, limit=0, flt=None):
