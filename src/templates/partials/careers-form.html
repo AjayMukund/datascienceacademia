@@ -180,7 +180,6 @@
 (function () {
   'use strict';
   var URL_ = {{ site.supabase_url | tojson }}, KEY = {{ site.supabase_anon | tojson }};
-  var FORMSPREE = {{ site.formspree | tojson }};
   var BUCKET = 'job-applications', MAX = 5 * 1024 * 1024;
   var form = document.getElementById('job-form');
   if (!form) return;
@@ -291,15 +290,7 @@
         });
       })
       .then(function () {
-        /* email alert to the DSA inbox (best effort; the application is already saved) */
-        try {
-          var fd = new FormData();
-          fd.append('_subject', 'New job application — ' + row.role_title);
-          fd.append('name', row.full_name); fd.append('email', row.email); fd.append('phone', row.phone);
-          fd.append('position', row.role_title); fd.append('experience', row.experience); fd.append('city', row.city);
-          fd.append('message', 'CV and full details: Admin portal → Careers.\n\n' + row.message);
-          fetch(FORMSPREE, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }).catch(function () {});
-        } catch (x) {}
+        /* no email alert: applications are reviewed in Admin → Careers (keeps the Formspree quota for course enquiries) */
         if (window.gtag) window.gtag('event', 'job_application', { role: row.role_id });
         form.classList.add('hidden');
         var ok = $('job-success'); ok.classList.remove('hidden'); ok.focus();
