@@ -6,7 +6,7 @@ Reads the interns from docs/private/internship/dec-2026-interns.csv (git-ignored
 docs/private/internship/offer-letters/<ref>_<name>.pdf plus a PNG preview of each. Nothing personal is committed.
 Batch facts (dates, schedule) come from SITE["batch"] in tools/build.py, so they always match the website.
 Owner choices (30 Nov 2026): no fee or payment details; two signatories (designations as on the About page);
-a verification QR code per letter; the MSME line as on the About page (Udyam number added once the owner supplies it).
+a verification QR code per letter; the MSME Udyam registration number in the header.
 Wording rule: paid internships are "NEP 2020-aligned" / "credit-ready" — never AICTE-aligned (see the brand notes).
 
 Verification: each intern row has a verify_id (UUID). The QR opens verify.html?letter=<verify_id>, which calls the Supabase
@@ -39,8 +39,7 @@ SIGNATORIES = [   # names and designations exactly as on datascienceacademia.in/
     ("Advocate Chamundeeswari", "Managing Director", SIG_DIR / "chamundeeswari.png"),
     ("Ajay Mukund S", "Founder & Director — Academic & Technology", SIG_DIR / "ajay-mukund.png"),
 ]
-MSME_LINE = "Data Science Wing of Sai Chamundeeswari Academy"   # same wording as the DSA invoices
-UDYAM_NO = "UDYAM-TN-02-0166477"   # Sai Chamundeeswari Academy's MSME (Udyam) registration
+UDYAM_NO = "UDYAM-TN-02-0166477"   # in the name Data Science Academia since 23 Dec 2026
 VERIFY_URL = "https://datascienceacademia.in/verify.html?letter="
 SQL_OUT = ROOT / "docs/private/sql/offer-letters.sql"
 
@@ -150,7 +149,6 @@ footer b {{ color: {GOLD}; font-weight: 600; }}
 <header>
   <img src="{logo}" alt="Data Science Academia">
   <div class="contact">
-    <span class="org">{html.escape(MSME_LINE)}</span><br>
     <span class="reg">MSME Udyam Reg. No. {html.escape(UDYAM_NO)}</span><br>
     {SENDER_EMAIL} · {s['phone']}<br>
     datascienceacademia.in

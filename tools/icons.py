@@ -66,7 +66,7 @@ HYPHEN_RE = re.compile(r"(?<![\w./@:#=-])(\w+(?:-\w+)+)(?![\w/@=-]|\.\w)")
 
 def _join_hyphens(m: re.Match) -> str:
     w = m.group(1)
-    return w.replace("-", "⁠-⁠") if len(w) <= 24 else w
+    return w.replace("-", "⁠-⁠") if len(w) <= 24 and not w.startswith("UDYAM-") else w   # the Udyam number must copy-paste cleanly
 
 
 def svg_inner(name: str) -> str:

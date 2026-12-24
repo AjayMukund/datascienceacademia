@@ -32,7 +32,7 @@ LOGO = ROOT / "assets/brand/logo-h-dark-master.png"
 FONT = ROOT / "assets/fonts/outfit-var.woff2"
 
 ORG = {
-    "line1": "Data Science Wing of Sai Chamundeeswari Academy &nbsp;·&nbsp; MSME Udyam Reg. No. UDYAM-TN-02-0166477",
+    "line1": "MSME Udyam Reg. No. UDYAM-TN-02-0166477",
     "line2": "Ph.D.-led AI institute &nbsp;·&nbsp; Chennai &nbsp;·&nbsp; Est. 2019",
     "email": "info@datascienceacademia.in", "phone": "+91 91764 98814", "web": "datascienceacademia.in",
     "address": "No. 52/1A, First Floor, Madambakkam Main Road, Rajakilpakkam, Chennai, Tamil Nadu 600073, India",

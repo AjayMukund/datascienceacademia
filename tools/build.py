@@ -77,6 +77,7 @@ SITE = {
         "instagram": "https://www.instagram.com/data_science_academia",
     },
     "founded": "2019",
+    "udyam": "UDYAM-TN-02-0166477",   # MSME (Udyam) registration, in the name Data Science Academia since 23 Dec 2026
     "year": dt.date.today().year,
     "formspree": "https://formspree.io/f/xdaypadg",
     # Careers form → Supabase (public anon key, same as assets/js/supabase-client.js; RLS allows insert only)
@@ -215,6 +216,7 @@ def org_ld():
                 "description": SITE["description"],
                 "slogan": SITE["tagline"],
                 "foundingDate": SITE["founded"],
+                "identifier": {"@type": "PropertyValue", "propertyID": "Udyam Registration Number", "value": SITE["udyam"]},
                 "telephone": SITE["phone_intl"],
                 "email": SITE["email"],
                 "priceRange": "₹₹",
@@ -601,7 +603,7 @@ def build_llms_txt() -> None:
     a = SITE["address"]
     L = [f"# {SITE['name']}", "", f"> {SITE['description']}", "",
          f"Address: {a['street']}, {a['locality']}, {a['region']} {a['postal']}, India. Phone/WhatsApp: {SITE['phone']}. "
-         f"Email: {SITE['email']}. Hours: {SITE['hours']}. Founded {SITE['founded']}; MSME registered; NEP 2020-aligned internships and AICTE-aligned FDPs.",
+         f"Email: {SITE['email']}. Hours: {SITE['hours']}. Founded {SITE['founded']}; MSME registered (Udyam Reg. No. {SITE['udyam']}); NEP 2020-aligned internships and AICTE-aligned FDPs.",
          "", "## Key pages", ""]
     for name, path in [("Home", ""), ("All courses", "courses.html"), ("Programmes", "programmes.html"),
                        ("DSA Code Champs (schools, Grades 3-12)", "codechamps.html"), ("Student projects", "projects.html"),

@@ -13,8 +13,8 @@ Short Name      : DSA
 Founded         : 2019 (classes began November 2022)
 Type            : MSME-registered academy; Private Limited incorporation in progress
 Location        : Chennai, Tamil Nadu, India
-Previous Entity : Formerly operated under Sai Chamundeeswari Academy (MSME Registered)
-Registrations   : MSME Registered · NEP 2020-aligned programmes · AICTE-aligned FDPs
+Previous Name   : MSME registration was in the name Sai Chamundeeswari Academy until December 2026
+Registrations   : MSME Registered (Udyam Reg. No. UDYAM-TN-02-0166477) · NEP 2020-aligned programmes · AICTE-aligned FDPs
 Tagline         : "Where Academic Rigour Meets Real-World AI Engineering"
 
 Mission:
