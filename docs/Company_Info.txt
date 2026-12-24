@@ -625,7 +625,8 @@ Q: What is the fee for courses?
 A: Batch fees start from (per month): Foundation ₹4,999; Analytics and
    Power BI ₹5,999; Core ML ₹6,999; Azure and AWS ₹7,999; Advanced AI ₹9,999.
    Class days depend on the batch (weekdays or weekends). A free demo class
-   can be booked before joining. These fees are not for one-to-one training.
+   (45 minutes, Google Meet, Monday to Friday, 10:00 am to 4:45 pm IST, one
+   person or a group) can be booked at datascienceacademia.in/book-demo.html. These fees are not for one-to-one training.
    One-to-one training and programmes are quoted separately. Contact us at +91 91764 98814 or
    info@datascienceacademia.in for current pricing and batch details.
 

@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+{% block title %}Book a Free Demo Class | Data Science Academia, Chennai{% endblock %}
+{% block description %}Book a free 45-minute live demo class on Google Meet: Python, SQL, Power BI, machine learning, cloud or AI. Pick a weekday slot, alone or with a group.{% endblock %}
+{% block og_title %}Book a Free Demo Class: 45 Minutes, Live on Google Meet{% endblock %}
+{% block body_class %}page-demo{% endblock %}
+
+{# Slots and dates are checked again by the database: keep SLOTS and DAYS_AHEAD the same as docs/private/sql/demo-booking.sql #}
+{% set slots = ['10:00', '10:45', '11:30', '12:15', '13:45', '14:30', '15:15', '16:00'] %}
+{% set faqs = [
+  ('Is the demo class really free?', 'Yes. There is no payment and no commitment to join.'),
+  ('Can I book for a group?', 'Yes. Choose "A group" and tell us how many of you are coming, up to 30. One person books for everyone, and the slot is only for your group.'),
+  ('How do I join?', 'On Google Meet, from a laptop or phone. We send the link to your WhatsApp or email before the class.'),
+  ('What if none of the times suit me?', 'Message us on WhatsApp at ' ~ site.phone ~ ' and we will try to find another time.'),
+  ('How do I change or cancel my slot?', 'Send us a WhatsApp message with your name and the time you booked. We will move or cancel it for you.')
+] %}
+
+{% block head_extra %}
+<style>
+.demo-wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:2.5rem;align-items:start}
+.page-demo .page-hero-sub{text-wrap:balance}
+.demo-step{border:0;padding:0;margin:0 0 2rem;min-width:0}
+.demo-step legend{display:flex;align-items:center;gap:.7rem;font-family:var(--fd);font-size:1.15rem;font-weight:600;color:var(--cream);margin-bottom:.9rem;padding:0}
+.demo-num{display:inline-grid;place-items:center;width:1.85rem;height:1.85rem;border-radius:50%;background:var(--t-teal);border:1px solid var(--b-teal);color:var(--teal);font-size:.85rem;font-weight:600;flex-shrink:0}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.opt-in{display:block;height:100%;padding:.85rem 1rem;border:1px solid var(--border2);border-radius:10px;background:var(--card);transition:border-color .2s,background .2s}
+.opt-in b{display:block;font-size:.93rem;font-weight:600;color:var(--cream)}
+.opt-in small{display:block;font-size:.77rem;color:var(--fog2);line-height:1.5;margin-top:.15rem}
+.opt:hover .opt-in{border-color:var(--teal)}
+.opt input:checked+.opt-in{border-color:var(--teal);background:var(--t-teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.opt input:focus-visible+.opt-in{outline:2px solid var(--teal);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin-top:.9rem}
+.pick{font:inherit;padding:.6rem .3rem;border:1px solid var(--border2);border-radius:9px;background:var(--card);color:var(--cream);cursor:pointer;text-align:center;line-height:1.35;transition:border-color .2s,background .2s}
+.pick b{display:block;font-size:.92rem;font-weight:600}
+.pick small{font-size:.72rem;color:var(--fog2)}
+.pick:hover:not(:disabled){border-color:var(--teal)}
+.pick[aria-pressed="true"]{border-color:var(--teal);background:var(--t-teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.pick:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+.pick:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.demo-hint{font-size:.82rem;color:var(--fog2);margin-top:.7rem}
+.demo-panel .req{color:var(--champ);margin-left:.15rem}
+.demo-panel .consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.84rem;color:var(--fog);line-height:1.6;cursor:pointer}
+.demo-panel .consent input{margin-top:.3rem;width:1.05rem;height:1.05rem;flex-shrink:0;accent-color:var(--teal)}
+.demo-panel .consent a{color:var(--champ2)}
+.demo-panel .btn-block{margin-top:1rem}
+.demo-sum{padding:.85rem 1rem;border-radius:10px;background:var(--t-teal);border:1px solid var(--b-teal);font-size:.9rem;color:var(--cream);margin-bottom:1rem}
+.demo-ok{text-align:center;padding:2rem .5rem}
+.demo-ok:focus{outline:none}
+.demo-ok p{color:var(--fog);max-width:470px;margin:0 auto 1.25rem;line-height:1.75;font-size:.95rem}
+.demo-ok .demo-when{font-family:var(--fd);font-size:1.3rem;font-weight:600;color:var(--teal)}
+.demo-ok-ico{font-size:2.8rem;line-height:1;margin-bottom:1rem;color:var(--teal)}
+.demo-side .check-list{margin-top:.9rem}
+.demo-side .info-card+.info-card{margin-top:1.25rem}
+@media (max-width:960px){.demo-wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.opt-grid{grid-template-columns:1fr}.days{grid-template-columns:repeat(3,1fr)}.times{grid-template-columns:1fr 1fr}.demo-panel{padding:1.35rem 1.1rem}}
+</style>
+{% endblock %}
+
+{% block jsonld %}
+{{ jsonld(breadcrumb_ld([('Home',''),('Book a free demo class',None)])) }}
+{% set ns = namespace(q=[]) %}{% for q, a in faqs %}{% set ns.q = ns.q + [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}] %}{% endfor %}
+{{ jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ns.q}) }}
+{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="{{ rel or "./" }}">Home</a></li><li aria-current="page">Book a free demo</li></ol></nav>
+    <div class="eyebrow">Free demo class</div>
+    <h1 class="sh sh-lg" id="page-title">See how we teach <em>before you join</em></h1>
+    <p class="page-hero-sub">Spend 45 minutes with us, live on Google Meet. Choose what you want to learn, pick a time that suits you, and come alone or with a group.</p>
+    <div class="hero-badges">
+      <span class="badge badge-teal">Free</span><span class="badge badge-cream">45 minutes</span><span class="badge badge-cream">Google Meet</span><span class="badge">Monday to Friday</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm" aria-label="Book your demo class">
+  <div class="container demo-wrap">
+    <div class="form-panel demo-panel">
+      <form id="demo-form" novalidate aria-label="Demo class booking form">
+        <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <fieldset class="demo-step">
+          <legend><span class="demo-num" aria-hidden="true">1</span> What would you like to learn?</legend>
+          <div class="opt-grid">
+            {% for id, name, sub in [
+              ('foundation', 'Foundation', 'Python, SQL, R'),
+              ('analytics', 'Analytics', 'Data Visualization, Excel, Tableau'),
+              ('core-ml', 'Core ML', 'Machine Learning, NLP, Feature Engineering'),
+              ('cloud-bi', 'Cloud &amp; BI', 'Power BI, Azure, AWS'),
+              ('advanced-ai', 'Advanced AI', 'Deep Learning, Computer Vision, LLMs, Generative AI, RL, MLOps'),
+              ('not-sure', 'Not sure yet', 'We will help you choose')] %}
+            <label class="opt"><input type="radio" name="group" value="{{ id }}"><span class="opt-in"><b>{{ name | safe }}</b><small>{{ sub }}</small></span></label>
+            {% endfor %}
+          </div>
+          <p class="field-err" id="derr-group">Please choose a course group.</p>
+        </fieldset>
+
+        <fieldset class="demo-step">
+          <legend><span class="demo-num" aria-hidden="true">2</span> Pick a day and time</legend>
+          <div class="days" id="d-days" role="group" aria-label="Day"></div>
+          <div class="times" id="d-times" role="group" aria-label="Start time"></div>
+          <p class="demo-hint" id="d-hint">Loading the free slots…</p>
+          <p class="field-err" id="derr-slot">Please pick a day and a time.</p>
+        </fieldset>
+
+        <fieldset class="demo-step">
+          <legend><span class="demo-num" aria-hidden="true">3</span> Who is coming?</legend>
+          <div class="opt-grid">
+            <label class="opt"><input type="radio" name="kind" value="one" checked><span class="opt-in"><b>Just me</b><small>A one-to-one demo</small></span></label>
+            <label class="opt"><input type="radio" name="kind" value="group"><span class="opt-in"><b>A group</b><small>Friends, classmates or colleagues</small></span></label>
+          </div>
+          <div class="form-group hidden" id="d-size-wrap" style="margin-top:1rem;max-width:220px">
+            <label class="label" for="d-size">How many of you?</label>
+            <input class="input" type="number" id="d-size" min="2" max="30" value="2" inputmode="numeric" data-err="derr-size">
+            <p class="field-err" id="derr-size">Please enter a number from 2 to 30.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="demo-step" style="margin-bottom:0">
+          <legend><span class="demo-num" aria-hidden="true">4</span> Your details</legend>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label" for="d-name">Full name<span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="d-name" required maxlength="120" autocomplete="name" data-err="derr-name">
+              <p class="field-err" id="derr-name">Please enter your full name.</p>
+            </div>
+            <div class="form-group">
+              <label class="label" for="d-phone">WhatsApp number<span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="tel" id="d-phone" required maxlength="18" placeholder="+91 9XXXX XXXXX" autocomplete="tel" inputmode="tel" data-err="derr-phone">
+              <p class="field-err" id="derr-phone">Please enter a valid phone number (10–15 digits).</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label" for="d-email">Email<span class="req" aria-hidden="true">*</span></label>
+            <input class="input" type="email" id="d-email" required maxlength="160" autocomplete="email" data-err="derr-email">
+            <p class="field-err" id="derr-email">Please enter a valid email address.</p>
+          </div>
+          <div class="form-group">
+            <label class="label" for="d-note">Anything we should know? <span class="muted">(optional)</span></label>
+            <textarea class="input" id="d-note" rows="3" maxlength="1000" placeholder="Your background, your goal or a topic you'd like to see"></textarea>
+          </div>
+          <label class="consent"><input type="checkbox" id="d-consent" data-err="derr-consent"><span>I agree that Data Science Academia may use these details to arrange my demo class and follow up about it, as described in the <a href="{{ rel }}privacy.html">privacy policy</a>.</span></label>
+          <p class="field-err" id="derr-consent">Please tick the box so we can contact you about the class.</p>
+          <div class="demo-sum hidden" id="d-sum" style="margin-top:1.1rem" aria-live="polite"></div>
+          <div class="alert alert-error hidden" id="d-error" role="alert" tabindex="-1" style="margin-top:1rem"></div>
+          <button class="btn btn-primary btn-block" type="submit" id="d-submit">Book my free demo <span class="arr">&rarr;</span></button>
+        </fieldset>
+      </form>
+
+      <div class="demo-ok hidden" id="demo-ok" tabindex="-1" aria-live="polite">
+        <div class="demo-ok-ico" aria-hidden="true">✅</div>
+        <h2 class="sh sh-sm">Your demo is <em>booked</em></h2>
+        <p class="demo-when" id="d-when"></p>
+        <p>Your slot is reserved. Send us a quick WhatsApp message now, and we'll reply there with your Google Meet link before the class.</p>
+        <div class="row" style="justify-content:center">
+          <a class="btn btn-primary" id="d-wa" href="{{ site.whatsapp }}" target="_blank" rel="noopener">Get my link on WhatsApp</a>
+          <a class="btn btn-outline" id="d-cal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="demo-side" aria-label="About the demo class">
+      <div class="info-card">
+        <span class="icon-box lg teal" aria-hidden="true">🎥</span>
+        <div class="info-title">What happens in the demo</div>
+        <ul class="check-list">
+          <li>We ask about your background and your goal</li>
+          <li>You see a short topic taught live</li>
+          <li>We show you the projects you would build</li>
+          <li>You ask anything, including batch days and fees</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <div class="info-title">No time that suits you?</div>
+        <p class="info-note" style="margin:.5rem 0 1rem">Tell us when you're free and we'll try to find a slot.</p>
+        <a class="btn btn-wa btn-block" href="{{ site.whatsapp }}?text={{ "Hello DSA, I'd like a free demo class, but the times on the website don't suit me." | urlencode }}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="faq-title">
+  <div class="container" style="max-width:860px">
+    <div class="section-head center"><div class="eyebrow center">Good to know</div><h2 class="sh" id="faq-title">Questions about <em>the demo</em></h2></div>
+    {% for q, a in faqs %}<details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><div class="faq-a">{{ a }}</div></details>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var URL_ = {{ site.supabase_url | tojson }}, KEY = {{ site.supabase_anon | tojson }}, WA = {{ site.whatsapp | tojson }};
+  var SLOTS = {{ slots | tojson }}, DAYS_AHEAD = 21;
+  var GROUPS = { 'foundation': 'Foundation (Python, SQL, R)', 'analytics': 'Analytics', 'core-ml': 'Core ML', 'cloud-bi': 'Cloud & BI', 'advanced-ai': 'Advanced AI', 'not-sure': 'Not sure yet' };
+  var COURSES = { {% for id, c in courses.items() %}{{ id | tojson }}: [{{ c.cat_slug | tojson }}, {{ c.title | tojson }}]{% if not loop.last %}, {% endif %}{% endfor %} };
+  var DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('demo-form'), day = null, time = null, taken = {}, ready = false, course = '';
+  function clean(x) { return x.replace(/\u2060/g, '').replace(/\u00a0/g, ' ').trim(); }
+  function t12(t) { var h = +t.slice(0, 2); return (h % 12 || 12) + t.slice(2) + (h < 12 ? ' am' : ' pm'); }
+  function dObj(s) { return new Date(s + 'T00:00:00Z'); }
+  function dLong(s) { var d = dObj(s); return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MN[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+  function isOff(d, t) { return taken[d + ' all'] || taken[d + ' ' + t]; }
+  function full(d) { return SLOTS.every(function (t) { return isOff(d, t); }); }
+
+  /* the next weekdays, counted in Indian time wherever the visitor is */
+  var days = [], base = new Date(Date.now() + 5.5 * 3600e3); base.setUTCHours(0, 0, 0, 0);
+  for (var i = 1; i <= DAYS_AHEAD; i++) { var x = new Date(base.getTime() + i * 864e5); if (x.getUTCDay() % 6) days.push(x.toISOString().slice(0, 10)); }
+
+  function draw() {
+    $('d-days').innerHTML = days.map(function (d) {
+      var o = dObj(d);
+      return '<button type="button" class="pick" data-d="' + d + '" aria-pressed="' + (d === day) + '"' + (!ready || full(d) ? ' disabled' : '') + ' aria-label="' + dLong(d) + '"><small>' + DN[o.getUTCDay()] + '</small><b>' + o.getUTCDate() + ' ' + MN[o.getUTCMonth()] + '</b></button>';
+    }).join('');
+    $('d-times').innerHTML = day ? SLOTS.map(function (t) {
+      return '<button type="button" class="pick" data-t="' + t + '" aria-pressed="' + (t === time) + '"' + (isOff(day, t) ? ' disabled' : '') + '><b>' + t12(t) + '</b></button>';
+    }).join('') : '';
+    if (ready) $('d-hint').textContent = day ? 'Each demo is 45 minutes. All times are Indian time (IST).' : 'Choose a day to see its free times.';
+    var s = $('d-sum'); s.classList.toggle('hidden', !(day && time));
+    if (day && time) s.textContent = 'Your slot: ' + dLong(day) + ', ' + t12(time) + ' IST, on Google Meet';
+  }
+  function load() {
+    return fetch(URL_ + '/rest/v1/rpc/demo_taken_slots', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rows) {
+        taken = {}; rows.forEach(function (r) { taken[r.slot_date + ' ' + r.slot_time] = 1; });
+        ready = true; if (day && full(day)) day = null; if (!day || (time && isOff(day, time))) time = null; draw();
+      })
+      .catch(function () { ready = false; draw(); $('d-hint').innerHTML = 'The calendar could not load. Please refresh the page, or <a href="' + WA + '" target="_blank" rel="noopener">book on WhatsApp</a>.'; });
+  }
+  function keepFocus(sel) { var b = document.querySelector(sel); if (b) b.focus({ preventScroll: true }); }
+  $('d-days').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; day = b.getAttribute('data-d'); if (time && isOff(day, time)) time = null; draw(); keepFocus('[data-d="' + day + '"]'); });
+  $('d-times').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; time = b.getAttribute('data-t'); $('derr-slot').classList.remove('show'); draw(); keepFocus('[data-t="' + time + '"]'); });
+
+  function val(n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; }
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'kind') $('d-size-wrap').classList.toggle('hidden', val('kind') !== 'group');
+    if (e.target.name === 'group') { $('derr-group').classList.remove('show'); if (course && COURSES[course][0] !== val('group')) course = ''; }
+  });
+  /* links from course pages: book-demo.html?course=power-bi */
+  var q = (new URLSearchParams(location.search).get('course') || '').replace(/[^a-z0-9-]/g, '');
+  if (Object.prototype.hasOwnProperty.call(COURSES, q)) { course = q; var r0 = form.querySelector('input[name="group"][value="' + COURSES[q][0] + '"]'); if (r0) r0.checked = true; }
+
+  function mark(el, ok) { $(el.getAttribute('data-err')).classList.toggle('show', !ok); el.classList.toggle('invalid', !ok); el.setAttribute('aria-invalid', String(!ok)); return ok; }
+  function check() {
+    var digits = $('d-phone').value.replace(/\D/g, ''), n = +$('d-size').value, g = !!val('group'), s = !!(day && time);
+    $('derr-group').classList.toggle('show', !g); $('derr-slot').classList.toggle('show', !s);
+    var list = [
+      mark($('d-size'), val('kind') !== 'group' || (n >= 2 && n <= 30 && n % 1 === 0)),
+      mark($('d-name'), $('d-name').value.trim().length >= 2),
+      mark($('d-phone'), /^[+]?[\d\s\-]+$/.test($('d-phone').value.trim()) && digits.length >= 10 && digits.length <= 15),
+      mark($('d-email'), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('d-email').value.trim())),
+      mark($('d-consent'), $('d-consent').checked)];
+    return g && s && list.every(Boolean);
+  }
+  function fail(m) { var b = $('d-error'); b.textContent = m; b.classList.remove('hidden'); b.focus(); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('d-error').classList.add('hidden');
+    if (form.elements.website.value) return;
+    if (!check()) { var f = form.querySelector('.field-err.show'); if (f) (f.closest('.form-group') || f.closest('fieldset')).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    var btn = $('d-submit'), label = btn.innerHTML, kind = val('kind'), group = val('group');
+    var size = kind === 'group' ? +$('d-size').value : 1, name = clean($('d-name').value), title = course ? clean(COURSES[course][1]) : '';
+    btn.disabled = true; btn.textContent = 'Booking…';
+    fetch(URL_ + '/rest/v1/rpc/book_demo', {
+      method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_date: day, p_time: time, p_group: group, p_course: title, p_kind: kind, p_size: size, p_name: name,
+        p_email: clean($('d-email').value), p_phone: clean($('d-phone').value), p_note: clean($('d-note').value), p_consent: true })
+    }).then(function (r) {
+      if (r.ok) return;
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        var er = new Error(j.code === 'P0001' ? j.message : 'Sorry, the booking did not go through. Please try again, or message us on WhatsApp.');
+        throw er;
+      });
+    }).then(function () {
+      var when = dLong(day) + ', ' + t12(time) + ' IST', topic = title || GROUPS[group];
+      $('d-when').textContent = when;
+      $('d-wa').href = WA + '?text=' + encodeURIComponent('Hello DSA, I have booked a free demo class.\nName: ' + name + '\nTime: ' + when + '\nTopic: ' + topic + (kind === 'group' ? '\nGroup of ' + size : '') + '\nPlease send me the Google Meet link.');
+      var st = new Date(day + 'T' + time + ':00+05:30'), z = function (d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ''); };
+      $('d-cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Free demo class: Data Science Academia') + '&dates=' + z(st) + '/' + z(new Date(st.getTime() + 45 * 6e4)) + '&details=' + encodeURIComponent('Topic: ' + topic + '. The Google Meet link comes to you on WhatsApp or email.');
+      if (window.gtag) window.gtag('event', 'generate_lead', { form: 'demo', interest: title || group });
+      form.classList.add('hidden'); $('demo-ok').classList.remove('hidden'); $('demo-ok').focus(); $('demo-ok').scrollIntoView({ block: 'center' });
+    }).catch(function (er) { fail(er instanceof TypeError ? 'No connection. Please check your internet and try again.' : er.message); return load(); })
+      .then(function () { btn.disabled = false; btn.innerHTML = label; });
+  });
+  draw(); load();
+})();
+</script>
+{% endblock %}

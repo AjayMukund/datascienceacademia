@@ -103,8 +103,8 @@ def course_faqs(c: dict, rel: str) -> list[dict]:
     faqs.append({"q": "What are the fees, and when does the next batch start?",
                  "a": f"Batch fees for the {t} course start from ₹{fee(c):,} a month. "
                       f"One-to-one training is quoted separately. {_contact(rel)} for batch days, "
-                      "timings and the next start date — we reply within one business day. You can also book a free, "
-                      "no-commitment demo class."})
+                      "timings and the next start date — we reply within one business day. You can also "
+                      f"<a href=\"{rel}book-demo.html?course={c['id']}\">book a free demo class</a> first."})
     return faqs
 
 

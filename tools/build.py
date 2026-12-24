@@ -476,7 +476,7 @@ def build_pages() -> None:
             "codechamps.html": ("monthly", "0.8"), "about.html": ("monthly", "0.8"), "contact.html": ("monthly", "0.7"),
             "projects.html": ("monthly", "0.7"), "testimonials.html": ("monthly", "0.7"), "blog.html": ("weekly", "0.8"),
             "privacy.html": ("yearly", "0.3"), "delete-account.html": ("yearly", "0.2"), "games-privacy.html": ("yearly", "0.2"), "terms.html": ("yearly", "0.3"), "ml-internship.html": ("weekly", "0.8"),
-            "careers.html": ("weekly", "0.6")}
+            "careers.html": ("weekly", "0.6"), "book-demo.html": ("weekly", "0.8")}
     for page in sorted((SRC / "pages").glob("*.html")):
         name = page.name
         cf, pr = freq.get(name, (None if name == "404.html" else "monthly", "0.5"))

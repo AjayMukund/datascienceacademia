@@ -133,6 +133,7 @@
     </div>
     <div class="row">
       <a class="btn btn-primary" href="{{ enquire_url }}">Enrol / enquire <span class="arr">&rarr;</span></a>
+      <a class="btn btn-outline" href="{{ rel }}book-demo.html?course={{ course.id }}">Book a free demo</a>
       <a class="btn btn-ghost" href="#syllabus">View the week-by-week syllabus</a>
     </div>
   </div>
@@ -354,7 +355,7 @@
         <div class="info-actions">
           <a class="btn btn-primary btn-block" href="{{ enquire_url }}">Enrol / enquire <span class="arr">&rarr;</span></a>
           <a class="btn btn-wa btn-block" href="{{ wa_url }}" target="_blank" rel="noopener">Chat on WhatsApp</a>
-          <a class="btn btn-outline btn-block" href="{{ rel }}courses.html">&larr; All courses</a>
+          <a class="btn btn-outline btn-block" href="{{ rel }}book-demo.html?course={{ course.id }}">Book a free demo</a>
         </div>
       </div>
     </aside>
@@ -368,9 +369,10 @@
     <div class="cta-banner" data-r>
       <div class="eyebrow center">Enrol now</div>
       <h2 class="cta-title" id="cta-title">Start <em>{{ course.title }}</em> with Data Science Academia</h2>
-      <p class="cta-text">Tell us about your background and goals and we'll confirm batch timings, fees and the right starting point — in Chennai or online. Book a free, no-commitment trial session; we reply within one business day.</p>
+      <p class="cta-text">Tell us about your background and goals and we'll confirm batch timings, fees and the right starting point — in Chennai or online. Book a free, no-commitment demo class; we reply within one business day.</p>
       <div class="cta-actions">
         <a class="btn btn-primary btn-lg" href="{{ enquire_url }}">Enrol / enquire <span class="arr">&rarr;</span></a>
+        <a class="btn btn-outline btn-lg" href="{{ rel }}book-demo.html?course={{ course.id }}">Book a free demo</a>
         <a class="btn btn-wa btn-lg" href="{{ wa_url }}" target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
       <p class="cta-note">{{ site.phone }} &middot; {{ site.email }} &middot; {{ site.hours }}</p>

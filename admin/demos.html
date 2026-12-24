@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Classes — Admin — Data Science Academia</title>
+<link rel="icon" href="../favicon.ico?v=f34159f6" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png?v=f34159f6">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/favicon-192.png?v=f34159f6">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png?v=f34159f6">
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#F6F3EC">
+<link rel="stylesheet" href="../assets/css/portal.css?v=7c31615e">
+</head>
+<body>
+<div class="cur" id="cur"></div><canvas id="fluid-canvas"></canvas>
+<div class="portal-body">
+<aside class="portal-sidebar" id="sidebar">
+  <div class="sidebar-brand"><a href="../"><img class="sidebar-logo" src="../assets/brand/logo-h-dark-48.webp" srcset="../assets/brand/logo-h-dark-48.webp 1x, ../assets/brand/logo-h-dark-96.webp 2x" width="216" height="40" alt="Data Science Academia" decoding="async"><div class="sidebar-brand-sub">Admin Panel</div></a></div>
+  <nav class="portal-nav">
+    <div class="portal-nav-section">Overview</div>
+    <a href="dashboard.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> Dashboard</a>
+    <a href="analytics.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span> Analytics</a>
+    <div class="portal-nav-section">Management</div>
+    <a href="students.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Students</a>
+    <a href="courses.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Courses</a>
+    <a href="batches.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span> Batches</a>
+    <a href="attendance.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span> Attendance</a>
+    <a href="materials.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg></span> Materials</a>
+    <a href="careers.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span> Careers</a>
+    <a href="demos.html" class="active"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span> Demo Classes</a>
+    <a href="content.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></span> Upload Content</a>
+    <div class="portal-nav-section">Communication</div>
+    <a href="announcements.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span> Announcements</a>
+    <a href="certificates.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span> Certificates</a>
+    <div class="portal-nav-section">Account</div>
+    <a href="profile.html"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> My Profile</a>
+    <div class="portal-nav-section">Site</div>
+    <a href="../" target="_blank"><span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> View Website</a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="sidebar-user-info"><div class="sidebar-avatar portal-avatar">A</div><div><div class="sidebar-user-name portal-username">Loading…</div><div class="sidebar-user-role portal-role">Administrator</div></div></div>
+    <button class="portal-logout">→ Sign Out</button>
+  </div>
+</aside>
+<main class="portal-main">
+  <div class="portal-topbar">
+    <div><div class="portal-page-title">Demo Classes</div><div class="portal-page-sub">Free demo bookings from the website. All times are Indian time</div></div>
+    <button class="portal-mob-tog" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+  </div>
+
+  <div class="ja-chips" id="chips"></div>
+
+  <section class="editor-card"><div id="list"><div class="ja-empty">Loading…</div></div></section>
+
+  <section class="editor-card">
+    <h3 class="dm-h">Days or times you are not available</h3>
+    <p class="ja-sub" style="white-space:normal;margin-bottom:.9rem">Blocked slots can't be booked on the website. Bookings already made on that day stay: message those people yourself.</p>
+    <div class="ja-act">
+      <input class="fi dm-w" type="date" id="b-date" aria-label="Date to block">
+      <select class="fi dm-w" id="b-time" aria-label="Time to block"><option value="">Whole day</option></select>
+      <input class="fi" id="b-reason" maxlength="120" placeholder="Reason (only you see this)" style="flex:1;min-width:180px">
+      <button class="portal-btn" onclick="addBlock()">Block</button>
+    </div>
+    <div id="blocks" style="margin-top:1rem"></div>
+  </section>
+</main>
+</div>
+
+<style>
+.ja-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.ja-chip{font-family:var(--fb);font-size:.78rem;padding:.35rem .8rem;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--fog);cursor:pointer}
+.ja-chip b{color:var(--cream);margin-left:.3rem}
+.ja-chip.on{border-color:var(--champ);color:var(--champ)}
+.ja-filters{display:grid;grid-template-columns:1.2fr 1fr 1.6fr;gap:.75rem;margin-bottom:1rem}
+.ja-filters .fi{font-size:.85rem}
+@media(max-width:800px){.ja-filters{grid-template-columns:1fr}}
+.ja-empty{color:var(--fog2);text-align:center;padding:2rem;font-size:.9rem;font-family:var(--fb)}
+.ja-item{border:1px solid var(--border);border-radius:.6rem;margin-bottom:.6rem;overflow:hidden}
+.ja-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) auto auto;gap:.9rem;align-items:center;padding:.8rem 1rem;cursor:pointer;font-family:var(--fb)}
+.ja-row:hover{background:var(--card)}
+.ja-name{font-size:.92rem;color:var(--cream);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ja-sub{font-size:.75rem;color:var(--fog2);margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ja-date{font-size:.75rem;color:var(--fog2);white-space:nowrap}
+.ja-st{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.st-new{color:var(--teal)}.st-shortlisted{color:var(--champ)}.st-interview{color:#2E6FB0}.st-offer{color:#7a4fb5}
+.st-hired{color:#2E7D32}.st-rejected{color:var(--red)}.st-on_hold{color:var(--fog2)}
+@media(max-width:700px){.ja-row{grid-template-columns:1fr auto}.ja-row .ja-date,.ja-row .ja-role{display:none}}
+.ja-detail{display:none;border-top:1px solid var(--border);padding:1rem 1.1rem;font-family:var(--fb)}
+.ja-item.open .ja-detail{display:block}
+.ja-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem 1.2rem;margin-bottom:1rem}
+@media(max-width:800px){.ja-grid{grid-template-columns:1fr 1fr}}
+.ja-k{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fog2)}
+.ja-v{font-size:.86rem;color:var(--cream);word-break:break-word}
+.ja-v a{color:var(--champ)}
+.ja-msg{white-space:pre-wrap;font-size:.86rem;color:var(--fog);line-height:1.65;background:var(--card);border-radius:.5rem;padding:.8rem 1rem;margin-bottom:1rem}
+.ja-act{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.ja-act select{width:auto;font-size:.82rem;padding:6px 10px}
+.ja-notes{width:100%;min-height:70px;margin:.8rem 0 .5rem;font-size:.85rem}
+.ja-del{color:var(--red)!important;border-color:rgba(179,38,30,.35)!important}
+.ja-saved{font-size:.75rem;color:var(--teal)}
+.st-mixed{color:var(--fog)}
+.ja-count{font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--champ);border:1px solid var(--champ);border-radius:999px;padding:.05rem .45rem;margin-left:.35rem;vertical-align:middle}
+.ja-app{border-top:1px dashed var(--border);padding-top:.9rem;margin-top:.9rem}
+.ja-grid+.ja-app{border-top:0;margin-top:0;padding-top:0}
+.ja-app-h{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;margin-bottom:.6rem;font-size:.9rem;color:var(--cream)}
+.ja-app-h .ja-sub{margin:0}
+.ja-also{font-size:.8rem;color:var(--champ);margin:-.2rem 0 .6rem}
+.dm-h{font-size:1rem;color:var(--cream);margin-bottom:.35rem}
+.dm-day{font-family:var(--fb);font-size:.82rem;font-weight:600;color:var(--champ);margin:1.1rem 0 .5rem}
+.dm-day:first-child{margin-top:0}
+.dm-w{width:auto!important;font-size:.85rem}
+.dm-row{grid-template-columns:90px minmax(0,2fr) minmax(0,2fr) auto!important}
+.dm-t{font-weight:600;color:var(--cream);font-size:.92rem;white-space:nowrap}
+.dm-link{flex:1;min-width:220px;font-size:.85rem}
+.st-booked{color:var(--teal)}.st-confirmed{color:#2E6FB0}.st-completed{color:#2E7D32}.st-no_show{color:var(--red)}.st-cancelled{color:var(--fog2)}
+.dm-bl{display:inline-flex;gap:.6rem;align-items:center;font-family:var(--fb);font-size:.8rem;color:var(--fog);border:1px solid var(--border);border-radius:999px;padding:.3rem .8rem;margin:0 .4rem .4rem 0}
+.dm-bl button{background:none;border:0;color:var(--red);cursor:pointer;font-size:.78rem}
+@media(max-width:700px){.dm-row{grid-template-columns:80px 1fr auto!important}.dm-row .dm-topic{display:none}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/supabase-client.js"></script>
+<script src="../assets/js/auth-guard.js"></script>
+<script src="../assets/js/portal.js"></script>
+<script src="../assets/js/script.js"></script>
+<script>
+const STATUS = { booked: 'New', confirmed: 'Link sent', completed: 'Completed', no_show: 'Did not come', cancelled: 'Cancelled' };
+const GROUPS = { foundation: 'Foundation', analytics: 'Analytics', 'core-ml': 'Core ML', 'cloud-bi': 'Cloud & BI', 'advanced-ai': 'Advanced AI', 'not-sure': 'Not sure yet' };
+const SLOTS = ['10:00', '10:45', '11:30', '12:15', '13:45', '14:30', '15:15', '16:00'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t12 = t => (+t.slice(0, 2) % 12 || 12) + t.slice(2) + (+t.slice(0, 2) < 12 ? ' am' : ' pm');
+const dayName = (d, o = { weekday: 'long', day: 'numeric', month: 'long' }) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { ...o, timeZone: 'UTC' });
+const today = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+const waNum = p => p.replace(/\D/g, '').replace(/^0+/, '').replace(/^(?=\d{10}$)/, '91');
+let rows = [], blocks = [], view = 'upcoming';
+
+$('b-time').innerHTML += SLOTS.map(t => `<option value="${t}">${t12(t)}</option>`).join('');
+$('b-date').min = today();
+
+document.addEventListener('portal:ready', load);
+async function load() {
+  const [a, b] = await Promise.all([
+    supa.from('demo_bookings').select('*').order('demo_date').order('demo_time'),
+    supa.from('demo_blocks').select('*').gte('block_date', today()).order('block_date')]);
+  const error = a.error || b.error;
+  if (error) {
+    $('list').innerHTML = `<div class="auth-error" style="display:block">${esc(error.message)}${/relation|does not exist|schema cache/.test(error.message) ? ' — run docs/private/sql/demo-booking.sql in Supabase first.' : ''}</div>`;
+    return;
+  }
+  rows = a.data || []; blocks = b.data || [];
+  render(); renderBlocks();
+}
+const VIEWS = {
+  upcoming: ['Upcoming', r => r.demo_date >= today() && ['booked', 'confirmed'].includes(r.status)],
+  todo: ['Link to send', r => r.demo_date >= today() && r.status === 'booked'],
+  past: ['Past', r => r.demo_date < today() || ['completed', 'no_show'].includes(r.status)],
+  cancelled: ['Cancelled', r => r.status === 'cancelled'],
+};
+const topic = r => r.course || GROUPS[r.course_group] || r.course_group;
+function waText(r) {
+  return `Hello ${r.full_name}, this is Data Science Academia. Your free demo class (${topic(r)}) is on ${dayName(r.demo_date)} at ${t12(r.demo_time)} IST.` +
+    (r.meet_link ? `\nJoin on Google Meet: ${r.meet_link}` : '') + '\nPlease reply here if you need to change the time.';
+}
+function calUrl(r) {
+  const s = new Date(`${r.demo_date}T${r.demo_time}:00+05:30`), z = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(`DSA demo class: ${topic(r)} (${r.full_name})`) +
+    '&dates=' + z(s) + '/' + z(new Date(+s + 45 * 6e4)) + '&add=' + encodeURIComponent(r.email) + '&details=' + encodeURIComponent('Free demo class with Data Science Academia, on Google Meet.');
+}
+function render() {
+  const open = [...document.querySelectorAll('.ja-item.open')].map(e => e.id);
+  $('chips').innerHTML = Object.entries(VIEWS).map(([k, [n, f]]) => `<button class="ja-chip${view === k ? ' on' : ''}" data-v="${k}">${n}<b>${rows.filter(f).length}</b></button>`).join('');
+  let list = rows.filter(VIEWS[view][1]);
+  if (view === 'past') list = list.slice().reverse();
+  if (!list.length) { $('list').innerHTML = `<div class="ja-empty">${rows.length ? 'Nothing here.' : 'No demo bookings yet. They appear here as soon as someone books on the website.'}</div>`; return; }
+  let last = '';
+  $('list').innerHTML = list.map(r => {
+    const h = r.demo_date !== last ? `<div class="dm-day">${dayName(r.demo_date)}${r.demo_date === today() ? ' · today' : ''}</div>` : '';
+    last = r.demo_date;
+    return h + `<div class="ja-item" id="it-${r.id}">
+      <div class="ja-row dm-row" onclick="this.parentNode.classList.toggle('open')">
+        <span class="dm-t">${t12(r.demo_time)}</span>
+        <div><div class="ja-name">${esc(r.full_name)}</div><div class="ja-sub">${r.kind === 'group' ? 'Group of ' + r.group_size : 'One-to-one'}</div></div>
+        <div class="ja-sub dm-topic" style="color:var(--fog)">${esc(topic(r))}</div>
+        <span class="ja-st st-${r.status}">${STATUS[r.status]}</span>
+      </div>
+      <div class="ja-detail">
+        <div class="ja-grid">
+          <div><div class="ja-k">WhatsApp</div><div class="ja-v"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></div></div>
+          <div><div class="ja-k">Email</div><div class="ja-v"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></div></div>
+          <div><div class="ja-k">Interested in</div><div class="ja-v">${esc(GROUPS[r.course_group])}${r.course ? ' · ' + esc(r.course) : ''}</div></div>
+        </div>
+        ${r.note ? `<div class="ja-msg">${esc(r.note)}</div>` : ''}
+        <div class="ja-act" style="margin-bottom:.7rem">
+          <a class="portal-btn-ghost" href="${esc(calUrl(r))}" target="_blank" rel="noopener">1. Create the Meet in Google Calendar</a>
+          <input class="fi dm-link" id="m-${r.id}" value="${esc(r.meet_link || '')}" placeholder="2. Paste the Google Meet link here" aria-label="Google Meet link">
+          <button class="portal-btn" onclick="sendLink('${r.id}')">3. Send on WhatsApp</button>
+        </div>
+        <textarea class="fi ja-notes" id="n-${r.id}" placeholder="Private notes (how the demo went, follow-up…)">${esc(r.admin_notes || '')}</textarea>
+        <div class="ja-act">
+          <button class="portal-btn-ghost" onclick="save('${r.id}', { admin_notes: $('n-${r.id}').value.trim() || null })">Save notes</button>
+          <select class="fi" onchange="save('${r.id}', { status: this.value }, this)" aria-label="Status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${r.status === k ? ' selected' : ''}>${v}</option>`).join('')}</select>
+          <button class="portal-btn-ghost ja-del" onclick="del('${r.id}')">Delete</button>
+          <span class="ja-saved" id="s-${r.id}"></span>
+        </div>
+      </div></div>`;
+  }).join('');
+  open.forEach(id => $(id)?.classList.add('open'));
+}
+$('chips').addEventListener('click', e => { const b = e.target.closest('.ja-chip'); if (b) { view = b.dataset.v; render(); } });
+
+async function save(id, patch, el) {
+  const r = rows.find(x => x.id === id);
+  const { error } = await supa.from('demo_bookings').update({ ...patch, updated_at: new Date().toISOString() }).eq('id', id);
+  if (error) {
+    alert(error.code === '23505' ? 'Someone else has booked that slot since, so this booking can\'t be reopened.' : error.message);
+    if (el) el.value = r.status;
+    return false;
+  }
+  Object.assign(r, patch); render();
+  const s = $('s-' + id); if (s) { s.textContent = 'Saved'; setTimeout(() => { const x = $('s-' + id); if (x) x.textContent = ''; }, 2000); }
+  return true;
+}
+async function sendLink(id) {
+  const r = rows.find(x => x.id === id), v = $('m-' + id).value.trim();
+  if (!/^https:\/\/\S+$/.test(v)) return alert('Please paste the Google Meet link first. It starts with https://');
+  const w = window.open('', '_blank');                       // opened now, so the browser doesn't block it
+  const patch = { meet_link: v }; if (r.status === 'booked') patch.status = 'confirmed';
+  if (await save(id, patch)) { const u = `https://wa.me/${waNum(r.phone)}?text=${encodeURIComponent(waText(r))}`; if (w) w.location = u; else location.href = u; }
+  else if (w) w.close();
+}
+async function del(id) {
+  const r = rows.find(x => x.id === id);
+  if (!confirm(`Delete ${r.full_name}'s booking permanently? To free the slot but keep the record, choose Cancelled instead.`)) return;
+  const { error } = await supa.from('demo_bookings').delete().eq('id', id);
+  if (error) return alert(error.message);
+  rows = rows.filter(x => x.id !== id); render();
+}
+function renderBlocks() {
+  $('blocks').innerHTML = blocks.length ? blocks.map(b => `<span class="dm-bl">${dayName(b.block_date, { weekday: 'short', day: 'numeric', month: 'short' })} · ${b.block_time ? t12(b.block_time) : 'whole day'}${b.reason ? ' · ' + esc(b.reason) : ''}<button onclick="unblock('${b.id}')">Remove</button></span>`).join('') : '<div class="ja-sub">Nothing blocked.</div>';
+}
+async function addBlock() {
+  const d = $('b-date').value, t = $('b-time').value || null;
+  if (!d) return alert('Please choose a date.');
+  const { error } = await supa.from('demo_blocks').insert({ block_date: d, block_time: t, reason: $('b-reason').value.trim() || null });
+  if (error) return alert(error.code === '23505' ? 'That is already blocked.' : error.message);
+  const n = rows.filter(r => r.demo_date === d && (!t || r.demo_time === t) && ['booked', 'confirmed'].includes(r.status)).length;
+  $('b-reason').value = ''; await load();
+  if (n) alert(`Blocked. ${n} demo${n > 1 ? 's are' : ' is'} already booked then: please message them.`);
+}
+async function unblock(id) {
+  const { error } = await supa.from('demo_blocks').delete().eq('id', id);
+  if (error) return alert(error.message);
+  load();
+}
+</script>
+</body></html>
