@@ -8,10 +8,10 @@ Website: https://datascienceacademia.in/
 1. ABOUT THE COMPANY
 --------------------------------------------------------------------------------
 
-Full Name       : Data Science Academia (Data Science Academia Private Limited — incorporation in progress)
+Full Name       : Data Science Academia
 Short Name      : DSA
 Founded         : 2019 (classes began November 2022)
-Type            : MSME-registered academy; Private Limited incorporation in progress
+Type            : MSME-registered academy
 Location        : Chennai, Tamil Nadu, India
 Previous Name   : MSME registration was in the name Sai Chamundeeswari Academy until December 2026
 Registrations   : MSME Registered (Udyam Reg. No. UDYAM-TN-02-0166477) · NEP 2020-aligned programmes · AICTE-aligned FDPs

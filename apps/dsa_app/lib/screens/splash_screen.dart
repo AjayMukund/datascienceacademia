@@ -126,7 +126,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   FadeTransition(
                     opacity: _fade,
                     child: Text(
-                      'Private Limited · Chennai',
+                      'Chennai · Est. 2019',
                       style: GoogleFonts.outfit(
                         color: AppTheme.fog2,
                         fontSize: 12,
