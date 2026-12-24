@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Android Games Privacy Policy | Data Science Academia{% endblock %}
+{% block description %}Privacy policy for the Android games made by Data Science Academia. The games work offline, show no ads and collect no personal data.{% endblock %}
+{% block body_class %}page-privacy{% endblock %}
+
+{% block jsonld %}
+{{ jsonld(breadcrumb_ld([('Home',''),('Android games privacy policy',None)])) }}
+{% endblock %}
+
+{% block head_extra %}
+<style>
+.privacy-body{max-width:760px}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="{{ rel or "./" }}">Home</a></li>
+        <li aria-current="page">Android games privacy policy</li>
+      </ol>
+    </nav>
+    <div class="eyebrow" data-r>Our Android games</div>
+    <h1 class="sh sh-lg" id="page-title" data-r="1">Games privacy <em>policy</em></h1>
+    <p class="page-hero-sub" data-r="2">Our games work offline, show no ads and collect no personal data.</p>
+  </div>
+</section>
+
+<section class="section-sm" aria-label="Android games privacy policy">
+  <div class="container">
+    <div class="prose privacy-body">
+      <p>This policy covers the Android games that {{ site.name }} publishes on Google Play and that link to this page. It applies from 24 December 2026. This website and our student app have a <a href="{{ rel }}privacy.html">separate privacy policy</a>.</p>
+
+      <h2>What we collect</h2>
+      <p>Nothing. The games don't collect or share personal data. They have no accounts, ads or tracking, and they don't ask for permission to use the internet.</p>
+
+      <h2>What stays on your phone</h2>
+      <p>Your progress, scores and settings are saved only on your device. We can't see them. To delete them, use the erase option inside the game or uninstall it.</p>
+
+      <h2>When you leave a game</h2>
+      <p>If you choose to share a result, your phone sends a short text with your score to the app and person you pick. If you tap a link to our website, it opens in your browser, and the website's privacy policy applies there.</p>
+
+      <h2>Google Play</h2>
+      <p>Google may give us general figures about installs and crashes, depending on your phone's settings. Google's own privacy policy covers this.</p>
+
+      <h2>Children</h2>
+      <p>The games are meant for people aged 13 and over. They collect no data from anyone.</p>
+
+      <h2>Changes and questions</h2>
+      <p>If this policy changes, we'll update this page and its date. For any question, email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
