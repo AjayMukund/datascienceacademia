@@ -1,91 +1,95 @@
 {
  "": {
-  "hash": "d9b8fb84878fa3a6",
+  "hash": "86050c3de77b5d6f",
   "date": "2026-12-24"
  },
  "about.html": {
-  "hash": "74702fcb28e9552a",
+  "hash": "d75b5f601f5c634d",
   "date": "2026-12-24"
  },
  "blog.html": {
-  "hash": "24be3bc7ed4b3da5",
-  "date": "2026-12-07"
+  "hash": "cfcd71ff628621d3",
+  "date": "2026-12-24"
  },
  "blog/ai-901-vs-dp-900-vs-az-900.html": {
-  "hash": "fed86defdb721fc9",
-  "date": "2026-12-07"
+  "hash": "bce3251197f586f4",
+  "date": "2026-12-24"
  },
  "blog/aicte-internships-cse-students.html": {
-  "hash": "fc4c549240b1f8cc",
-  "date": "2026-12-07"
+  "hash": "fabebe45b96e9d73",
+  "date": "2026-12-24"
  },
  "blog/aws-vs-azure-for-data-science.html": {
-  "hash": "36e54783a9e17d30",
-  "date": "2026-12-07"
+  "hash": "c50559ede5c1d6c8",
+  "date": "2026-12-24"
  },
  "blog/bias-variance-tradeoff.html": {
-  "hash": "f45c2b821bc6478b",
-  "date": "2026-12-05"
+  "hash": "e7b828220a0cab7e",
+  "date": "2026-12-24"
  },
  "blog/computer-vision-projects-final-year.html": {
-  "hash": "8054a160dd338444",
-  "date": "2026-12-07"
+  "hash": "9aac871b0e354b24",
+  "date": "2026-12-24"
  },
  "blog/data-analyst-vs-data-scientist-india.html": {
-  "hash": "a7099655724118ca",
-  "date": "2026-12-07"
+  "hash": "5664924f8397c8b6",
+  "date": "2026-12-24"
  },
  "blog/data-science-career-india-2025.html": {
   "hash": "fc93939412df9a0a",
   "date": "2026-11-26"
  },
  "blog/data-science-career-india-2026.html": {
-  "hash": "153e19c27833362e",
-  "date": "2026-12-07"
+  "hash": "845cb952632359b2",
+  "date": "2026-12-24"
  },
  "blog/data-science-course-fees-chennai.html": {
-  "hash": "ec77c58f32418592",
+  "hash": "48e3e867efde26c1",
   "date": "2026-12-24"
  },
  "blog/excel-skills-for-data-analyst-jobs.html": {
-  "hash": "c7cb55e6f847d1b7",
-  "date": "2026-12-07"
+  "hash": "99c60cb7575483e5",
+  "date": "2026-12-24"
  },
  "blog/feature-engineering-craft.html": {
-  "hash": "563851525bbefc8c",
-  "date": "2026-12-05"
+  "hash": "18a892cfc34bc909",
+  "date": "2026-12-24"
  },
  "blog/final-year-machine-learning-project.html": {
-  "hash": "d2f8303d459b43b9",
-  "date": "2026-12-05"
+  "hash": "900d29dd29d78037",
+  "date": "2026-12-24"
  },
  "blog/llms-every-data-scientist-needs-to-know.html": {
-  "hash": "dc85e65d053b3564",
-  "date": "2026-12-07"
+  "hash": "a3124b3777f98053",
+  "date": "2026-12-24"
  },
  "blog/power-bi-interview-questions-freshers.html": {
-  "hash": "eccd51769ab1f802",
-  "date": "2026-12-07"
+  "hash": "8d418c88aa2317d7",
+  "date": "2026-12-24"
  },
  "blog/power-bi-vs-tableau.html": {
-  "hash": "e73e2382aad7df9c",
-  "date": "2026-12-07"
+  "hash": "9fc8b5e46ee10d1e",
+  "date": "2026-12-24"
  },
  "blog/python-data-science-roadmap.html": {
-  "hash": "ca776e8afc29271c",
-  "date": "2026-12-07"
+  "hash": "c95d93975cb0067a",
+  "date": "2026-12-24"
  },
  "blog/python-vs-r-for-data-science.html": {
-  "hash": "18321ef784ab19f5",
-  "date": "2026-12-05"
+  "hash": "e38b6699f920e1ce",
+  "date": "2026-12-24"
  },
  "blog/sql-interview-questions-freshers.html": {
-  "hash": "da798e8a19f5c941",
-  "date": "2026-12-07"
+  "hash": "9afbf3d135e8c8b1",
+  "date": "2026-12-24"
  },
  "blog/statistics-still-matters-deep-learning.html": {
-  "hash": "de7ff17d9b5a7df3",
-  "date": "2026-12-07"
+  "hash": "a30216b42fa1065f",
+  "date": "2026-12-24"
+ },
+ "book-demo.html": {
+  "hash": "782ef9e963927061",
+  "date": "2026-12-24"
  },
  "careers.html": {
   "hash": "40233abd3f5d3765",
@@ -160,75 +164,75 @@
   "date": "2026-12-24"
  },
  "courses/aws.html": {
-  "hash": "b3bf8e11523afa3d",
+  "hash": "845a668ee52d21ea",
   "date": "2026-12-24"
  },
  "courses/azure.html": {
-  "hash": "e6842582f2ec20ef",
+  "hash": "c4d7e7484d74dd1f",
   "date": "2026-12-24"
  },
  "courses/computer-vision.html": {
-  "hash": "b99f0a246e19c394",
+  "hash": "8d96bf9102d794ed",
   "date": "2026-12-24"
  },
  "courses/data-visualization.html": {
-  "hash": "becb540a261c7c85",
+  "hash": "ec45b676123bc531",
   "date": "2026-12-24"
  },
  "courses/deep-learning.html": {
-  "hash": "99f13ac5056e4b69",
+  "hash": "9a9ce065174f3ee4",
   "date": "2026-12-24"
  },
  "courses/excel.html": {
-  "hash": "ee3c5fbb191ce5b0",
+  "hash": "7e99ceb0edb92ff9",
   "date": "2026-12-24"
  },
  "courses/feature-engineering.html": {
-  "hash": "c6cf0eab1b59bda1",
+  "hash": "2897c7bf1d450fac",
   "date": "2026-12-24"
  },
  "courses/generative-ai.html": {
-  "hash": "a959a92b64e13e17",
+  "hash": "ec69d20364592f31",
   "date": "2026-12-24"
  },
  "courses/llm.html": {
-  "hash": "0915f720cbdb82a8",
+  "hash": "3c095c8530f62325",
   "date": "2026-12-24"
  },
  "courses/machine-learning.html": {
-  "hash": "226092c9a3bac9d9",
+  "hash": "1e4abca6fd4d155a",
   "date": "2026-12-24"
  },
  "courses/mlops.html": {
-  "hash": "206160ca33ed9b70",
+  "hash": "0f4dcebf4c464386",
   "date": "2026-12-24"
  },
  "courses/nlp.html": {
-  "hash": "a128f5f21bdc2f8c",
+  "hash": "6d8ba2537ca36377",
   "date": "2026-12-24"
  },
  "courses/power-bi.html": {
-  "hash": "bb3a3601fabf0757",
+  "hash": "b379bedd380ee311",
   "date": "2026-12-24"
  },
  "courses/python.html": {
-  "hash": "e6b3bf29b34a0938",
+  "hash": "2c291082d5c8ace5",
   "date": "2026-12-24"
  },
  "courses/r-programming.html": {
-  "hash": "bf462f71efdbf934",
+  "hash": "ce9d205a8d95c6e0",
   "date": "2026-12-24"
  },
  "courses/reinforcement-learning.html": {
-  "hash": "81803e57455b1e07",
+  "hash": "88a06c143cdd81d3",
   "date": "2026-12-24"
  },
  "courses/sql.html": {
-  "hash": "0fd1b26a383230d7",
+  "hash": "15718b6ebad4fc16",
   "date": "2026-12-24"
  },
  "courses/tableau.html": {
-  "hash": "c0215ada94acf515",
+  "hash": "37a4185abada26fa",
   "date": "2026-12-24"
  },
  "delete-account.html": {
@@ -244,8 +248,8 @@
   "date": "2026-11-25"
  },
  "privacy.html": {
-  "hash": "eebbeade038d0933",
-  "date": "2026-12-16"
+  "hash": "9a8d9e68c08b09ae",
+  "date": "2026-12-24"
  },
  "programmes.html": {
   "hash": "dada5f848e2c75c6",
