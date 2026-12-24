@@ -134,14 +134,16 @@ def web_logos() -> dict:
 
 def favicons() -> None:
     mk = icon("icon-dark")                                          # ivory/gold "A" mark on a navy tile
-    tile = lambda s, frac, r: canvas(s, s, NAVY, mk, frac, radius=r)
-    save(tile(32, .84, 6), ICONS / "favicon-32.png")
-    save(tile(192, .74, 36), ICONS / "favicon-192.png")
+    # browser tabs: the designer's navy "A" on a white tile, filling it (owner's choice, Dec 2026; clearer at 16 px)
+    navy_a = icon("icon-light")
+    tab = lambda s: canvas(s * 8, s * 8, (255, 255, 255, 255), navy_a, .97, radius=int(s * 8 * .12)).resize((s, s), Image.LANCZOS)
+    save(tab(32), ICONS / "favicon-32.png")
+    save(tab(192), ICONS / "favicon-192.png")
     save(canvas(180, 180, NAVY, mk, .7), ICONS / "apple-touch-icon.png")         # iOS rounds the corners itself
     for s in (192, 512):                                            # maskable: keep art inside the 80 % safe circle
         save(canvas(s, s, NAVY, mk, .56), ICONS / f"icon-{s}.png")
-    ico = tile(256, .84, 44)
-    ico.save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    ico = [tab(s) for s in (48, 32, 16)]
+    ico[0].save(ROOT / "favicon.ico", sizes=[i.size for i in ico], append_images=ico[1:])
 
 
 APP = ROOT / "apps" / "dsa_app"
