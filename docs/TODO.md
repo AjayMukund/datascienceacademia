@@ -77,6 +77,7 @@ errors. This file tracks what is still worth doing._
   LabelSuite screenshots 2026-12-17. The masters are in exports/tagwright-film/ (git-ignored). The film source is in
   E:\dsa-scratch\tagwright\film (film.html + render.py; uses the owner's AI clips, real app captures and demo QR codes only).
 - ☑ **Chatbase** — `docs/Company_Info.txt` re-uploaded 2026-12-21 (leadership answer checked).
+- ◐ **College MoU (MOU-001)** — draft 1 saved 2026-12-24, on hold; not sent. Details and open decisions in `docs/private/mou/`. ☐ revisit early Feb 2027, after the internship ends.
 - ☐ **App signing key backup** — copy `docs/private/app-signing/` somewhere private (Drive / USB); losing it means no
   more Play updates under the same key. (App builds: GitHub Actions → Build student app; build 8 = Materials screen.)
 
