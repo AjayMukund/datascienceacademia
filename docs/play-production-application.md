@@ -13,8 +13,8 @@ adjust if they differ. Lines marked **[FILL]** need real tester feedback. Don't 
 
 **2. Describe the engagement you received from testers.**
 
-> Our testers were 29 students from our December 2026 internship batch at Data Science Academia, the same students the
-> app is built for. More than 12 opted in on the first day the test went live. They signed in with their existing student
+> We invited 29 students from our December 2026 internship batch at Data Science Academia, the same students the
+> app is built for. At least 12 opted in on the first day the test went live and stayed in. They signed in with their existing student
 > portal accounts and used the app as part of their coursework: reading text lessons with code examples and diagrams,
 > attempting the quizzes at the end of each module, marking lessons complete, tracking progress on the dashboard and
 > browsing the course catalogue. Phone and tablet users both took part (portrait on phones; tablets rotate).
@@ -26,7 +26,9 @@ adjust if they differ. Lines marked **[FILL]** need real tester feedback. Don't 
 
 > We collected feedback through our interns' WhatsApp group, the feedback email shown on the testing page
 > (info@datascienceacademia.in) and direct conversations during internship sessions.
-> **[FILL: 3–5 real points, e.g. "X students reported …", "requests for …", "positive comments on …"]**
+> The main point raised was that interns could not find their class materials in the app. After we added a Materials tab,
+> interns confirmed that they can find them.
+> **[FILL: 1–3 more real points from the replies to the 24 Dec WhatsApp message]**
 
 ---
 
@@ -61,7 +63,9 @@ adjust if they differ. Lines marked **[FILL]** need real tester feedback. Don't 
 > quizzes in full instead of expecting a video for every lesson. We let tablets rotate (phones stay portrait) and
 > centred the layout on wide screens so it reads well on tablets. We also fixed a duplicated label on the Explore
 > screen and corrected the institution name on the profile screen.
-> **[FILL: any change made in response to intern feedback during 11–25 Dec, with build number]**
+> During the test, interns told us they could not find their class materials in the app. We added a Materials tab to the
+> bottom bar and released it to testers in build 10 on 21 December. Interns have since confirmed that they can find
+> their materials.
 
 **2. How did you decide the app is ready for production?**
 
@@ -77,5 +81,6 @@ adjust if they differ. Lines marked **[FILL]** need real tester feedback. Don't 
 
 - [ ] At least 12 testers still opted in (Dashboard tick still green)
 - [ ] Android vitals → no crash clusters (or explain them)
+- [ ] Owner confirms the usage claims in Part 1 Q2 and Part 3 Q2 (which features testers used; phones and tablets)
 - [ ] Every **[FILL]** replaced with real notes
 - [ ] Reviewer account (Demo Student) still works and is enrolled in Python
