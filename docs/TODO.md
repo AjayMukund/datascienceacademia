@@ -74,7 +74,7 @@ errors. This file tracks what is still worth doing._
   localhost:8090, Start/Stop-Demo.bat, guide PDF inside); ☐ owner to copy it to the spare laptop as C:\DSA-Journal-Demo. ☑ Research Assistance reworded 2026-12-16 (guidance, no drafting/impact factor/UGC Care).
 - ☑ **Course fees** live 2026-12-24: starting batch fees per month on all 18 courses (set in `tools/faqs.py`; no hourly rate or course total on the site).
 - ☑ **AI for Your Profession** page live 2026-12-24 (programmes/ai-for-your-profession.html, 9th programme, own picture).
-- ☑ **Tab icon** 2026-12-24: designer's navy A on a white tile (site, portal, HR). ☑ **Demo class booking** live 2026-12-24 (book-demo.html, Admin → Demo Classes; SQL demo-booking.sql run; Mon–Fri, 8 slots, no 1:00 pm). ☐ owner to block 25 Dec, 1 Jan and other days off; ☑ test booking checked end to end by owner 2026-12-24.
+- ☑ **Tab icon** 2026-12-24: designer's navy A on a white tile (site, portal, HR). ☑ **Demo class booking** live 2026-12-24 (book-demo.html, Admin → Demo Classes; SQL demo-booking.sql run; Mon–Fri, 8 slots, no 1:00 pm). ☑ 25 Dec, 29 Dec and 1 Jan blocked (by SQL; checked live); ☐ find out why Block on Admin → Demo Classes did not save on 2026-12-24; ☑ test booking checked end to end by owner 2026-12-24.
 - ☑ **Software solutions** page live 2026-12-17 (solutions.html, Explore menu + footer): Tagwright (ex-LabelSuite) at
   Sai Sri Labels, 1 lakh labels/day, factory photos, timeline from CHANGELOG. ☑ 90 s workflow film (assets/video/, 6.9 MB) replaced the old
   LabelSuite screenshots 2026-12-17. The masters are in exports/tagwright-film/ (git-ignored). The film source is in
