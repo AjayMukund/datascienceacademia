@@ -135,7 +135,7 @@ NAV_PROGRAMME_LABELS = {   # short menu labels, in menu order (code-champs lives
     "ai-mastery": "12-Month AI Mastery Track", "internship": "Internships", "microsoft-certification": "Microsoft Certification",
     "fdp": "Corporate & Faculty Development", "exam-coaching": "UGC NET / GATE Coaching",
     "research-assistance": "Research Assistance", "publishing-support": "Journal & Publishing Support",
-    "language-communication": "Language & Communication",
+    "language-communication": "Language & Communication", "ai-for-your-profession": "AI for Your Profession",
 }
 
 LEVEL_BADGE = {"Beginner": "badge-beginner", "Intermediate": "badge-intermediate", "Advanced": "badge-advanced"}
@@ -396,6 +396,7 @@ for cid, c in COURSES.items():
     c["badge"] = LEVEL_BADGE.get(c["level"], "badge")
     c["cat_slug"] = CATEGORY_SLUG.get(c["category"], slugify(c["category"]))
     c["guide"] = DATA["course_guides"].get(cid, {})
+    c["fee"] = faqs.fee(c)     # starting batch fee per month
 for pid, p in PROGRAMMES.items():
     p["url"] = f"programmes/{pid}.html"
 for post in DRAFTS:

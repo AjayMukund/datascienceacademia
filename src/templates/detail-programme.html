@@ -64,18 +64,19 @@
   'exam-coaching': 'Choose a regular batch — 3–6 months of systematic, subject-by-subject coverage — or a crash course of 4–6 weeks of intensive revision and mock series, online with recordings or offline in Chennai. Coverage spans UGC NET and NET JRF, GATE CS, IT and Data Science & AI, TNSET and PG-TRB, with weekly timed tests, full-length mock exams and personalised performance reports.',
   'research-assistance': 'Support is project-based — from one week to six months — and runs online over Zoom or Teams with asynchronous submission-and-feedback cycles. Services span domain mapping, topic finalisation, literature review, proposal and manuscript guidance, statistical analysis in SPSS, R and Python, AID VIRTUAL proofreading of your own text and journal selection across Scopus and Web of Science. You write your paper; we never write it for you or promise acceptance.',
   'publishing-support': 'Each engagement is quoted on a written scope. A journal launch takes about three to six weeks from the discovery call and ends with your editors trained to run submissions, peer review and issues themselves; hosting, issue production, DOIs and indexing readiness can follow as you need them. Workshops and five-day FDPs run on your campus in and around Chennai or online, with participation certificates.',
+  'ai-for-your-profession': 'Most people take one or two months, with a few one-hour sessions each week at times agreed with you. We are starting with three fields: music, teaching and research. If yours is not listed, ask us. Your work stays your own throughout: we show you how to use the tools, and we never write papers, assignments or theses for anyone.',
   'code-champs': 'Code Champs is delivered through fully managed school visits across Chennai and nearby areas, or as online interactive live sessions, with all materials, activity sheets and kits provided by DSA. The programme now runs as four progressive levels — Code Explorers, Builders, Innovators and Pioneers — for Grades 3 to 12, covering Scratch, Python, machine learning and computer vision, aligned with NEP 2020 and with a special focus on girls in STEM.',
   'language-communication': 'The programme runs 4–8 weeks online — live sessions recorded for replay, plus feedback-driven asynchronous work — across four skill areas: academic writing and research communication, technical interview preparation, professional writing and presentation skills. Every session includes a real writing or speaking exercise, and 1-on-1 recorded mock interviews come with structured trainer feedback.',
   'ai-mastery': 'The track covers 16 courses across four quarters with three live sessions a week (recorded for replay), a dedicated mentor with weekly 1-on-1 check-ins and quarterly offline bootcamps in Chennai. Each quarter ends with a capstone project. Graduates receive the DSA AI Mastery Certificate, a bundled internship certificate and placement assistance, with optional guidance for the Microsoft Azure AI-901 and DP-900 certifications.'
 }.get(pid, 'The programme runs ' ~ duration ~ ' and is delivered ' ~ (delivery | join(' or ') | lower) ~ '. On completion you receive the ' ~ certificate ~ '.') %}
 
 {# Colour tone per programme #}
-{% set tone = {'internship': 'teal', 'microsoft-certification': 'blue', 'fdp': '', 'exam-coaching': 'green', 'research-assistance': 'coral', 'publishing-support': 'coral', 'code-champs': 'violet', 'language-communication': 'pink', 'ai-mastery': 'yellow'} %}
-{% set badge = {'internship': 'badge-teal', 'microsoft-certification': 'badge-blue', 'fdp': 'badge-gold', 'exam-coaching': 'badge-green', 'research-assistance': 'badge-coral', 'publishing-support': 'badge-coral', 'code-champs': 'badge-violet', 'language-communication': 'badge-pink', 'ai-mastery': 'badge-yellow'} %}
+{% set tone = {'internship': 'teal', 'microsoft-certification': 'blue', 'fdp': '', 'exam-coaching': 'green', 'research-assistance': 'coral', 'publishing-support': 'coral', 'ai-for-your-profession': 'blue', 'code-champs': 'violet', 'language-communication': 'pink', 'ai-mastery': 'yellow'} %}
+{% set badge = {'internship': 'badge-teal', 'microsoft-certification': 'badge-blue', 'fdp': 'badge-gold', 'exam-coaching': 'badge-green', 'research-assistance': 'badge-coral', 'publishing-support': 'badge-coral', 'ai-for-your-profession': 'badge-blue', 'code-champs': 'badge-violet', 'language-communication': 'badge-pink', 'ai-mastery': 'badge-yellow'} %}
 {% set my_tone = tone.get(pid, '') %}
 
 {# ISO-8601 durations (upper bound of the published range) for structured data #}
-{% set iso = {'internship': 'P2M', 'microsoft-certification': 'P8W', 'fdp': 'P4W', 'exam-coaching': 'P6M', 'code-champs': 'P4W', 'language-communication': 'P8W', 'ai-mastery': 'P12M'}.get(pid) %}
+{% set iso = {'internship': 'P2M', 'microsoft-certification': 'P8W', 'fdp': 'P4W', 'exam-coaching': 'P6M', 'code-champs': 'P4W', 'language-communication': 'P8W', 'ai-for-your-profession': 'P2M', 'ai-mastery': 'P12M'}.get(pid) %}
 {% set is_eop = pid in ['internship', 'fdp', 'exam-coaching'] %}
 
 {% set enquire_url = rel ~ 'contact.html?course=' ~ (cta_param | urlencode) %}
@@ -165,6 +166,7 @@
 .others-grid .card-title{font-size:1.1rem}
 .others-grid .card-foot{font-size:.72rem}
 .cc-callout .btn{margin-left:auto}
+{% if pid == 'ai-for-your-profession' %}.prog-hero .page-hero-sub{text-wrap:balance}#overview .prose p{text-wrap:pretty}{% endif %}
 @media (max-width:960px){.detail-side .sticky{max-height:none;overflow:visible}}
 @media (max-width:900px){.prog-hero-grid{grid-template-columns:minmax(0,1fr);gap:2.25rem}.prog-hero-img{max-width:min(440px,100%)}}
 @media (max-width:640px){.prog-banner{margin-bottom:2.5rem}.block-head{align-items:flex-start;flex-direction:column}.prereq{padding:1.1rem 1.15rem}.detail-main .roadmap{grid-template-columns:1fr}.cc-callout .btn{margin-left:0}}
@@ -236,7 +238,7 @@
     <div class="prog-hero-grid">
       <div>
         <div class="eyebrow">{{ tag }}</div>
-        <h1 class="{{ h1_cls }}" id="prog-title">{{ programme.title }}</h1>
+        <h1 class="{{ h1_cls }}" id="prog-title">{% if pid == 'ai-for-your-profession' %}AI for <em>Your Profession</em>{% else %}{{ programme.title }}{% endif %}</h1>
         {% if subtitle %}<p class="hero-kicker">{{ subtitle }}</p>{% endif %}
         <p class="page-hero-sub">{{ pitch }}</p>
         <div class="hero-badges" aria-label="Programme format">
@@ -503,8 +505,8 @@
   <div class="container">
     <div class="cta-banner" data-r>
       <div class="eyebrow center">{{ 'Rolling admissions' if is_am else 'Next step' }}</div>
-      <h2 class="cta-title" id="cta-title">{% if is_am %}Start your <em>AI Mastery</em> journey{% elif is_cc %}Bring <em>Code Champs</em> to your school{% elif pid == 'publishing-support' %}Launch <em>your institution's journal</em>{% else %}Join <em>{{ programme.title }}</em>{% endif %}</h2>
-      <p class="cta-text">{% if pid == 'publishing-support' %}Tell us about your journal, conference or workshop plan and we'll send a written scope and quotation. Free discovery call, no commitment; we reply within one business day.{% else %}Tell us about your background and goals and we'll confirm batch dates, fees and the right starting point — in Chennai or online. Free consultation, no commitment; we reply within one business day.{% endif %}</p>
+      <h2 class="cta-title" id="cta-title">{% if is_am %}Start your <em>AI Mastery</em> journey{% elif is_cc %}Bring <em>Code Champs</em> to your school{% elif pid == 'publishing-support' %}Launch <em>your institution's journal</em>{% elif pid == 'ai-for-your-profession' %}Bring AI into <em>your own work</em>{% else %}Join <em>{{ programme.title }}</em>{% endif %}</h2>
+      <p class="cta-text">{% if pid == 'publishing-support' %}Tell us about your journal, conference or workshop plan and we'll send a written scope and quotation. Free discovery call, no commitment; we reply within one business day.{% elif pid == 'ai-for-your-profession' %}Tell us what you do and what you'd like AI to help with, and we'll suggest an outline, timings and fee. Free first call, no commitment; we reply within one business day.{% else %}Tell us about your background and goals and we'll confirm batch dates, fees and the right starting point — in Chennai or online. Free consultation, no commitment; we reply within one business day.{% endif %}</p>
       <div class="cta-actions">
         <a class="btn btn-primary btn-lg" href="{{ enquire_url }}">{{ cta }} <span class="arr">&rarr;</span></a>
         <a class="btn btn-wa btn-lg" href="{{ wa_url }}" target="_blank" rel="noopener">Chat on WhatsApp</a>

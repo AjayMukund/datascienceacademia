@@ -32,7 +32,7 @@
     {"@type":"Question","name":"Will a DSA internship count towards my college internship credits?","acceptedAnswer":{"@type":"Answer","text":"Internships are designed to meet typical university internship-credit requirements and are aligned with NEP 2020. Every intern receives an Offer Letter, an Internship Completion Certificate, a Project Completion Certificate and project documentation to submit to their college; check your own university's rules on how many hours or credits you need."}},
     {"@type":"Question","name":"Which certifications can I prepare for at DSA?","acceptedAnswer":{"@type":"Answer","text":"Microsoft Azure AI Fundamentals (AI-901), Azure Data Fundamentals (DP-900), Azure Fundamentals (AZ-900), Power BI Data Analyst (PL-300), AWS Cloud Practitioner (CLF-C02), plus UGC NET, GATE CS/IT, TNSET and PG-TRB coaching."}},
     {"@type":"Question","name":"Are sessions recorded and is there placement support?","acceptedAnswer":{"@type":"Answer","text":"Yes. All live sessions are recorded for enrolled students. The AI Mastery Track includes resume and LinkedIn preparation, technical and HR mock interviews and access to the DSA alumni network."}},
-    {"@type":"Question","name":"What are the course fees?","acceptedAnswer":{"@type":"Answer","text":"Fees vary by course and programme. Call or WhatsApp +91 91764 98814 or email " ~ site.email ~ " for current pricing and batch dates — we respond within one business day."}}
+    {"@type":"Question","name":"What are the course fees?","acceptedAnswer":{"@type":"Answer","text":"Batch fees start from ₹4,999 a month for Foundation courses, ₹5,999 for Analytics and Power BI, ₹6,999 for Core ML, ₹7,999 for Azure and AWS, and ₹9,999 for Advanced AI. One-to-one training and programmes are quoted separately. You can book a free demo class first. Call or WhatsApp +91 91764 98814 or email " ~ site.email ~ " for batch days, timings and start dates — we respond within one business day."}}
   ]
 }) }}
 {% endblock %}
@@ -151,6 +151,7 @@
           <div class="card-cat">{{ c.category }}</div>
           <h3 class="card-title">{{ c.title }}</h3>
           <p class="card-text">{{ c.overview | meta_desc(120) }}</p>
+          <p class="card-fee">From <strong>₹{{ '{:,}'.format(c.fee) }}</strong> a month</p>
           <div class="card-foot"><span>⏱ {{ c.duration }} &middot; {{ c.hours }}</span><span class="card-arr" aria-hidden="true">&rarr;</span></div>
         </div>
       </a>
@@ -338,7 +339,7 @@
       <details class="faq"><summary>Will a DSA internship count towards my college internship credits?</summary><div class="faq-a">Internships are designed to meet typical university internship-credit requirements and are aligned with NEP 2020. Every intern receives an Offer Letter, an Internship Completion Certificate, a Project Completion Certificate and project documentation to submit to their college; check your own university's rules on how many hours or credits you need.<a href="programmes/internship.html">Internship details &rarr;</a></div></details>
       <details class="faq"><summary>Which certifications can I prepare for at DSA?</summary><div class="faq-a">Microsoft Azure AI-901, DP-900 and AZ-900, Power BI PL-300 and AWS CLF-C02 through our courses and the <a href="programmes/microsoft-certification.html">Microsoft Certification Program</a>; UGC NET, GATE CS/IT, TNSET and PG-TRB through <a href="programmes/exam-coaching.html">Competitive Examination Training</a>.</div></details>
       <details class="faq"><summary>Are sessions recorded, and is there placement support?</summary><div class="faq-a">Yes — every live session is recorded for enrolled students. The AI Mastery Track adds resume and LinkedIn preparation, technical and HR mock interviews, and alumni-network job alerts.</div></details>
-      <details class="faq"><summary>What are the course fees?</summary><div class="faq-a">Fees vary by course and programme. Call or <a href="{{ site.whatsapp_msg }}" target="_blank" rel="noopener">WhatsApp {{ site.phone }}</a> or email <a href="mailto:{{ site.email }}">{{ site.email }}</a> for current pricing and batch dates — we respond within one business day.</div></details>
+      <details class="faq"><summary>What are the course fees?</summary><div class="faq-a">Batch fees start from ₹4,999 a month for Foundation courses, ₹5,999 for Analytics and Power BI, ₹6,999 for Core ML, ₹7,999 for Azure and AWS, and ₹9,999 for Advanced AI. One-to-one training and programmes are quoted separately. You can book a free demo class first. Call or <a href="{{ site.whatsapp_msg }}" target="_blank" rel="noopener">WhatsApp {{ site.phone }}</a> or email <a href="mailto:{{ site.email }}">{{ site.email }}</a> for batch days, timings and start dates — we respond within one business day.</div></details>
     </div>
   </div>
 </section>

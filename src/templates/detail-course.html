@@ -104,7 +104,7 @@
       "address": {"@type": "PostalAddress", "streetAddress": site.address.street, "addressLocality": site.address.locality, "addressRegion": site.address.region, "postalCode": site.address.postal, "addressCountry": site.address.country}
     }
   }],
-  "offers": {"@type": "Offer", "category": "Paid", "availability": "https://schema.org/InStock", "priceCurrency": "INR", "url": absolute('contact.html')}
+  "offers": {"@type": "Offer", "category": "Paid", "availability": "https://schema.org/InStock", "priceCurrency": "INR", "price": course.fee, "priceSpecification": {"@type": "UnitPriceSpecification", "price": course.fee, "priceCurrency": "INR", "unitCode": "MON", "unitText": "month"}, "url": absolute('contact.html')}
 }) }}
 {{ jsonld(faq_ld(faqs)) }}
 {% endblock %}
@@ -129,6 +129,7 @@
       <span class="badge badge-cream">{{ course.duration }}</span>
       <span class="badge badge-cream">{{ course.hours }}</span>
       <span class="badge badge-cream">Live + recorded</span>
+      <span class="badge badge-teal">From ₹{{ '{:,}'.format(course.fee) }} a month</span>
     </div>
     <div class="row">
       <a class="btn btn-primary" href="{{ enquire_url }}">Enrol / enquire <span class="arr">&rarr;</span></a>
@@ -155,7 +156,7 @@
         <h2 class="section-label" id="overview-title">Overview</h2>
         <div class="prose">
           <p>{{ course.overview }}</p>
-          <p>The course runs for {{ course.duration }} with {{ course.hours }} of live, instructor-led sessions — in our Chennai classroom at Rajakilpakkam, near Tambaram, or online across India. Every session is recorded for enrolled students, every module is taught by a practising AI engineer, and you receive a Data Science Academia certificate on completion.</p>
+          <p>The course runs for {{ course.duration }} with {{ course.hours }} of live, instructor-led sessions — in our Chennai classroom at Rajakilpakkam, near Tambaram, or online across India. Every session is recorded for enrolled students, every module is taught by a practising AI engineer, and you receive a Data Science Academia certificate on completion. Class days depend on the batch, on weekdays or at weekends, and are confirmed before you join.</p>
         </div>
       </section>
 
@@ -334,6 +335,7 @@
         <div class="info-title">{{ course.title }}</div>
         <div class="info-cat">{{ course.category }}</div>
         <div class="info-rows">
+          <div class="info-row"><span class="info-row-label">Batch fee</span><span class="info-row-val">From ₹{{ '{:,}'.format(course.fee) }} a month</span></div>
           <div class="info-row"><span class="info-row-label">Level</span><span class="info-row-val">{{ course.level }}</span></div>
           <div class="info-row"><span class="info-row-label">Duration</span><span class="info-row-val">{{ course.duration }}</span></div>
           <div class="info-row"><span class="info-row-label">Contact hours</span><span class="info-row-val">{{ hours_n }} hours</span></div>

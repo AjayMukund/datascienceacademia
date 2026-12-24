@@ -509,7 +509,7 @@ HAVING COUNT(*) &gt; 1;</code></pre>
 </ul>
 
 <h2>Our fees</h2>
-<p>At Data Science Academia, fees depend on the course or programme and on whether you join online or at our centre near Tambaram, Chennai. You can take a single course such as <a href="../courses/python.html">Python</a>, <a href="../courses/machine-learning.html">Machine Learning</a> or <a href="../courses/power-bi.html">Power BI</a>, or the full <a href="../programmes/ai-mastery.html">12-month AI Mastery Track</a>. <a href="../contact.html">Contact us</a> for current fees and batch dates, and ask us every question on the list above.</p>
+<p>At Data Science Academia, batch fees start from ₹4,999 a month for Foundation courses, ₹5,999 for Analytics and Power BI, ₹6,999 for Core ML, ₹7,999 for Azure and AWS, and ₹9,999 for Advanced AI. One-to-one training and programmes are quoted separately. You can take a single course such as <a href="../courses/python.html">Python</a>, <a href="../courses/machine-learning.html">Machine Learning</a> or <a href="../courses/power-bi.html">Power BI</a>, or the full <a href="../programmes/ai-mastery.html">12-month AI Mastery Track</a>. <a href="../contact.html">Contact us</a> for batch days and start dates, and ask us every question on the list above.</p>
     `
   },
 

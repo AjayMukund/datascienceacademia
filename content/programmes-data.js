@@ -827,6 +827,90 @@ const DSA_PROGRAMMES = {
     ctaParam: 'Language & Communication for Tech Professionals'
   },
 
+  /* ── AI for Your Profession (one-to-one) ─────────────────
+     No prices and no AI tool names on the site. List only fields DSA can teach now. */
+  'ai-for-your-profession': {
+    id: 'ai-for-your-profession',
+    image: 'Website Images/Courses/Generative AI.jpeg',
+    title: 'AI for Your Profession',
+    subtitle: 'Composers · Teachers · Researchers',
+    tag: 'One-to-One',
+    tagClass: 'ptc',
+    icon: '💼',
+    iconClass: 'pi-ms',
+    glowColor: '#7a9fff',
+    audience: ['Music composers and producers', 'School and college teachers', 'Researchers and Ph.D. scholars', 'Professionals in other fields, on request'],
+    delivery: ['Online — live, one-to-one'],
+    duration: '1–2 Months',
+    certificate: 'DSA Certificate of Completion',
+    overview: 'Learn to use AI in the work you already do, in one-to-one sessions planned around your field. You bring a real piece of work, such as a track, a lesson plan or a literature review, and we practise on that instead of textbook examples. You learn which tools suit the task, how to ask for what you need, how to check what comes back, and where your own judgement has to lead. No coding is needed.',
+    outcomes: [
+      'One real piece of your own work, completed with AI during the programme',
+      'A step-by-step way of working that fits the software you already use',
+      'A personal library of prompts written for your field',
+      'The habit of checking AI output for mistakes before you rely on it',
+      'A clear view of copyright, privacy and disclosure in your profession',
+      'The confidence to judge new AI tools for yourself',
+    ],
+    sections: [
+      {
+        title: 'For music composers',
+        points: [
+          'Turning a hum, sketch or mood into musical ideas',
+          'Separating vocals and instruments, and cleaning up audio',
+          'Bringing AI audio into your music software to edit and arrange',
+          'Checking your rights before you publish or sell a track',
+        ],
+      },
+      {
+        title: 'For teachers',
+        points: [
+          'Planning lessons and activities for your own syllabus',
+          'Writing question papers, worksheets and marking guides',
+          'Adapting one lesson for different levels of learner',
+          'Keeping student data private, and setting fair rules for AI in class',
+        ],
+      },
+      {
+        title: 'For researchers',
+        points: [
+          'Finding, sorting and summarising papers for a literature review',
+          'Catching invented references and unsupported claims',
+          'Getting help with data analysis, tables and figures',
+          'Following journal and university rules on declaring AI use',
+        ],
+      },
+    ],
+    stats: [
+      { n: '1:1', label: 'Every session' },
+      { n: 'Live', label: 'Online classes' },
+      { n: 'Zero', label: 'Coding needed' },
+      { n: '3', label: 'Fields to start' },
+    ],
+    cards: {
+      sectionTitle: 'Choose your field',
+      glowColor: 'rgba(122,159,255,.18)',
+      items: [
+        { icon: 'ico:music', name: 'Music composers', desc: 'Take an idea to a finished track, with AI as one more instrument in your studio' },
+        { icon: '🧑‍🏫', name: 'Teachers', desc: 'Prepare lessons, worksheets and assessments faster, and stay in charge of the teaching' },
+        { icon: '🔬', name: 'Researchers', desc: 'Read, organise and analyse with AI, while the thinking and the writing stay yours' },
+        { icon: '💬', name: 'Another field?', desc: 'Tell us what you do. If we can teach it well we will plan it with you, and if not we will say so' },
+      ],
+    },
+    steps: {
+      sectionTitle: 'How it works',
+      items: [
+        { icon: '📞', title: 'A short call', desc: 'You tell us about your work, the software you use and what you would like AI to help with' },
+        { icon: '📝', title: 'Your outline', desc: 'We send a written plan with the topics, number of sessions, timings and fee' },
+        { icon: '💻', title: 'One-to-one sessions', desc: 'Live online classes at agreed times, practising on your own material' },
+        { icon: '🏁', title: 'Your finished piece', desc: 'You complete a real piece of work and keep the prompts and steps you used' },
+      ],
+    },
+    prereqs: 'No coding or AI experience needed. You should know your own field, and have a computer, a stable internet connection and the software you normally work with. Any paid AI tools you choose are a separate cost, and we will tell you before you need one.',
+    cta: 'Tell Us What You Do',
+    ctaParam: 'AI for Your Profession',
+  },
+
   /* ── 8. AI Mastery Track ────────────────────────────────── */
   'ai-mastery': {
     id: 'ai-mastery',

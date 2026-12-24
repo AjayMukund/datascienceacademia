@@ -37,6 +37,11 @@
     'blurb': 'The technology and training behind your institution\'s own journal or conference: an OJS journal in your branding, DOIs, hosting, proceedings, and workshops on choosing journals after UGC-CARE. The journal stays yours; we never publish or edit papers.',
     'points': ['Journal launch on OJS, with editor training and ISSN paperwork', 'Hosting, upgrades, issue production and Crossref DOIs', 'Conference submission portal and proceedings volume', 'Workshops: journal selection, predatory journals, LaTeX, Zotero'],
     'foot': 'Project-based · journal launch in about 3–6 weeks', 'cert': 'Participation certificates for workshops & FDPs', 'type': 'Service'},
+  'ai-for-your-profession': {
+    'badge': 'badge-blue', 'cat': 'Composers · Teachers · Researchers',
+    'blurb': 'One-to-one training in using AI for the work you already do. We plan the sessions around your field and practise on your own material, with no coding needed.',
+    'points': ['Music: from an idea to a finished track', 'Teaching: lessons, worksheets and assessments', 'Research: literature, analysis and honest AI use', 'Another field? Ask us and we will plan it with you'],
+    'foot': '1–2 months · live online', 'cert': 'DSA Certificate of Completion', 'type': 'Course'},
   'language-communication': {
     'badge': 'badge-pink', 'cat': 'Academic · Interview · Research communication',
     'blurb': 'Practical, feedback-driven communication training for engineers, researchers and job seekers — academic writing, technical interviews, professional emails and presentations, anchored in real tech scenarios.',
@@ -76,6 +81,8 @@
 .prog-grid .check-list{gap:.4rem;margin-top:.15rem}
 .prog-grid .check-list li{font-size:.83rem}
 .card-wide{grid-column:1/-1;flex-direction:row}
+/* 8 cards: two rows of three, then two half-width cards above Code Champs */
+@media (min-width:1025px){.prog-grid{grid-template-columns:repeat(6,1fr)}.prog-grid>.card{grid-column:span 2}.prog-grid>.card:nth-child(7),.prog-grid>.card:nth-child(8){grid-column:span 3}.prog-grid>.card:nth-child(7) .card-img,.prog-grid>.card:nth-child(8) .card-img{aspect-ratio:21/9}.prog-grid>.card.card-wide{grid-column:1/-1}}
 .card-wide .card-img{flex:0 0 38%;aspect-ratio:auto;min-height:300px;border-bottom:0;border-right:1px solid var(--border)}
 .card-wide .card-img img{position:absolute;inset:0}
 .card-wide .card-body{padding:2rem 2.5rem}
@@ -119,7 +126,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Programmes at Data Science Academia, Chennai",
-  "description": "AI internships, Microsoft certification preparation, faculty and corporate development, competitive examination coaching, research assistance, communication training, the 12-month AI Mastery Track and DSA Code Champs for schools.",
+  "description": "AI internships, Microsoft certification preparation, faculty and corporate development, competitive examination coaching, research assistance, journal publishing support, communication training, one-to-one AI for your profession, the 12-month AI Mastery Track and DSA Code Champs for schools.",
   "itemListOrder": "https://schema.org/ItemListOrderAscending",
   "numberOfItems": ns.items | length,
   "itemListElement": ns.items
@@ -140,7 +147,7 @@
     </nav>
     <div class="eyebrow" data-r>Academic &amp; training division</div>
     <h1 class="sh sh-lg" id="page-title" data-r="1">AI Internships, Certifications &amp; <em>Training Programmes</em> in Chennai</h1>
-    <p class="page-hero-sub" data-r="2">Seven Ph.D.-led programmes plus the DSA Code Champs school wing: project-based internships, Microsoft Azure certification preparation, faculty and corporate development, UGC NET and GATE coaching, research assistance, communication training and the 12-month AI Mastery Track — delivered live in Chennai and online across India.</p>
+    <p class="page-hero-sub" data-r="2">Nine Ph.D.-led programmes plus the DSA Code Champs school wing: project-based internships, Microsoft Azure certification preparation, faculty and corporate development, UGC NET and GATE coaching, research assistance, journal publishing support, communication training, one-to-one AI for your profession and the 12-month AI Mastery Track — delivered live in Chennai and online across India.</p>
     <div class="hero-badges" data-r="3">
       <span class="badge badge-teal">NEP 2020-aligned</span>
       <span class="badge">Ph.D.-led faculty</span>
@@ -225,7 +232,7 @@
   <div class="container">
     <div class="split-head">
       <div>
-        <div class="eyebrow" data-r>Six more programmes + Code Champs</div>
+        <div class="eyebrow" data-r>Eight more programmes + Code Champs</div>
         <h2 class="sh" id="prog-title" data-r="1">Internships, certifications, coaching <em>&amp; development</em></h2>
       </div>
       <a class="link-arrow" href="{{ rel }}courses.html" data-r="2">Looking for a single course? Browse all 18 <span class="arr">&rarr;</span></a>
@@ -290,7 +297,7 @@
             <li><a href="{{ rel }}programmes/ai-mastery.html">AI Mastery Track</a><span>Structured path with placement assistance</span></li>
             <li><a href="{{ rel }}programmes/microsoft-certification.html">Microsoft Certification</a><span>Azure &amp; Power BI credentials in 4–8 weeks</span></li>
             <li><a href="{{ rel }}programmes/fdp.html">Corporate training (MDP)</a><span>Power BI · Generative AI · Python for teams</span></li>
-            <li><a href="{{ rel }}programmes/language-communication.html">Language &amp; Communication</a><span>Interviews · LinkedIn · presentations</span></li>
+            <li><a href="{{ rel }}programmes/ai-for-your-profession.html">AI for Your Profession</a><span>One-to-one · planned around your field</span></li>
           </ul>
         </div>
       </article>

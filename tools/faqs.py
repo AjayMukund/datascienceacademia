@@ -61,8 +61,6 @@ def course_faqs(c: dict, rel: str) -> list[dict]:
     g = c.get("guide") or {}
     t = _e(c["title"])
     hours = int(c["hours"].split()[0])
-    weeks = int(c["duration"].split()[0])
-    per_week = round(hours / weeks)
     faqs = []
 
     pre = _e(c["prereqs"])
@@ -72,8 +70,9 @@ def course_faqs(c: dict, rel: str) -> list[dict]:
     faqs.append({"q": f"Do I need prior experience to join the {t} course?", "a": pre})
 
     faqs.append({"q": f"How long is the {t} course?",
-                 "a": f"{_e(c['duration'].capitalize())} with {_e(c['hours'])} of live, instructor-led sessions — "
-                      f"about {per_week} hours of class a week, plus practice on your own."})
+                 "a": f"{_e(c['duration'].capitalize())} with {_e(c['hours'])} of live, instructor-led sessions, "
+                      "plus practice on your own. Class days depend on the batch, on weekdays or at weekends, and we confirm "
+                      "the days, timings and length before you join."})
 
     faqs.append({"q": f"Do you offer {t} training in Chennai, or online?",
                  "a": "Both. Training runs live in our Chennai classroom at Rajakilpakkam, near Tambaram, and online for "
@@ -102,10 +101,24 @@ def course_faqs(c: dict, rel: str) -> list[dict]:
         faqs.append({"q": _e(extra["q"]), "a": extra["a"].replace("{rel}", rel)})
 
     faqs.append({"q": "What are the fees, and when does the next batch start?",
-                 "a": f"Fees and batch dates depend on the delivery mode you choose. {_contact(rel)} for current pricing "
-                      "and the next start date — we reply within one business day. You can also book a free, "
-                      "no-commitment trial session."})
+                 "a": f"Batch fees for the {t} course start from ₹{fee(c):,} a month. "
+                      f"One-to-one training is quoted separately. {_contact(rel)} for batch days, "
+                      "timings and the next start date — we reply within one business day. You can also book a free, "
+                      "no-commitment demo class."})
     return faqs
+
+
+# ── Course fees ────────────────────────────────────────────────────────────
+# Starting fee per month (₹) in a batch, by course category; COURSE_FEE overrides one course.
+# Owner's rule: never show a per-hour rate or a course total on the site; one-to-one is always quoted separately.
+# The only place to change a price:
+# cards, course pages, FAQs and structured data all read it from here.
+FEE_PER_MONTH = {"Foundation": 4999, "Analytics": 5999, "Core ML": 6999, "Cloud & BI": 7999, "Advanced AI": 9999}
+COURSE_FEE = {"power-bi": 5999}
+
+
+def fee(c: dict) -> int:
+    return COURSE_FEE.get(c["id"], FEE_PER_MONTH[c["category"]])
 
 
 # ── Programmes ─────────────────────────────────────────────────────────────
