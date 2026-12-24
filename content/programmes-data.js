@@ -831,7 +831,7 @@ const DSA_PROGRAMMES = {
      No prices and no AI tool names on the site. List only fields DSA can teach now. */
   'ai-for-your-profession': {
     id: 'ai-for-your-profession',
-    image: 'Website Images/Courses/Generative AI.jpeg',
+    image: 'Website Images/AI for Your Profession.jpeg',
     title: 'AI for Your Profession',
     subtitle: 'Composers · Teachers · Researchers',
     tag: 'One-to-One',

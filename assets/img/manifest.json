@@ -2996,5 +2996,32 @@
     "h": 1093
    }
   }
+ },
+ "ai-for-your-profession": {
+  "src": "Website Images/AI for Your Profession.jpeg",
+  "w": 2688,
+  "h": 1512,
+  "variants": {
+   "480": {
+    "file": "assets/img/ai-for-your-profession-480.webp",
+    "w": 480,
+    "h": 270
+   },
+   "720": {
+    "file": "assets/img/ai-for-your-profession-720.webp",
+    "w": 720,
+    "h": 405
+   },
+   "960": {
+    "file": "assets/img/ai-for-your-profession-960.webp",
+    "w": 960,
+    "h": 540
+   },
+   "1600": {
+    "file": "assets/img/ai-for-your-profession-1600.webp",
+    "w": 1600,
+    "h": 900
+   }
+  }
  }
 }
