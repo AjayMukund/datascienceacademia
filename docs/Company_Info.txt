@@ -630,7 +630,8 @@ A: We typically respond within 1 business day. For urgent queries, WhatsApp us
 Q: What is the fee for courses?
 A: Launch prices for students who join a batch by 31 January 2027, starting from
    (per month): Foundation ₹3,999; Analytics and Power BI ₹4,999; Core ML ₹5,999;
-   Azure and AWS ₹6,999; Advanced AI ₹7,999. From 1 February 2027 the regular
+   Azure and AWS ₹6,999; Advanced AI ₹7,999. These students keep the
+   launch price for their whole course. From 1 February 2027 the regular
    fees apply, starting from: Foundation ₹4,999; Analytics and Power BI ₹5,999;
    Core ML ₹6,999; Azure and AWS ₹7,999; Advanced AI ₹9,999. Every course is listed at datascienceacademia.in/pricing.html.
    Class days depend on the batch (weekdays or weekends). A free demo class

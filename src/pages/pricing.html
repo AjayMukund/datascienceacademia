@@ -17,7 +17,7 @@
 {% for cat in categories %}{% for c in cat.courses %}{% set ns_all.fees = ns_all.fees + [c.fee] %}{% set ns_all.regs = ns_all.regs + [c.fee_regular] %}{% endfor %}{% endfor %}
 {% set faqs = [
   ('What does "from" mean?', 'It is the starting monthly fee for a seat in a batch. We confirm the exact fee for your batch before you join.'),
-  ('How long do the launch prices last?', 'Launch prices are for students who join a course batch by ' ~ offer_ends ~ '. After that date, new students pay the regular fee. Code Champs prices are not part of this offer.'),
+  ('How long do the launch prices last?', 'Join a course batch by ' ~ offer_ends ~ ' and you keep the launch price until that course ends. After that date, new students pay the regular fee. Code Champs prices are not part of this offer.'),
   ('Do these fees cover one-to-one training?', 'No. These are batch fees. One-to-one training is planned around you and quoted separately.'),
   ('How are the class days decided?', 'Class days depend on the batch and can be on weekdays or weekends. We confirm the days and timings before you join.'),
   ('Can I try a class before I pay?', 'Yes. Book a free 45-minute demo class on Google Meet, alone or with a group. There is no commitment to join.'),
@@ -123,7 +123,7 @@
   <div class="container">
     <div class="section-head">
       <h2 class="sh" id="levels-title">Courses <em>by level</em></h2>
-      <p class="lead">Each price is the starting monthly fee for one course in a batch, in Chennai or online.{% if offer_on %} <span data-offer>Launch prices are for students who join a batch by {{ offer_ends }}. After that, the regular fee applies.</span>{% endif %}</p>
+      <p class="lead">Each price is the starting monthly fee for one course in a batch, in Chennai or online.{% if offer_on %} <span data-offer>Join a batch by {{ offer_ends }} and you keep the launch price for your whole course. After that date, new students pay the regular fee.</span>{% endif %}</p>
     </div>
     <div class="pr-grid">
       {% for name, pic, sub in levels %}
