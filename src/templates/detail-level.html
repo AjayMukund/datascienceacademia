@@ -349,6 +349,7 @@
         <div class="info-title">{{ level.name }}</div>
         <div class="info-cat">{{ level.badge }} &middot; {{ level.grade }} &middot; {{ level.age }}</div>
         <div class="info-rows">
+          <div class="info-row"><span class="info-row-label">Batch fee</span><span class="info-row-val"><a href="{{ rel }}pricing.html#code-champs" style="text-decoration:underline;text-underline-offset:3px">From ₹{{ '{:,}'.format(level.fee) }} a month</a></span></div>
           <div class="info-row"><span class="info-row-label">Duration</span><span class="info-row-val">{{ level.duration }}</span></div>
           <div class="info-row"><span class="info-row-label">Sessions</span><span class="info-row-val">{{ level.sessions }}</span></div>
           <div class="info-row"><span class="info-row-label">Session length</span><span class="info-row-val">90 minutes, twice a week</span></div>

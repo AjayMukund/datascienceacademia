@@ -102,7 +102,7 @@ def course_faqs(c: dict, rel: str) -> list[dict]:
 
     faqs.append({"q": "What are the fees, and when does the next batch start?",
                  "a": f"Batch fees for the {t} course start from ₹{fee(c):,} a month. "
-                      f"One-to-one training is quoted separately. <a href=\"{rel}fees.html\">See all course fees</a>. {_contact(rel)} for batch days, "
+                      f"One-to-one training is quoted separately. <a href=\"{rel}pricing.html\">See pricing for all courses</a>. {_contact(rel)} for batch days, "
                       "timings and the next start date — we reply within one business day. You can also "
                       f"<a href=\"{rel}book-demo.html?course={c['id']}\">book a free demo class</a> first."})
     return faqs
@@ -112,9 +112,11 @@ def course_faqs(c: dict, rel: str) -> list[dict]:
 # Starting fee per month (₹) in a batch, by course category; COURSE_FEE overrides one course.
 # Owner's rule: never show a per-hour rate or a course total on the site; one-to-one is always quoted separately.
 # The only place to change a price:
-# the Fees page, course pages, FAQs and structured data all read it from here.
+# the Pricing page, course pages, FAQs and structured data all read it from here.
 FEE_PER_MONTH = {"Foundation": 4999, "Analytics": 5999, "Core ML": 6999, "Cloud & BI": 7999, "Advanced AI": 9999}
 COURSE_FEE = {"power-bi": 5999}
+# Code Champs: starting fee per child per month in a DSA batch. Classes run inside a school are quoted to the school.
+CHAMPS_FEE = {"explorers": 1999, "builders": 2999, "innovators": 3999, "pioneers": 4999}
 
 
 def fee(c: dict) -> int:
@@ -185,8 +187,8 @@ def level_faqs(lv: dict, rel: str) -> list[dict]:
                           f"<a href=\"{rel}courses.html\">specialised courses</a> such as "
                           f"{_course_link('deep-learning', rel) if 'deep-learning' in COURSES else 'Deep Learning'}."})
     faqs.append({"q": "How do I enrol, and is there a free trial?",
-                 "a": f"Yes — book a free trial session for your child. Fees depend on the format (in school or live "
-                      f"online). {_contact(rel)} — we reply within one business day."})
+                 "a": f"Yes — book a free trial session for your child. {n} batch fees start from ₹{CHAMPS_FEE[lv['id']]:,} a month. "
+                      f"Classes run in a school are quoted to the school. {_contact(rel)} — we reply within one business day."})
     return faqs
 
 

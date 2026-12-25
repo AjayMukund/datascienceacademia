@@ -188,7 +188,7 @@
       overlay.addEventListener('click', function () { setOpen(false); });
       menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
       d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); tog.focus(); } });
-      w.addEventListener('resize', function () { if (w.innerWidth > 1140 && menu.classList.contains('open')) setOpen(false); });
+      w.addEventListener('resize', function () { if (w.innerWidth > 1100 && menu.classList.contains('open')) setOpen(false); });
     }
   }
 
@@ -205,9 +205,9 @@
         var open = !g.classList.contains('open');
         closeAll(g); g.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
-      g.addEventListener('focusout', function (e) { if (w.innerWidth > 1140 && !g.contains(e.relatedTarget)) closeAll(); });
+      g.addEventListener('focusout', function (e) { if (w.innerWidth > 1100 && !g.contains(e.relatedTarget)) closeAll(); });
     });
-    d.addEventListener('click', function (e) { if (w.innerWidth > 1140 && !e.target.closest('.nav-group')) closeAll(); });
+    d.addEventListener('click', function (e) { if (w.innerWidth > 1100 && !e.target.closest('.nav-group')) closeAll(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
   }
 

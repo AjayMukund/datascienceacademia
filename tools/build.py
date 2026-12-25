@@ -123,8 +123,8 @@ NAV_ITEMS = [
     {"key": "courses", "label": "Courses", "href": "courses.html", "columns": [], "all": ("All 18 courses", "courses.html")},
     {"key": "programmes", "label": "Programmes", "href": "programmes.html", "children": [], "all": ("All programmes", "programmes.html")},
     {"key": "codechamps", "label": "Code Champs", "href": "codechamps.html", "children": []},
-    {"key": "fees", "label": "Fees", "href": "fees.html"},
     {"key": "explore", "label": "Explore", "children": [
+        {"key": "pricing", "label": "Pricing", "href": "pricing.html"},
         {"key": "projects", "label": "Student projects", "href": "projects.html"},
         {"key": "blog", "label": "Blog", "href": "blog.html"},
         {"key": "testimonials", "label": "Testimonials", "href": "testimonials.html"},
@@ -409,6 +409,7 @@ for post in POSTS:
     post["url"] = f"blog/{post['slug']}.html"
     post["author"] = SITE["author"]["name"]
 for lid, lv in LEVELS.items():
+    lv["fee"] = faqs.CHAMPS_FEE[lid]     # starting batch fee per month
     lv["url"] = f"codechamps/{lid}.html"
 for i, pr in enumerate(PROJECTS):
     pr["idx"] = i
@@ -479,7 +480,7 @@ def build_pages() -> None:
             "codechamps.html": ("monthly", "0.8"), "about.html": ("monthly", "0.8"), "contact.html": ("monthly", "0.7"),
             "projects.html": ("monthly", "0.7"), "testimonials.html": ("monthly", "0.7"), "blog.html": ("weekly", "0.8"),
             "privacy.html": ("yearly", "0.3"), "delete-account.html": ("yearly", "0.2"), "games-privacy.html": ("yearly", "0.2"), "terms.html": ("yearly", "0.3"), "ml-internship.html": ("weekly", "0.8"),
-            "careers.html": ("weekly", "0.6"), "book-demo.html": ("weekly", "0.8"), "fees.html": ("monthly", "0.8")}
+            "careers.html": ("weekly", "0.6"), "book-demo.html": ("weekly", "0.8"), "pricing.html": ("monthly", "0.8")}
     for page in sorted((SRC / "pages").glob("*.html")):
         name = page.name
         cf, pr = freq.get(name, (None if name == "404.html" else "monthly", "0.5"))

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Course Fees: Data Science &amp; AI Courses in Chennai | DSA{% endblock %}
-{% block description %}Monthly batch fees for all {{ courses | length }} courses at Data Science Academia, Chennai: Python, SQL, Power BI, machine learning, cloud and AI. Try a free demo class first.{% endblock %}
-{% block og_title %}Course Fees at Data Science Academia, Chennai{% endblock %}
+{% block description %}Monthly batch fees for all {{ courses | length }} courses at Data Science Academia, Chennai: Python, SQL, Power BI, machine learning, cloud and AI, plus Code Champs for children.{% endblock %}
+{% block og_title %}Course Pricing at Data Science Academia, Chennai{% endblock %}
 {% block body_class %}page-fees{% endblock %}
 
 {# Prices come from tools/faqs.py (FEE_PER_MONTH, COURSE_FEE). Batch prices only: no hourly rate, course total or weekly hours. #}
@@ -20,6 +20,7 @@
   ('Do these fees cover one-to-one training?', 'No. These are batch fees. One-to-one training is planned around you and quoted separately.'),
   ('How are the class days decided?', 'Class days depend on the batch and can be on weekdays or weekends. We confirm the days and timings before you join.'),
   ('Can I try a class before I pay?', 'Yes. Book a free 45-minute demo class on Google Meet, alone or with a group. There is no commitment to join.'),
+  ('Is the Code Champs fee for one child?', 'Yes. It is the starting monthly fee for one child in a batch. When we run Code Champs inside a school, we give the school a separate quote.'),
   ('What are the fees for programmes and internships?', 'Programmes, internships, college training and corporate training are not part of these batch fees. Contact us and we will send you the details.')
 ] %}
 
@@ -47,7 +48,7 @@
 {% endblock %}
 
 {% block jsonld %}
-{{ jsonld(breadcrumb_ld([('Home',''),('Course fees',None)])) }}
+{{ jsonld(breadcrumb_ld([('Home',''),('Pricing',None)])) }}
 {% set ns = namespace(q=[]) %}{% for q, a in faqs %}{% set ns.q = ns.q + [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}] %}{% endfor %}
 {{ jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ns.q}) }}
 {% endblock %}
@@ -56,10 +57,10 @@
 <section class="page-hero" aria-labelledby="page-title">
   <div class="page-hero-glow" aria-hidden="true"></div>
   <div class="container">
-    <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="{{ rel or "./" }}">Home</a></li><li aria-current="page">Course fees</li></ol></nav>
-    <div class="eyebrow">Course fees</div>
-    <h1 class="sh sh-lg" id="page-title">Course fees, <em>month by month</em></h1>
-    <p class="page-hero-sub">Batch fees start from ₹{{ lowest }} a month and depend on the level of the course. Try a free demo class before you decide.</p>
+    <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="{{ rel or "./" }}">Home</a></li><li aria-current="page">Pricing</li></ol></nav>
+    <div class="eyebrow">Pricing</div>
+    <h1 class="sh sh-lg" id="page-title">Course pricing, <em>month by month</em></h1>
+    <p class="page-hero-sub">Course batches start from ₹{{ lowest }} a month, and Code Champs for school children from ₹{{ '{:,}'.format(levels_list | map(attribute='fee') | min) }} a month. Try a free class before you decide.</p>
     <div class="hero-actions" style="margin-top:1.6rem;display:flex;gap:.9rem;flex-wrap:wrap">
       <a class="btn btn-primary btn-lg" href="{{ rel }}book-demo.html">Book a free demo <span class="arr">&rarr;</span></a>
       <a class="btn btn-wa btn-lg" href="{{ site.whatsapp_msg }}" target="_blank" rel="noopener">Ask on WhatsApp</a>
@@ -70,7 +71,7 @@
 <section class="section-sm" aria-labelledby="levels-title">
   <div class="container">
     <div class="section-head">
-      <h2 class="sh" id="levels-title">Batch fees <em>by level</em></h2>
+      <h2 class="sh" id="levels-title">Courses <em>by level</em></h2>
       <p class="lead">Choose a course to see its syllabus, projects and what you need to know before you start.</p>
     </div>
     <div class="fee-list">
@@ -96,6 +97,32 @@
   </div>
 </section>
 
+<section class="section-sm" id="code-champs" aria-labelledby="champs-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="sh" id="champs-title">Code Champs <em>for school children</em></h2>
+      <p class="lead">Coding and AI classes for Grades 3 to 12. The first trial session is free.</p>
+    </div>
+    <div class="fee-list">
+      {% for lv in levels_list %}
+      <article class="fee-row" aria-labelledby="fee-{{ lv.id }}">
+        <div>
+          <h3 class="fee-name" id="fee-{{ lv.id }}">{{ lv.name }}</h3>
+          <p class="fee-sub">Level {{ lv.level }}</p>
+        </div>
+        <div class="fee-courses">
+          <a href="{{ rel }}{{ lv.url }}">{{ lv.grade }} &middot; {{ lv.age }}</a>
+        </div>
+        <div class="fee-price">
+          <small>From</small><strong>₹{{ '{:,}'.format(lv.fee) }}</strong><small>a month</small>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="fee-note">These are fees for one child in a batch. Schools that want Code Champs on campus can <a href="{{ rel }}programmes/code-champs.html">ask for a separate quote</a>. <a href="{{ rel }}contact.html">Book a free trial session</a> for your child.</p>
+  </div>
+</section>
+
 <section class="section section-tint" aria-labelledby="inc-title">
   <div class="container two-col">
     <div>
@@ -113,7 +140,7 @@
         <li><span><a href="{{ rel }}programmes/ai-mastery.html">AI Mastery Track</a>: one guided year instead of single courses</span></li>
         <li><span><a href="{{ rel }}programmes/internship.html">Internships</a> for students</span></li>
         <li><span><a href="{{ rel }}programmes/fdp.html">Corporate and faculty training</a></span></li>
-        <li><span><a href="{{ rel }}programmes.html">All programmes</a>, including exam coaching and Code Champs for schools</span></li>
+        <li><span><a href="{{ rel }}programmes.html">All programmes</a>, including exam coaching and Code Champs in your school</span></li>
       </ul>
       <p class="fee-note">Fees for these depend on what you need. <a href="{{ rel }}contact.html">Contact us</a> and we will reply within one business day.</p>
     </div>
