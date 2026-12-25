@@ -1,7 +1,7 @@
 {
  "": {
-  "hash": "86050c3de77b5d6f",
-  "date": "2026-12-24"
+  "hash": "7c1633a080619652",
+  "date": "2026-12-25"
  },
  "about.html": {
   "hash": "48df1bb01f788fc5",
@@ -44,8 +44,8 @@
   "date": "2026-12-24"
  },
  "blog/data-science-course-fees-chennai.html": {
-  "hash": "48e3e867efde26c1",
-  "date": "2026-12-24"
+  "hash": "46fc8f6d5d9f1dbb",
+  "date": "2026-12-25"
  },
  "blog/excel-skills-for-data-analyst-jobs.html": {
   "hash": "99c60cb7575483e5",
@@ -140,100 +140,100 @@
   "date": "2026-11-26"
  },
  "codechamps/builders.html": {
-  "hash": "12fca0689ee5c508",
-  "date": "2026-11-24"
+  "hash": "be4a59cf6fccffbe",
+  "date": "2026-12-25"
  },
  "codechamps/explorers.html": {
-  "hash": "f7c23cba5f91091a",
-  "date": "2026-11-24"
+  "hash": "d7713093fd20ff91",
+  "date": "2026-12-25"
  },
  "codechamps/innovators.html": {
-  "hash": "0de9301c33de86bd",
-  "date": "2026-11-25"
+  "hash": "0354ee714c8ecbef",
+  "date": "2026-12-25"
  },
  "codechamps/pioneers.html": {
-  "hash": "3d6ec7f9a4541de3",
-  "date": "2026-11-24"
+  "hash": "b75ed01fdae5b4bc",
+  "date": "2026-12-25"
  },
  "contact.html": {
   "hash": "6acb16d3ae4db07e",
   "date": "2026-12-24"
  },
  "courses.html": {
-  "hash": "5cd28ef7490af5b0",
-  "date": "2026-12-24"
+  "hash": "a4f60bd11c4306d6",
+  "date": "2026-12-25"
  },
  "courses/aws.html": {
-  "hash": "845a668ee52d21ea",
-  "date": "2026-12-24"
+  "hash": "ec4bf7ffaf9827ce",
+  "date": "2026-12-25"
  },
  "courses/azure.html": {
-  "hash": "c4d7e7484d74dd1f",
-  "date": "2026-12-24"
+  "hash": "090f527e1a949678",
+  "date": "2026-12-25"
  },
  "courses/computer-vision.html": {
-  "hash": "8d96bf9102d794ed",
-  "date": "2026-12-24"
+  "hash": "79e004e0298f20a5",
+  "date": "2026-12-25"
  },
  "courses/data-visualization.html": {
-  "hash": "ec45b676123bc531",
-  "date": "2026-12-24"
+  "hash": "c24cfaac0378ecf6",
+  "date": "2026-12-25"
  },
  "courses/deep-learning.html": {
-  "hash": "9a9ce065174f3ee4",
-  "date": "2026-12-24"
+  "hash": "d3a2ee1d3c383fb5",
+  "date": "2026-12-25"
  },
  "courses/excel.html": {
-  "hash": "7e99ceb0edb92ff9",
-  "date": "2026-12-24"
+  "hash": "5cd9a36352682877",
+  "date": "2026-12-25"
  },
  "courses/feature-engineering.html": {
-  "hash": "2897c7bf1d450fac",
-  "date": "2026-12-24"
+  "hash": "8335c180338f67cd",
+  "date": "2026-12-25"
  },
  "courses/generative-ai.html": {
-  "hash": "ec69d20364592f31",
-  "date": "2026-12-24"
+  "hash": "a91bfabf6282320c",
+  "date": "2026-12-25"
  },
  "courses/llm.html": {
-  "hash": "3c095c8530f62325",
-  "date": "2026-12-24"
+  "hash": "314b34f42c511463",
+  "date": "2026-12-25"
  },
  "courses/machine-learning.html": {
-  "hash": "1e4abca6fd4d155a",
-  "date": "2026-12-24"
+  "hash": "db9f7360a042d60c",
+  "date": "2026-12-25"
  },
  "courses/mlops.html": {
-  "hash": "0f4dcebf4c464386",
-  "date": "2026-12-24"
+  "hash": "b66008decf5e177f",
+  "date": "2026-12-25"
  },
  "courses/nlp.html": {
-  "hash": "6d8ba2537ca36377",
-  "date": "2026-12-24"
+  "hash": "f158c92ecc578dd6",
+  "date": "2026-12-25"
  },
  "courses/power-bi.html": {
-  "hash": "b379bedd380ee311",
-  "date": "2026-12-24"
+  "hash": "318ba43b30a30717",
+  "date": "2026-12-25"
  },
  "courses/python.html": {
-  "hash": "2c291082d5c8ace5",
-  "date": "2026-12-24"
+  "hash": "69264079df7c263f",
+  "date": "2026-12-25"
  },
  "courses/r-programming.html": {
-  "hash": "ce9d205a8d95c6e0",
-  "date": "2026-12-24"
+  "hash": "5155aa22787291b4",
+  "date": "2026-12-25"
  },
  "courses/reinforcement-learning.html": {
-  "hash": "88a06c143cdd81d3",
-  "date": "2026-12-24"
+  "hash": "d631a4a7fe26da36",
+  "date": "2026-12-25"
  },
  "courses/sql.html": {
-  "hash": "15718b6ebad4fc16",
-  "date": "2026-12-24"
+  "hash": "fde8e4375371d717",
+  "date": "2026-12-25"
  },
  "courses/tableau.html": {
-  "hash": "37a4185abada26fa",
-  "date": "2026-12-24"
+  "hash": "93580683b2a1ef5a",
+  "date": "2026-12-25"
  },
  "delete-account.html": {
   "hash": "3874629eb061ae9f",
@@ -246,6 +246,10 @@
  "ml-internship.html": {
   "hash": "37d452af0731e178",
   "date": "2026-11-25"
+ },
+ "pricing.html": {
+  "hash": "87b14be4b77e20c8",
+  "date": "2026-12-25"
  },
  "privacy.html": {
   "hash": "9a8d9e68c08b09ae",

@@ -214,7 +214,7 @@ p a:not(.btn):hover{text-decoration-color:var(--champ2)}
 .nav-group.mega .nav-dd{top:calc(100% - .4rem);width:min(980px,calc(100vw - 2rem));padding:1.1rem 1.1rem .8rem}
 .nav-dd::before{content:'';position:absolute;left:0;right:0;top:-.8rem;height:.8rem}
 .nav-group.open .nav-dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
-@media (hover:hover) and (min-width:1025px){.nav-group:hover .nav-dd{opacity:1;visibility:visible;transform:translate(-50%,0)}.nav-group:hover .nav-chev{transform:rotate(180deg)}.nav-group:hover .nav-top,.nav-group:hover .nav-drop{color:var(--champ2)}}
+@media (hover:hover) and (min-width:1101px){.nav-group:hover .nav-dd{opacity:1;visibility:visible;transform:translate(-50%,0)}.nav-group:hover .nav-chev{transform:rotate(180deg)}.nav-group:hover .nav-top,.nav-group:hover .nav-drop{color:var(--champ2)}}
 .nav-dd ul{display:flex;flex-direction:column}
 .nav-dd li{display:block}
 .nav-links .nav-dd a{display:block;padding:.5rem .8rem;border-radius:8px;white-space:nowrap}
@@ -250,11 +250,11 @@ body.nav-open{overflow:hidden}
 @media (max-width:1500px){
 .nav-links{gap:1.1rem}.nav-links a,.nav-drop{font-size:.8rem}.nav-menu{gap:1.25rem}.nav-actions{gap:.7rem}
 }
-@media (max-width:1200px){
+@media (max-width:1300px){
 .nav-inner{gap:1rem}.nav-links{gap:.75rem}.nav-menu{gap:.9rem}.nav-chev{width:11px;height:11px}.nav-drop-ico{padding:.3rem .05rem}
 .nav-brand .brand-logo{width:200px;height:auto}
 }
-@media (max-width:1024px){
+@media (max-width:1100px){
 .nav{background:var(--nav-bg2);backdrop-filter:none;-webkit-backdrop-filter:none}
 .nav-menu{position:fixed;top:0;right:0;bottom:0;width:min(340px,86vw);flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:calc(var(--nav-h) + .5rem) 1.6rem 2rem;background:var(--ink2);border-left:1px solid var(--border);transform:translateX(102%);transition:transform .4s var(--ease);z-index:495;overflow-y:auto;box-shadow:var(--sd)}
 .nav-menu.open{transform:none}
@@ -355,9 +355,6 @@ body.nav-open{overflow:hidden}
 .card-cat{font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--champ)}
 .card-title{font-family:var(--fd);font-size:1.4rem;font-weight:600;line-height:1.2;color:var(--cream);letter-spacing:-.01em}
 .card-text{font-size:.88rem;color:var(--fog);line-height:1.75}
-.card-fee{margin:auto 0 0;font-size:.86rem;color:var(--fog2)}
-.card-fee strong{font-size:1.1rem;font-weight:600;color:var(--cream)}
-.card-fee+.card-foot{margin-top:0}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:1rem;border-top:1px solid var(--border);font-size:.78rem;color:var(--fog2)}
 .card-arr{width:30px;height:30px;border-radius:50%;border:1px solid var(--border2);display:inline-flex;align-items:center;justify-content:center;color:var(--champ2);font-size:.8rem;transition:all .3s;flex-shrink:0}
 .card:hover .card-arr{background:var(--fill-champ2);color:var(--on-fill);border-color:var(--fill-champ2);transform:rotate(-45deg)}
@@ -778,7 +775,7 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://datascienceacademia.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://datascienceacademia.in/blog.html"},{"@type":"ListItem","position":3,"name":"The Excel Skills Data Analyst Jobs Actually Ask For (and How to Prove You Have Them)"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://datascienceacademia.in/blog/excel-skills-for-data-analyst-jobs.html#article","headline":"The Excel Skills Data Analyst Jobs Actually Ask For (and How to Prove You Have Them)","description":"\"Advanced Excel\" appears in almost every analyst job description, but what does it mean? The functions, PivotTables, Power Query and habits employers test…","image":"https://datascienceacademia.in/assets/img/blog-excel-skills-for-analysts-1600.webp","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Person","name":"Ajay Mukund S","jobTitle":"AI Engineer and Ph.D. Scholar, Anna University","worksFor":{"@id":"https://datascienceacademia.in/#organization"}},"publisher":{"@id":"https://datascienceacademia.in/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://datascienceacademia.in/blog/excel-skills-for-data-analyst-jobs.html"},"url":"https://datascienceacademia.in/blog/excel-skills-for-data-analyst-jobs.html","isPartOf":{"@type":"Blog","@id":"https://datascienceacademia.in/blog.html#blog","name":"Data Science Academia Blog"},"articleSection":"Career","wordCount":821,"timeRequired":"PT8M","inLanguage":"en-IN","isAccessibleForFree":true}</script>
 <script>/* load analytics on the first scroll/tap/key/mouse move, or 6 s after load: keeps them out of the page-load (PageSpeed) window */window.dsaLater=function(go,ms){var ev=['scroll','pointerdown','keydown','mousemove','touchstart'],done=0;function f(){if(done)return;done=1;ev.forEach(function(e){removeEventListener(e,f,true)});go()}ev.forEach(function(e){addEventListener(e,f,{passive:true,capture:true})});function t(){setTimeout(f,ms)}if(document.readyState==='complete')t();else addEventListener('load',t)};</script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());(function(w,d){function go(){var s=d.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-K7TB3NBD';d.head.appendChild(s)}w.dsaLater(go,6000);d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),t=(a.textContent||'').trim().slice(0,60);if(/wa\.me|whatsapp\.com/.test(h))gtag('event','whatsapp_click',{link_text:t});else if(h.indexOf('tel:')===0)gtag('event','phone_click',{link_text:t});else if(h.indexOf('mailto:')===0)gtag('event','email_click',{link_text:t});else if(/(^|\/)contact\.html/.test(h))gtag('event','enquire_click',{link_text:t,page:location.pathname});else if(/forms\.gle|docs\.google\.com\/forms/.test(h))gtag('event','apply_form_click',{link_text:t,page:location.pathname});else if(/\.pdf(\?|$)/.test(h))gtag('event','brochure_download',{link_text:t,page:location.pathname})},true)})(window,document);</script><script>(function(c,l,a,r,i){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};function go(){var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";l.head.appendChild(t)}c.dsaLater(function(){setTimeout(go,800)},6000)})(window,document,"clarity","script","zi01v79mv9");</script></head>
-<body class="page-post">
+<body class="page-post" data-offer-ends="2027-01-31">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="cur" id="cur" aria-hidden="true"></div>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -878,6 +875,7 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
           <button type="button" class="nav-drop active" aria-expanded="false" aria-controls="dd-explore">Explore<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="nav-dd" id="dd-explore">
             <ul>
+              <li><a href="../pricing.html">Pricing</a></li>
               <li><a href="../projects.html">Student projects</a></li>
               <li><a href="../blog.html">Blog</a></li>
               <li><a href="../testimonials.html">Testimonials</a></li>
@@ -1162,6 +1160,7 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
         <div class="footer-h">Company</div>
         <div class="footer-links">
           <a href="../about.html">About us</a>
+          <a href="../pricing.html">Pricing</a>
           <a href="../book-demo.html">Book a free demo</a>
           <a href="../projects.html">Student projects</a>
           <a href="../testimonials.html">Testimonials</a>
@@ -1188,7 +1187,7 @@ p,li,.faq-a,.callout-text,.insight>span{text-wrap:pretty}
       <div class="links"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../sitemap.xml">Sitemap</a><a href="../contact.html">Contact</a><a href="https://wa.me/919176498814" target="_blank" rel="noopener">WhatsApp</a></div>
     </div>
   </div>
-</footer><script src="../assets/js/script.js?v=1fca2278" defer></script>
+</footer><script src="../assets/js/script.js?v=02fb4234" defer></script>
 <script>
 (function () {
   /* The scroll-progress bar is provided globally by script.js (#scroll-progress); nothing page-specific is needed for it. */
