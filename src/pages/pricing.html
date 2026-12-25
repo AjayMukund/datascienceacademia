@@ -2,16 +2,17 @@
 {% block title %}Course Fees: Data Science &amp; AI Courses in Chennai | DSA{% endblock %}
 {% block description %}Monthly batch fees for all {{ courses | length }} courses at Data Science Academia, Chennai: Python, SQL, Power BI, machine learning, cloud and AI, plus Code Champs for children.{% endblock %}
 {% block og_title %}Course Pricing at Data Science Academia, Chennai{% endblock %}
-{% block body_class %}page-fees{% endblock %}
+{% block body_class %}page-pricing{% endblock %}
 
 {# Prices come from tools/faqs.py (FEE_PER_MONTH, COURSE_FEE). Batch prices only: no hourly rate, course total or weekly hours. #}
 {% set levels = [
-  ('Foundation', 'Start here. No programming experience needed.'),
-  ('Analytics', 'Turn data into charts, dashboards and reports.'),
-  ('Core ML', 'Build and test models that learn from data.'),
-  ('Cloud & BI', 'Work with the cloud and reporting tools companies use.'),
-  ('Advanced AI', 'Neural networks, language models and taking AI live.')
+  ('Foundation', 'foundation-category-banner', 'Start here. No programming experience needed.'),
+  ('Analytics', 'analytics-category-banner', 'Turn data into charts, dashboards and reports.'),
+  ('Core ML', 'core-ml-category-banner', 'Build and test models that learn from data.'),
+  ('Cloud & BI', 'cloud-and-bi-category-banner', 'Work with the cloud and reporting tools companies use.'),
+  ('Advanced AI', 'advanced-ai-category-banner', 'Neural networks, language models and taking AI live.')
 ] %}
+{% set champs = {'explorers': 'Make games and animated stories in Scratch', 'builders': 'Write real Python and build a chatbot', 'innovators': 'Train a first machine learning model', 'pioneers': 'Build and launch an AI application'} %}
 {% set ns_all = namespace(fees=[]) %}
 {% for cat in categories %}{% for c in cat.courses %}{% set ns_all.fees = ns_all.fees + [c.fee] %}{% endfor %}{% endfor %}
 {% set lowest = '{:,}'.format(ns_all.fees | min) %}
@@ -26,24 +27,51 @@
 
 {% block head_extra %}
 <style>
-.page-fees .page-hero-sub{text-wrap:balance}
-.page-fees .two-col{align-items:start}
-.page-fees .section-head .lead{max-width:none}
-.fee-list{display:grid;gap:.9rem}
-.fee-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) auto;gap:1.25rem 2rem;align-items:center;padding:1.5rem 1.6rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:0 1px 2px rgba(16,38,61,.04)}
-.fee-name{font-family:var(--fd);font-size:1.3rem;font-weight:600;color:var(--cream);line-height:1.25}
-.fee-sub{font-size:.88rem;color:var(--fog);line-height:1.6;margin-top:.3rem}
-.fee-courses{display:flex;flex-wrap:wrap;gap:.45rem}
-.fee-courses a{display:inline-flex;align-items:center;min-height:36px;padding:.35rem .8rem;border:1px solid var(--border2);border-radius:100px;font-size:.82rem;color:var(--cream);transition:border-color .2s,background .2s}
-.fee-courses a:hover{border-color:var(--teal);background:var(--t-teal)}
-.fee-price{text-align:right;min-width:150px}
-.fee-price small{display:block;font-size:.8rem;color:var(--fog2)}
-.fee-price strong{display:block;font-family:var(--fd);font-size:1.85rem;font-weight:600;color:var(--cream);line-height:1.2;white-space:nowrap}
-.fee-price .fee-alt{margin-top:.3rem;color:var(--fog)}
-.fee-note{margin-top:1.25rem;font-size:.9rem;color:var(--fog);line-height:1.7}
-.fee-note a,.fee-other a:not(.btn){color:var(--champ2);text-decoration:underline;text-underline-offset:3px}
-@media (max-width:900px){.fee-row{grid-template-columns:minmax(0,1fr) auto}.fee-courses{grid-column:1/-1;grid-row:2}}
-@media (max-width:520px){.fee-row{grid-template-columns:minmax(0,1fr);padding:1.25rem 1.15rem}.fee-courses{grid-row:auto}.fee-price{text-align:left}}
+.pr-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3.5rem;align-items:center}
+.pr-actions{margin-top:1.6rem;display:flex;gap:.9rem;flex-wrap:wrap}
+.pr-glance{border-radius:var(--r-xl);padding:1.9rem 2rem;background:linear-gradient(135deg,#10263D,#1D3A57);border:1px solid rgba(201,169,112,.4);box-shadow:var(--sh)}
+.pr-glance-h{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--champ);margin-bottom:.4rem}
+.pr-glance a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.05rem 0;border-top:1px solid rgba(246,243,236,.14);color:var(--cream)}
+.pr-glance-h+a{border-top:0}
+.pr-glance b{display:block;font-size:1.02rem;font-weight:600}
+.pr-glance small{display:block;font-size:.82rem;color:var(--fog);margin-top:.1rem}
+.pr-glance strong{font-family:var(--fd);font-size:1.75rem;font-weight:600;line-height:1.1;text-align:right;white-space:nowrap}
+.pr-glance a:hover b{text-decoration:underline;text-underline-offset:4px}
+.page-pricing .section-head .lead{max-width:none}
+.pr-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.4rem}
+.pr-card{grid-column:span 2}
+.pr-card:nth-child(n+4){grid-column:span 3}
+.pr-card:nth-child(n+4) .card-img{aspect-ratio:21/9}
+.pr-price{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap;font-size:.88rem;color:var(--fog)}
+.pr-price strong{font-family:var(--fd);font-size:2.3rem;font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--cream)}
+.pr-links{display:flex;flex-direction:column;border-top:1px solid var(--border);margin-top:.4rem}
+.pr-card:nth-child(n+4) .pr-links{display:grid;grid-template-columns:1fr 1fr;column-gap:1.75rem}
+.pr-links a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.92rem;font-weight:500;color:var(--cream)}
+.pr-links a small{font-size:.78rem;font-weight:400;color:var(--fog)}
+.pr-links a:hover{color:var(--teal)}
+.pr-links .arr{color:var(--champ)}
+.pr-card .btn{margin-top:auto}
+.pr-gap{height:.4rem}
+.pr-note{margin-top:1.5rem;font-size:.92rem;color:var(--fog);line-height:1.7}
+.pr-note a{color:var(--champ2);text-decoration:underline;text-underline-offset:3px}
+.pr-champs{background:linear-gradient(135deg,#0D2033,#1A3650);padding:5rem 0}
+.pr-champs .sh em{color:#6CC4B8}
+.pr-kids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.pr-kids .card{background:rgba(246,243,236,.05);border-color:rgba(246,243,236,.16)}
+.pr-kids .card:hover{border-color:#C9A970}
+.pr-kids .card-body{padding:1.3rem}
+.pr-kids .card-img .badge{background:#10263D;color:#F6F3EC;border-color:rgba(246,243,236,.3)}
+.pr-kids .pr-price{margin-top:auto;padding-top:.8rem;border-top:1px solid rgba(246,243,236,.16)}
+.pr-kids .pr-price strong{font-size:1.9rem}
+.pr-inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.pr-more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.pr-more .cat-tile{aspect-ratio:4/3.6}
+.pr-more .cat-tile-title{font-size:1.2rem}
+.pr-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:3.5rem;align-items:start}
+@media (max-width:1100px){.pr-card,.pr-card:nth-child(n+4){grid-column:span 3}.pr-card:nth-child(5){grid-column:1/-1}.pr-card:nth-child(4) .card-img{aspect-ratio:16/9}.pr-card:nth-child(4) .pr-links{display:flex}.pr-kids,.pr-inc,.pr-more{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.pr-hero,.pr-faq{grid-template-columns:minmax(0,1fr);gap:2.25rem}}
+@media (max-width:640px){.pr-grid{grid-template-columns:minmax(0,1fr)}.pr-card,.pr-card:nth-child(n+4),.pr-card:nth-child(5){grid-column:auto}.pr-card:nth-child(n+4) .card-img{aspect-ratio:16/9}.pr-card:nth-child(n+4) .pr-links{display:flex}.pr-champs{padding:3.5rem 0}.pr-glance{padding:1.4rem 1.25rem}.pr-glance strong{font-size:1.45rem}}
+@media (max-width:560px){.pr-kids,.pr-inc,.pr-more{grid-template-columns:minmax(0,1fr)}.pr-more .cat-tile{aspect-ratio:16/10}}
 </style>
 {% endblock %}
 
@@ -54,117 +82,135 @@
 {% endblock %}
 
 {% block content %}
+{% macro rs(n) %}₹{{ '{:,}'.format(n) }}{% endmacro %}
 <section class="page-hero" aria-labelledby="page-title">
   <div class="page-hero-glow" aria-hidden="true"></div>
-  <div class="container">
-    <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="{{ rel or "./" }}">Home</a></li><li aria-current="page">Pricing</li></ol></nav>
-    <div class="eyebrow">Pricing</div>
-    <h1 class="sh sh-lg" id="page-title">Course pricing, <em>month by month</em></h1>
-    <p class="page-hero-sub">Course batches start from ₹{{ lowest }} a month, and Code Champs for school children from ₹{{ '{:,}'.format(levels_list | map(attribute='fee') | min) }} a month. Try a free class before you decide.</p>
-    <div class="hero-actions" style="margin-top:1.6rem;display:flex;gap:.9rem;flex-wrap:wrap">
-      <a class="btn btn-primary btn-lg" href="{{ rel }}book-demo.html">Book a free demo <span class="arr">&rarr;</span></a>
-      <a class="btn btn-wa btn-lg" href="{{ site.whatsapp_msg }}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+  <div class="container pr-hero">
+    <div>
+      <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="{{ rel or "./" }}">Home</a></li><li aria-current="page">Pricing</li></ol></nav>
+      <div class="eyebrow">Pricing</div>
+      <h1 class="sh sh-lg" id="page-title">Simple pricing, <em>month by month</em></h1>
+      <p class="page-hero-sub">Pick a course, see its monthly batch fee, and try a free class before you decide.</p>
+      <div class="pr-actions">
+        <a class="btn btn-primary btn-lg" href="{{ rel }}book-demo.html">Book a free demo <span class="arr">&rarr;</span></a>
+        <a class="btn btn-wa btn-lg" href="{{ site.whatsapp_msg }}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+    </div>
+    <div class="pr-glance navy-band">
+      <p class="pr-glance-h">Starting fees, per month</p>
+      <a href="#courses"><span><b>Courses</b><small>{{ courses | length }} courses across five levels</small></span><strong>₹{{ lowest }}</strong></a>
+      <a href="#code-champs"><span><b>Code Champs</b><small>Coding and AI for Grades 3 to 12</small></span><strong>{{ rs(levels_list | map(attribute='fee') | min) }}</strong></a>
+      <a href="{{ rel }}book-demo.html"><span><b>Demo class</b><small>45 minutes, live on Google Meet</small></span><strong>Free</strong></a>
     </div>
   </div>
 </section>
 
-<section class="section-sm" aria-labelledby="levels-title">
+<section class="section-sm" id="courses" aria-labelledby="levels-title">
   <div class="container">
     <div class="section-head">
       <h2 class="sh" id="levels-title">Courses <em>by level</em></h2>
-      <p class="lead">Choose a course to see its syllabus, projects and what you need to know before you start.</p>
+      <p class="lead">Each price is the starting monthly fee for one course in a batch, in Chennai or online.</p>
     </div>
-    <div class="fee-list">
-      {% for name, sub in levels %}
+    <div class="pr-grid">
+      {% for name, pic, sub in levels %}
       {% set cat = categories | selectattr('name','equalto',name) | first %}
       {% set base = cat.courses | map(attribute='fee') | max %}
-      <article class="fee-row" aria-labelledby="fee-{{ cat.slug }}">
-        <div>
-          <h3 class="fee-name" id="fee-{{ cat.slug }}">{{ name | e }}</h3>
-          <p class="fee-sub">{{ sub }}</p>
-        </div>
-        <div class="fee-courses">
-          {% for c in cat.courses %}<a href="{{ rel }}{{ c.url }}">{{ c.title }}</a>{% endfor %}
-        </div>
-        <div class="fee-price">
-          <small>From</small><strong>₹{{ '{:,}'.format(base) }}</strong><small>a month</small>
-          {% for c in cat.courses if c.fee != base %}<small class="fee-alt">{{ c.title }}: from ₹{{ '{:,}'.format(c.fee) }}</small>{% endfor %}
+      <article class="card static pr-card" aria-labelledby="fee-{{ cat.slug }}">
+        <div class="card-img">{{ img(pic, name ~ ' courses at Data Science Academia', sizes='(max-width:640px) 100vw, 50vw') }}<span class="badge">{{ cat.courses | length }} courses</span></div>
+        <div class="card-body">
+          <h3 class="card-title" id="fee-{{ cat.slug }}">{{ name | e }}</h3>
+          <p class="card-text">{{ sub }}</p>
+          <p class="pr-price">From <strong>{{ rs(base) }}</strong> a month</p>
+          <div class="pr-links">
+            {% for c in cat.courses %}<a href="{{ rel }}{{ c.url }}"><span>{{ c.title }}{% if c.fee != base %} <small>from {{ rs(c.fee) }} a month</small>{% endif %}</span><span class="arr" aria-hidden="true">&rarr;</span></a>{% endfor %}
+          </div>
+          <div class="pr-gap"></div>
+          <a class="btn btn-outline btn-block" href="{{ rel }}book-demo.html" aria-label="Book a free demo for {{ name | e }}">Book a free demo</a>
         </div>
       </article>
       {% endfor %}
     </div>
-    <p class="fee-note">These are fees for one course in a batch, in Chennai or online. One-to-one training is quoted separately: <a href="{{ rel }}contact.html">ask us for a quote</a>.</p>
+    <p class="pr-note">Want one-to-one training? It is planned around you and quoted separately. <a href="{{ rel }}contact.html">Ask us for a quote</a>.</p>
   </div>
 </section>
 
-<section class="section-sm" id="code-champs" aria-labelledby="champs-title">
+<section class="pr-champs navy-band" id="code-champs" aria-labelledby="champs-title">
   <div class="container">
     <div class="section-head">
       <h2 class="sh" id="champs-title">Code Champs <em>for school children</em></h2>
-      <p class="lead">Coding and AI classes for Grades 3 to 12. The first trial session is free.</p>
+      <p class="lead">Coding and AI classes for Grades 3 to 12. Prices are for one child in a batch, and the first trial session is free.</p>
     </div>
-    <div class="fee-list">
+    <div class="pr-kids">
       {% for lv in levels_list %}
-      <article class="fee-row" aria-labelledby="fee-{{ lv.id }}">
-        <div>
-          <h3 class="fee-name" id="fee-{{ lv.id }}">{{ lv.name }}</h3>
-          <p class="fee-sub">Level {{ lv.level }}</p>
+      <a class="card" href="{{ rel }}{{ lv.url }}">
+        <div class="card-img">{{ img(lv.image, lv.name ~ ', Code Champs level ' ~ lv.level, sizes='(max-width:560px) 100vw, (max-width:1100px) 50vw, 290px') }}<span class="badge">{{ lv.grade }}</span></div>
+        <div class="card-body">
+          <h3 class="card-title">{{ lv.name }}</h3>
+          <p class="card-text">{{ champs[lv.id] }}.</p>
+          <p class="pr-price">From <strong>{{ rs(lv.fee) }}</strong> a month</p>
         </div>
-        <div class="fee-courses">
-          <a href="{{ rel }}{{ lv.url }}">{{ lv.grade }} &middot; {{ lv.age }}</a>
-        </div>
-        <div class="fee-price">
-          <small>From</small><strong>₹{{ '{:,}'.format(lv.fee) }}</strong><small>a month</small>
-        </div>
-      </article>
+      </a>
       {% endfor %}
     </div>
-    <p class="fee-note">These are fees for one child in a batch. Schools that want Code Champs on campus can <a href="{{ rel }}programmes/code-champs.html">ask for a separate quote</a>. <a href="{{ rel }}contact.html">Book a free trial session</a> for your child.</p>
+    <p class="pr-note"><a href="{{ rel }}contact.html">Book a free trial session</a> for your child. Want Code Champs in your school? <a href="{{ rel }}programmes/code-champs.html">Ask for a separate quote</a>.</p>
   </div>
 </section>
 
-<section class="section section-tint" aria-labelledby="inc-title">
-  <div class="container two-col">
+<section class="section" aria-labelledby="inc-title">
+  <div class="container">
+    <div class="section-head"><h2 class="sh" id="inc-title">What you get <em>in every course</em></h2></div>
+    <div class="pr-inc">
+      {% for icon, tone, t, d in [
+        ('🎥', 'teal', 'Live classes, recorded', 'Learn live with your trainer, then replay the class whenever you need it.'),
+        ('📊', 'blue', 'Real projects', 'Practise on real datasets and finish with a capstone project of your own.'),
+        ('💻', 'green', 'Student portal', 'Read the lessons, take the quizzes and follow your progress online.'),
+        ('📜', 'yellow', 'Certificate', 'Complete the course and its capstone to earn a certificate anyone can verify.')] %}
+      <div class="feature col"><span class="icon-box {{ tone }}" aria-hidden="true">{{ icon }}</span><div><h3 class="feature-title">{{ t }}</h3><p class="feature-text">{{ d }}</p></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-flush" aria-labelledby="more-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="sh" id="more-title">Programmes <em>priced on request</em></h2>
+      <p class="lead">These depend on what you need. <a class="link-arrow" href="{{ rel }}contact.html">Tell us and we will reply within one business day <span class="arr">&rarr;</span></a></p>
+    </div>
+    <div class="pr-more">
+      {% for href, pic, t, d in [
+        ('programmes/ai-mastery.html', 'ai-mastery-track-visual', 'AI Mastery Track', 'One guided year, from beginner to AI professional'),
+        ('programmes/internship.html', 'internship-programme', 'Internships', 'Project work with an offer letter and certificate'),
+        ('programmes/fdp.html', 'corporate-and-faculty-development-programme', 'Corporate and faculty training', 'Planned for your team or college'),
+        ('programmes/microsoft-certification.html', 'microsoft-certification-programme', 'Microsoft certification', 'Preparation for Azure, data and AI exams')] %}
+      <a class="cat-tile" href="{{ rel }}{{ href }}">{{ img(pic, t ~ ' at Data Science Academia', sizes='(max-width:560px) 100vw, (max-width:1100px) 50vw, 290px') }}<div class="cat-tile-body"><div class="cat-tile-title">{{ t }}</div><div class="cat-tile-text">{{ d }}</div></div></a>
+      {% endfor %}
+    </div>
+    <p class="pr-note"><a href="{{ rel }}programmes.html">See all programmes</a></p>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="faq-title">
+  <div class="container pr-faq">
     <div>
-      <h2 class="sh" id="inc-title">What you get <em>in every course</em></h2>
-      <ul class="check-list mt-2">
-        <li>Live classes, with recordings to replay</li>
-        <li>Practice on real datasets and a capstone project</li>
-        <li>Lessons and quizzes in the student portal</li>
-        <li>A certificate when you complete the course and its capstone</li>
-      </ul>
+      <h2 class="sh" id="faq-title">Questions about <em>fees</em></h2>
+      <p class="lead">Not sure which course fits your goal or budget? Tell us where you are today and we will suggest one.</p>
+      <div class="pr-actions"><a class="btn btn-primary" href="{{ rel }}contact.html">Enquire now <span class="arr">&rarr;</span></a><a class="btn btn-wa" href="{{ site.whatsapp_msg }}" target="_blank" rel="noopener">WhatsApp us</a></div>
     </div>
-    <div class="fee-other">
-      <h2 class="sh">Looking for <em>something else?</em></h2>
-      <ul class="check-list gold mt-2">
-        <li><span><a href="{{ rel }}programmes/ai-mastery.html">AI Mastery Track</a>: one guided year instead of single courses</span></li>
-        <li><span><a href="{{ rel }}programmes/internship.html">Internships</a> for students</span></li>
-        <li><span><a href="{{ rel }}programmes/fdp.html">Corporate and faculty training</a></span></li>
-        <li><span><a href="{{ rel }}programmes.html">All programmes</a>, including exam coaching and Code Champs in your school</span></li>
-      </ul>
-      <p class="fee-note">Fees for these depend on what you need. <a href="{{ rel }}contact.html">Contact us</a> and we will reply within one business day.</p>
+    <div>
+      {% for q, a in faqs %}
+      <details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><div class="faq-a">{{ a }}</div></details>
+      {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="faq-title">
-  <div class="container container-narrow">
-    <div class="section-head center"><h2 class="sh" id="faq-title">Questions about <em>fees</em></h2></div>
-    {% for q, a in faqs %}
-    <details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><div class="faq-a">{{ a }}</div></details>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="section section-flush" aria-labelledby="cta-title">
+<section class="section" aria-labelledby="cta-title">
   <div class="container">
     <div class="cta-banner">
       <h2 class="cta-title" id="cta-title">See a class <em>before you decide</em></h2>
-      <p class="cta-text">Spend 45 minutes with us on Google Meet. Ask about batch days, fees and which course suits you.</p>
-      <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="{{ rel }}book-demo.html">Book a free demo <span class="arr">&rarr;</span></a>
-        <a class="btn btn-outline btn-lg" href="{{ rel }}contact.html">Enquire now</a>
-      </div>
+      <p class="cta-text" style="text-wrap:balance">Spend 45 minutes with us on Google Meet. Ask about batch days, fees and which course suits you.</p>
+      <div class="cta-actions"><a class="btn btn-primary btn-lg" href="{{ rel }}book-demo.html">Book a free demo <span class="arr">&rarr;</span></a></div>
     </div>
   </div>
 </section>
