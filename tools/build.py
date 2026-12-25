@@ -346,7 +346,9 @@ ACCENT_TOKENS = {"#3ecfb2": "var(--teal)", "#7a9fff": "var(--blue)", "#c792ea": 
                  # brand palette (Code Champs levels): teal, navy (ivory in dark), deep teal, gold
                  "#499a91": "var(--teal)", "#10263d": "var(--cream)", "#1f5662": "var(--deep)", "#c9a970": "var(--gold)"}
 env.filters["accent"] = lambda hexval: ACCENT_TOKENS.get((hexval or "").lower(), hexval)
-env.globals.update(site=SITE, nav_items=NAV_ITEMS, jsonld=jsonld, breadcrumb_ld=breadcrumb_ld, absolute=absolute,
+env.filters["combine_offer"] = lambda o, until: {**o, "priceValidUntil": until} if until else o
+env.globals.update(price=lambda n, r: Markup(faqs.price_html(n, r)), was=lambda n, r: Markup(faqs.was_html(n, r)),
+                   offer_on=faqs.offer_on(), offer_ends=f"{faqs.OFFER_ENDS.day} {faqs.OFFER_ENDS:%B %Y}", offer_iso=faqs.OFFER_ENDS.isoformat(), site=SITE, nav_items=NAV_ITEMS, jsonld=jsonld, breadcrumb_ld=breadcrumb_ld, absolute=absolute,
                    og_for=og_for, today=TODAY, site_jsonld=jsonld(org_ld()), level_badge=LEVEL_BADGE, category_slug=CATEGORY_SLUG)
 
 
@@ -399,7 +401,7 @@ for cid, c in COURSES.items():
     c["badge"] = LEVEL_BADGE.get(c["level"], "badge")
     c["cat_slug"] = CATEGORY_SLUG.get(c["category"], slugify(c["category"]))
     c["guide"] = DATA["course_guides"].get(cid, {})
-    c["fee"] = faqs.fee(c)     # starting batch fee per month
+    c["fee"], c["fee_regular"] = faqs.fee(c), faqs.regular_fee(c)     # starting batch fee per month, and the regular fee
 for pid, p in PROGRAMMES.items():
     p["url"] = f"programmes/{pid}.html"
 for post in DRAFTS:

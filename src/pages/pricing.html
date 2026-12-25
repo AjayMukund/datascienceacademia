@@ -13,17 +13,19 @@
   ('Advanced AI', 'advanced-ai-category-banner', 'Neural networks, language models and taking AI live.')
 ] %}
 {% set champs = {'explorers': 'Make games and animated stories in Scratch', 'builders': 'Write real Python and build a chatbot', 'innovators': 'Train a first machine learning model', 'pioneers': 'Build and launch an AI application'} %}
-{% set ns_all = namespace(fees=[]) %}
-{% for cat in categories %}{% for c in cat.courses %}{% set ns_all.fees = ns_all.fees + [c.fee] %}{% endfor %}{% endfor %}
-{% set lowest = '{:,}'.format(ns_all.fees | min) %}
+{% set ns_all = namespace(fees=[], regs=[]) %}
+{% for cat in categories %}{% for c in cat.courses %}{% set ns_all.fees = ns_all.fees + [c.fee] %}{% set ns_all.regs = ns_all.regs + [c.fee_regular] %}{% endfor %}{% endfor %}
 {% set faqs = [
   ('What does "from" mean?', 'It is the starting monthly fee for a seat in a batch. We confirm the exact fee for your batch before you join.'),
+  ('How long do the launch prices last?', 'Launch prices are for students who join a course batch by ' ~ offer_ends ~ '. After that date, new students pay the regular fee. Code Champs prices are not part of this offer.'),
   ('Do these fees cover one-to-one training?', 'No. These are batch fees. One-to-one training is planned around you and quoted separately.'),
   ('How are the class days decided?', 'Class days depend on the batch and can be on weekdays or weekends. We confirm the days and timings before you join.'),
   ('Can I try a class before I pay?', 'Yes. Book a free 45-minute demo class on Google Meet, alone or with a group. There is no commitment to join.'),
   ('Is the Code Champs fee for one child?', 'Yes. It is the starting monthly fee for one child in a batch. When we run Code Champs inside a school, we give the school a separate quote.'),
   ('What are the fees for programmes and internships?', 'Programmes, internships, college training and corporate training are not part of these batch fees. Contact us and we will send you the details.')
 ] %}
+
+{% if not offer_on %}{% set faqs = faqs | rejectattr(0, 'equalto', 'How long do the launch prices last?') | list %}{% endif %}
 
 {% block head_extra %}
 <style>
@@ -44,6 +46,10 @@
 .pr-card:nth-child(n+4) .card-img{aspect-ratio:21/9}
 .pr-price{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap;font-size:.88rem;color:var(--fog)}
 .pr-price strong{font-family:var(--fd);font-size:2.3rem;font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--cream)}
+.was{color:var(--fog2);font-weight:400;text-decoration:line-through;text-decoration-thickness:1.5px}
+.pr-price .was{font-size:1.15rem}
+.pr-glance .was{font-size:1.05rem;color:var(--fog);margin-right:.35rem}
+.pr-offer{align-self:flex-start;font-size:.8rem;font-weight:600;color:var(--teal);background:var(--t-teal);border:1px solid var(--b-teal);border-radius:100px;padding:.2rem .75rem}
 .pr-links{display:flex;flex-direction:column;border-top:1px solid var(--border);margin-top:.4rem}
 .pr-card:nth-child(n+4) .pr-links{display:grid;grid-template-columns:1fr 1fr;column-gap:1.75rem}
 .pr-links a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.92rem;font-weight:500;color:var(--cream)}
@@ -68,9 +74,17 @@
 .pr-more .cat-tile{aspect-ratio:4/3.6}
 .pr-more .cat-tile-title{font-size:1.2rem}
 .pr-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:3.5rem;align-items:start}
-@media (max-width:1100px){.pr-card,.pr-card:nth-child(n+4){grid-column:span 3}.pr-card:nth-child(5){grid-column:1/-1}.pr-card:nth-child(4) .card-img{aspect-ratio:16/9}.pr-card:nth-child(4) .pr-links{display:flex}.pr-kids,.pr-inc,.pr-more{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.pr-card,.pr-card:nth-child(n+4){grid-column:span 3}.pr-card:nth-child(5){grid-column:1/-1}.pr-card:nth-child(4) .card-img{aspect-ratio:16/9}.pr-card:nth-child(4) .was{color:var(--fog2);font-weight:400;text-decoration:line-through;text-decoration-thickness:1.5px}
+.pr-price .was{font-size:1.15rem}
+.pr-glance .was{font-size:1.05rem;color:var(--fog);margin-right:.35rem}
+.pr-offer{align-self:flex-start;font-size:.8rem;font-weight:600;color:var(--teal);background:var(--t-teal);border:1px solid var(--b-teal);border-radius:100px;padding:.2rem .75rem}
+.pr-links{display:flex}.pr-kids,.pr-inc,.pr-more{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.pr-hero,.pr-faq{grid-template-columns:minmax(0,1fr);gap:2.25rem}}
-@media (max-width:640px){.pr-grid{grid-template-columns:minmax(0,1fr)}.pr-card,.pr-card:nth-child(n+4),.pr-card:nth-child(5){grid-column:auto}.pr-card:nth-child(n+4) .card-img{aspect-ratio:16/9}.pr-card:nth-child(n+4) .pr-links{display:flex}.pr-champs{padding:3.5rem 0}.pr-glance{padding:1.4rem 1.25rem}.pr-glance strong{font-size:1.45rem}}
+@media (max-width:640px){.pr-grid{grid-template-columns:minmax(0,1fr)}.pr-card,.pr-card:nth-child(n+4),.pr-card:nth-child(5){grid-column:auto}.pr-card:nth-child(n+4) .card-img{aspect-ratio:16/9}.pr-card:nth-child(n+4) .was{color:var(--fog2);font-weight:400;text-decoration:line-through;text-decoration-thickness:1.5px}
+.pr-price .was{font-size:1.15rem}
+.pr-glance .was{font-size:1.05rem;color:var(--fog);margin-right:.35rem}
+.pr-offer{align-self:flex-start;font-size:.8rem;font-weight:600;color:var(--teal);background:var(--t-teal);border:1px solid var(--b-teal);border-radius:100px;padding:.2rem .75rem}
+.pr-links{display:flex}.pr-champs{padding:3.5rem 0}.pr-glance{padding:1.4rem 1.25rem}.pr-glance strong{font-size:1.45rem}}
 @media (max-width:560px){.pr-kids,.pr-inc,.pr-more{grid-template-columns:minmax(0,1fr)}.pr-more .cat-tile{aspect-ratio:16/10}}
 </style>
 {% endblock %}
@@ -98,7 +112,7 @@
     </div>
     <div class="pr-glance navy-band">
       <p class="pr-glance-h">Starting fees, per month</p>
-      <a href="#courses"><span><b>Courses</b><small>{{ courses | length }} courses across five levels</small></span><strong>₹{{ lowest }}</strong></a>
+      <a href="#courses"><span><b>Courses</b><small>{{ courses | length }} courses across five levels</small></span><strong>{{ was(ns_all.fees | min, ns_all.regs | min) }}{{ price(ns_all.fees | min, ns_all.regs | min) }}</strong></a>
       <a href="#code-champs"><span><b>Code Champs</b><small>Coding and AI for Grades 3 to 12</small></span><strong>{{ rs(levels_list | map(attribute='fee') | min) }}</strong></a>
       <a href="{{ rel }}book-demo.html"><span><b>Demo class</b><small>45 minutes, live on Google Meet</small></span><strong>Free</strong></a>
     </div>
@@ -109,20 +123,21 @@
   <div class="container">
     <div class="section-head">
       <h2 class="sh" id="levels-title">Courses <em>by level</em></h2>
-      <p class="lead">Each price is the starting monthly fee for one course in a batch, in Chennai or online.</p>
+      <p class="lead">Each price is the starting monthly fee for one course in a batch, in Chennai or online.{% if offer_on %} <span data-offer>Launch prices are for students who join a batch by {{ offer_ends }}. After that, the regular fee applies.</span>{% endif %}</p>
     </div>
     <div class="pr-grid">
       {% for name, pic, sub in levels %}
       {% set cat = categories | selectattr('name','equalto',name) | first %}
-      {% set base = cat.courses | map(attribute='fee') | max %}
+      {% set base = cat.courses | map(attribute='fee') | max %}{% set reg = cat.courses | map(attribute='fee_regular') | max %}
       <article class="card static pr-card" aria-labelledby="fee-{{ cat.slug }}">
         <div class="card-img">{{ img(pic, name ~ ' courses at Data Science Academia', sizes='(max-width:640px) 100vw, 50vw') }}<span class="badge">{{ cat.courses | length }} courses</span></div>
         <div class="card-body">
           <h3 class="card-title" id="fee-{{ cat.slug }}">{{ name | e }}</h3>
           <p class="card-text">{{ sub }}</p>
-          <p class="pr-price">From <strong>{{ rs(base) }}</strong> a month</p>
+          <p class="pr-price">From {{ was(base, reg) }}<strong>{{ price(base, reg) }}</strong> a month</p>
+          {% if offer_on %}<p class="pr-offer" data-offer>Launch price until {{ offer_ends }}</p>{% endif %}
           <div class="pr-links">
-            {% for c in cat.courses %}<a href="{{ rel }}{{ c.url }}"><span>{{ c.title }}{% if c.fee != base %} <small>from {{ rs(c.fee) }} a month</small>{% endif %}</span><span class="arr" aria-hidden="true">&rarr;</span></a>{% endfor %}
+            {% for c in cat.courses %}<a href="{{ rel }}{{ c.url }}"><span>{{ c.title }}{% if c.fee != base %} <small>from {{ was(c.fee, c.fee_regular) }}{{ price(c.fee, c.fee_regular) }}</small>{% endif %}</span><span class="arr" aria-hidden="true">&rarr;</span></a>{% endfor %}
           </div>
           <div class="pr-gap"></div>
           <a class="btn btn-outline btn-block" href="{{ rel }}book-demo.html" aria-label="Book a free demo for {{ name | e }}">Book a free demo</a>

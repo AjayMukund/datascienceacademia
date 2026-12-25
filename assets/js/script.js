@@ -317,4 +317,10 @@
     ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { w.addEventListener(ev, loadChat, { once: true, passive: true }); });
     setTimeout(loadChat, 9000);
   }
+  /* Launch offer: after the last day (IST) hide the crossed-out prices and show the regular fees */
+  var ends = d.body.getAttribute('data-offer-ends');
+  if (ends && Date.now() >= Date.parse(ends + 'T00:00:00+05:30') + 864e5) {
+    d.querySelectorAll('[data-offer]').forEach(function (e) { e.remove(); });
+    d.querySelectorAll('[data-reg]').forEach(function (e) { e.textContent = e.getAttribute('data-reg'); });
+  }
 })();

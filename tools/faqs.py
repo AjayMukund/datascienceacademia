@@ -10,7 +10,9 @@ Used by tools/build.py:  course_faqs(course, rel)  programme_faqs(programme, rel
 from __future__ import annotations
 
 import html
+import os
 import re
+from datetime import date, datetime, timedelta, timezone
 
 COURSES: dict = {}
 LEVELS: dict = {}
@@ -101,7 +103,7 @@ def course_faqs(c: dict, rel: str) -> list[dict]:
         faqs.append({"q": _e(extra["q"]), "a": extra["a"].replace("{rel}", rel)})
 
     faqs.append({"q": "What are the fees, and when does the next batch start?",
-                 "a": f"Batch fees for the {t} course start from ₹{fee(c):,} a month. "
+                 "a": f"Batch fees for the {t} course start from {price_html(fee(c), regular_fee(c))} a month. "
                       f"One-to-one training is quoted separately. <a href=\"{rel}pricing.html\">See pricing for all courses</a>. {_contact(rel)} for batch days, "
                       "timings and the next start date — we reply within one business day. You can also "
                       f"<a href=\"{rel}book-demo.html?course={c['id']}\">book a free demo class</a> first."})
@@ -119,8 +121,36 @@ COURSE_FEE = {"power-bi": 5999}
 CHAMPS_FEE = {"explorers": 1999, "builders": 2999, "innovators": 3999, "pioneers": 4999}
 
 
-def fee(c: dict) -> int:
-    return COURSE_FEE.get(c["id"], FEE_PER_MONTH[c["category"]])
+# Launch offer (owner, 25 Dec 2026): the fees above are launch prices until OFFER_ENDS, shown next to the regular fee.
+# From the next day the REGULAR fees really apply: script.js switches the visible prices, and the next build makes it
+# permanent. Never keep extending the date just to keep the strike-out. Code Champs has no offer.
+OFFER_ENDS = date(2027, 1, 31)
+REGULAR_FEE = {"Foundation": 5999, "Analytics": 6999, "Core ML": 8499, "Cloud & BI": 9499, "Advanced AI": 11999}
+COURSE_REGULAR = {"power-bi": 6999}
+
+
+def offer_on(today: date | None = None) -> bool:
+    today = today or (date.fromisoformat(os.environ["DSA_TODAY"]) if os.environ.get("DSA_TODAY") else None)     # DSA_TODAY: for testing a later date
+    return (today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()) <= OFFER_ENDS
+
+
+def regular_fee(c: dict) -> int:
+    return COURSE_REGULAR.get(c["id"], REGULAR_FEE[c["category"]])
+
+
+def fee(c: dict, today: date | None = None) -> int:
+    """The fee that applies today: launch price during the offer, regular fee afterwards."""
+    return COURSE_FEE.get(c["id"], FEE_PER_MONTH[c["category"]]) if offer_on(today) else regular_fee(c)
+
+
+def price_html(now: int, regular: int) -> str:
+    """A price that script.js changes to the regular fee once the offer ends."""
+    return f'<span data-reg="₹{regular:,}">₹{now:,}</span>' if now != regular else f"₹{now:,}"
+
+
+def was_html(now: int, regular: int) -> str:
+    """The crossed-out regular fee, or nothing when there is no offer."""
+    return f'<s class="was" data-offer><span class="sr-only">Regular fee </span>₹{regular:,}</s> ' if now != regular else ""
 
 
 # ── Programmes ─────────────────────────────────────────────────────────────
