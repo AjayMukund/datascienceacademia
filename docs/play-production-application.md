@@ -1,4 +1,17 @@
-# Google Play — production access application (draft)
+# Google Play — production access application
+
+**Submitted 2026-12-25 23:06; in review.** The real form has 300 characters per answer. Answers as supplied to the owner
+(the owner may have trimmed them before submitting):
+
+- **Recruitment:** We invited 29 students from our December 2026 internship batch at Data Science Academia, our training institute in Chennai, India. They are the kind of students the app is built for. We sent them the opt-in link directly. We did not use a paid testing provider. (Ease: Easy)
+- **Engagement:** Testers signed in with their student accounts and used the app as our students would: reading lessons, taking quizzes, checking their progress and finding class materials. This matches the use we expect in production, because real users will be students taking the same courses.
+- **Feedback:** We collected feedback in our interns' WhatsApp group and by talking to them directly. The main point was that they could not find their class materials in the app. We added a Materials tab to the bottom bar and released it to testers in build 10. Interns then confirmed they could find them.
+- **Audience:** Students enrolled with Data Science Academia, a training institute in Chennai, India. They are mainly college students and early-career professionals learning Python, data analysis, machine learning and related subjects. They sign in with a student account from our website portal.
+- **Value:** Students can study their enrolled courses on their phone: written lessons with code examples and diagrams, quizzes with instant marking, class materials and progress tracking. Progress syncs with our website portal, so they can switch between laptop and phone. Free, with no ads or in-app purchases. (Installs: 0 - 10K)
+- **Changes:** Interns told us they could not find their class materials in the app. We added a Materials tab to the bottom bar, so notebooks and slides are one tap away, and released it to testers in build 10. Interns then confirmed they could find their materials.
+- **Readiness:** At least 12 testers stayed opted in for the full 14 days. The main problem they reported was fixed in build 10, and they confirmed the fix. The app uses the same accounts, lessons and quizzes as our website portal, which is already live and used by our students. (Optional, only if true: Android vitals shows no crashes.)
+
+The longer first draft is kept below for reference.
 
 Apply from **Dashboard → Apply for production** once the 14-day closed test is complete (earliest ~25 Dec 2026).
 The question structure comes from Google's help page. Exact wording and options are visible only in Play Console, so
