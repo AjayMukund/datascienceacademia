@@ -115,8 +115,8 @@ def course_faqs(c: dict, rel: str) -> list[dict]:
 # Owner's rule: never show a per-hour rate or a course total on the site; one-to-one is always quoted separately.
 # The only place to change a price:
 # the Pricing page, course pages, FAQs and structured data all read it from here.
-FEE_PER_MONTH = {"Foundation": 4999, "Analytics": 5999, "Core ML": 6999, "Cloud & BI": 7999, "Advanced AI": 9999}
-COURSE_FEE = {"power-bi": 5999}
+FEE_PER_MONTH = {"Foundation": 3999, "Analytics": 4999, "Core ML": 5999, "Cloud & BI": 6999, "Advanced AI": 7999}
+COURSE_FEE = {"power-bi": 4999}
 # Code Champs: starting fee per child per month in a DSA batch. Classes run inside a school are quoted to the school.
 CHAMPS_FEE = {"explorers": 1999, "builders": 2999, "innovators": 3999, "pioneers": 4999}
 
@@ -125,8 +125,8 @@ CHAMPS_FEE = {"explorers": 1999, "builders": 2999, "innovators": 3999, "pioneers
 # From the next day the REGULAR fees really apply: script.js switches the visible prices, and the next build makes it
 # permanent. Never keep extending the date just to keep the strike-out. Code Champs has no offer.
 OFFER_ENDS = date(2027, 1, 31)
-REGULAR_FEE = {"Foundation": 5999, "Analytics": 6999, "Core ML": 8499, "Cloud & BI": 9499, "Advanced AI": 11999}
-COURSE_REGULAR = {"power-bi": 6999}
+REGULAR_FEE = {"Foundation": 4999, "Analytics": 5999, "Core ML": 6999, "Cloud & BI": 7999, "Advanced AI": 9999}
+COURSE_REGULAR = {"power-bi": 5999}
 
 
 def offer_on(today: date | None = None) -> bool:
