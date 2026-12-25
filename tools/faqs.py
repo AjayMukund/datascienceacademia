@@ -102,7 +102,7 @@ def course_faqs(c: dict, rel: str) -> list[dict]:
 
     faqs.append({"q": "What are the fees, and when does the next batch start?",
                  "a": f"Batch fees for the {t} course start from ₹{fee(c):,} a month. "
-                      f"One-to-one training is quoted separately. {_contact(rel)} for batch days, "
+                      f"One-to-one training is quoted separately. <a href=\"{rel}fees.html\">See all course fees</a>. {_contact(rel)} for batch days, "
                       "timings and the next start date — we reply within one business day. You can also "
                       f"<a href=\"{rel}book-demo.html?course={c['id']}\">book a free demo class</a> first."})
     return faqs
@@ -112,7 +112,7 @@ def course_faqs(c: dict, rel: str) -> list[dict]:
 # Starting fee per month (₹) in a batch, by course category; COURSE_FEE overrides one course.
 # Owner's rule: never show a per-hour rate or a course total on the site; one-to-one is always quoted separately.
 # The only place to change a price:
-# cards, course pages, FAQs and structured data all read it from here.
+# the Fees page, course pages, FAQs and structured data all read it from here.
 FEE_PER_MONTH = {"Foundation": 4999, "Analytics": 5999, "Core ML": 6999, "Cloud & BI": 7999, "Advanced AI": 9999}
 COURSE_FEE = {"power-bi": 5999}
 

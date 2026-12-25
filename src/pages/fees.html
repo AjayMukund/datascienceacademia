@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Course Fees: Data Science &amp; AI Courses in Chennai | DSA{% endblock %}
+{% block description %}Monthly batch fees for all {{ courses | length }} courses at Data Science Academia, Chennai: Python, SQL, Power BI, machine learning, cloud and AI. Try a free demo class first.{% endblock %}
+{% block og_title %}Course Fees at Data Science Academia, Chennai{% endblock %}
+{% block body_class %}page-fees{% endblock %}
+
+{# Prices come from tools/faqs.py (FEE_PER_MONTH, COURSE_FEE). Batch prices only: no hourly rate, course total or weekly hours. #}
+{% set levels = [
+  ('Foundation', 'Start here. No programming experience needed.'),
+  ('Analytics', 'Turn data into charts, dashboards and reports.'),
+  ('Core ML', 'Build and test models that learn from data.'),
+  ('Cloud & BI', 'Work with the cloud and reporting tools companies use.'),
+  ('Advanced AI', 'Neural networks, language models and taking AI live.')
+] %}
+{% set ns_all = namespace(fees=[]) %}
+{% for cat in categories %}{% for c in cat.courses %}{% set ns_all.fees = ns_all.fees + [c.fee] %}{% endfor %}{% endfor %}
+{% set lowest = '{:,}'.format(ns_all.fees | min) %}
+{% set faqs = [
+  ('What does "from" mean?', 'It is the starting monthly fee for a seat in a batch. We confirm the exact fee for your batch before you join.'),
+  ('Do these fees cover one-to-one training?', 'No. These are batch fees. One-to-one training is planned around you and quoted separately.'),
+  ('How are the class days decided?', 'Class days depend on the batch and can be on weekdays or weekends. We confirm the days and timings before you join.'),
+  ('Can I try a class before I pay?', 'Yes. Book a free 45-minute demo class on Google Meet, alone or with a group. There is no commitment to join.'),
+  ('What are the fees for programmes and internships?', 'Programmes, internships, college training and corporate training are not part of these batch fees. Contact us and we will send you the details.')
+] %}
+
+{% block head_extra %}
+<style>
+.page-fees .page-hero-sub{text-wrap:balance}
+.page-fees .two-col{align-items:start}
+.page-fees .section-head .lead{max-width:none}
+.fee-list{display:grid;gap:.9rem}
+.fee-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) auto;gap:1.25rem 2rem;align-items:center;padding:1.5rem 1.6rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:0 1px 2px rgba(16,38,61,.04)}
+.fee-name{font-family:var(--fd);font-size:1.3rem;font-weight:600;color:var(--cream);line-height:1.25}
+.fee-sub{font-size:.88rem;color:var(--fog);line-height:1.6;margin-top:.3rem}
+.fee-courses{display:flex;flex-wrap:wrap;gap:.45rem}
+.fee-courses a{display:inline-flex;align-items:center;min-height:36px;padding:.35rem .8rem;border:1px solid var(--border2);border-radius:100px;font-size:.82rem;color:var(--cream);transition:border-color .2s,background .2s}
+.fee-courses a:hover{border-color:var(--teal);background:var(--t-teal)}
+.fee-price{text-align:right;min-width:150px}
+.fee-price small{display:block;font-size:.8rem;color:var(--fog2)}
+.fee-price strong{display:block;font-family:var(--fd);font-size:1.85rem;font-weight:600;color:var(--cream);line-height:1.2;white-space:nowrap}
+.fee-price .fee-alt{margin-top:.3rem;color:var(--fog)}
+.fee-note{margin-top:1.25rem;font-size:.9rem;color:var(--fog);line-height:1.7}
+.fee-note a,.fee-other a:not(.btn){color:var(--champ2);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.fee-row{grid-template-columns:minmax(0,1fr) auto}.fee-courses{grid-column:1/-1;grid-row:2}}
+@media (max-width:520px){.fee-row{grid-template-columns:minmax(0,1fr);padding:1.25rem 1.15rem}.fee-courses{grid-row:auto}.fee-price{text-align:left}}
+</style>
+{% endblock %}
+
+{% block jsonld %}
+{{ jsonld(breadcrumb_ld([('Home',''),('Course fees',None)])) }}
+{% set ns = namespace(q=[]) %}{% for q, a in faqs %}{% set ns.q = ns.q + [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}] %}{% endfor %}
+{{ jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ns.q}) }}
+{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="{{ rel or "./" }}">Home</a></li><li aria-current="page">Course fees</li></ol></nav>
+    <div class="eyebrow">Course fees</div>
+    <h1 class="sh sh-lg" id="page-title">Course fees, <em>month by month</em></h1>
+    <p class="page-hero-sub">Batch fees start from ₹{{ lowest }} a month and depend on the level of the course. Try a free demo class before you decide.</p>
+    <div class="hero-actions" style="margin-top:1.6rem;display:flex;gap:.9rem;flex-wrap:wrap">
+      <a class="btn btn-primary btn-lg" href="{{ rel }}book-demo.html">Book a free demo <span class="arr">&rarr;</span></a>
+      <a class="btn btn-wa btn-lg" href="{{ site.whatsapp_msg }}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm" aria-labelledby="levels-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="sh" id="levels-title">Batch fees <em>by level</em></h2>
+      <p class="lead">Choose a course to see its syllabus, projects and what you need to know before you start.</p>
+    </div>
+    <div class="fee-list">
+      {% for name, sub in levels %}
+      {% set cat = categories | selectattr('name','equalto',name) | first %}
+      {% set base = cat.courses | map(attribute='fee') | max %}
+      <article class="fee-row" aria-labelledby="fee-{{ cat.slug }}">
+        <div>
+          <h3 class="fee-name" id="fee-{{ cat.slug }}">{{ name | e }}</h3>
+          <p class="fee-sub">{{ sub }}</p>
+        </div>
+        <div class="fee-courses">
+          {% for c in cat.courses %}<a href="{{ rel }}{{ c.url }}">{{ c.title }}</a>{% endfor %}
+        </div>
+        <div class="fee-price">
+          <small>From</small><strong>₹{{ '{:,}'.format(base) }}</strong><small>a month</small>
+          {% for c in cat.courses if c.fee != base %}<small class="fee-alt">{{ c.title }}: from ₹{{ '{:,}'.format(c.fee) }}</small>{% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="fee-note">These are fees for one course in a batch, in Chennai or online. One-to-one training is quoted separately: <a href="{{ rel }}contact.html">ask us for a quote</a>.</p>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="inc-title">
+  <div class="container two-col">
+    <div>
+      <h2 class="sh" id="inc-title">What you get <em>in every course</em></h2>
+      <ul class="check-list mt-2">
+        <li>Live classes, with recordings to replay</li>
+        <li>Practice on real datasets and a capstone project</li>
+        <li>Lessons and quizzes in the student portal</li>
+        <li>A certificate when you complete the course and its capstone</li>
+      </ul>
+    </div>
+    <div class="fee-other">
+      <h2 class="sh">Looking for <em>something else?</em></h2>
+      <ul class="check-list gold mt-2">
+        <li><span><a href="{{ rel }}programmes/ai-mastery.html">AI Mastery Track</a>: one guided year instead of single courses</span></li>
+        <li><span><a href="{{ rel }}programmes/internship.html">Internships</a> for students</span></li>
+        <li><span><a href="{{ rel }}programmes/fdp.html">Corporate and faculty training</a></span></li>
+        <li><span><a href="{{ rel }}programmes.html">All programmes</a>, including exam coaching and Code Champs for schools</span></li>
+      </ul>
+      <p class="fee-note">Fees for these depend on what you need. <a href="{{ rel }}contact.html">Contact us</a> and we will reply within one business day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="container container-narrow">
+    <div class="section-head center"><h2 class="sh" id="faq-title">Questions about <em>fees</em></h2></div>
+    {% for q, a in faqs %}
+    <details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><div class="faq-a">{{ a }}</div></details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section-flush" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-banner">
+      <h2 class="cta-title" id="cta-title">See a class <em>before you decide</em></h2>
+      <p class="cta-text">Spend 45 minutes with us on Google Meet. Ask about batch days, fees and which course suits you.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-lg" href="{{ rel }}book-demo.html">Book a free demo <span class="arr">&rarr;</span></a>
+        <a class="btn btn-outline btn-lg" href="{{ rel }}contact.html">Enquire now</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -129,7 +129,6 @@
       <span class="badge badge-cream">{{ course.duration }}</span>
       <span class="badge badge-cream">{{ course.hours }}</span>
       <span class="badge badge-cream">Live + recorded</span>
-      <span class="badge badge-teal">From ₹{{ '{:,}'.format(course.fee) }} a month</span>
     </div>
     <div class="row">
       <a class="btn btn-primary" href="{{ enquire_url }}">Enrol / enquire <span class="arr">&rarr;</span></a>
@@ -336,7 +335,7 @@
         <div class="info-title">{{ course.title }}</div>
         <div class="info-cat">{{ course.category }}</div>
         <div class="info-rows">
-          <div class="info-row"><span class="info-row-label">Batch fee</span><span class="info-row-val">From ₹{{ '{:,}'.format(course.fee) }} a month</span></div>
+          <div class="info-row"><span class="info-row-label">Batch fee</span><span class="info-row-val"><a href="{{ rel }}fees.html" style="text-decoration:underline;text-underline-offset:3px">From ₹{{ '{:,}'.format(course.fee) }} a month</a></span></div>
           <div class="info-row"><span class="info-row-label">Level</span><span class="info-row-val">{{ course.level }}</span></div>
           <div class="info-row"><span class="info-row-label">Duration</span><span class="info-row-val">{{ course.duration }}</span></div>
           <div class="info-row"><span class="info-row-label">Contact hours</span><span class="info-row-val">{{ hours_n }} hours</span></div>
