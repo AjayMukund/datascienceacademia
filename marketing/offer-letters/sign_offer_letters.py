@@ -28,6 +28,7 @@ from pyhanko.sign import signers
 
 ROOT = Path(__file__).resolve().parents[2]
 LETTERS = ROOT / "docs/private/internship/offer-letters"
+PATTERN = "DSA-INT-*.pdf"
 PKCS11_LIB = r"C:\Windows\System32\HYP2003csp11IND.dll"
 FONT = ROOT / "tools/.fonts-ttf/outfit-600.ttf"
 NAVY = (0x10 / 255, 0x26 / 255, 0x3D / 255)
@@ -123,7 +124,7 @@ def check() -> None:
     from pyhanko.sign.validation import validate_pdf_signature
     from pyhanko_certvalidator import ValidationContext
     vc = ValidationContext(allow_fetching=True)
-    for p in sorted(LETTERS.glob("DSA-INT-*.pdf")):
+    for p in sorted(LETTERS.glob(PATTERN)):
         with p.open("rb") as f:
             sigs = PdfFileReader(f, strict=False).embedded_signatures
             print(f"{p.name}: {len(sigs)} signature(s)")
@@ -144,7 +145,7 @@ def main() -> None:
     import pkcs11
     from pyhanko.config.pkcs11 import TokenCriteria
     from pyhanko.sign.pkcs11 import open_pkcs11_session
-    todo = [p for p in sorted(LETTERS.glob("DSA-INT-*.pdf")) if not is_signed(p)]
+    todo = [p for p in sorted(LETTERS.glob(PATTERN)) if not is_signed(p)]
     if not todo:
         print("Nothing to sign — every letter already carries a signature.")
         return

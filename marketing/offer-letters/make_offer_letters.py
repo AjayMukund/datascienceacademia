@@ -271,7 +271,7 @@ def is_signed(pdf: Path) -> bool:
     return any(f.get("/V") is not None for f in (PdfReader(pdf).get_fields() or {}).values() if f.get("/FT") == "/Sig")
 
 
-def add_signature_fields(pdf: Path, boxes: list, ref: str) -> None:
+def add_signature_fields(pdf: Path, boxes: list, ref: str, what: str = "offer letter") -> None:
     """Put one empty digital-signature field (/FT /Sig) over each signature space, so Adobe Reader / the eMudhra signer
     show "click to sign" there. Boxes come from the rendered page in CSS px (96 dpi) → PDF points, origin bottom-left."""
     from pypdf import PdfReader, PdfWriter
@@ -287,7 +287,7 @@ def add_signature_fields(pdf: Path, boxes: list, ref: str) -> None:
             NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/Widget"),
             NameObject("/FT"): NameObject("/Sig"),
             NameObject("/T"): TextStringObject(f"Signature - {name}"),
-            NameObject("/TU"): TextStringObject(f"{name}, {role} — digitally sign offer letter {ref}".replace("—", "-")),
+            NameObject("/TU"): TextStringObject(f"{name}, {role} — digitally sign {what} {ref}".replace("—", "-")),
             NameObject("/Rect"): ArrayObject(NumberObject(round(v)) for v in rect),   # whole points (pyHanko needs ints)
             NameObject("/F"): NumberObject(4), NameObject("/P"): page.indirect_reference,
         })
