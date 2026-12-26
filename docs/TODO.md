@@ -38,8 +38,8 @@ errors. This file tracks what is still worth doing._
   2026-12-11 → production access can be applied for from ~25 Dec 2026 if ≥12 testers stayed opted in; India, list "DSA interns Dec 2026" = 29 testers (`docs/private/play/`).
   ☑ Opt-in link (`play.google.com/apps/testing/com.datascienceacademia.student`) WhatsApped to interns
   2026-12-11; owner opted in + installed from Play. ☑ **≥ 12 testers opted in by 2026-12-11 21:38** (Dashboard tick). ☑ **Applied for production
-  access 2026-12-25 23:06** (14 days complete); Google emails the account owner, usually within 7 days. **Next:** keep the closed test running and
-  testers opted in → once approved, create the production release (approval alone doesn't publish the app). Extra non-intern testers need a portal account + Python
+  access 2026-12-25 23:06** (14 days complete); ☑ **production access granted 2026-12-26**. **Next:** production release with **build 11** (not 10: its splash still says Private Limited), India; keep the closed test running and
+  testers opted in until the app is live. Extra non-intern testers need a portal account + Python
   enrolment to see lessons. Still open: legal-name typo "Kurnar" (Payments support).
 - ☑ **Student app lessons** — app showed "No video for this lesson" (all lessons are written/quiz): fixed 2026-12-10
   (build 6) via `student/app-lesson.html` in a WebView; build 7 adds tablet rotation + Explore label fix.
