@@ -17,6 +17,9 @@ errors. This file tracks what is still worth doing._
 - ☑ Google review card + message (`marketing/reviews/make_review_card.py` → `exports/review-card/`).
 - ☑ Certificates: only admins issue (website + app no longer claim auto-issue); admin Issue dialog shows lessons + attendance vs 70% (2026-12-05).
 - ☑ verify.html is a full site page (certificates + offer letters) (2026-12-05).
+- ◐ **Numbered certificates (course, internship, project)** — ☑ designer brief + Illustrator guide sent 2026-12-26; ☑ register SQL run; ☑ generator
+  (`marketing/certificates/`), QR codes and Verify page live 2026-12-26. ☐ Designer templates (due 20 Jan 2027) → match text positions; ☐ owner fills in
+  the interns' list and approves rows by 31 Jan; ☐ portal + app certificate screens still show the old course design; ☐ owner re-syncs Chatbase.
 - ☑ Blog: Power BI interview questions + final-year ML project posts live with own covers + OG images (2026-12-06).
 - ☑ Chat assistant facts (`docs/Company_Info.txt`): portal attendance, certificate rule, verify, recent posts (2026-12-07); Chatbase re-synced by you.
 - ☑ Blog: SQL interview questions + Excel skills posts live (2026-12-07); older posts now link to the four new posts (2026-12-07).
