@@ -663,8 +663,9 @@ A: Certificates are issued by the DSA team, not automatically. For live batches 
    issue a certificate; the trainer confirms attendance and the project first.
 
 Q: How can someone check that a DSA certificate or offer letter is genuine?
-A: Use the verification page, verify.html, and enter the certificate or offer
-   letter number printed on the document.
+A: Scan the QR code on the document, or open the verification page, verify.html,
+   and enter the full certificate number (including the 5 characters after the
+   last dash) or the Letter ID printed at the bottom of an offer letter.
 
 Q: I registered on the Student Portal but cannot see my course. What should I do?
 A: Open the Attendance page and enter the batch join code your trainer shared;
