@@ -283,6 +283,8 @@
   var q = (new URLSearchParams(location.search).get('course') || '').replace(/[^a-z0-9-]/g, '');
   if (Object.prototype.hasOwnProperty.call(COURSES, q)) { course = q; var r0 = form.querySelector('input[name="group"][value="' + COURSES[q][0] + '"]'); if (r0) r0.checked = true; }
 
+  /* a corrected field drops its red message straight away; submit checks everything again */
+  ['input', 'change'].forEach(function (ev) { form.addEventListener(ev, function (e) { if (e.target.classList.contains('invalid') || e.target.getAttribute('aria-invalid') === 'true') mark(e.target, true); }); });
   function mark(el, ok) { $(el.getAttribute('data-err')).classList.toggle('show', !ok); el.classList.toggle('invalid', !ok); el.setAttribute('aria-invalid', String(!ok)); return ok; }
   function check() {
     var digits = $('d-phone').value.replace(/\D/g, ''), n = +$('d-size').value, g = !!val('group'), s = !!(day && time);
