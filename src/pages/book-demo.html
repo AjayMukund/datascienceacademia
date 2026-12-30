@@ -9,7 +9,9 @@
 {% set faqs = [
   ('Is the demo class really free?', 'Yes. There is no payment and no commitment to join.'),
   ('Can I book for a group?', 'Yes. Choose "A group" and tell us how many of you are coming, up to 30. One person books for everyone, and the slot is only for your group.'),
-  ('How do I join?', 'On Google Meet, from a laptop or phone. We send the link to your WhatsApp or email before the class.'),
+  ('Is my slot confirmed straight away?', 'We hold your slot, read your answers and confirm on WhatsApp or by email. If a demo is not the best next step for you, we will tell you and suggest what is.'),
+  ('Why do you ask about my goal?', 'So that the demo covers what you need. Every demo is taught live, and we prepare for it using your answers.'),
+  ('How do I join?', 'On Google Meet, from a laptop or phone. We send the link to your WhatsApp or email once your demo is confirmed.'),
   ('What if none of the times suit me?', 'Message us on WhatsApp at ' ~ site.phone ~ ' and we will try to find another time.'),
   ('How do I change or cancel my slot?', 'Send us a WhatsApp message with your name and the time you booked. We will move or cancel it for you.')
 ] %}
@@ -71,7 +73,7 @@
     <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="{{ rel or "./" }}">Home</a></li><li aria-current="page">Book a free demo</li></ol></nav>
     <div class="eyebrow">Free demo class</div>
     <h1 class="sh sh-lg" id="page-title">See how we teach <em>before you join</em></h1>
-    <p class="page-hero-sub">Spend 45 minutes with us, live on Google Meet. Choose what you want to learn, pick a time that suits you, and come alone or with a group.</p>
+    <p class="page-hero-sub">Spend 45 minutes with us, live on Google Meet. Tell us what you want to achieve and pick a time. We confirm each demo personally, so that it fits your goal.</p>
     <div class="hero-badges">
       <span class="badge badge-teal">Free</span><span class="badge badge-cream">45 minutes</span><span class="badge badge-cream">Google Meet</span><span class="badge">Monday to Friday</span>
     </div>
@@ -121,8 +123,47 @@
           </div>
         </fieldset>
 
+        <fieldset class="demo-step">
+          <legend><span class="demo-num" aria-hidden="true">4</span> About you and your goal</legend>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label" for="d-who">You are<span class="req" aria-hidden="true">*</span></label>
+              <select class="input" id="d-who" required data-err="derr-who"><option value="">Choose one</option><option>A student</option><option>A working professional</option><option>Looking for a job</option><option>Faculty or a researcher</option><option>A college, school or company</option><option>A parent, asking for my child</option></select>
+              <p class="field-err" id="derr-who">Please choose one.</p>
+            </div>
+            <div class="form-group">
+              <label class="label" for="d-why">Main reason for learning<span class="req" aria-hidden="true">*</span></label>
+              <select class="input" id="d-why" required data-err="derr-why"><option value="">Choose one</option><option>Getting a job or changing career</option><option>Growing in my current job</option><option>College project or research</option><option>Training for my team or students</option><option>Starting my own work or business</option><option>General interest</option></select>
+              <p class="field-err" id="derr-why">Please choose one.</p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label" for="d-start">When would you like to start?<span class="req" aria-hidden="true">*</span></label>
+              <select class="input" id="d-start" required data-err="derr-start"><option value="">Choose one</option><option>Within 2 weeks</option><option>Within a month</option><option>In 1 to 3 months</option><option>Just exploring for now</option></select>
+              <p class="field-err" id="derr-start">Please choose one.</p>
+            </div>
+            <div class="form-group">
+              <label class="label" for="d-fee">Have you seen our course fees?<span class="req" aria-hidden="true">*</span></label>
+              <select class="input" id="d-fee" required data-err="derr-fee"><option value="">Choose one</option><option>Yes, and they work for me</option><option>Yes, and I have a question</option><option>Not yet</option></select>
+              <p class="field-err" id="derr-fee">Please choose one.</p>
+            </div>
+          </div>
+          <p class="demo-hint" style="margin:-.35rem 0 1rem">Fees for each course are on our <a style="color:var(--champ2)" href="{{ rel }}pricing.html" target="_blank" rel="noopener">pricing page</a>.</p>
+          <div class="form-group">
+            <label class="label" for="d-org">College or company<span class="req" aria-hidden="true">*</span></label>
+            <input class="input" type="text" id="d-org" required maxlength="120" autocomplete="organization" placeholder="Or your last college, or &quot;None&quot;" data-err="derr-org">
+            <p class="field-err" id="derr-org">Please enter your college or company, or "None".</p>
+          </div>
+          <div class="form-group">
+            <label class="label" for="d-note">What would you like to be able to do after the course?<span class="req" aria-hidden="true">*</span></label>
+            <textarea class="input" id="d-note" rows="3" required maxlength="600" placeholder="For example: I know basic Excel and want to build sales dashboards in Power BI" data-err="derr-note"></textarea>
+            <p class="field-err" id="derr-note">Please tell us in a sentence or two (at least 20 characters).</p>
+          </div>
+        </fieldset>
+
         <fieldset class="demo-step" style="margin-bottom:0">
-          <legend><span class="demo-num" aria-hidden="true">4</span> Your details</legend>
+          <legend><span class="demo-num" aria-hidden="true">5</span> Your contact details</legend>
           <div class="form-row">
             <div class="form-group">
               <label class="label" for="d-name">Full name<span class="req" aria-hidden="true">*</span></label>
@@ -140,26 +181,21 @@
             <input class="input" type="email" id="d-email" required maxlength="160" autocomplete="email" data-err="derr-email">
             <p class="field-err" id="derr-email">Please enter a valid email address.</p>
           </div>
-          <div class="form-group">
-            <label class="label" for="d-note">Anything we should know? <span class="muted">(optional)</span></label>
-            <textarea class="input" id="d-note" rows="3" maxlength="1000" placeholder="Your background, your goal or a topic you'd like to see"></textarea>
-          </div>
           <label class="consent"><input type="checkbox" id="d-consent" data-err="derr-consent"><span>I agree that Data Science Academia may use these details to arrange my demo class and follow up about it, as described in the <a href="{{ rel }}privacy.html">privacy policy</a>.</span></label>
           <p class="field-err" id="derr-consent">Please tick the box so we can contact you about the class.</p>
           <div class="demo-sum hidden" id="d-sum" style="margin-top:1.1rem" aria-live="polite"></div>
           <div class="alert alert-error hidden" id="d-error" role="alert" tabindex="-1" style="margin-top:1rem"></div>
-          <button class="btn btn-primary btn-block" type="submit" id="d-submit">Book my free demo <span class="arr">&rarr;</span></button>
+          <button class="btn btn-primary btn-block" type="submit" id="d-submit">Request my free demo <span class="arr">&rarr;</span></button>
         </fieldset>
       </form>
 
       <div class="demo-ok hidden" id="demo-ok" tabindex="-1" aria-live="polite">
         <div class="demo-ok-ico" aria-hidden="true">✅</div>
-        <h2 class="sh sh-sm">Your demo is <em>booked</em></h2>
+        <h2 class="sh sh-sm">We have your <em>request</em></h2>
         <p class="demo-when" id="d-when"></p>
-        <p>Your slot is reserved. Send us a quick WhatsApp message now, and we'll reply there with your Google Meet link before the class.</p>
+        <p>We are holding this slot for you. Send us the WhatsApp message below, and we'll read your answers and confirm there with your Google Meet link.</p>
         <div class="row" style="justify-content:center">
-          <a class="btn btn-primary" id="d-wa" href="{{ site.whatsapp }}" target="_blank" rel="noopener">Get my link on WhatsApp</a>
-          <a class="btn btn-outline" id="d-cal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <a class="btn btn-primary" id="d-wa" href="{{ site.whatsapp }}" target="_blank" rel="noopener">Send my request on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -256,9 +292,12 @@
       mark($('d-name'), $('d-name').value.trim().length >= 2),
       mark($('d-phone'), /^[+]?[\d\s\-]+$/.test($('d-phone').value.trim()) && digits.length >= 10 && digits.length <= 15),
       mark($('d-email'), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('d-email').value.trim())),
-      mark($('d-consent'), $('d-consent').checked)];
+      mark($('d-consent'), $('d-consent').checked)].concat(['d-who', 'd-why', 'd-start', 'd-fee'].map(function (i) { return mark($(i), !!$(i).value); }),
+      mark($('d-org'), $('d-org').value.trim().length >= 2), mark($('d-note'), $('d-note').value.trim().length >= 20));
     return g && s && list.every(Boolean);
   }
+  /* the answers travel in the existing note field, so Admin → Demo Classes shows them without a database change */
+  function about() { return [['Who', 'd-who'], ['Reason', 'd-why'], ['Start', 'd-start'], ['Fees seen', 'd-fee'], ['College/company', 'd-org'], ['Goal', 'd-note']].map(function (a) { return a[0] + ': ' + clean($(a[1]).value); }).join('\n'); }
   function fail(m) { var b = $('d-error'); b.textContent = m; b.classList.remove('hidden'); b.focus(); }
 
   form.addEventListener('submit', function (e) {
@@ -268,11 +307,11 @@
     if (!check()) { var f = form.querySelector('.field-err.show'); if (f) (f.closest('.form-group') || f.closest('fieldset')).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     var btn = $('d-submit'), label = btn.innerHTML, kind = val('kind'), group = val('group');
     var size = kind === 'group' ? +$('d-size').value : 1, name = clean($('d-name').value), title = course ? clean(COURSES[course][1]) : '';
-    btn.disabled = true; btn.textContent = 'Booking…';
+    btn.disabled = true; btn.textContent = 'Sending…';
     fetch(URL_ + '/rest/v1/rpc/book_demo', {
       method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_date: day, p_time: time, p_group: group, p_course: title, p_kind: kind, p_size: size, p_name: name,
-        p_email: clean($('d-email').value), p_phone: clean($('d-phone').value), p_note: clean($('d-note').value), p_consent: true })
+        p_email: clean($('d-email').value), p_phone: clean($('d-phone').value), p_note: about(), p_consent: true })
     }).then(function (r) {
       if (r.ok) return;
       return r.json().catch(function () { return {}; }).then(function (j) {
@@ -282,9 +321,7 @@
     }).then(function () {
       var when = dLong(day) + ', ' + t12(time) + ' IST', topic = title || GROUPS[group];
       $('d-when').textContent = when;
-      $('d-wa').href = WA + '?text=' + encodeURIComponent('Hello DSA, I have booked a free demo class.\nName: ' + name + '\nTime: ' + when + '\nTopic: ' + topic + (kind === 'group' ? '\nGroup of ' + size : '') + '\nPlease send me the Google Meet link.');
-      var st = new Date(day + 'T' + time + ':00+05:30'), z = function (d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ''); };
-      $('d-cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Free demo class: Data Science Academia') + '&dates=' + z(st) + '/' + z(new Date(st.getTime() + 45 * 6e4)) + '&details=' + encodeURIComponent('Topic: ' + topic + '. The Google Meet link comes to you on WhatsApp or email.');
+      $('d-wa').href = WA + '?text=' + encodeURIComponent('Hello DSA, I have requested a free demo class.\nName: ' + name + '\nTime: ' + when + '\nTopic: ' + topic + (kind === 'group' ? '\nGroup of ' + size : '') + '\nGoal: ' + clean($('d-note').value) + '\nPlease confirm my demo.');
       if (window.gtag) window.gtag('event', 'generate_lead', { form: 'demo', interest: title || group });
       form.classList.add('hidden'); $('demo-ok').classList.remove('hidden'); $('demo-ok').focus(); $('demo-ok').scrollIntoView({ block: 'center' });
     }).catch(function (er) { fail(er instanceof TypeError ? 'No connection. Please check your internet and try again.' : er.message); return load(); })
